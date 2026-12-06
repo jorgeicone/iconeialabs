@@ -59,7 +59,7 @@
 .barra .sv{display:none}body.vivo .barra .sv{display:inline-flex;align-items:center}
 .barra b.cod{font-family:var(--display);letter-spacing:.14em;color:#ffb347}
 .unir{position:absolute;right:110px;top:150px;width:400px;background:#fff;color:var(--ink);border-radius:28px;padding:30px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);display:none}
-body.vivo .unir{display:block}
+body.vivo .unir{display:block}body.rev .unir{display:block;top:200px}.unir p{font:500 22px/1.4 var(--body);color:var(--ink2);margin:14px 0 18px}.unir a{display:inline-block;font:700 21px var(--display);color:#1a1205;background:#ff8c00;border-radius:99px;padding:12px 26px;text-decoration:none}
 .unir small{display:block;font:600 19px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
 .unir .q{width:280px;height:280px;margin:16px auto 12px}.unir .q svg,.modal .q svg{width:100%;height:100%;display:block}
 .unir span{display:block;font:500 21px var(--body);color:var(--ink2)}.unir b{display:block;font:800 46px var(--display);letter-spacing:.14em;margin-top:6px}
@@ -2402,5 +2402,6 @@ function pintaResp(){if(!V)return;var act=DK.mapa[i],on=P.filter(function(p){ret
   $('cajC').innerHTML=o||'<p class="nada" style="padding:16px 0">Todavía no entra nadie. Pídeles que escaneen el código o que abran el kit con el código '+h(cod())+'.</p>';}
 function pulso(){if(!V)return;fetch(DK.url+'/rest/v1/rpc/pil_vivo_consola',{method:'POST',headers:{apikey:DK.llave,'Content-Type':'application/json'},body:JSON.stringify({p_token:V.k,p_empresa:V.e,p_n:DK.n,p_lamina:i})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'');return j;});}).then(function(j){
     var E0=$('est');E0.className='est on';E0.lastChild.textContent='En vivo · '+String(j.empresa||'').replace(/^ENSAYO\s+/,'');P=j.personas||[];if(j.sala!==sala){sala=j.sala;pintaSala();}pintaResp();},
-    function(e){var E0=$('est');E0.className='est mal';E0.lastChild.textContent=/enlace_invalido|sesion_no_encontrada/.test(e.message)?'Este enlace no es de tu panel. Ábrela desde la guía de la sesión.':'Sin conexión. Reintentando…';});}
+    function(e){var E0=$('est');E0.className='est mal';E0.lastChild.textContent=/enlace_invalido|sesion_no_encontrada|clave_invalida/.test(e.message)?'Este enlace no es de tu panel. Ábrela desde la guía de la sesión.':'Sin conexión. Reintentando…';});}
+if(!V){document.body.classList.add('rev');$('est').lastChild.textContent='Sin sala conectada · vista pública';var U=document.querySelector('.unir');if(U)U.innerHTML='<small>Sin sala conectada</small><p>Esta es la vista pública. Para proyectarla con el código QR y la sala de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</p><a href="'+DK.kit.replace(/kit\d+\/$/,'')+'">Ir a mi panel</a>';}
 if(V){document.body.classList.add('vivo');$('bResp').onclick=caj;$('bQR').onclick=modal;$('cajX').onclick=caj;$('modal').onclick=function(e){if(e.target===this)modal();};pulso();setInterval(pulso,3000);}})();</script></body></html>
