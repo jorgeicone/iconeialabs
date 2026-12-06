@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261206t -->
+<!-- vx:vx:piloto500-20261206u -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -565,6 +565,11 @@ details.guia[open] summary .ir{transform:rotate(90deg)}
 .chk.paso q{display:block;quotes:none;color:var(--muted);font-size:13.5px;font-style:italic;margin-top:5px;border-left:3px solid var(--line2);padding-left:9px}
 .pulso{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#a85d00;font-size:12.5px;white-space:nowrap;flex:none;text-transform:uppercase;letter-spacing:.04em}
 .pulso i{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.entrar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding-top:10px;border-top:1px solid #ffe6bf}
+.entrar a,.entrar button{flex:0 0 auto}
+.entrar .meet{background:var(--brand);border-color:var(--brand);color:#fff}
+.entrar .meet:hover{background:#0b2f7a;color:#fff}
+.entrar .cod{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .pie2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
 .pie2 span{display:inline-flex;align-items:center;gap:6px}
 .pie2 svg{width:16px;height:16px}
@@ -1215,8 +1220,11 @@ function cm(){var now=Date.now(),R=ruta(),E=S.D.empresas,nomC={};S.D.consultores
   M.nota=M.calN?(M.cal[0]+M.cal[1]+M.cal[2])/(3*M.calN):null;return M;}
 function cTabs(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M.vivo.length],['consultores','Consultores','users',S.D.consultores.length],['empresas','Empresas','building_store',M.tot],['sesiones','Sesiones','presentation',''],['material','Material','file_text','']];
   return '<div class="cbar"><div class="ctabs" role="tablist">'+T.map(function(t){var on=S.v.tab===t[0];return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+t[1]+(t[3]!==''?'<span class="n'+(t[0]==='vivo'&&t[3]?' viv':'')+'">'+t[3]+'</span>':'')+'</button>';}).join('')+'</div><span class="vivo'+(S.vivoMal?' mal':'')+'" id="vivoP" aria-live="polite"><i></i><span>'+(S.vivoMal?'Sin conexión · muestra el último corte':'En vivo · '+horaC(S.vivoT||Date.now()))+'</span></span></div>';}
+/* Entradas a una sesión en curso desde coordinación: la reunión de Meet y la presentación conectada a la sala. */
+function cEntrar(it,R){var cod=codAula(it.e,it.i+1),pr=esEnlace(R.presentacion),m=esEnlace(it.s.m);
+  return '<div class="entrar"'+(cod?' data-aula="'+it.e.id+':'+(it.i+1)+'"':'')+'>'+(m?'<a class="sec corta meet" href="'+h(it.s.m)+'" target="_blank" rel="noopener">'+ic('video')+'Entrar al Meet</a>':'<span class="mut">Sin enlace de Meet</span>')+(pr?'<a class="sec corta" href="'+h(ver(R.presentacion))+'" target="_blank" rel="noopener" data-vale="'+it.e.id+':'+(it.i+1)+'">'+ic('presentation')+'Ver la presentación</a>':'')+(cod?'<button class="sec corta cod" data-a="copiar" data-t="'+h(cod)+'" data-ok="Código de la sala copiado.">'+ic('copy')+'Sala '+h(cod)+'</button>':'')+'</div>';}
 function cVivo(it,M){var R=ruta()[it.i],tp=R.pasos.length,p=Math.min(tp,it.s.p||0),rest=Math.max(0,Math.round((it.fin-M.now)/6e4)),ev=it.s.ev||0;
-  return '<article class="envivo"><header><span class="pulso"><i></i>En curso</span><span class="mut">'+horaC(it.t)+' a '+horaC(it.fin)+' · quedan '+rest+' min</span></header><b>'+h(it.e.nombre)+'</b><span class="mut">Sesión '+(it.i+1)+' · '+h(R.titulo)+' · '+h(M.nomC[it.e.consultor_id]||'Sin consultor')+' · '+h(it.e.ciudad)+'</span><div class="avance"><div class="prog"><i style="width:'+Math.round(p*100/tp)+'%"></i></div><span>'+p+' de '+tp+' pasos</span></div><div class="pie2"><span>'+ic('photo')+ev+(ev===1?' evidencia':' evidencias')+'</span>'+(esEnlace(it.s.m)?'<a class="sec corta" href="'+h(it.s.m)+'" target="_blank" rel="noopener">'+ic('video')+'Entrar a la reunión</a>':'')+'</div></article>';}
+  return '<article class="envivo"><header><span class="pulso"><i></i>En curso</span><span class="mut">'+horaC(it.t)+' a '+horaC(it.fin)+' · quedan '+rest+' min</span></header><b>'+h(it.e.nombre)+'</b><span class="mut">Sesión '+(it.i+1)+' · '+h(R.titulo)+' · '+h(M.nomC[it.e.consultor_id]||'Sin consultor')+' · '+h(it.e.ciudad)+'</span><div class="avance"><div class="prog"><i style="width:'+Math.round(p*100/tp)+'%"></i></div><span>'+p+' de '+tp+' pasos</span></div><div class="pie2"><span>'+ic('photo')+ev+(ev===1?' evidencia':' evidencias')+'</span>'+'</div>'+cEntrar(it,R)+'</article>';}
 function cFila(it,M,dia){var R=ruta()[it.i],st=it.s.e!=='pendiente'?['Cerrada','ok']:it.t<=M.now&&M.now<it.fin?['En curso','viv']:it.fin<=M.now?['Sin cerrar','mal']:[dia?'Agendada':enCuanto(it.t-M.now),'gris'];
   return '<div class="ag"><span class="hr">'+(dia?'<small>'+h(cuando(it.t).split(' · ')[0])+'</small>':'')+horaC(it.t)+'</span><span class="quien"><b>'+h(it.e.nombre)+'</b><small>Sesión '+(it.i+1)+' · '+h(R.titulo)+' · '+h(M.nomC[it.e.consultor_id]||'Sin consultor')+'</small></span>'+chip(st[0],st[1])+'</div>';}
 function pl(n,a,b){return n+' '+(n===1?a:b);}
