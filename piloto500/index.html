@@ -633,7 +633,7 @@ button.lk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:
 .mat-b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .mat-b .ab{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .salac{margin:4px 2px 0;font-size:13.5px}.salac b{font-family:var(--display);letter-spacing:.12em;color:var(--ink)}
-@media (max-width:520px){.mat-l{grid-template-columns:36px 1fr}.mat-b{grid-column:1/-1;justify-content:flex-start}}
+.mat-l{grid-template-columns:36px 1fr}.mat-b{grid-column:2;justify-content:flex-start}
 .masimg{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;cursor:pointer;margin-top:10px}
 #evUs{display:grid;gap:8px;margin-bottom:8px}
 .enlf{flex-wrap:wrap}
@@ -816,7 +816,7 @@ function host(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){r
 function evHtml(ev,quita){var b=quita?'<button data-a="quita" data-id="'+ev.id+'" aria-label="Quitar '+h(ev.nombre)+'">'+ic('x')+'</button>':'';
   if(esEnlace(ev.ruta))return '<div class="ev"><a class="doc lnk" href="'+h(ev.ruta)+'" target="_blank" rel="noopener">'+ic('link')+'<span>Abrir enlace</span></a><small>'+h(ev.nombre)+'</small>'+b+'</div>';
   var u=S.miniaturas[ev.ruta];return '<div class="ev">'+(u?'<img src="'+u+'" alt="">':'<span class="doc" data-mini="'+h(ev.ruta)+'">'+(/\.pdf$/i.test(ev.ruta)?'PDF':'Cargando…')+'</span>')+'<small>'+h(ev.nombre)+'</small>'+b+'</div>';}
-function material(r,cons,e){var a=[['presentacion','Presentación de la sesión','Abre de una, conectada a los celulares de la empresa','presentation'],['kit','Kit del emprendedor','En vivo. Cada persona de la empresa lo abre en su celular','device_mobile']];
+function material(r,cons,e){var a=[['presentacion','Presentación de la sesión','Abre de una, conectada a los celulares','presentation'],['kit','Kit del emprendedor','Cada persona lo abre en su celular','device_mobile']];
   return '<div class="mats">'+a.filter(function(x){return cons||x[0]==='kit';}).map(function(x){var u=r[x[0]];if(!esEnlace(u))return '<div class="mat-l no"><span class="ico ch">'+ic(x[3])+'</span><span><b>'+x[1]+'</b><small>'+(cons?'La coordinación todavía no lo ha publicado':'Aparece aquí cuando esté listo')+'</small></span>'+chip('Por publicar','gris')+'</div>';
     var pub=x[0]==='kit'&&e&&e.sala?u+'#s='+e.sala:u,abre=x[0]==='presentacion'&&cons&&e?u+'#k='+S.token+'&e='+e.id:pub;
     return '<div class="mat-l"><span class="ico ch">'+ic(x[3])+'</span><a href="'+h(abre)+'" target="_blank" rel="noopener"><b>'+x[1]+'</b><small>'+(cons?x[2]:'Ábrelo en tu celular durante la sesión')+'</small></a><span class="mat-b"><button class="sec corta" data-a="copiar" data-t="'+h(pub)+'" data-ok="Enlace copiado. Pégalo donde quieras.">'+ic('copy')+'Copiar</button><a class="sec corta ab" href="'+h(abre)+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir</a></span></div>';}).join('')+(cons&&e&&e.sala?'<p class="mut salac">Código de la sala para entrar al kit: <b>'+h(e.sala.slice(0,3)+' '+e.sala.slice(3))+'</b></p>':'')+'</div>';}
