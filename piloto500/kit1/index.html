@@ -324,8 +324,15 @@ let DISP=null; try{ DISP = localStorage.getItem('aula_disp'); }catch(_){}
 if(!DISP){ DISP = (crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
            try{ localStorage.setItem('aula_disp', DISP); }catch(_){ setTimeout(()=>{ const e=document.getElementById('gerr'); if(e) e.textContent='Tu navegador no deja guardar datos. Abre este enlace fuera del modo privado.'; },0); } }
 
+/* SALA-PRIVADA: cada petición lleva el código de la sala que este kit pidió. */
+let PIL_SALA=''; try{ PIL_SALA=(new URLSearchParams(location.search).get('s')||'').toUpperCase(); }catch(_){}
+function pilFetch(u,o){
+  try{ const m=/[?&]codigo=eq\.([^&]+)/.exec(String(u)); if(m) PIL_SALA=decodeURIComponent(m[1]).toUpperCase(); }catch(_){}
+  o=o||{}; const hd=new Headers(o.headers||{}); if(PIL_SALA) hd.set('x-sesion',PIL_SALA); o.headers=hd;
+  return fetch(u,o);
+}
 const sb = supabase.createClient(SB_URL, SB_KEY, {
-  global:{ headers:{ 'x-dispositivo': DISP } },
+  global:{ headers:{ 'x-dispositivo': DISP }, fetch:pilFetch },
   realtime:{ params:{ eventsPerSecond:5 } }
 });
 
@@ -480,7 +487,7 @@ function suscribir(){
   /* Red de seguridad: si el websocket se cae, seguimos leyendo el bloque.
      Con la pantalla apagada o la pestaña oculta no se lee nada — en una sala de
      treinta celulares eso es la mayor parte del tráfico, y no sirve para nada. */
-  if(!window._poll) window._poll=setInterval(()=>{ if(!document.hidden){ refrescarSesion(); reintentar(); } },6000);
+  if(!window._poll) window._poll=setInterval(()=>{ if(!document.hidden){ refrescarSesion(); reintentar(); } },3000);
   if(!window._vis){ window._vis=1;
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ refrescarSesion(); reintentar(); } }); }
 }
