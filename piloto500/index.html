@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261206m -->
+<!-- vx:piloto500-20261206n -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1254,7 +1254,7 @@ function vCoordSesiones(M){var R=ruta(),i=Math.max(0,Math.min(R.length-1,S.v.sn|
   function pieza(k,tit,sub,w,hh,cls){var u=r[k];return '<section class="tarj"><div class="cab"><h2>'+tit+'</h2>'+(esEnlace(u)?'<span class="mat-b"><button class="sec corta" data-a="copiar" data-t="'+h(u)+'" data-ok="Enlace copiado.">'+ic('copy')+'Copiar</button><a class="sec corta ab" href="'+h(u)+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir</a></span>':chip('Por publicar','gris'))+'</div><p class="mut">'+sub+'</p>'+(esEnlace(u)?'<div class="prev '+cls+'" data-w="'+w+'" data-h="'+hh+'"><iframe src="'+h(u)+'" title="'+tit+' de la sesión '+r.n+'" loading="lazy" width="'+w+'" height="'+hh+'" tabindex="-1"></iframe></div>':'')+'</section>';}
   o+='<div class="pila">'+pieza('presentacion','Presentación','Lo que proyecta el consultor. Puedes pasar las láminas aquí mismo.',1280,772,'pan')+pieza('kit','Kit del emprendedor','Lo que cada persona de la empresa abre en su celular.',390,780,'cel')+'<section class="tarj nota2"><h2>¿Qué ajustar?</h2><p class="mut">Todo sale de una sola fuente: al cambiar un texto se actualizan a la vez la guía del consultor, la presentación, el kit y el panel de la empresa. Anota lo que quieras cambiar de esta sesión y lo aplicamos en bloque.</p></section></div></div>';
   return o;}
-function escalar(){Array.prototype.forEach.call(document.querySelectorAll('.prev[data-w]'),function(p){var w=+p.dataset.w,hh=+p.dataset.h,f=p.firstChild,a=p.clientWidth,s=Math.min(1,a/w);if(!a)return;f.style.transform='scale('+s+')';p.style.height=Math.round(hh*s)+'px';});}
+function escalar(){Array.prototype.forEach.call(document.querySelectorAll('.prev[data-w]'),function(p){var w=+p.dataset.w,hh=+p.dataset.h,f=p.firstChild,a=p.clientWidth,s=Math.min(1,a/w);if(!a)return;f.style.width=w+'px';f.style.height=hh+'px';f.style.maxWidth='none';f.style.minWidth=w+'px';f.style.transform='scale('+s+')';p.style.height=Math.round(hh*s)+'px';});}
 window.addEventListener('resize',escalar);
 /* cifras que suben al entrar: solo en la coordinación y solo al cambiar de vista */
 function contar(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;Array.prototype.forEach.call(document.querySelectorAll('.m-coord .kpi b'),function(b){var m=/^(\d+(?:\.\d)?)(%?)$/.exec(b.textContent.trim());if(!m)return;var f=+m[1],dec=m[1].indexOf('.')>=0,t0=null;
