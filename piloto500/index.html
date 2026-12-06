@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261206h -->
+<!-- vx:piloto500-20261206i -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -760,6 +760,11 @@ function rpc(fn,args){return fetch(C.url+'/rest/v1/rpc/'+fn,{method:'POST',heade
   .then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
     if(!r.ok){var m=j&&j.message||'';throw new Error(ERR[m]||'No se pudo completar. Revisa tu conexión y vuelve a intentar.');}return j;});},
   function(){throw new Error('Sin conexión. Vuelve a intentar.');});}
+/* Agenda con evento propio de Calendar y Meet. Si el calendario no está conectado o no responde,
+   cae a la sala fija de la empresa, para que el consultor nunca se quede sin enlace. */
+function agendar(a){var sala=function(){return rpc('pil_sesion_agendar',a);};if(a.p_meet)return sala();
+  return fetch(C.url+'/functions/v1/pil-agendar',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify({token:a.p_token,empresa:a.p_empresa,n:a.p_n,inicio:a.p_inicio})})
+    .then(function(r){return r.json();}).then(function(j){if(j&&j.ok)return j;if(j&&ERR[j.motivo])throw new Error(ERR[j.motivo]);return sala();},function(){return sala();});}
 function cargar(){
   if(S.modo==='consultor')return rpc('pil_consultor_panel',{p_token:S.token});
   if(S.modo==='empresa')return rpc('pil_empresa_panel',{p_token:S.token});
@@ -1154,7 +1159,7 @@ document.addEventListener('click',function(ev){
   else if(a==='reag'){v.reag=true;pintar(false);}
   else if(a==='agendar'){var g=S.ag;if(!/^\d{4}-\d{2}-\d{2}$/.test(g.f)||!/^\d{2}:\d{2}$/.test(g.h)){S.msg='Elige la fecha y la hora.';return pintar(false);}
     if(g.m.trim()&&!/^https:\/\/\S+$/.test(g.m.trim())){S.msg=ERR.enlace_no_valido;return pintar(false);}
-    var d=new Date(g.f+'T'+g.h+':00');v.reag=false;accion(rpc('pil_sesion_agendar',{p_token:S.token,p_empresa:v.eid,p_n:sigIdx(emp().sesiones)+1,p_inicio:d.toISOString(),p_meet:g.m.trim()||null}),false).then(function(){if(!S.msg)toast('Sesión agendada. El enlace de Meet ya está en los dos paneles.');});}
+    var d=new Date(g.f+'T'+g.h+':00');v.reag=false;accion(agendar({p_token:S.token,p_empresa:v.eid,p_n:sigIdx(emp().sesiones)+1,p_inicio:d.toISOString(),p_meet:g.m.trim()||null}),false).then(function(){if(!S.msg)toast('Sesión agendada. El enlace de Meet ya está en los dos paneles.');});}
   else if(a==='quita'){accion(guardarYa().then(function(){return rpc('pil_evidencia_quitar',{p_token:S.token,p_evidencia:t.dataset.id});}),false);}
   else if(a==='cerrar'){if(S.ocupado)return;S.ocupado=true;S.msg='';guardarYa().then(function(){return rpc('pil_sesion_cerrar',{p_token:S.token,p_empresa:v.eid,p_n:v.n+1});}).then(function(r){
       if(r&&r.ok===false){v.falta=r.falta;pintar(false);var fx=document.getElementById('falta');if(fx)fx.scrollIntoView({block:'center'});}else{v.falta=null;return refrescar(true);}}).catch(function(e){S.msg=e.message;pintar(false);}).then(function(){S.ocupado=false;});}
