@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261206b -->
+<!-- vx:piloto500-20261206c -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
 <title>Piloto 500 Empresas con IA</title>
@@ -575,8 +575,8 @@ function vConsultor(){
   if(!es.length)o+='<section class="tarj">'+vacio('montes','Todavía no tienes empresas','Cuando la coordinación te asigne empresas, aparecen aquí con su avance.')+'</section>';
   o+='<div class="lista dos-col">';
   es.forEach(function(e){var st=estadoEmp(e.sesiones),sc=e.sesiones.some(function(s){return s.estado==='registrada';}),k=sigIdx(e.sesiones),s=k>=0?e.sesiones[k]:null;
-    o+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b>'+chip(st[0],st[1])+'</div>'+
-       '<div class="f2"><span>'+ic('map_pin')+h(e.ciudad)+'</span><span>'+ic('clock')+horas(e.sesiones)+' de 8 h</span></div><div class="f2">'+
+    o+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b></div>'+
+       '<div class="f2">'+chip(st[0],st[1])+'<span>'+ic('map_pin')+h(e.ciudad)+'</span><span>'+ic('clock')+horas(e.sesiones)+' de 8 h</span></div><div class="f2">'+
        (sc?'<span class="aviso">Falta la confirmación de la empresa</span>':!s?'<span>Ruta completa</span>':s.cita_inicio?'<span>'+ic('calendar_event')+'Sesión '+(k+1)+' agendada</span>':'<span class="aviso">Sesión '+(k+1)+' sin agendar</span>')+'</div></div>'+ic('chevron_right','ir')+'</button>';});
   o+='</div></div><div class="pila"><section class="tarj"><div class="cab"><h2>Tu agenda</h2><span class="mas">'+(prox.length?prox.length+' agendada'+(prox.length===1?'':'s'):'')+'</span></div>';
   if(!prox.length)o+=vacio('agenda','Tu agenda está libre','Abre una empresa y agenda su próxima sesión. Aparecerá aquí con el enlace de la reunión.');
