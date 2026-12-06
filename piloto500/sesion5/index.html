@@ -255,7 +255,7 @@ p{margin:0}
 .slide.viva::after{background:linear-gradient(180deg,rgba(7,22,52,.55) 0%,rgba(7,22,52,.80) 60%,var(--navy) 100%)}
 .wordmark{display:flex;align-items:center;gap:9px}.wordmark svg{width:26px;height:26px;flex:none}
 .pil-qr{width:15em;height:15em;max-width:38vh;max-height:38vh}.pil-qr svg{width:100%;height:100%;display:block}
-.sinsala{display:none}body.sinsala .sinsala{display:block}body.sinsala .consala{display:none}
+.nosala{display:none}body.sinsala .nosala{display:block}body.sinsala .consala{display:none}body.previa .nosala{display:none}
 
 /* LEGIBLE-SALA v1 (revisión interna): mínimos de letra y contraste del chasis */
 /* LEGIBLE-SALA v2 (revisión interna nov 2026) · el cuerpo que se enseña a 17 px en la base 1366×768 (unos 24 px a 1920×1080) */
@@ -627,6 +627,7 @@ body.live .slide.viva .live-mount{min-height:32vh;display:flex;flex-direction:co
   #vinf .resp,#vinf .sem{page-break-inside:avoid}
 }
 
+body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .slide,body.sinsala #prog,body.sinsala #proy,body.sinsala #cierre{right:0!important}
 </style>
 </head>
 <body>
@@ -648,7 +649,7 @@ body.live .slide.viva .live-mount{min-height:32vh;display:flex;flex-direction:co
     <h2>Seguimiento</h2>
     <p class="lede"><b>Revisar el uso real y corregir lo que no está funcionando.</b></p>
     <div class="kitwrap consala"><div class="kitbox"><span class="l">Abre esto en tu celular</span><span class="u pil-url"></span><span class="l" style="margin-top:6px">Código de la sala</span><span class="c pil-cod"></span></div><div class="qrbox"><div class="pil-qr"></div><span style="text-align:center;line-height:1.45">Kit del emprendedor<br>Escanéalo con tu celular</span></div></div>
-    <div class="note sinsala"><b>Sin sala conectada</b>Esta es la vista sin sala. Para proyectarla con la consola, el código y el QR de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
+    <div class="note nosala"><b>Sin sala conectada</b>Esta es la vista sin sala. Para proyectarla con la consola, el código y el QR de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
     <p class="sig">Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b> · Aliado tecnológico: <span class="ico">ICONEialabs</span> · Foto: Bernard Gagnon, CC BY-SA 4.0</p>
   </div></section>
   <!-- 2 · Dónde estamos -->
@@ -3152,8 +3153,10 @@ var qrcode = function() {
    #t=<llave>&e=<empresa>; aquí se le pide a la base el código y la clave de esa sala, la llave se borra de la
    barra y la consola se conecta sola (CLAVE-EN-ENLACE). Sin llave, la presentación abre sin sala. */
 (function(){
-  var N=5, URL_BD='https://nvgkhdrrxqdgxktfkioa.supabase.co', LLAVE='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl', KIT='https://iconeialabs.com/piloto500/kit5/', cod='';
-  try{
+  var N=5, URL_BD='https://nvgkhdrrxqdgxktfkioa.supabase.co', LLAVE='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl', KIT='https://iconeialabs.com/piloto500/kit5/', cod='', previa=false;
+  /* Dentro de una vista previa (iframe del panel) la presentación nunca se conecta a una sala: solo se mira. */
+  try{ previa=window.top!==window.self; }catch(e){ previa=true; }
+  if(!previa) try{
     var m=/[#&]t=([0-9a-zA-Z_-]{8,80})&e=([0-9a-f-]{36})/.exec(location.hash||'');
     if(m){
       var x=new XMLHttpRequest(); x.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_asegurar',false);
@@ -3166,7 +3169,7 @@ var qrcode = function() {
     } else cod=sessionStorage.getItem('pil_aula_'+N)||'';
   }catch(e){}
   window.PIL_COD=cod;
-  if(!cod){ document.body.classList.add('sinsala'); var mp=document.querySelector('meta[name="aula-panel"]'); if(mp) mp.setAttribute('content','cerrado'); }
+  if(!cod){ document.body.classList.add('sinsala'); if(previa) document.body.classList.add('previa'); var mp=document.querySelector('meta[name="aula-panel"]'); if(mp) mp.setAttribute('content','cerrado'); }
   else{
     var u=KIT+'?s='+cod;
     [].forEach.call(document.querySelectorAll('.pil-cod'),function(e){ e.textContent=cod; });
@@ -4269,7 +4272,7 @@ function vivoClaveDeEnlace(){
    esta ventana es la que se proyecta. Solo se abre si no pudo conectar, para pedir la clave. */
 (function(){
   let g=null;
-  try{ g=JSON.parse(localStorage.getItem('aula_consola')||'null'); }catch(_){}
+  try{ g=window.PIL_COD?JSON.parse(localStorage.getItem('aula_consola')||'null'):null; }catch(_){}
   vivoOlvidaVisible();
   try{ const p=String(sessionStorage.getItem('aula_i_'+V_COD_DECK)||'').split('|'), n=parseInt(p[0],10), t0=+p[1];
        if(n>0 && n<slides.length){ show(n); if(t0>0){ VLAMT0=t0;
