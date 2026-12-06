@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261206i -->
+<!-- vx:piloto500-20261206j -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -553,6 +553,9 @@ details.guia[open] summary .ir{transform:rotate(90deg)}
 .envivo>b{font:700 16.5px var(--display);line-height:1.2}
 .envivo .mut{font-size:13px}
 .envivo .avance{margin-top:4px}
+.chk.paso span{display:block}.chk.paso b{font-weight:600}.chk.paso em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:2px 9px;margin-left:8px;white-space:nowrap}
+.chk.paso small{display:block;color:var(--ink2);font-size:14px;line-height:1.45;margin-top:5px}
+.chk.paso q{display:block;quotes:none;color:var(--muted);font-size:13.5px;font-style:italic;margin-top:5px;border-left:3px solid var(--line2);padding-left:9px}
 .pulso{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#a85d00;font-size:12.5px;white-space:nowrap;flex:none;text-transform:uppercase;letter-spacing:.04em}
 .pulso i{width:9px;height:9px;border-radius:50%;background:var(--orange)}
 .pie2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
@@ -853,7 +856,7 @@ function vSesion(){
   if(k===0&&!e.diagnosticos.entrada)o+='<button class="sec" data-a="diag" data-m="entrada">'+ic('checklist')+'Diligenciar el diagnóstico de entrada</button>';
   if(k===5&&!e.diagnosticos.salida)o+='<button class="sec" data-a="diag" data-m="salida">'+ic('checklist')+'Diligenciar el diagnóstico de salida</button>';
   o+='</section><section class="tarj"><div class="cab"><h2>Guía de la sesión</h2></div><div class="avance"><div class="prog"><i id="avP" style="width:'+Math.round(np*100/r.pasos.length)+'%"></i></div><span id="avT">'+np+' de '+r.pasos.length+' pasos</span></div><div>';
-  r.pasos.forEach(function(p,i){o+='<label class="chk"><input type="checkbox" data-c="paso" data-i="'+i+'"'+(pasos[i]?' checked':'')+dis+'><span>'+h(p)+'</span></label>';});
+  r.pasos.forEach(function(p,i){var g=(r.guia||[])[i];o+='<label class="chk paso"><input type="checkbox" data-c="paso" data-i="'+i+'"'+(pasos[i]?' checked':'')+dis+'><span><b>'+h(p)+'</b>'+(g?'<em>'+g.min+' min</em><small>'+h(g.d)+'</small>'+(g.di?'<q>'+h(g.di)+'</q>':''):'')+'</span></label>';});
   o+='</div></section></div><div class="pila"><section class="tarj"><h2>Material de la sesión</h2>'+material(r,true)+'</section><section class="tarj"><h2>Grabación</h2><label for="enl" class="mut">Enlace de la grabación en Drive o del informe de read.ai</label><input id="enl" type="url" inputmode="url" placeholder="https://" value="'+h(s.grabacion)+'" data-c="grab"'+dis+'>';
   r.extra.forEach(function(x,i){o+='<label for="x'+i+'" class="mut">'+h(x)+'</label><input id="x'+i+'" type="text" value="'+h(s.extra[i]||'')+'" data-c="extra" data-i="'+i+'"'+dis+'>';});
   o+='</section><section class="tarj"><h2>Evidencias</h2><div class="evid" id="evid">';
@@ -962,7 +965,7 @@ function guiaGoogle(abierta){var o='<details class="tarj guia" id="guia"'+(abier
 function preparar(n,ses){var prev=null;for(var i=n-2;i>=0;i--){if(ses[i].recomendacion){prev=ses[i];break;}}
   var o='<section class="tarj"><div class="cab"><h2>Antes de tu sesión '+n+'</h2><button class="sec corta" data-a="guia">'+ic('help_circle')+'¿Primera vez en Meet?</button></div>';
   if(prev)o+='<div class="mb reco">'+ic('bulb')+'<div><small>Tu consultor te recomendó en la sesión '+prev.n+'</small><p>'+h(prev.recomendacion)+'</p></div></div>';
-  o+='<p class="mut">Ten esto listo para aprovechar la sesión:</p><ul class="prep">'+(PREP[n]||[]).concat(PREP_BASE).map(function(x){return '<li>'+ic('check')+'<span>'+h(x)+'</span></li>';}).join('')+'</ul>';
+  o+='<p class="mut">Ten esto listo para aprovechar la sesión:</p><ul class="prep">'+((ruta()[n-1].listo&&ruta()[n-1].listo.length?ruta()[n-1].listo:PREP[n])||[]).concat(PREP_BASE).map(function(x){return '<li>'+ic('check')+'<span>'+h(x)+'</span></li>';}).join('')+'</ul>';
   return o+'</section>';}
 /* ── empresa ── */
 function vEmpresario(){
