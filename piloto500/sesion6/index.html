@@ -256,6 +256,12 @@ p{margin:0}
 .wordmark{display:flex;align-items:center;gap:9px}.wordmark svg{width:26px;height:26px;flex:none}
 .pil-qr{width:15em;height:15em;max-width:38vh;max-height:38vh}.pil-qr svg{width:100%;height:100%;display:block}
 .nosala{display:none}body.sinsala .nosala{display:block}body.sinsala .consala{display:none}body.previa .nosala{display:none}
+.salafalla{display:none}body.salafalla .salafalla{display:block;border-color:#ff8c00}body.salafalla .nosala{display:none}
+.pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;max-width:60ch}.pts li{position:relative;padding-left:1.25em;font-size:max(17px,clamp(15px,1.7vw,23px));line-height:1.35;color:#e6eefb}.pts li::before{content:"";position:absolute;left:0;top:.52em;width:.5em;height:.5em;border-radius:50%;background:var(--cyan)}
+.steps.par{display:grid;grid-template-columns:1fr 1fr;max-width:none}@media(max-width:900px){.steps.par{grid-template-columns:1fr}.wordmark{font-size:14px!important}}
+.sig.der{margin-top:6px;opacity:.8}.preg{font-size:clamp(20px,2.3vw,31px);font-weight:700;color:#fff;line-height:1.25;margin-top:16px;max-width:44ch}
+/* SIN-RED: con la consola sin conexión la lámina no muestra conteos viejos, dice qué hacer */
+body.sinred .live-mount>*{display:none}body.sinred .live-mount::after{content:"Sin conexión: el celular puede seguir en el ejercicio anterior. Que la empresa escriba en su kit lo que pueda: se envía al volver la red.";display:block;margin-top:14px;padding:12px 16px;border-radius:11px;border:1px solid #ff8c00;color:#fff;font-size:17px;max-width:60ch}
 
 /* LEGIBLE-SALA v1 (revisión interna): mínimos de letra y contraste del chasis */
 /* LEGIBLE-SALA v2 (revisión interna nov 2026) · el cuerpo que se enseña a 17 px en la base 1366×768 (unos 24 px a 1920×1080) */
@@ -638,91 +644,84 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
   <div id="vivochip" title="Consola en vivo (tecla V)">●&nbsp;<span id="vivoN">conectar</span></div><div id="spacer"></div>
   <div class="tools">
     <div class="crono" id="crono">00:00</div>
-    <div class="pg" id="pg">1 / 11</div>
+    <div class="pg" id="pg">1 / 8</div>
   </div>
 </div>
 
 <div class="deck" id="deck">
   <!-- 1 · Portada -->
-  <section class="slide on hero foto" data-block="espera" data-min="3" data-titulo="Portada" data-bloque="espera"><div class="inner">
+  <section class="slide on hero foto" data-block="espera" data-min="2" data-titulo="Portada" data-bloque="espera"><div class="inner">
     <div class="kick">Mintic 500 empresas IA · Sesión 6 de 6 · Consolidar · 1 hora</div>
     <h2>Manual y cierre</h2>
-    <p class="lede"><b>Dejar a la empresa lista para seguir sola.</b></p>
+    <p class="lede"><b>Hoy quedas listo para seguir solo, con tu manual y tu rutina.</b></p>
     <div class="kitwrap consala"><div class="kitbox"><span class="l">Abre esto en tu celular</span><span class="u pil-url"></span><span class="l" style="margin-top:6px">Código de la sala</span><span class="c pil-cod"></span></div><div class="qrbox"><div class="pil-qr"></div><span style="text-align:center;line-height:1.45">Kit del emprendedor<br>Escanéalo con tu celular</span></div></div>
     <div class="note nosala"><b>Sin sala conectada</b>Esta es la vista sin sala. Para proyectarla con la consola, el código y el QR de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
-    <p class="sig">Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b> · Aliado tecnológico: <span class="ico">ICONEialabs</span> · Foto: Pedro Szekely, CC BY-SA 2.0</p>
+    <div class="note salafalla"><b>No se pudo abrir la sala</b>Revisa la conexión y recarga esta página (F5). Si sigue igual, vuelve a abrirla desde tu panel. Mientras tanto, la empresa puede entrar a su kit con el código que aparece en tu panel.</div>
+    <p class="sig">Esta sesión se graba para el programa, con tu permiso · Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b> · Aliado tecnológico: <span class="ico">ICONEialabs</span> · Foto: Pedro Szekely, CC BY-SA 2.0</p>
   </div></section>
-  <!-- 2 · Dónde estamos -->
-  <section class="slide franja foto" data-block="mira" data-min="2" data-titulo="Dónde estamos" data-bloque="mira"><div class="inner">
-    <div class="kick">Dónde estamos</div>
-    <h2>Tu ruta: <em>6 sesiones, 8 horas</em></h2>
-    <div class="agenda"><div><b>Sesión 1 · 1 hora</b>Diagnóstico</div><div><b>Sesión 2 · 1 hora</b>Plan y teoría</div><div><b>Sesión 3 · 2 horas</b>Construcción 1</div><div><b>Sesión 4 · 2 horas</b>Construcción 2 y activación</div><div><b>Sesión 5 · 1 hora</b>Seguimiento</div><div class="yo"><b>Sesión 6 · 1 hora</b>Manual y cierre</div></div>
-    <div class="note"><b>Hoy sales con</b>Manual de uso, rutina semanal y diagnóstico de salida</div>
-  </div></section>
-  <!-- 3 · Por qué esta sesión -->
-  <section class="slide franja foto" data-block="mira" data-min="3" data-titulo="Por qué esta sesión" data-bloque="mira"><div class="inner">
-    <div class="kick">Por qué esta sesión</div>
-    <h2>Dejar a la empresa lista para seguir sola.</h2>
-    <p class="lede">El manual convierte lo construido en una rutina que la empresa puede repetir sin el consultor. Aquí se entrega, se acuerda la rutina semanal, se repite el diagnóstico para medir el avance y se explica cómo pedir soporte.</p>
-    <div class="note"><b>Hoy sales con</b>Manual de uso, rutina semanal y diagnóstico de salida</div>
-  </div></section>
-  <!-- 4 · Lo que haremos hoy -->
+  <!-- 2 · Lo que haremos hoy -->
   <section class="slide franja foto" data-block="mira" data-min="2" data-titulo="Lo que haremos hoy" data-bloque="mira"><div class="inner">
-    <div class="kick">Lo que haremos hoy</div>
-    <h2>Cuatro pasos</h2>
-    <div class="steps"><div class="step"><div class="l">1</div><div><h4>Entregar y recorrer el manual de uso</h4><p>15 minutos</p></div></div><div class="step"><div class="l">2</div><div><h4>Acordar la rutina semanal</h4><p>10 minutos</p></div></div><div class="step"><div class="l">3</div><div><h4>Diligenciar el diagnóstico de salida</h4><p>25 minutos</p></div></div><div class="step"><div class="l">4</div><div><h4>Explicar el paso a soporte</h4><p>10 minutos</p></div></div></div>
+    <div class="kick">Sesión 6 de 6 · tu ruta: 6 sesiones, 8 horas</div>
+    <h2>Hoy quedas listo para seguir solo, con tu manual y tu rutina.</h2>
+    <p class="lede">Lo que construiste se vuelve rutina cuando lo haces tú, sin tu consultor. Hoy lo recorres, mides cuánto avanzaste y sabes a quién pedir ayuda.</p>
+    <div class="agenda"><div><b>Sesión 1 · 1 hora</b>Diagnóstico</div><div><b>Sesión 2 · 1 hora</b>Plan de la solución</div><div><b>Sesión 3 · 2 horas</b>Canal de venta y cobro</div><div><b>Sesión 4 · 2 horas</b>Marketplace, cuentas y activación</div><div><b>Sesión 5 · 1 hora</b>Seguimiento</div><div class="yo"><b>Sesión 6 · 1 hora</b>Manual y cierre</div></div>
+    <div class="steps par"><div class="step"><div class="l">1</div><div><h4>Recorres tu manual haciendo, no leyendo</h4><p>15 minutos</p></div></div><div class="step"><div class="l">2</div><div><h4>Tu rutina queda con día y responsable</h4><p>10 minutos</p></div></div><div class="step"><div class="l">3</div><div><h4>Medimos cuánto avanzaste desde el primer día</h4><p>15 minutos</p></div></div><div class="step"><div class="l">4</div><div><h4>Sabes a quién pedir ayuda cuando la necesites</h4><p>5 minutos</p></div></div></div>
+    <div class="note"><b>Hoy sales con</b>Manual de uso, inventario de accesos, rutina semanal y diagnóstico de salida</div>
   </div></section>
-  <!-- 5 · Paso 1 · Entregar y recorrer el manual de uso -->
-  <section class="slide franja foto viva" data-block="act1" data-min="15" data-titulo="Paso 1 · Entregar y recorrer el manual de uso" data-bloque="act1"><div class="inner">
-    <div class="kick">Paso 1 de 4 · 15 minutos · en tu celular: Mi rutina</div>
-    <h2>Entregar y recorrer el manual de uso</h2>
-    <p class="lede">Recorres tu manual haciendo, no leyendo.</p>
+  <!-- 3 · Paso 1 · Entregar el manual y dejar el inventario de accesos -->
+  <section class="slide franja foto viva" data-block="act1" data-min="15" data-titulo="Paso 1 · Entregar el manual y dejar el inventario de accesos" data-bloque="act1"><div class="inner">
+    <div class="kick">Paso 1 de 4 · 15 minutos · en tu celular: Mis accesos</div>
+    <h2>Recorres tu manual haciendo, no leyendo</h2>
+    <ul class="pts"><li>Cambias un precio, cobras y anotas la venta</li><li>Tu manual queda en tu kit y en tu panel</li><li>Anotas con qué cuenta entras a cada herramienta (sin escribir claves)</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Mi canal de venta: cuenta o número · Mi marketplace y mi cobro: correo o usuario · Quién más tiene acceso</div>
     <div class="live-mount" data-live="act1" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
-  <!-- 6 · Paso 2 · Acordar la rutina semanal -->
+  <!-- 4 · Paso 2 · Acordar la rutina semanal -->
   <section class="slide franja foto viva" data-block="act2" data-min="10" data-titulo="Paso 2 · Acordar la rutina semanal" data-bloque="act2"><div class="inner">
-    <div class="kick">Paso 2 de 4 · 10 minutos · en tu celular: Mi avance</div>
-    <h2>Acordar la rutina semanal</h2>
-    <p class="lede">Tu rutina queda con día y responsable.</p>
+    <div class="kick">Paso 2 de 4 · 10 minutos · en tu celular: Mi rutina</div>
+    <h2>Tu rutina queda con día y responsable</h2>
+    <ul class="pts"><li>Qué haces cada día y cada semana</li><li>Quién lo hace, con día y hora</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Todos los días · Una vez por semana · Quién lo hace</div>
     <div class="live-mount" data-live="act2" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
-  <!-- 7 · Paso 3 · Diligenciar el diagnóstico de salida -->
-  <section class="slide franja foto viva" data-block="act3" data-min="25" data-titulo="Paso 3 · Diligenciar el diagnóstico de salida" data-bloque="act3"><div class="inner">
-    <div class="kick">Paso 3 de 4 · 25 minutos · en tu celular: Lo que sigue</div>
-    <h2>Diligenciar el diagnóstico de salida</h2>
-    <p class="lede">Medimos cuánto avanzaste desde el primer día.</p>
+  <!-- 5 · Paso 3 · Diligenciar el diagnóstico de salida -->
+  <section class="slide franja foto viva" data-block="act3" data-min="15" data-titulo="Paso 3 · Diligenciar el diagnóstico de salida" data-bloque="act3"><div class="inner">
+    <div class="kick">Paso 3 de 4 · 15 minutos · en tu celular: Mi avance</div>
+    <h2>Medimos cuánto avanzaste desde el primer día</h2>
+    <ul class="pts"><li>Respondes de nuevo el diagnóstico</li><li>Ves tu radar de entrada contra el de hoy</li><li>Anotas lo que más cambió</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Mi nivel al empezar · Mi nivel hoy · Lo que más cambió en mi negocio</div>
     <div class="live-mount" data-live="act3" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
-  <!-- 8 · Paso 4 · Explicar el paso a soporte -->
-  <section class="slide franja foto" data-block="mira" data-min="10" data-titulo="Paso 4 · Explicar el paso a soporte" data-bloque="mira"><div class="inner">
-    <div class="kick">Paso 4 de 4 · 10 minutos</div>
-    <h2>Explicar el paso a soporte</h2>
-    <p class="lede">Sabes a quién pedir ayuda cuando la necesites.</p>
+  <!-- 6 · Paso 4 · Explicar el paso a soporte -->
+  <section class="slide franja foto viva" data-block="act4" data-min="5" data-titulo="Paso 4 · Explicar el paso a soporte" data-bloque="act4"><div class="inner">
+    <div class="kick">Paso 4 de 4 · 5 minutos · en tu celular: Lo que sigue</div>
+    <h2>Sabes a quién pedir ayuda cuando la necesites</h2>
+    <ul class="pts"><li>Cómo y a quién pedir soporte</li><li>Confirmas y calificas la sesión en tu panel</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Mi próxima meta de ventas · Lo siguiente que quiero aprender</div>
+    <div class="live-mount" data-live="act4" data-modo="vitrina"></div>
+    <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
-  <!-- 9 · Lo que te llevas -->
-  <section class="slide franja foto" data-block="mira" data-min="2" data-titulo="Lo que te llevas" data-bloque="mira"><div class="inner">
-    <div class="kick">Lo que te llevas</div>
-    <h2>Hoy sales con tu manual, tu rutina semanal y la medida de cuánto avanzaste.</h2>
-    <p class="lede">Tu consultor deja registrado lo que hicieron, la grabación y las evidencias. Tú lo ves en tu panel, en Memoria de tus sesiones.</p>
-    <div class="note"><b>Queda en tu panel</b>Manual de uso, rutina semanal y diagnóstico de salida</div>
-  </div></section>
-  <!-- 10 · Lo que sigue -->
-  <section class="slide franja foto viva" data-block="tarea" data-min="4" data-titulo="Lo que sigue" data-bloque="tarea"><div class="inner">
+  <!-- 7 · Lo que sigue -->
+  <section class="slide franja foto viva" data-block="tarea" data-min="3" data-titulo="Lo que sigue" data-bloque="tarea"><div class="inner">
     <div class="kick">Para seguir sin tu consultor</div>
-    <h2>Lo que sigue</h2>
-    <div class="steps"><div class="step"><div class="l">1</div><div><h4>Sigue tu rutina semanal</h4></div></div><div class="step"><div class="l">2</div><div><h4>Enseña las herramientas a otra persona del negocio</h4></div></div><div class="step"><div class="l">3</div><div><h4>Guarda tu manual y el contacto de soporte</h4></div></div></div>
+    <h2>Hoy sales con tu manual, tu rutina semanal y la medida de cuánto avanzaste.</h2>
+    <div class="steps"><div class="step"><div class="l">1</div><div><h4>Sigue tu rutina semanal</h4></div></div><div class="step"><div class="l">2</div><div><h4>Enseña las herramientas a otra persona del negocio</h4></div></div><div class="step"><div class="l">3</div><div><h4>Guarda tu manual y revisa en tu panel el contacto de soporte</h4></div></div></div>
+    <div class="note"><b>Queda en tu panel</b>Manual de uso, inventario de accesos, rutina semanal y diagnóstico de salida</div>
     <div class="live-mount" data-live="tarea" data-modo="progreso"></div>
   </div></section>
-  <!-- 11 · Cierre -->
-  <section class="slide hero foto" data-block="cierre" data-min="3" data-titulo="Cierre" data-bloque="cierre"><div class="inner">
-    <div class="kick">Para cerrar</div>
-    <h2>Confirma la sesión <em>y califícala</em></h2>
-    <p class="lede">En tu celular, toca «Mis respuestas» y guarda tu PDF. Después abre tu panel del programa, responde si la sesión se hizo y contesta tres preguntas de 1 a 10.</p>
+  <!-- 8 · Cierre -->
+  <section class="slide hero foto viva" data-block="cierre" data-min="2" data-titulo="Cierre" data-bloque="cierre"><div class="inner">
+    <div class="kick">Para cerrar · sesión 6 de 6</div>
+    <h2>Terminaste la ruta: <em>6 sesiones, 8 horas</em></h2>
+    <div class="agenda"><div class="yo"><b>Sesión 1</b>Diagnóstico de entrada, nivel digital y meta de ventas</div><div class="yo"><b>Sesión 2</b>Plan de la solución e insumos listos</div><div class="yo"><b>Sesión 3</b>Canal de venta con catálogo, cobro y condiciones funcionando</div><div class="yo"><b>Sesión 4</b>Las tres soluciones activas y probadas</div><div class="yo"><b>Sesión 5</b>Ajustes aplicados y ventas revisadas</div><div class="yo"><b>Sesión 6</b>Manual de uso, inventario de accesos, rutina semanal y diagnóstico de salida</div></div>
+    <p class="preg">¿Qué va a ser distinto en tu negocio dentro de tres meses?</p>
+    <div class="note"><b>No quedas solo</b>Tu manual está en tu kit y en tu panel. El canal de soporte del programa lo confirma la Cámara de Comercio Electrónico. Mientras tanto, escribe a tu consultor: su contacto está en tu panel. Confirma la sesión y califícala en tu panel.</div>
     <div class="live-mount" data-live="cierre" data-modo="progreso"></div>
-    <p class="sig">ICONE Viva es una plataforma de ICONEialabs. Su uso es licenciado y la titularidad es de Jorge Hugo Pérez Gaona. © 2026.</p>
+    <p class="sig">Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b> · Aliado tecnológico: <span class="ico">ICONEialabs</span> · www.iconeialabs.com</p>
+    <p class="sig der">ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados.</p>
   </div></section>
 
 </div>
@@ -3150,24 +3149,34 @@ var qrcode = function() {
 
 <script>
 /* SALA-POR-EMPRESA · una sala de ICONE Viva por empresa y por sesión. El panel abre la presentación con
-   #t=<llave>&e=<empresa>; aquí se le pide a la base el código y la clave de esa sala, la llave se borra de la
+   un vale de un solo uso (llave y empresa); aquí se le pide a la base el código y la clave de esa sala, la llave se borra de la
    barra y la consola se conecta sola (CLAVE-EN-ENLACE). Sin llave, la presentación abre sin sala. */
 (function(){
-  var N=6, URL_BD='https://nvgkhdrrxqdgxktfkioa.supabase.co', LLAVE='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl', KIT='https://iconeialabs.com/piloto500/kit6/', cod='', previa=false;
+  var N=6, URL_BD='https://nvgkhdrrxqdgxktfkioa.supabase.co', LLAVE='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl', KIT='https://iconeialabs.com/mintic500/kit6/', cod='', previa=false;
   /* Dentro de una vista previa (iframe del panel) la presentación nunca se conecta a una sala: solo se mira. */
   try{ previa=window.top!==window.self; }catch(e){ previa=true; }
+  var falla=false;
   if(!previa) try{
-    var m=/[#&]t=([0-9a-zA-Z_-]{8,80})&e=([0-9a-f-]{36})/.exec(location.hash||'');
-    if(m){
-      var x=new XMLHttpRequest(); x.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_asegurar',false);
-      x.setRequestHeader('apikey',LLAVE); x.setRequestHeader('Content-Type','application/json');
-      x.send(JSON.stringify({p_token:m[1],p_empresa:m[2],p_n:N}));
-      var j=JSON.parse(x.responseText||'null');
-      if(x.status===200&&j&&j.codigo){ cod=j.codigo; sessionStorage.setItem('pil_aula_'+N,cod);
-        history.replaceState(null,'',location.pathname+location.search+(j.clave?'#k='+j.clave:'')); }
-      else history.replaceState(null,'',location.pathname+location.search);
+    /* La llave nunca viaja en la dirección: el panel deja un vale de un solo uso (pil_abrir) y aquí se consume.
+       Se acepta también #t=…&e=… (enlaces viejos) y se borra de la barra antes de cualquier otra cosa. */
+    var tk=null, m=/[#&]t=([0-9a-zA-Z_-]{8,80})&e=([0-9a-f-]{36})/.exec(location.hash||'');
+    if(m){ tk={t:m[1],e:m[2]}; history.replaceState(null,'',location.pathname+location.search); }
+    if(!tk) try{ var v=JSON.parse(localStorage.getItem('pil_abrir')||'null'); localStorage.removeItem('pil_abrir');
+      if(v&&v.n===N&&v.t&&v.e&&Date.now()-v.ts<60000) tk={t:v.t,e:v.e}; }catch(_){}
+    if(!tk) try{ tk=JSON.parse(sessionStorage.getItem('pil_vale_'+N)||'null'); }catch(_){}
+    if(tk){
+      try{ sessionStorage.setItem('pil_vale_'+N,JSON.stringify(tk)); }catch(_){}
+      var j=null, st=0;
+      try{ var x=new XMLHttpRequest(); x.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_asegurar',false);
+        x.setRequestHeader('apikey',LLAVE); x.setRequestHeader('Content-Type','application/json');
+        x.send(JSON.stringify({p_token:tk.t,p_empresa:tk.e,p_n:N})); st=x.status; j=JSON.parse(x.responseText||'null'); }catch(_){ st=0; }
+      if(st===200&&j&&j.codigo){ cod=j.codigo; sessionStorage.setItem('pil_aula_'+N,cod);
+        if(j.clave) history.replaceState(null,'',location.pathname+location.search+'#k='+j.clave); }
+      else if(st===0||st>=500) falla=true;
+      else try{ sessionStorage.removeItem('pil_vale_'+N); }catch(_){}
     } else cod=sessionStorage.getItem('pil_aula_'+N)||'';
   }catch(e){}
+  if(falla) document.body.classList.add('salafalla');
   window.PIL_COD=cod;
   if(!cod){ document.body.classList.add('sinsala'); if(previa) document.body.classList.add('previa'); var mp=document.querySelector('meta[name="aula-panel"]'); if(mp) mp.setAttribute('content','cerrado'); }
   else{
@@ -3264,7 +3273,7 @@ var qrcode = function() {
 
 <script>
 /* ================= CONSOLA EN VIVO DEL CONSULTOR ================= */
-const V_URL='https://nvgkhdrrxqdgxktfkioa.supabase.co', V_KEY='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl', V_KIT='https://iconeialabs.com/piloto500/kit6';
+const V_URL='https://nvgkhdrrxqdgxktfkioa.supabase.co', V_KEY='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl', V_KIT='https://iconeialabs.com/mintic500/kit6';
 /* El código que esta presentación imprime en su portada. La consola no se conecta
    sola a otro distinto: es como se termina empujando bloques a la sesión de otro cliente. */
 const V_COD_DECK=(window.PIL_COD||'');
@@ -3288,11 +3297,11 @@ const vsb = supabase.createClient(V_URL, V_KEY, {global:{headers:{'x-dispositivo
 let VCOD=null, VCLA=null, VSES=null, VDATA=null, VTIMER=null, VVISTOS=new Set();
 /* VORDEN · VCAMPOS · VTIT · VSEM · VMETA los genera inyectar.py a partir de bloques.js.
    VMETA[bloque] = {clase:'evaluacion'|'prueba'|'', tipos:{campo:'diez'|'op'}, modo, proyecta:[…]} */
-const VORDEN=["act1", "act2", "act3", "tarea", "cierre"];
-const VCAMPOS={"act1": [["c1", "Todos los días"], ["c2", "Una vez por semana"], ["c3", "Quién lo hace"]], "act2": [["c1", "Mi nivel al empezar"], ["c2", "Mi nivel hoy"], ["c3", "Lo que más cambió en mi negocio"]], "act3": [["c1", "Mi próxima meta de ventas"], ["c2", "Lo siguiente que quiero aprender"]], "tarea": [["compromiso", "¿Qué vas a hacer cada semana para mantenerlo?"]], "cierre": [["llevo", "Lo más útil que me llevo de hoy"]]};
-const VTIT={"espera": "Ya estás dentro", "mira": "Mira la pantalla", "act1": "Mi rutina", "act2": "Mi avance", "act3": "Lo que sigue", "tarea": "Lo que sigue", "cierre": "Gracias por hoy"};
+const VORDEN=["act1", "act2", "act3", "act4", "tarea", "cierre"];
+const VCAMPOS={"act1": [["c1", "Mi canal de venta: cuenta o número"], ["c2", "Mi marketplace y mi cobro: correo o usuario"], ["c3", "Quién más tiene acceso"]], "act2": [["c1", "Todos los días"], ["c2", "Una vez por semana"], ["c3", "Quién lo hace"]], "act3": [["c1", "Mi nivel al empezar"], ["c2", "Mi nivel hoy"], ["c3", "Lo que más cambió en mi negocio"]], "act4": [["c1", "Mi próxima meta de ventas"], ["c2", "Lo siguiente que quiero aprender"]], "tarea": [["compromiso", "¿Qué vas a hacer cada semana para mantenerlo?"]], "cierre": [["llevo", "¿Qué va a ser distinto en tu negocio dentro de tres meses?"]]};
+const VTIT={"espera": "Ya estás dentro", "mira": "Hoy quedas listo para seguir solo, con tu manual y tu rutina.", "act1": "Mis accesos", "act2": "Mi rutina", "act3": "Mi avance", "act4": "Lo que sigue", "tarea": "Lo que sigue", "cierre": "Gracias por hoy"};
 const VSEM={};
-const VMETA={"act1": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act2": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act3": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "tarea": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}, "cierre": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}};
+const VMETA={"act1": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act2": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act3": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act4": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "tarea": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}, "cierre": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}};
 /* semáforo: VSEM[bloque] = [[letra, significado], …]  ·  significado puede ir vacío */
 function vsemHTML(bq, obtener, estilo){
   const ps = VSEM[bq]; if(!ps) return '';
@@ -3307,7 +3316,7 @@ function vsemHay(bq, obtener){
 }
 
 const vesc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function vchip(cls,txt){ const c=document.getElementById('vivochip'); c.className=cls; document.getElementById('vivoN').textContent=txt; }
+function vchip(cls,txt){ const c=document.getElementById('vivochip'); c.className=cls; document.body.classList.toggle('sinred', cls==='err'); document.getElementById('vivoN').textContent=txt; }
 function vivoAbrir(){ document.getElementById('vivo').classList.add('on'); document.body.classList.add('vivo-on'); vReescala(); }
 /* ESCALA-CON-PANEL v1 · abrir o cerrar el panel cambia el ancho de la lámina: la escala de sala (escalaSala, en la
    cola del deck) se recalcula para que la lámina quepa (revisión interna nov 2026). */
@@ -3438,9 +3447,9 @@ async function vivoEntrar(auto){
   /* CLASE-EQUIVOCADA v1 (28 nov 2026) · si hoy no es el día de esta presentación (hora de Colombia), pide confirmar con el día de la clase y el de hoy:
      el jueves 26 de noviembre se dictó casi una hora de UA27A (la del viernes 27) por error. */
   if(_ini && !/^ZZ/.test(cod)){ const dDeck=(_ini.getAttribute('content')||'').slice(0,10), dHoy=new Date(Date.now()-5*3600e3).toISOString().slice(0,10);
-    if(dDeck && dDeck!==dHoy && !confirm('OJO: esta presentación es de la clase del '+dDeck+' y hoy es '+dHoy+'.\n\nEsta es la sesión REAL '+cod+': lo que muevas ahí lo ven los celulares de los estudiantes, y «Terminar sesión» cierra la sala.\n\nSi hoy dictas otra clase, ábrela con su propio enlace. Para ensayar usa el código ZZDEMO.\n\n¿Conectar a la sesión real de todos modos?')) return; }
+    if(dDeck && dDeck!==dHoy && !confirm('OJO: esta presentación es de la clase del '+dDeck+' y hoy es '+dHoy+'.\n\nEsta es la sesión REAL '+cod+': lo que muevas ahí lo ven los celulares de la empresa, y «Terminar sesión» cierra la sala.\n\nSi hoy dictas otra clase, ábrela con su propio enlace. Para ensayar usa el código ZZDEMO.\n\n¿Conectar a la sesión real de todos modos?')) return; }
   if(_ini && !/^ZZ/.test(cod)){ const ms=Date.parse(_ini.getAttribute('content')||'');
-    if(ms && Date.now() < ms-60*60000 && !confirm('Faltan más de 60 minutos para la clase.\n\nEsta es la sesión REAL '+cod+': lo que muevas ahí lo ven los celulares de los estudiantes, y «Terminar sesión» cierra la sala.\n\nPara ensayar usa el código ZZDEMO.\n\n¿Conectar a la sesión real de todos modos?')) return; }
+    if(ms && Date.now() < ms-60*60000 && !confirm('Faltan más de 60 minutos para la clase.\n\nEsta es la sesión REAL '+cod+': lo que muevas ahí lo ven los celulares de la empresa, y «Terminar sesión» cierra la sala.\n\nPara ensayar usa el código ZZDEMO.\n\n¿Conectar a la sesión real de todos modos?')) return; }
   /* CONECTAR-SIN-TRAGAR v1 (revisión interna dic 2026) · el foco sale de la casilla ANTES de esperar a la base, la espera tiene
      tope de 8 s y el error se dice en palabras: con la red caída o lenta, el clicker quedaba muerto en la clave y la sala
      veía «TypeError: Failed to fetch». */
@@ -3453,7 +3462,7 @@ async function vivoEntrar(auto){
       (/sesion/.test(m)?'No existe ese código.':'Sin conexión con la base. Revisa la red y vuelve a intentar; la presentación sigue andando con el teclado.');
     return; }
   VCOD=cod; VCLA=cla; VDATA=data; VSES=data.sesion; vivoBotonCerrar();
-  try{ localStorage.setItem('aula_consola',JSON.stringify({c:cod,k:cla})); }catch(_){}
+  try{ sessionStorage.setItem('aula_consola',JSON.stringify({c:cod,k:cla})); }catch(_){}
   document.getElementById('vivogate').style.display='none';
   document.getElementById('vivobody').style.display='block';
   document.getElementById('vivofoot').style.display='flex';
@@ -4226,13 +4235,13 @@ function vivoNavPintar(){
 /* ---------- OLVIDAR-EQUIPO v1 · la clave del consultor queda en localStorage (aula_consola)
    para reconectar sola. En un equipo de sala o prestado tiene que poder borrarse. ---------- */
 function vivoOlvidaVisible(){
-  let hay=false; try{ hay=!!localStorage.getItem('aula_consola'); }catch(_){}
+  let hay=false; try{ hay=!!sessionStorage.getItem('aula_consola'); }catch(_){}
   const b=document.getElementById('volvida2'); if(b) b.style.display=hay?'inline-block':'none';
 }
 function vivoOlvidar(){
   if(VCOD && !confirm('¿Olvidar este equipo?\n\nSe borra la clave guardada en este navegador y la consola '+
     'se desconecta. La sesión sigue abierta para los participantes.')) return;
-  try{ localStorage.removeItem('aula_consola'); }catch(_){}
+  try{ sessionStorage.removeItem('aula_consola'); }catch(_){}
   if(VPROY) vivoProy();
   if(VCIE) cieToggle();
   clearInterval(VTIMER); VTIMER=null;
@@ -4272,7 +4281,7 @@ function vivoClaveDeEnlace(){
    esta ventana es la que se proyecta. Solo se abre si no pudo conectar, para pedir la clave. */
 (function(){
   let g=null;
-  try{ g=window.PIL_COD?JSON.parse(localStorage.getItem('aula_consola')||'null'):null; }catch(_){}
+  try{ g=window.PIL_COD?JSON.parse(sessionStorage.getItem('aula_consola')||'null'):null; }catch(_){}
   vivoOlvidaVisible();
   try{ const p=String(sessionStorage.getItem('aula_i_'+V_COD_DECK)||'').split('|'), n=parseInt(p[0],10), t0=+p[1];
        if(n>0 && n<slides.length){ show(n); if(t0>0){ VLAMT0=t0;
@@ -4314,7 +4323,7 @@ function vivoClaveDeEnlace(){
    y comentarios sin autor. Pruebas: conteo por opción, sin nombres. Bloque reservado: solo
    cuántos respondieron. El resto: quien respondió y lo que respondió, con «Sin nombre» donde la
    persona lo pidió. Lleva al pie la marca del cliente y el aviso de derechos. */
-const V_AVISO='© 2026 ICONEialabs · Jorge Hugo Pérez Gaona. Todos los derechos reservados.';
+const V_AVISO='© 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados.';
 function vivoInforme(abrir){
   if(!VDATA){ alert('Conecta la consola primero.'); return; }
   /* INFORME-CON-AVISO v1 · el informe lleva nombres y respuestas y se abre en la misma ventana
