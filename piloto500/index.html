@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261206n -->
+<!-- vx:vx:piloto500-20261206p -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
-<title>Piloto 500 Empresas con IA</title>
+<title>Mintic 500 empresas IA</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c6152f'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='25' fill='%23fff'%3E500%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -784,7 +784,7 @@ body.m-coord{--sombra:0 1px 1px rgba(11,26,51,.04),0 2px 6px -2px rgba(11,26,51,
 </head>
 <body>
 <aside class="rail" aria-label="Navegación del programa">
-  <div class="sello"><span class="q"><svg viewBox="0 0 64 64" role="img" aria-label="500"><circle cx="32" cy="32" r="32" fill="#c6152f"/><text x="32" y="40.5" text-anchor="middle" font-family="Outfit,Arial,Helvetica,sans-serif" font-weight="700" font-size="24" fill="#fff">500</text></svg></span><span><b>Piloto 500 Empresas con IA</b><small>MinTIC · CCCE</small></span></div>
+  <div class="sello"><span class="q"><svg viewBox="0 0 64 64" role="img" aria-label="500"><circle cx="32" cy="32" r="32" fill="#c6152f"/><text x="32" y="40.5" text-anchor="middle" font-family="Outfit,Arial,Helvetica,sans-serif" font-weight="700" font-size="24" fill="#fff">500</text></svg></span><span><b>Mintic 500 empresas IA</b><small>MinTIC · CCCE</small></span></div>
   <div id="rail"></div>
   <div class="fin">
     <button class="ayuda" data-a="ayuda" type="button">Cómo funciona</button>
@@ -792,7 +792,7 @@ body.m-coord{--sombra:0 1px 1px rgba(11,26,51,.04),0 2px 6px -2px rgba(11,26,51,
   </div>
 </aside>
 <header class="top"><div class="top-in">
-  <div class="sello"><span class="q"><svg viewBox="0 0 64 64" role="img" aria-label="500"><circle cx="32" cy="32" r="32" fill="#c6152f"/><text x="32" y="40.5" text-anchor="middle" font-family="Outfit,Arial,Helvetica,sans-serif" font-weight="700" font-size="24" fill="#fff">500</text></svg></span><span><b>Piloto 500 Empresas con IA</b><small>MinTIC · Cámara Colombiana de Comercio Electrónico</small></span></div>
+  <div class="sello"><span class="q"><svg viewBox="0 0 64 64" role="img" aria-label="500"><circle cx="32" cy="32" r="32" fill="#c6152f"/><text x="32" y="40.5" text-anchor="middle" font-family="Outfit,Arial,Helvetica,sans-serif" font-weight="700" font-size="24" fill="#fff">500</text></svg></span><span><b>Mintic 500 empresas IA</b><small>MinTIC · Cámara Colombiana de Comercio Electrónico</small></span></div>
   <button class="ayuda" data-a="ayuda" type="button" aria-label="Cómo funciona">Ayuda</button>
 </div></header>
 <main>
@@ -816,7 +816,7 @@ window.PIL_ICONOS={"plus":"<path d=\"M12 5l0 14\"/><path d=\"M5 12l14 0\"/>","ca
 <script>/* Dónde vive la base. La llave publicable puede ir en la página. */
 window.PIL_CONFIG={url:'https://nvgkhdrrxqdgxktfkioa.supabase.co',llave:'sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl',bucket:'pil-evidencias'};
 </script>
-<script>/* Piloto 500 Empresas con IA · paneles conectados a la base.
+<script>/* Mintic 500 empresas IA · paneles conectados a la base.
    Entrada por enlace personal: #c=<token> consultor · #e=<token> empresa · #coordinacion (pide clave). */
 (function(){
 'use strict';
@@ -1220,13 +1220,13 @@ function vCoordResumen(M){var R=ruta(),tot=M.tot,o='';
   else{var px=M.hoy.concat(M.man).filter(function(x){return x.t>M.now&&x.s.e==='pendiente';})[0];o+='<p class="mut">'+(px?'No hay sesiones en curso. La próxima es la de '+h(px.e.nombre)+', '+(local(new Date(px.t).toISOString()).f===local(new Date().toISOString()).f?'hoy':'mañana')+' a las '+horaC(px.t)+'.':'No hay sesiones en curso ni agendadas para hoy o mañana.')+'</p>';}
   o+='<h3 class="sub">Agenda de hoy · '+M.hoy.length+(M.hoy.length===1?' sesión':' sesiones')+'</h3>'+(M.hoy.length?'<div class="ags">'+M.hoy.slice(0,7).map(function(x){return cFila(x,M);}).join('')+'</div>'+(M.hoy.length>7?'<p class="mut">y '+(M.hoy.length-7)+' más en la pestaña En vivo.</p>':''):'<p class="mut">Hoy no hay sesiones agendadas.</p>')+'</section></div>';
   o+='<div class="pila"><section class="tarj"><h2>Qué mirar hoy</h2><div class="alertas">'+cAlertas(M)+'</div></section></div></div>';
-  o+='<div class="ciudades">'+Object.keys(META).map(function(c){var x=M.ciu[c];return '<div class="ciudad">'+img(c,960)+'<div><b>'+c+'</b><div class="cnum"><span><em>'+x.emp+'</em>empresas</span><span><em>'+x.ini+'</em>iniciaron</span><span><em>'+x.act+'</em>activadas</span><span><em>'+x.hrs+'</em>horas</span></div><div class="prog"><i style="width:'+Math.min(100,x.act*100/META[c])+'%"></i></div><span class="n">'+x.act+' de '+META[c]+' activadas · meta del piloto</span></div></div>';}).join('')+'</div>';
+  o+='<div class="ciudades">'+Object.keys(META).map(function(c){var x=M.ciu[c];return '<div class="ciudad">'+img(c,960)+'<div><b>'+c+'</b><div class="cnum"><span><em>'+x.emp+'</em>empresas</span><span><em>'+x.ini+'</em>iniciaron</span><span><em>'+x.act+'</em>activadas</span><span><em>'+x.hrs+'</em>horas</span></div><div class="prog"><i style="width:'+Math.min(100,x.act*100/META[c])+'%"></i></div><span class="n">'+x.act+' de '+META[c]+' activadas · meta del programa</span></div></div>';}).join('')+'</div>';
   o+='<div class="g2 par"><section class="tarj"><div class="cab"><h2>Embudo por sesión</h2><div class="ley2"><span><i style="background:var(--brand)"></i>Confirmada</span><span><i style="background:#9dbdf5"></i>Por confirmar</span></div></div><div class="embudo">'+R.map(function(r,i){var a=M.emb[i],c=M.embC[i];return '<div class="eb"><span class="en">'+r.n+'</span><span class="et"><b>'+h(r.titulo)+'</b><span class="ebar"><i style="width:'+(tot?c*100/tot:0)+'%"></i><i class="p" style="width:'+(tot?(a-c)*100/tot:0)+'%"></i></span></span><span class="ev2"><b>'+a+'</b><small>'+(tot?Math.round(a*100/tot):0)+' %</small></span></div>';}).join('')+'</div><p class="mut">Empresas que ya hicieron cada sesión, de '+tot+' en total.</p></section>';
   var dd=[],mx=1,hoy=new Date();hoy.setHours(12,0,0,0);for(var i=13;i>=0;i--){var d=new Date(+hoy-i*864e5),f=local(d.toISOString()).f,n=M.dias[f]||0;dd.push({d:d,n:n});if(n>mx)mx=n;}
   o+='<section class="tarj"><div class="cab"><h2>Sesiones por día</h2><span class="mas">Últimos 14 días · '+dd.reduce(function(a,x){return a+x.n;},0)+' sesiones</span></div><div class="dias d14" role="img" aria-label="Sesiones registradas por día">'+dd.map(function(x){return '<div'+(x.d.getDay()===0||x.d.getDay()===6?' class="fs"':'')+'><span class="n">'+(x.n||'')+'</span><i style="height:'+Math.round(x.n*100/mx)+'%"></i><span class="d">'+x.d.getDate()+'</span></div>';}).join('')+'</div><p class="mut">'+dd[0].d.getDate()+' '+MESES[dd[0].d.getMonth()]+' a '+dd[13].d.getDate()+' '+MESES[dd[13].d.getMonth()]+'. '+M.ev+' evidencias recibidas'+(M.sinGrab?' · '+M.sinGrab+' sesiones sin grabación':'')+'.</p></section></div>';
   o+='<div class="g3"><section class="tarj"><h2>Nivel digital de las empresas</h2>';
   ['entrada','salida'].forEach(function(m){if(m==='salida'&&!M.nvN.salida)return;o+='<p class="mut">Diagnóstico de '+m+' · '+M.nvN[m]+' de '+tot+' empresas</p>'+(M.nvN[m]?'<div class="dist">'+NIV.map(function(n,i){return M.nv[m][i]?'<i class="nv-'+n.k+'" style="width:'+(M.nv[m][i]*100/M.nvN[m])+'%" title="'+n.n+'"></i>':'';}).join('')+'</div>':'')+'<div class="nivs">'+NIV.map(function(n,i){return '<div class="niv nv-'+n.k+'"><span class="nvi ch">'+ic(n.i)+'</span><div><b>'+h(n.n)+'</b><small>'+n.r+'</small></div><b class="v">'+M.nv[m][i]+'</b></div>';}).join('')+'</div>';});
-  o+='</section><section class="tarj"><div class="cab"><h2>Radar del piloto</h2>'+leyenda(M.dim.entrada,M.dim.salida)+'</div>'+(M.dim.entrada||M.dim.salida?radar(M.dim.entrada,M.dim.salida)+'<p class="mut">Promedio por dimensión de '+M.dimN.entrada+' diagnósticos de entrada'+(M.dimN.salida?' y '+M.dimN.salida+' de salida':'')+'.</p>':'<p class="mut">Aparece con el primer diagnóstico de entrada.</p>')+'</section>';
+  o+='</section><section class="tarj"><div class="cab"><h2>Radar del programa</h2>'+leyenda(M.dim.entrada,M.dim.salida)+'</div>'+(M.dim.entrada||M.dim.salida?radar(M.dim.entrada,M.dim.salida)+'<p class="mut">Promedio por dimensión de '+M.dimN.entrada+' diagnósticos de entrada'+(M.dimN.salida?' y '+M.dimN.salida+' de salida':'')+'.</p>':'<p class="mut">Aparece con el primer diagnóstico de entrada.</p>')+'</section>';
   o+='<section class="tarj"><h2>Lo que califican las empresas</h2>'+(M.calN?'<div class="dims">'+PREG.map(function(p,i){var v=M.cal[i]/M.calN;return '<div class="dim sin"><b>'+h(p)+'</b><span class="v">'+v.toFixed(1)+'</span><div class="bar"><i style="--w:'+v*10+'%"></i></div></div>';}).join('')+'</div><p class="mut">Promedio de '+M.calN+' sesiones confirmadas, de 1 a 10.</p>':'<p class="mut">Aparece cuando las empresas confirmen sus primeras sesiones.</p>')+'</section></div>';
   o+='<div class="g2 par"><section class="tarj"><h2>Voz de las empresas</h2>'+(M.voz.length?'<div class="voces">'+M.voz.slice(0,5).map(function(x){return '<blockquote class="'+(x.ok===false?'no':'')+'"><p>«'+h(x.t)+'»</p><cite>'+h(x.e.nombre)+' · sesión '+x.n+' · '+hace(x.f)+'</cite></blockquote>';}).join('')+'</div>':'<p class="mut">Aquí salen los comentarios que las empresas dejan al confirmar cada sesión.</p>')+'</section><section class="tarj"><h2>Actividad reciente</h2>'+cActividad(M,8)+'</section></div>';
   return o;}
@@ -1290,7 +1290,7 @@ function portada(){var D=S.D,v=S.v,x={p:'Cali, Pereira y Manizales',t:'Seis sesi
   else{var c=v.cid&&D.consultores.find(function(y){return y.id===v.cid;});
     if(c){var z=resumen(c);x.p='Consultor · '+c.ciudad;x.t=c.nombre;x.s=z.emp+' empresas · '+z.horas+' horas · '+(z.pct===null?'sin sesiones':z.pct+'% confirmado')+(z.nota===null?'':' · nota '+z.nota.toFixed(1));x.f=fotoCiudad(c.ciudad);x.corto=true;}
     else if(v.tab==='sesiones'){var rs=D.ruta[Math.max(0,Math.min(5,v.sn||0))];x.p='Panel maestro · Las sesiones del programa';x.t='Sesión '+rs.n+' · '+rs.titulo;x.s=rs.objetivo;x.f='s'+rs.n;x.corto=true;}
-    else{x.p='Panel maestro · '+DIAS[new Date().getDay()]+' '+new Date().getDate()+' '+MESES[new Date().getMonth()];x.t='Así va el piloto';x.s='Cali, Pereira y Manizales. 500 empresas de turismo, 3.000 sesiones.';x.f='chiva';}}
+    else{x.p='Panel maestro · '+DIAS[new Date().getDay()]+' '+new Date().getDate()+' '+MESES[new Date().getMonth()];x.t='Así va el programa';x.s='Cali, Pereira y Manizales. 500 empresas de turismo, 3.000 sesiones.';x.f='chiva';}}
   return x;}
 function heroe(){var x=portada(),H=document.getElementById('hero'),F=document.getElementById('heroF');
   document.getElementById('heroP').textContent=x.p;document.getElementById('heroT').textContent=x.t;document.getElementById('heroS').textContent=x.s;
@@ -1317,7 +1317,7 @@ var ONB={
  empresa:[{f:'ciudad',i:'sparkles',t:'Bienvenido al programa',p:'Son seis sesiones, ocho horas en total, para que tu negocio venda y cobre por canales digitales con ayuda de inteligencia artificial.'},
   {f:'s1',i:'video',t:'Tu próxima sesión, siempre a la vista',p:'Aquí encuentras la fecha, la hora y el botón para entrar a la reunión con tu consultor. Solo necesitas una cuenta de Google: más abajo tienes la guía paso a paso.'},
   {f:'s5',i:'clipboard_check',t:'Tú confirmas cada sesión',p:'Después de cada reunión, confirma que se hizo y cuéntanos cómo te fue con tres preguntas. Toma menos de un minuto.'}],
- coord:[{f:'chiva',i:'chart_bar',t:'El piloto, en vivo',p:'Sesiones en curso, agenda de hoy, avance por ciudad, embudo por sesión y nivel digital. Se actualiza solo cada 20 segundos.'},
+ coord:[{f:'chiva',i:'chart_bar',t:'El programa, en vivo',p:'Sesiones en curso, agenda de hoy, avance por ciudad, embudo por sesión y nivel digital. Se actualiza solo cada 20 segundos.'},
   {f:'s4',i:'users',t:'Cada consultor, con su semáforo',p:'En la pestaña Consultores, abre uno para ver el mapa de sesiones de sus empresas, copiar su enlace o pasar una empresa a otro consultor.'}]
 };
 var onbI=0;
@@ -1372,8 +1372,8 @@ document.addEventListener('click',function(ev){
   else if(a==='csn'){v.sn=+t.dataset.i;pintar(false);var sf=document.querySelector('.sfic');if(sf)sf.scrollIntoView({block:'nearest'});}
   else if(a==='ctab'){v.cid=null;v.tab=t.dataset.t;S.msg='';pintar(true);}
   else if(a==='fciu'){S.fc=t.dataset.c;pintar(false);}
-  else if(a==='csvC'){csv('consultores-piloto.csv',[['Consultor','Ciudad','Empresas','Sesiones','Confirmadas','Horas','Activadas','Nota']].concat(S.D.consultores.map(resumen).map(function(x){return[x.c.nombre,x.c.ciudad,x.emp,x.ses,x.conf,x.horas,x.act,x.nota===null?'':x.nota.toFixed(1).replace('.',',')];})));}
-  else if(a==='csvE'){var Mx=cm();csv('empresas-piloto.csv',[['Empresa','Ciudad','Consultor','Sesiones hechas','Horas','Activada','Diagnóstico de entrada','Diagnóstico de salida','Próxima sesión']].concat(S.D.empresas.map(function(e){var s2=e._k>=0?e.ses[e._k]:null;return[e.nombre,e.ciudad,Mx.nomC[e.consultor_id]||'',e._n,e._h,e.ses[3].e!=='pendiente'?'Sí':'No',e.dx&&e.dx.entrada!=null?e.dx.entrada:'',e.dx&&e.dx.salida!=null?e.dx.salida:'',e._k<0?'Ruta completa':s2.c?cuando(s2.c):'Sin agendar'];})));}
+  else if(a==='csvC'){csv('consultores-mintic500.csv',[['Consultor','Ciudad','Empresas','Sesiones','Confirmadas','Horas','Activadas','Nota']].concat(S.D.consultores.map(resumen).map(function(x){return[x.c.nombre,x.c.ciudad,x.emp,x.ses,x.conf,x.horas,x.act,x.nota===null?'':x.nota.toFixed(1).replace('.',',')];})));}
+  else if(a==='csvE'){var Mx=cm();csv('empresas-mintic500.csv',[['Empresa','Ciudad','Consultor','Sesiones hechas','Horas','Activada','Diagnóstico de entrada','Diagnóstico de salida','Próxima sesión']].concat(S.D.empresas.map(function(e){var s2=e._k>=0?e.ses[e._k]:null;return[e.nombre,e.ciudad,Mx.nomC[e.consultor_id]||'',e._n,e._h,e.ses[3].e!=='pendiente'?'Sí':'No',e.dx&&e.dx.entrada!=null?e.dx.entrada:'',e.dx&&e.dx.salida!=null?e.dx.salida:'',e._k<0?'Ruta completa':s2.c?cuando(s2.c):'Sin agendar'];})));}
   else if(a==='coord'){v.cid=null;v.tab='consultores';S.msg='';pintar(true);}
   else if(a==='tabla'){copiar(['Consultor\tCiudad\tEmpresas\tSesiones\tConfirmadas\tHoras\tActivadas\tNota'].concat(S.D.consultores.map(resumen).map(function(x){return[x.c.nombre,x.c.ciudad,x.emp,x.ses,x.conf,x.horas,x.act,x.nota===null?'':x.nota.toFixed(1)].join('\t');})).join('\n'),'Copiada. Pégala en Excel.');}
   else if(a==='enlaces'){var nomC={};S.D.consultores.forEach(function(c){nomC[c.id]=c.nombre;});copiar(['Tipo\tNombre\tCiudad\tConsultor\tEnlace'].concat(S.D.consultores.map(function(c){return['Consultor',c.nombre,c.ciudad,'',base()+'#c='+c.enlace].join('\t');}),S.D.empresas.map(function(e){return['Empresa',e.nombre,e.ciudad,nomC[e.consultor_id]||'',base()+'#e='+e.enlace].join('\t');})).join('\n'),'Copiados. Pégalos en Excel.');}
