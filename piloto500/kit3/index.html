@@ -244,7 +244,7 @@ body:not(.dentro) #pbtn{display:none}
 <div class="gate" id="gate">
   <div class="kick">Mintic 500 empresas IA</div>
   <h1>Kit en vivo de la sesión</h1>
-  <p class="intro">Escribe el código que está en la pantalla y tu nombre completo. <span id="gfac">Lo que llenes aquí se guarda solo y lo ve tu facilitador al mismo tiempo.</span></p>
+  <p class="intro">Escribe el código que está en la pantalla y tu nombre completo. <span id="gfac">Lo que llenes aquí se guarda solo y lo ve tu consultor al mismo tiempo.</span></p>
   <div class="f"><label>Código de la sesión</label>
     <input class="txt" id="gcod" placeholder="" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
   <div class="f"><label>Tu nombre y apellido</label>
@@ -308,7 +308,7 @@ const CLIENTE="Mintic 500 empresas IA · MinTIC · CCCE" || document.querySelect
 const MARCA_PROPIA=!/^ICONE/i.test(document.querySelector('.wordmark').textContent.trim());
 
 /* CLASE-DE-BLOQUE v1 · evaluaciones y pruebas. La misma regla vive en inyectar.py (clase_de): si
-   cambias una, cambia la otra. De estos bloques el docente no ve filas con nombre en la consola,
+   cambias una, cambia la otra. De estos bloques el consultor no ve filas con nombre en la consola,
    y no salen en «Mis respuestas» ni en el PDF (pdf:true o pdf:false en bloques.js lo cambia). */
 function claseBloque(id,b){
   if(b.clase) return (b.clase==='evaluacion'||b.clase==='prueba')? b.clase : '';
@@ -319,7 +319,7 @@ function claseBloque(id,b){
 function enPDF(id,b){ return typeof b.pdf==='boolean' ? b.pdf : !claseBloque(id,b); }
 const HAY_EVAL=Object.keys(BLOQUES).some(id=>claseBloque(id,BLOQUES[id])==='evaluacion');
 /* QUIEN-VE-QUE v1 · se dice en la puerta, también a quien entra con enlace personal */
-const AVISO_FACILITADOR='Lo que llenes aquí se guarda solo y lo ve tu facilitador al mismo tiempo.'+
+const AVISO_FACILITADOR='Lo que llenes aquí se guarda solo y lo ve tu consultor al mismo tiempo.'+
   (HAY_EVAL?' La evaluación de la clase se ve en promedios; si escribes un comentario, se lee tal como lo escribes, sin tu nombre.':'');
 document.getElementById('gfac').textContent=AVISO_FACILITADOR;
 
@@ -442,7 +442,7 @@ function medirPie(){
   const f=$('#foot'); if(!f||f.classList.contains('hide')) return;
   document.documentElement.style.setProperty('--footh', f.offsetHeight+'px');
 }
-/* GRUPO-SOLO-SI-SE-USA v1 · el botón «El grupo» aparece solo si el facilitador abrió el resumen
+/* GRUPO-SOLO-SI-SE-USA v1 · el botón «El grupo» aparece solo si el consultor abrió el resumen
    de esta sesión. Antes estaba siempre y casi siempre respondía «Todavía no». */
 let sondeando=false;
 async function sondearGrupo(){
@@ -500,7 +500,7 @@ async function refrescarSesion(){
   SES=data;
   /* EN-VIVO-POR-SONDEO v1 (revisión interna nov 2026): si la lectura salió bien, la red está; la insignia ya no se queda en «reconectando» */
   if(ULT[0]!=='ok') estado('ok','en vivo');
-  /* CUADERNO-ABIERTO v1 · si el facilitador termina la sesión con el kit abierto, el kit pasa al cuaderno
+  /* CUADERNO-ABIERTO v1 · si el consultor termina la sesión con el kit abierto, el kit pasa al cuaderno
      en solo lectura y avisa si algo quedó sin guardar (revisión interna nov 2026). */
   if(SES.estado!=='abierta' && !document.body.classList.contains('cerrada')){
     cerrarEnVivo(); return;
@@ -515,7 +515,7 @@ function cerrarEnVivo(){
   const pend=(typeof PEND==='object'&&PEND)?Object.keys(PEND).length:0;
   estado('', pend?'clase terminada · '+pend+' sin guardar':'clase terminada');
   pintar(); medirPie();
-  if(pend) try{ alert('La clase terminó. '+pend+(pend===1?' respuesta tuya no alcanzó':' respuestas tuyas no alcanzaron')+' a guardarse: cuéntaselo a tu docente.'); }catch(_){}
+  if(pend) try{ alert('La clase terminó. '+pend+(pend===1?' respuesta tuya no alcanzó':' respuestas tuyas no alcanzaron')+' a guardarse: cuéntaselo a tu consultor.'); }catch(_){}
 }
 
 /* ================= GUARDADO =================
@@ -593,7 +593,7 @@ async function reintentar(){
 addEventListener('online',reintentar);
 
 /* ================= EL GRUPO =================
-   Solo agregados: cuántos escribieron y, si el facilitador lo habilitó, los
+   Solo agregados: cuántos escribieron y, si el consultor lo habilitó, los
    compromisos SIN AUTOR. Nunca filas de otras personas: eso lo garantiza la
    función aula_resumen_publico en la base, no este archivo. */
 async function cargarGrupo(){
@@ -612,7 +612,7 @@ function pintarGrupo(app){
     app.innerHTML='<div class="kick">El grupo</div><h1>Todavía no</h1>'+
       '<div class="card"><p class="intro" style="margin:0">'+
       (GRUPO&&GRUPO.error==='apagado'
-        ? 'Tu facilitador todavía no ha abierto el resumen del grupo para esta sesión.'
+        ? 'Tu consultor todavía no ha abierto el resumen del grupo para esta sesión.'
         : 'No pude traer el resumen del grupo en este momento. Intenta de nuevo en un minuto.')+
       '</p></div>'; return;
   }
@@ -672,12 +672,12 @@ function pintarVista(){
   }
   let h='<div class="kick">'+esc(b.kick)+'</div><h1>'+esc(b.t)+'</h1><p class="intro">'+esc(b.intro)+'</p>';
   if(claseBloque(id,b)==='evaluacion')
-    h+='<p class="nota-eval">Los promedios y los comentarios se muestran sin tu nombre; los comentarios, tal como los escribes. Los lee el docente y quedan, sin tu nombre, en el informe de la sesión que recibe la Universidad Ean; no salen en la pantalla de la sala.</p>';
+    h+='<p class="nota-eval">Los promedios y los comentarios se muestran sin tu nombre; los comentarios, tal como los escribes. Los lee el consultor y quedan, sin tu nombre, en el informe de la sesión que recibe la Universidad Ean; no salen en la pantalla de la sala.</p>';
   if(b.modo==='vitrina'){
     const sale=(b.proyecta&&b.proyecta.length)? b.campos.filter(c=>b.proyecta.indexOf(c.k)>=0) : [];
     const puede=(VALS[id+'|_sale']||'')==='1', conNombre=puede&&(VALS[id+'|_nombre']||'')==='1';
     h+='<div class="anon-caja"><p class="que">'+
-       'Tu docente puede poner en la pantalla de la sala algunas respuestas de este ejercicio, solo de quienes lo autoricen.'+
+       'Tu consultor puede poner en la pantalla de la sala algunas respuestas de este ejercicio, solo de quienes lo autoricen.'+
        (sale.length? ' De la tuya saldría: '+sale.map(c=>'«'+esc(c.l)+'»').join(' · ')+'.' : '')+'</p>'+
        '<label class="anon"><input type="checkbox" id="sale"'+(puede?' checked':'')+
        '> Mi respuesta puede salir en la pantalla</label>'+
@@ -813,7 +813,7 @@ function semPares(b){ return (b.semaforo||[]).map(x=>Array.isArray(x)?x:[x,'']);
 function pintarMias(app){
   const hoy=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
   /* PDF-SOLO-LO-TUYO v1 · «Mis respuestas» y el PDF son el trabajo de la persona. La evaluación al
-     docente y las pruebas de entrada y salida no van (enPDF): el PDF se comparte y se imprime.
+     consultor y las pruebas de entrada y salida no van (enPDF): el PDF se comparte y se imprime.
      La cabecera impresa lleva al frente al cliente de la sesión. */
   const fuera=Object.keys(BLOQUES).some(id=>(BLOQUES[id].campos||[]).length && !enPDF(id,BLOQUES[id]));
   let h='<div class="solo-print">'+(CLIENTE?'<div class="cli">'+esc(CLIENTE)+'</div>':'')+
@@ -881,8 +881,8 @@ function descargarPDF(){
   if(!TOK) return;
 
   const ERRS={
-    enlace_invalido:'Tu enlace personal no es válido. Pídele uno nuevo a tu docente o a la Coordinación.',
-    grupo_distinto:'Esta sesión es del otro grupo. Revisa tu horario o pregúntale a tu docente.',
+    enlace_invalido:'Tu enlace personal no es válido. Pídele uno nuevo a tu consultor o a la Coordinación.',
+    grupo_distinto:'Esta sesión es del otro grupo. Revisa tu horario o pregúntale a tu consultor.',
     sesion_cerrada:'Esa sesión ya está cerrada.',
     sesion_inexistente:'No encontramos ese código. Revísalo en la pantalla.',
     sin_dispositivo:'Tu navegador no guardó la identidad del dispositivo. Ábrelo fuera del modo incógnito.',
