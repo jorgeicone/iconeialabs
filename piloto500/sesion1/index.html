@@ -256,9 +256,11 @@ p{margin:0}
 .wordmark{display:flex;align-items:center;gap:9px}.wordmark svg{width:26px;height:26px;flex:none}
 .pil-qr{width:15em;height:15em;max-width:38vh;max-height:38vh}.pil-qr svg{width:100%;height:100%;display:block}
 .nosala{display:none}body.sinsala .nosala{display:block}body.sinsala .consala{display:none}body.previa .nosala{display:none}
-.salafalla{display:none}body.salafalla .salafalla{display:block;border-color:#ff8c00}body.salafalla .nosala{display:none}
-.pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;max-width:60ch}.pts li{position:relative;padding-left:1.25em;font-size:max(17px,clamp(15px,1.7vw,23px));line-height:1.35;color:#e6eefb}.pts li::before{content:"";position:absolute;left:0;top:.52em;width:.5em;height:.5em;border-radius:50%;background:var(--cyan)}
+.avisofalla{display:none}body.salafalla .avisofalla{display:block;border-color:#ff8c00}body.salafalla .nosala{display:none}
+.pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;max-width:60ch}.pts li{position:relative;padding-left:1.25em;font-size:max(19px,clamp(17px,2.1vw,28px));line-height:1.35;color:#e6eefb}.pts li::before{content:"";position:absolute;left:0;top:.52em;width:.5em;height:.5em;border-radius:50%;background:var(--cyan)}
 .steps.par{display:grid;grid-template-columns:1fr 1fr;max-width:none}@media(max-width:900px){.steps.par{grid-template-columns:1fr}.wordmark{font-size:14px!important}}
+/* LETRA-MEET: la lámina se ve reducida en Meet; títulos y cuerpo van más grandes que en el chasis */
+.slide h2{font-size:clamp(27px,4.4vw,56px)}.lede{font-size:clamp(16px,1.8vw,24px)}
 .sig.der{margin-top:6px;opacity:.8}.preg{font-size:clamp(20px,2.3vw,31px);font-weight:700;color:#fff;line-height:1.25;margin-top:16px;max-width:44ch}
 /* SIN-RED: con la consola sin conexión la lámina no muestra conteos viejos, dice qué hacer */
 body.sinred .live-mount>*{display:none}body.sinred .live-mount::after{content:"Sin conexión: el celular puede seguir en el ejercicio anterior. Que la empresa escriba en su kit lo que pueda: se envía al volver la red.";display:block;margin-top:14px;padding:12px 16px;border-radius:11px;border:1px solid #ff8c00;color:#fff;font-size:17px;max-width:60ch}
@@ -654,9 +656,9 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <div class="kick">Mintic 500 empresas IA · Sesión 1 de 6 · Planear · 1 hora</div>
     <h2>Diagnóstico</h2>
     <p class="lede"><b>Hoy miramos cómo vendes y le ponemos número a tu meta.</b></p>
-    <div class="kitwrap consala"><div class="kitbox"><span class="l">Abre esto en tu celular</span><span class="u pil-url"></span><span class="l" style="margin-top:6px">Código de la sala</span><span class="c pil-cod"></span></div><div class="qrbox"><div class="pil-qr"></div><span style="text-align:center;line-height:1.45">Kit del emprendedor<br>Escanéalo con tu celular</span></div></div>
+    <div class="kitwrap consala"><div class="kitbox"><span class="l">Abre esto en tu celular</span><span class="u pil-url"></span><span class="l" style="margin-top:6px">Código de la sala</span><span class="c pil-cod"></span><span class="l" style="margin-top:8px;text-transform:none;letter-spacing:0;max-width:34ch;line-height:1.4">¿Ves la reunión desde el celular? Abre el enlace del kit que está en el chat: ahí lees cada paso.</span></div><div class="qrbox"><div class="pil-qr"></div><span style="text-align:center;line-height:1.45">Kit del emprendedor<br>Escanéalo con tu celular</span></div></div>
     <div class="note nosala"><b>Sin sala conectada</b>Esta es la vista sin sala. Para proyectarla con la consola, el código y el QR de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
-    <div class="note salafalla"><b>No se pudo abrir la sala</b>Revisa la conexión y recarga esta página (F5). Si sigue igual, vuelve a abrirla desde tu panel. Mientras tanto, la empresa puede entrar a su kit con el código que aparece en tu panel.</div>
+    <div class="note avisofalla"><b>No se pudo abrir la sala</b>Revisa la conexión y recarga esta página (F5). Si sigue igual, vuelve a abrirla desde tu panel. Mientras tanto, la empresa puede entrar a su kit con el código que aparece en tu panel.</div>
     <p class="sig">Esta sesión se graba para el programa, con tu permiso · Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b> · Aliado tecnológico: <span class="ico">ICONEialabs</span> · Foto: Tim Wright, CC0</p>
   </div></section>
   <!-- 2 · Lo que haremos hoy -->
