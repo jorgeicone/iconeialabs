@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- vx:presentacion-20261207b -->
+<!-- vx:presentacion-20261207c -->
 <title>Mintic 500 empresas IA · Presentación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,6 +65,7 @@ h3{font:600 19px/1.25 var(--disp);margin:0 0 6px}
 .kb{position:absolute;inset:0;z-index:-2;overflow:hidden}.kb img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#040916f2 0%,#040916cc 42%,#04091655 75%,#04091633),linear-gradient(0deg,#040916 0%,transparent 40%)}
 .hero .lead{color:#c9d3ec}.hero h1{font-size:clamp(32px,3.5vw,50px)}
+.roles{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:-14px}.roles div{display:flex;align-items:baseline;gap:8px;background:#0b1630cc;border:1px solid var(--gl);border-radius:999px;padding:7px 14px}.roles b{font-size:13px;color:#fff}.roles span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ff8a9a}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff26;color:#dfe6f7}
 .chip.r{background:#e01f3d26;border-color:#e01f3d66;color:#ffc2cb}
@@ -226,16 +227,17 @@ tfoot td{font:800 20px var(--disp);border-bottom:0}
   <div>
    <div class="chips"><span class="chip r">Inicio: miércoles 9 de diciembre</span><span class="chip">Cali · Pereira · Manizales</span></div>
    <h1>500 empresas de turismo vendiendo y cobrando en digital, con inteligencia artificial</h1>
-   <p class="lead">Un programa de MinTIC y la Cámara Colombiana de Comercio Electrónico. Les mostramos la ruta de cada empresa, el trabajo de cada consultor y el tablero que ve el avance en vivo.</p>
+   <p class="lead">Les mostramos la ruta de cada empresa, el trabajo de cada consultor y el tablero que ve el avance en vivo.</p>
    <div class="kpis"><div><b data-n="500">500</b><span>empresas</span></div><div><b data-n="3000">3.000</b><span>sesiones</span></div><div><b data-n="4000">4.000</b><span>horas de acompañamiento</span></div><div><b>3</b><span>soluciones por empresa</span></div></div>
   </div>
   <div class="devs" aria-hidden="true">
    <div class="laptop"><div class="scr"><img src="img/maestro.jpg" alt=""></div><div class="base"></div></div>
    <div class="phone"><img src="img/cel-maestro.jpg" alt=""></div>
   </div>
+  <div class="roles"><div><span>convoca</span><b>MinTIC</b></div><div><span>opera</span><b>Cámara Colombiana de Comercio Electrónico</b></div><div><span>ejecutan</span><b>Ingenieros de Marketing + ICONEialabs</b></div></div>
   <span class="credit">Valle de Cocora · Foto: Pedro Szekely, CC BY-SA 2.0</span>
  </div>
- <details class="notes"><summary>Qué decir</summary><p>«En 25 minutos les muestro cómo vamos a acompañar a 500 empresas: qué recibe cada una, qué hace cada consultor y cómo la Cámara ve el avance en tiempo real, sin esperar informes.»</p></details>
+ <details class="notes"><summary>Qué decir</summary><p>«En 25 minutos les muestro cómo vamos a acompañar a 500 empresas: qué recibe cada una, qué hace cada consultor y cómo la Cámara ve el avance en tiempo real, sin esperar informes. MinTIC convoca, la Cámara opera, y lo ejecutamos entre dos: Julián Castiblanco, de Ingenieros de Marketing, que lidera a los consultores, e ICONEialabs, que pone la metodología, los paneles y la plataforma ICONE Viva.»</p></details>
 </section>
 
 <section class="step" data-t="El objetivo" data-m="2">
@@ -473,7 +475,7 @@ const arrow='<span aria-hidden="true">↗</span>';
 
 const S=[...document.querySelectorAll('.step')],rail=document.getElementById('rail'),prog=document.getElementById('prog'),mins=S.map(s=>+s.dataset.m);
 let cur=0;
-rail.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}"><span class="n">${i+1}</span><span>${s.dataset.t}</span><span class="m">${s.dataset.m} min</span></button>`).join('')+`<p class="foot">${mins.reduce((a,b)=>a+b,0)} minutos, con margen para preguntas.<br><br>Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b>. Aliado tecnológico: <b>ICONEialabs</b>.<br><br>ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.</p>`;
+rail.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}"><span class="n">${i+1}</span><span>${s.dataset.t}</span><span class="m">${s.dataset.m} min</span></button>`).join('')+`<p class="foot">${mins.reduce((a,b)=>a+b,0)} minutos, con margen para preguntas.<br><br>Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S</b> (Julián Castiblanco) e <b>ICONEialabs</b> (Jorge Hugo Pérez Gaona).<br><br>ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.</p>`;
 prog.innerHTML=mins.map(m=>`<i style="flex:${m}"></i>`).join('');
 const rb=[...rail.querySelectorAll('button')],pb=[...prog.children];
 
@@ -519,7 +521,7 @@ const N=[
  {x:100,y:530,w:160,h:52,t:'Google Workspace',s:'Calendar, Meet, Drive',d:'Al agendar se crea el evento con Meet y se envía la invitación; las grabaciones quedan en el Drive del programa.'},
  {x:300,y:555,w:140,h:52,t:'Supabase',s:'Base de datos',d:'Base de datos propia del programa: empresas, sesiones, diagnósticos y evidencias, con reglas de acceso por persona.'},
  {x:500,y:530,w:160,h:52,t:'Claude',s:'Construcción y soporte',d:'La inteligencia artificial con la que el equipo técnico construye, ajusta y da soporte a la plataforma.'},
- {x:300,y:50,w:220,h:54,t:'Cámara y coordinación',s:'Asignan y siguen el avance',d:'La Cámara y el líder de consultores asignan empresas y siguen todo desde el panel maestro.'}];
+ {x:300,y:50,w:220,h:54,t:'Cámara y coordinación',s:'Operan y siguen el avance',d:'La Cámara opera el programa; Julián Castiblanco (Ingenieros de Marketing) asigna empresas a los consultores; todos siguen el avance desde el panel maestro.'}];
 let og='<circle cx="300" cy="300" r="175" fill="none" stroke="#5b8cff" stroke-opacity=".18"/><circle cx="300" cy="300" r="255" fill="none" stroke="#5b8cff" stroke-opacity=".1"/><circle cx="300" cy="300" r="95" fill="#5b8cff" fill-opacity=".07"/>';
 N.slice(1).forEach(n=>og+=`<line class="ln" x1="300" y1="300" x2="${n.x}" y2="${n.y}" stroke="${n.y<100?'#e01f3d':'#7fd3ff'}" stroke-opacity=".55" stroke-width="1.5"/>`);
 N.forEach((n,i)=>og+=`<g class="nd${i?'':' on core'}" data-i="${i}" tabindex="0" role="button"><rect x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="14" fill="${n.c?'#c6152f':'#0c1834'}" stroke="${n.c?'#ff6b81':'#ffffff30'}" stroke-width="1.5"/><text x="${n.x}" y="${n.y-3}" text-anchor="middle" fill="#fff" font-size="${n.c?20:15}" font-weight="700" font-family="Outfit">${n.t}</text><text x="${n.x}" y="${n.y+16}" text-anchor="middle" fill="${n.c?'#ffd6dc':'#a3afcb'}" font-size="12">${n.s}</text></g>`);
