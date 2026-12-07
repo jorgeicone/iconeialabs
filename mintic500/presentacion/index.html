@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- vx:presentacion-20261207c -->
+<!-- vx:presentacion-20261207d -->
 <title>Mintic 500 empresas IA · Presentación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,6 +66,44 @@ h3{font:600 19px/1.25 var(--disp);margin:0 0 6px}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#040916f2 0%,#040916cc 42%,#04091655 75%,#04091633),linear-gradient(0deg,#040916 0%,transparent 40%)}
 .hero .lead{color:#c9d3ec}.hero h1{font-size:clamp(32px,3.5vw,50px)}
 .roles{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:-14px}.roles div{display:flex;align-items:baseline;gap:8px;background:#0b1630cc;border:1px solid var(--gl);border-radius:999px;padding:7px 14px}.roles b{font-size:13px;color:#fff}.roles span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ff8a9a}
+.acc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center;margin-top:8px}
+.mx{border:1px solid var(--gl);border-radius:22px;background:linear-gradient(180deg,#0d1b3acc,#081227cc);padding:8px 8px 4px;overflow:hidden}
+.mx .rw{display:grid;grid-template-columns:1.35fr repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid #ffffff12}
+.mx .rw.hd{border-top:0}.mx .dt{padding:12px 14px}.mx .dt b{display:block;font-size:15px}.mx .dt span{display:block;font-size:12px;color:var(--dim)}
+.mx .lg{font-size:11.5px!important;color:var(--mut)!important;display:flex!important;align-items:center;gap:4px;flex-wrap:wrap}.mx .lg .v{width:10px;height:10px;margin:0 2px 0 0}
+.ac{background:none;border:0;color:var(--mut);padding:12px 6px;border-radius:12px;cursor:pointer;font:inherit;font-size:13px;transition:all .25s}
+.ac b{font-weight:700}.ac:hover{color:#fff}.ac.on{color:#fff;background:#e01f3d26;box-shadow:inset 0 -2px 0 var(--red)}
+.cl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;text-align:center;transition:all .3s;border-radius:10px}
+.cl span{font-size:11.5px;color:var(--dim);line-height:1.25;min-height:14px}
+.v{display:inline-block;width:18px;height:18px;border-radius:50%;flex:none}
+.v.f{background:var(--ok);box-shadow:0 0 0 4px #3ccf9422,0 0 18px #3ccf9466}
+.v.p{background:conic-gradient(var(--cy) 0 50%,transparent 0);border:2px solid var(--cy)}
+.v.n{border:2px dashed #ffffff40}
+.mx.sel .cl{opacity:.4}.mx.sel .cl.on{opacity:1;background:#ffffff0a}.mx.sel .cl.on span{color:#dbe4f7}
+.how{margin:6px 8px 8px;padding:12px 14px;border-radius:14px;background:#ffffff08;color:var(--mut);font-size:14px}.how b{color:#fff}
+.phn{width:300px;justify-self:center;border-radius:40px;padding:10px;background:linear-gradient(160deg,#2a3557,#0a0f1f);box-shadow:0 40px 80px -30px #000,inset 0 0 0 1px #ffffff22;transform:rotate(2deg)}
+.phs{border-radius:31px;background:#f5f7fb;color:#0b1430;padding:22px 18px 18px;min-height:410px;display:flex;flex-direction:column;gap:12px}
+.pt{font-size:12px;font-weight:700;color:#5a6788;display:flex;align-items:center;gap:8px}.dotr{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #e01f3d33;animation:pul 1.6s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 8px #e01f3d00}}
+.pq{margin:4px 0 0;font:700 18px/1.25 var(--disp)}.pa{background:#fff;border:1px solid #d9dfec;border-radius:14px;padding:12px;font-size:14px;color:#26314f;min-height:76px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#26314f;padding:4px 2px}
+.tg i{width:42px;height:24px;border-radius:99px;background:#cfd6e4;position:relative;flex:none;transition:.3s}.tg i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.3s}
+.tg.on i{background:var(--ok)}.tg.on i::after{left:21px}
+.pb{margin-top:auto;background:var(--red);color:#fff;text-align:center;border-radius:14px;padding:12px;font-weight:700}
+.pn{margin:0;font-size:11.5px;color:#5a6788;text-align:center}
+.seals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--gl)}
+.seals div{padding:16px 18px 0 0}.seals div+div{padding-left:18px;border-left:1px solid var(--gl)}
+.seals b{display:block;font:600 15px var(--disp);color:#fff}.seals span{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+@media(max-width:1000px){.acc{grid-template-columns:1fr}.phn{display:none}.seals{grid-template-columns:1fr 1fr}.seals div{border-left:0!important;padding-left:0!important}.mx .rw{grid-template-columns:1.2fr repeat(4,minmax(0,1fr))}.cl span{display:none}}
+.chain{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 150px;gap:0;margin-top:8px;border:1px solid var(--gl);border-radius:22px;background:linear-gradient(90deg,#0c1834cc,#0f1e40cc);overflow:hidden}
+.chain .cs{position:relative;padding:22px 26px 22px 24px}.chain .cs+.lk{border-left:1px solid #ffffff14}
+.chain .cs::after{content:"";position:absolute;right:-9px;top:34px;width:16px;height:16px;border-top:1px solid #ffffff30;border-right:1px solid #ffffff30;transform:rotate(45deg);background:#0e1c3c;z-index:1}
+.chain .no{font:700 44px/1 var(--disp);background:linear-gradient(180deg,#fff,#5b8cff55);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.chain em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.12em;color:#ff8a9a;margin:12px 0 4px;font-weight:700}
+.chain h3{margin:0 0 6px;font-size:19px}.chain p{margin:0;color:var(--mut);font-size:14px}.chain small{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--cy);border:1px solid #7fd3ff40;border-radius:99px;padding:2px 10px}
+.chain .end{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#e01f3d55,#e01f3d10 70%);border-left:1px solid #e01f3d55;padding:16px}
+.chain .end b{font:700 22px var(--disp);color:#fff}.chain .end span{font-size:12px;color:#ffc2cb;margin-top:4px}
+@media(max-width:1000px){.chain{grid-template-columns:1fr}.chain .cs+.lk{border-left:0;border-top:1px solid #ffffff14}.chain .cs::after{display:none}.chain .end{border-left:0}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff26;color:#dfe6f7}
 .chip.r{background:#e01f3d26;border-color:#e01f3d66;color:#ffc2cb}
@@ -244,11 +282,7 @@ tfoot td{font:800 20px var(--disp);border-bottom:0}
  <p class="kick">El objetivo</p>
  <h2>Cada empresa termina activada: tres soluciones funcionando juntas con una venta real</h2>
  <p class="lead">Medimos operación, no asistencia. Una empresa está activada cuando la encuentran, le piden, le pagan y la venta queda en sus cuentas.</p>
- <div class="grid g3">
-  <div class="sol"><span class="big">1</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><h3>Canal transaccional</h3><p>Catálogo, pedidos, cobro por enlace o QR y condiciones de pago y entrega por escrito. Sesión 3.</p></div>
-  <div class="sol"><span class="big">2</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><h3>Marketplace con pedido</h3><p>La oferta publicada en un marketplace con función de pedido, probada con un pedido real. Sesión 4.</p></div>
-  <div class="sol"><span class="big">3</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Herramienta financiera</h3><p>Costos, precios, ingresos y egresos: la empresa sabe cuánto gana con cada producto. Sesión 4.</p></div>
- </div>
+ <div class="chain"><div class="cs"><span class="no">01</span><em>LA ENCUENTRAN Y LE PIDEN</em><h3>Canal transaccional</h3><p>Catálogo, pedidos y cobro por enlace o QR, con condiciones de pago y entrega por escrito.</p><small>Sesión 3</small></div><div class="cs"><span class="no">02</span><em>LE COMPRAN</em><h3>Marketplace con pedido</h3><p>La oferta publicada en un marketplace con función de pedido, probada con un pedido real.</p><small>Sesión 4</small></div><div class="cs"><span class="no">03</span><em>LA VENTA QUEDA EN SUS CUENTAS</em><h3>Herramienta financiera</h3><p>Costos, precios, ingresos y egresos: sabe cuánto gana con cada producto.</p><small>Sesión 4</small></div><div class="end"><b>Activada</b><span>una venta real, registrada</span></div></div>
  <div class="grid geo" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:16px">
   <div class="card"><h3>Meta por ciudad</h3>
    <div class="map"><svg id="map" role="img" aria-label="Mapa de Cali, Pereira y Manizales con su meta de empresas"></svg></div>
@@ -401,19 +435,33 @@ tfoot td{font:800 20px var(--disp);border-bottom:0}
 <section class="step sec" data-t="Seguridad y datos" data-m="2">
  <p class="kick">Seguridad y datos personales</p>
  <h2>Cada persona ve solo lo suyo, y la empresa decide qué se muestra</h2>
- <div class="grid g3">
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></div><h3>Acceso personal</h3><p>Cada consultor y cada empresa entra con su enlace personal; la coordinación, con su clave.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Solo lo suyo</h3><p>La empresa ve su ruta; el consultor, sus empresas. Reglas de acceso en la base de datos.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3z"/><path d="M8 7V5h8v2"/></svg></div><h3>Salas privadas</h3><p>Cada sesión en vivo tiene su código. Sin el código no se entra al kit.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></div><h3>La empresa decide</h3><p>Marca si su respuesta sale en pantalla y si sale con su nombre. Nunca se piden contraseñas.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div><h3>Permiso para grabar</h3><p>Se pide al iniciar cada sesión. Las grabaciones quedan en el Drive del programa.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Ley 1581 de 2012</h3><p>Datos solo para el acompañamiento. El texto de autorización se acuerda con la Cámara.</p></div>
+ <div class="acc">
+  <div class="mx" id="mx">
+   <div class="rw hd"><div class="dt"><span class="lg"><i class="v f" title="Ve todo"></i> todo &nbsp; <i class="v p" title="Solo lo suyo"></i> solo lo suyo &nbsp; <i class="v n" title="No ve"></i> nada</span></div><button type="button" class="ac" data-c="0"><b>La empresa</b></button><button type="button" class="ac" data-c="1"><b>Su consultor</b></button><button type="button" class="ac" data-c="2"><b>Coordinación</b></button><button type="button" class="ac" data-c="3"><b>Otras empresas</b></button></div>
+   <div class="rw"><div class="dt"><b>Ruta, diagnóstico y metas</b><span>De cada empresa</span></div><div class="cl" data-c="0"><i class="v p" title="Solo lo suyo"></i><span>la suya</span></div><div class="cl" data-c="1"><i class="v p" title="Solo lo suyo"></i><span>sus empresas</span></div><div class="cl" data-c="2"><i class="v f" title="Ve todo"></i><span>las 500</span></div><div class="cl" data-c="3"><i class="v n" title="No ve"></i><span></span></div></div><div class="rw"><div class="dt"><b>Evidencias y notas</b><span>Fotos, enlaces y lo que registra el consultor</span></div><div class="cl" data-c="0"><i class="v p" title="Solo lo suyo"></i><span>las suyas</span></div><div class="cl" data-c="1"><i class="v p" title="Solo lo suyo"></i><span>las que sube</span></div><div class="cl" data-c="2"><i class="v f" title="Ve todo"></i><span>todas</span></div><div class="cl" data-c="3"><i class="v n" title="No ve"></i><span></span></div></div><div class="rw"><div class="dt"><b>Grabaciones de Meet</b><span>En el Drive del programa</span></div><div class="cl" data-c="0"><i class="v p" title="Solo lo suyo"></i><span>las suyas</span></div><div class="cl" data-c="1"><i class="v p" title="Solo lo suyo"></i><span>sus sesiones</span></div><div class="cl" data-c="2"><i class="v f" title="Ve todo"></i><span>todas</span></div><div class="cl" data-c="3"><i class="v n" title="No ve"></i><span></span></div></div><div class="rw"><div class="dt"><b>Respuestas en la sala</b><span>Lo que escribe en el kit</span></div><div class="cl" data-c="0"><i class="v f" title="Ve todo"></i><span>decide qué se ve</span></div><div class="cl" data-c="1"><i class="v p" title="Solo lo suyo"></i><span>en su consola</span></div><div class="cl" data-c="2"><i class="v p" title="Solo lo suyo"></i><span>en conjunto</span></div><div class="cl" data-c="3"><i class="v n" title="No ve"></i><span>solo si la empresa lo permite</span></div></div><div class="rw"><div class="dt"><b>Tablero del programa</b><span>Avance, alertas y métricas</span></div><div class="cl" data-c="0"><i class="v n" title="No ve"></i><span>ve solo su avance</span></div><div class="cl" data-c="1"><i class="v p" title="Solo lo suyo"></i><span>sus empresas</span></div><div class="cl" data-c="2"><i class="v f" title="Ve todo"></i><span>completo</span></div><div class="cl" data-c="3"><i class="v n" title="No ve"></i><span></span></div></div>
+   <p class="how" id="how">Toque una columna para ver qué ve cada quien y cómo entra.</p>
+  </div>
+  <div class="phn" aria-hidden="true"><div class="phs">
+   <div class="pt"><span class="dotr"></span>Sala de la sesión 2 · en vivo</div>
+   <p class="pq">¿Qué producto vas a mostrar primero en tu catálogo?</p>
+   <div class="pa">Tour al Valle de Cocora con almuerzo típico, desde $180.000</div>
+   <div class="tg on"><span>Mostrar mi respuesta en la pantalla</span><i></i></div>
+   <div class="tg"><span>Con el nombre de mi empresa</span><i></i></div>
+   <div class="pb">Enviar</div>
+   <p class="pn">La empresa elige. El consultor ve la respuesta; la sala, solo si ella lo permite.</p>
+  </div></div>
  </div>
- <details class="notes"><summary>Qué decir</summary><p>«La base de datos es exclusiva del programa, con copias diarias. Al terminar, datos y grabaciones quedan en cuentas del programa.»</p></details>
+ <div class="seals">
+  <div><b>Ley 1581 de 2012</b><span>Datos solo para el acompañamiento. La autorización se acuerda con la Cámara.</span></div>
+  <div><b>Permiso para grabar</b><span>Se pide al iniciar cada sesión de Meet.</span></div>
+  <div><b>Salas con código</b><span>Sin el código de la sesión no se entra al kit.</span></div>
+  <div><b>Base exclusiva</b><span>Reglas de acceso en la base y copias diarias.</span></div>
+ </div>
+ <details class="notes"><summary>Qué decir</summary><p>«Esta tabla es la regla: cada quien ve solo lo suyo y la coordinación ve el programa completo. Toquen cada columna. La base de datos es exclusiva del programa, con copias diarias.»</p></details>
 </section>
 
 <section class="step" data-t="Costos" data-m="2">
- <p class="kick">Herramientas del programa · 2 meses</p>
+ <p class="kick">Herramientas requeridas · 2 meses</p>
  <h2>Las herramientas de todo el programa cuestan unos 2,5 millones de pesos</h2>
  <div class="split" style="grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)">
   <div class="card">
@@ -430,11 +478,11 @@ tfoot td{font:800 20px var(--disp);border-bottom:0}
   <div class="card" style="display:flex;flex-direction:column;justify-content:center">
    <span class="tag r" style="align-self:flex-start">Valor de referencia</span>
    <p class="total" style="margin:14px 0 6px">≈ $2,5 M</p>
-   <p>pesos colombianos por los 2 meses. Se propone que la Cámara pague estas herramientas y que queden a nombre del programa.</p>
+   <p>pesos colombianos por los 2 meses. Son las herramientas requeridas para gestionar el ecosistema del programa.</p>
   </div>
  </div>
  <div class="card" style="margin-top:16px"><h3>Lo que necesitamos de la Cámara</h3>
-  <div class="grid g3" style="margin-top:6px"><ul class="ck"><li>Aprobar las herramientas y su pago.</li><li>Confirmar el marketplace y las herramientas finales.</li></ul><ul class="ck"><li>Lista de empresas y su asignación a consultores.</li><li>Modalidad, plazos e informe por empresa.</li></ul><ul class="ck"><li>Texto de autorización de datos y permiso para grabar.</li><li>Logos oficiales para los paneles.</li></ul></div>
+  <div class="grid g3" style="margin-top:6px"><ul class="ck"><li>Aprobar las herramientas requeridas.</li><li>Confirmar el marketplace y las herramientas finales.</li></ul><ul class="ck"><li>Lista de empresas y su asignación a consultores.</li><li>Modalidad, plazos e informe por empresa.</li></ul><ul class="ck"><li>Texto de autorización de datos y permiso para grabar.</li><li>Logos oficiales para los paneles.</li></ul></div>
  </div>
  <details class="notes"><summary>Qué decir</summary><p>«Con estas decisiones el sistema queda listo para cargar las empresas reales el miércoles. Lo que ven hoy ya funciona con datos de ensayo.»</p></details>
 </section>
@@ -588,6 +636,11 @@ document.addEventListener('keydown',e=>{
 });
 show(fromHash(),false);
 }
+
+(()=>{const mx=document.getElementById('mx');if(!mx)return;const how=document.getElementById('how');const T=[["La empresa", "Entra con su enlace personal. Nunca se le pide una contraseña."], ["Su consultor", "Entra con el enlace que le llega a su correo."], ["Coordinación", "Entra con su clave. Ve el programa completo, en vivo."], ["Otras empresas", "No ven nada de las demás: ni ruta, ni evidencias, ni grabaciones."]];
+const set=c=>{mx.classList.add('sel');mx.querySelectorAll('.ac').forEach(b=>b.classList.toggle('on',b.dataset.c==c));mx.querySelectorAll('.cl').forEach(d=>d.classList.toggle('on',d.dataset.c==c));how.innerHTML='<b>'+T[c][0]+'</b> · '+T[c][1]};
+mx.querySelectorAll('.ac').forEach(b=>b.addEventListener('click',()=>b.classList.contains('on')?(mx.classList.remove('sel'),b.classList.remove('on'),how.innerHTML=H):set(b.dataset.c)));const H=how.innerHTML;
+const tg=document.querySelectorAll('.tg');let k=0;setInterval(()=>{if(!mx.closest('.step').classList.contains('on'))return;k++;tg[1].classList.toggle('on',k%2==1)},2600)})();
 </script>
 </body>
 </html>
