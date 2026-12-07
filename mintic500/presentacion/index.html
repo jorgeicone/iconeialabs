@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- vx:presentacion-20261207a -->
+<!-- vx:presentacion-20261207b -->
 <title>Mintic 500 empresas IA · Presentación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -446,6 +446,7 @@ tfoot td{font:800 20px var(--disp);border-bottom:0}
   <a class="lkc" href="https://iconeialabs.com/piloto500/" target="_blank" rel="noopener"><div class="th"><img src="img/empresa.jpg" alt=""></div><div class="bd"><b>Panel del emprendedor ↗</b><span>Cada empresa entra con su enlace personal</span><span class="u">iconeialabs.com/piloto500</span></div></a>
  </div>
  <div class="ses6" id="ses6"></div>
+ <p class="note-s" style="margin-top:22px">ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.</p>
  <details class="notes"><summary>Qué decir</summary><p>«Les dejamos todos los enlaces para que lo recorran después de la reunión.»</p></details>
 </section>
 
@@ -472,7 +473,7 @@ const arrow='<span aria-hidden="true">↗</span>';
 
 const S=[...document.querySelectorAll('.step')],rail=document.getElementById('rail'),prog=document.getElementById('prog'),mins=S.map(s=>+s.dataset.m);
 let cur=0;
-rail.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}"><span class="n">${i+1}</span><span>${s.dataset.t}</span><span class="m">${s.dataset.m} min</span></button>`).join('')+`<p class="foot">${mins.reduce((a,b)=>a+b,0)} minutos, con margen para preguntas.<br><br>Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b>. Aliado tecnológico: <b>ICONEialabs</b>.</p>`;
+rail.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}"><span class="n">${i+1}</span><span>${s.dataset.t}</span><span class="m">${s.dataset.m} min</span></button>`).join('')+`<p class="foot">${mins.reduce((a,b)=>a+b,0)} minutos, con margen para preguntas.<br><br>Un programa de <b>MinTIC</b> y la <b>Cámara Colombiana de Comercio Electrónico</b>. Aliado tecnológico: <b>ICONEialabs</b>.<br><br>ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.</p>`;
 prog.innerHTML=mins.map(m=>`<i style="flex:${m}"></i>`).join('');
 const rb=[...rail.querySelectorAll('button')],pb=[...prog.children];
 
