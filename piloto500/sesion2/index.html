@@ -256,6 +256,7 @@ p{margin:0}
 .wordmark{display:flex;align-items:center;gap:9px}.wordmark svg{width:26px;height:26px;flex:none}
 .pil-qr{width:15em;height:15em;max-width:38vh;max-height:38vh}.pil-qr svg{width:100%;height:100%;display:block}
 .nosala{display:none}body.sinsala .nosala{display:block}body.sinsala .consala{display:none}body.previa .nosala{display:none}
+.avisodemo{display:none}body.salademo .avisodemo{display:block;font-size:.8em;opacity:.9}
 .avisofalla{display:none}body.salafalla .avisofalla{display:block;border-color:#ff8c00}body.salafalla .nosala{display:none}
 .pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;max-width:60ch}.pts li{position:relative;padding-left:1.25em;font-size:max(19px,clamp(17px,2.1vw,28px));line-height:1.35;color:#e6eefb}.pts li::before{content:"";position:absolute;left:0;top:.52em;width:.5em;height:.5em;border-radius:50%;background:var(--cyan)}
 .steps.par{display:grid;grid-template-columns:1fr 1fr;max-width:none}@media(max-width:900px){.steps.par{grid-template-columns:1fr}.wordmark{font-size:14px!important}}
@@ -657,6 +658,7 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <h2>Plan de la solución</h2>
     <p class="lede"><b>Hoy entiendes las tres soluciones y eliges las tuyas.</b></p>
     <div class="kitwrap consala"><div class="kitbox"><span class="l">Abre esto en tu celular</span><span class="u pil-url"></span><span class="l" style="margin-top:6px">Código de la sala</span><span class="c pil-cod"></span><span class="l" style="margin-top:8px;text-transform:none;letter-spacing:0;max-width:34ch;line-height:1.4">¿Ves la reunión desde el celular? Abre el enlace del kit que está en el chat: ahí lees cada paso.</span></div><div class="qrbox"><div class="pil-qr"></div><span style="text-align:center;line-height:1.45">Kit del emprendedor<br>Escanéalo con tu celular</span></div></div>
+    <div class="note avisodemo"><b>Sala de demostración</b>Esta presentación abrió conectada a una sala de demostración, abierta a cualquiera con el enlace. Para trabajar con una empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
     <div class="note nosala"><b>Sin sala conectada</b>Esta es la vista sin sala. Para proyectarla con la consola, el código y el QR de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
     <div class="note avisofalla"><b>No se pudo abrir la sala</b>Revisa la conexión y recarga esta página (F5). Si sigue igual, vuelve a abrirla desde tu panel. Mientras tanto, la empresa puede entrar a su kit con el código que aparece en tu panel.</div>
     <p class="sig">Esta sesión se graba para el programa, con tu permiso · Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S</b> e <span class="ico">ICONEialabs</span> · Foto: Shixart1985, CC BY 2.0</p>
@@ -3174,6 +3176,14 @@ var qrcode = function() {
       else try{ sessionStorage.removeItem('pil_vale_'+N); }catch(_){}
     } else cod=sessionStorage.getItem('pil_aula_'+N)||'';
   }catch(e){}
+  /* Sin vale ni sala de esta pestaña (enlace público): se conecta sola a la sala de demostración de la sesión. */
+  var demo=false;
+  if(!previa&&!cod&&!falla) try{ var xd=new XMLHttpRequest(); xd.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_demo',false);
+    xd.setRequestHeader('apikey',LLAVE); xd.setRequestHeader('Content-Type','application/json'); xd.send(JSON.stringify({p_n:N}));
+    var jd=JSON.parse(xd.responseText||'null');
+    if(xd.status===200&&jd&&jd.codigo){ cod=jd.codigo; demo=true; if(jd.clave) history.replaceState(null,'',location.pathname+location.search+'#k='+jd.clave); }
+    else if(xd.status===0||xd.status>=500) falla=true; }catch(_){ falla=true; }
+  if(demo) document.body.classList.add('salademo');
   if(falla) document.body.classList.add('salafalla');
   window.PIL_COD=cod;
   if(!cod){ document.body.classList.add('sinsala'); if(previa) document.body.classList.add('previa'); var mp=document.querySelector('meta[name="aula-panel"]'); if(mp) mp.setAttribute('content','cerrado'); }
