@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261207x -->
+<!-- vx:vx:piloto500-20261208y -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -87,6 +87,33 @@ footer details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:c
 .m-coord .kpi span em{color:#fff}
 .niv .v small{display:block;font:500 11.5px var(--body,inherit);color:var(--muted);letter-spacing:0;white-space:nowrap}
 .ciudad .n b{color:#fff}
+.hojat{gap:14px}
+@media (min-width:900px) and (max-width:1560px){.ctabs button{padding:8px 10px;font-size:13.5px;gap:5px}.ctabs button svg{display:none}}
+.hojaf{width:100%;height:calc(100vh - 150px);min-height:620px;border:1px solid var(--line);border-radius:var(--rc);background:#fff}
+.docesq{display:grid;gap:10px}.docesq i{height:16px;border-radius:8px;background:linear-gradient(90deg,#eef2f8,#f8fafd,#eef2f8);background-size:200% 100%;animation:docesq 1.2s linear infinite}.docesq i:nth-child(2){width:86%}.docesq i:nth-child(3){width:93%}.docesq i:nth-child(4){width:60%}
+@keyframes docesq{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.docesq i{animation:none}}
+.docu{max-width:1080px;font-size:15.5px;line-height:1.6;color:var(--ink);min-width:0}
+.docu h3{font:700 21px var(--display);color:var(--navy);margin:26px 0 10px;letter-spacing:-.01em}
+.docu h4{font:700 16.5px var(--display);color:var(--navy);margin:20px 0 8px}
+.docu p{margin:0 0 10px;max-width:86ch}.docu .lead{font-size:16.5px}
+.docu ul,.docu ol{margin:0 0 12px;padding-left:22px;max-width:86ch}.docu li{margin:4px 0}
+.docu a{color:var(--brand);text-underline-offset:2px;overflow-wrap:anywhere}
+.docu .tabla{margin:6px 0 14px;border:1px solid var(--line);border-radius:var(--rc);overflow-x:auto}
+.docu table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.docu th{background:#f3f6fb;text-align:left;font:700 12.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.docu td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.docu tr:last-child td{border-bottom:0}
+.docu td small{display:block;margin-left:0;padding-left:0;text-align:left;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
+.docu .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.docu th:nth-last-child(-n+2){text-align:right}
+.docu-kit th:nth-last-child(-n+2){text-align:left}
+.docu .num{color:var(--muted);font-variant-numeric:tabular-nums;width:1%}
+.docu tfoot td,.docu tr.sub td{background:#f3f6fb;border-top:1px solid var(--line)}
+.dkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;margin:6px 0 8px}
+.dkpis div{background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.dkpis b{font:700 26px var(--display);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dkpis span{font-size:13px;color:var(--muted)}
+@media print{.rail,header,#hero,.cbar,.hojat .cab .mat-b,footer,#onb{display:none!important}main{margin:0!important;padding:0!important}body{background:#fff!important}.tarj{box-shadow:none!important;border:0!important;padding:0!important}.docu{max-width:none;font-size:11pt}.docu .tabla{overflow:visible}.docu table{min-width:0}.docu tr{break-inside:avoid}}
 .kpi .ic{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:6px}
 .kpi .ic svg{width:18px;height:18px}
 
@@ -1222,7 +1249,7 @@ function cm(){var now=Date.now(),R=ruta(),E=S.D.empresas,nomC={};S.D.consultores
   ['entrada','salida'].forEach(function(m){if(M.dimN[m])DIM.forEach(function(d){M.dim[m][d.k]=Math.round(M.dim[m][d.k]/M.dimN[m]);});else M.dim[m]=null;});
   function ot(a,b){return a.t-b.t;}M.vivo.sort(ot);M.hoy.sort(ot);M.man.sort(ot);M.atras.sort(ot);M.voz.sort(function(a,b){return a.f<b.f?1:-1;});
   M.nota=M.calN?(M.cal[0]+M.cal[1]+M.cal[2])/(3*M.calN):null;return M;}
-function cTabs(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M.vivo.length],['consultores','Consultores','users',S.D.consultores.length],['empresas','Empresas','building_store',M.tot],['sesiones','Sesiones','presentation',''],['material','Material','file_text','']];
+function cTabs(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M.vivo.length],['consultores','Consultores','users',S.D.consultores.length],['empresas','Empresas','building_store',M.tot],['sesiones','Sesiones','presentation',''],['material','Material','file_text','']].concat(HOJAS.map(function(x){return x.concat(['']);}));
   return '<div class="cbar"><div class="ctabs" role="tablist">'+T.map(function(t){var on=S.v.tab===t[0];return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+t[1]+(t[3]!==''?'<span class="n'+(t[0]==='vivo'&&t[3]?' viv':'')+'">'+t[3]+'</span>':'')+'</button>';}).join('')+'</div><span class="vivo'+(S.vivoMal?' mal':'')+'" id="vivoP" aria-live="polite"><i></i><span>'+(S.vivoMal?'Sin conexión · muestra el último corte':'En vivo · '+horaC(S.vivoT||Date.now()))+'</span></span></div>';}
 /* Entradas a una sesión en curso desde coordinación: la reunión de Meet y la presentación conectada a la sala. */
 function cEntrar(it,R){var cod=codAula(it.e,it.i+1),pr=esEnlace(R.presentacion),m=esEnlace(it.s.m);
@@ -1299,8 +1326,16 @@ window.addEventListener('resize',escalar);
 /* cifras que suben al entrar: solo en la coordinación y solo al cambiar de vista */
 function contar(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;Array.prototype.forEach.call(document.querySelectorAll('.m-coord .kpi b'),function(b){var m=/^(\d+(?:\.\d)?)(%?)$/.exec(b.textContent.trim());if(!m)return;var f=+m[1],dec=m[1].indexOf('.')>=0,t0=null;
     function paso(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/700),e=1-Math.pow(1-k,3),v=f*e;b.textContent=(dec?v.toFixed(1):Math.round(v))+m[2];if(k<1)requestAnimationFrame(paso);}requestAnimationFrame(paso);});}
+/* Hojas de trabajo de Jorge y Julián: la revisión del anexo técnico (página propia, guarda en la base) y dos
+   documentos que viven en la base y solo se leen con la clave de coordinación (pil_coordinacion_docs). */
+var HOJAS=[['anexo','Anexo técnico','checklist'],['kit','Kit digital','bulb'],['costeo','Costeo','credit_card']],ANEXO='https://iconeialabs.com/mintic500/anexo/';
+function vCoordAnexo(){return '<section class="tarj hojat"><div class="cab"><h2>Revisión del anexo técnico</h2><span class="mat-b"><button class="sec corta" data-a="copiar" data-t="'+ANEXO+'" data-ok="Enlace copiado.">'+ic('copy')+'Copiar enlace</button><a class="sec corta ab" href="'+ANEXO+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir en otra pestaña</a></span></div><p class="mut">El anexo firmado el 2 de diciembre, tema por tema. Cada entregable tiene su estado y un espacio para observaciones. Lo que escriban tú y Julián se guarda solo y lo ven los dos.</p><iframe class="hojaf" src="'+ANEXO+'" title="Revisión del anexo técnico" loading="lazy"></iframe></section>';}
+function docs(){if(S.docs||S.docsVa)return;S.docsVa=true;S.docsMal='';rpc('pil_coordinacion_docs',{p_clave:S.token}).then(function(d){S.docs=d||{};},function(e){S.docsMal=e.message||'No se pudo cargar.';}).then(function(){S.docsVa=false;if(S.modo==='coord'&&(S.v.tab==='kit'||S.v.tab==='costeo'))pintar(false);});}
+function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit digital para mipymes de turismo':'Costeo de arranque para la Cámara';
+  if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
+  return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');
-  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):vCoordResumen(M));}
+  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
 function vCoordCons(){
   var c=S.D.consultores.find(function(x){return x.id===S.v.cid;}),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;});
   var o='<button class="volver" data-a="coord">'+ic('arrow_left')+'Consultores</button>'+aviso()+'<div class="g2"><div class="pila"><section class="tarj"><h2>Mapa de sesiones</h2>';
@@ -1330,6 +1365,7 @@ function portada(){var D=S.D,v=S.v,x={p:'Cali, Pereira y Manizales',t:'Seis sesi
   else{var c=v.cid&&D.consultores.find(function(y){return y.id===v.cid;});
     if(c){var z=resumen(c);x.p='Consultor · '+c.ciudad;x.t=c.nombre;x.s=z.emp+' empresas · '+z.horas+' horas · '+(z.pct===null?'sin sesiones':z.pct+'% confirmado')+(z.nota===null?'':' · calificación de las empresas '+z.nota.toFixed(1).replace('.',',')+' de 10');x.f=fotoCiudad(c.ciudad);x.corto=true;}
     else if(v.tab==='sesiones'){var rs=D.ruta[Math.max(0,Math.min(5,v.sn||0))];x.p='Panel maestro · Las sesiones del programa';x.t='Sesión '+rs.n+' · '+rs.titulo;x.s=rs.objetivo;x.f='s'+rs.n;x.corto=true;}
+    else if(v.tab==='anexo'||v.tab==='kit'||v.tab==='costeo'){x.p='Panel maestro · Hojas de trabajo';x.t=v.tab==='anexo'?'Revisión del anexo técnico':v.tab==='kit'?'Estudio del kit digital':'Costeo para la Cámara';x.s=v.tab==='anexo'?'El anexo firmado, tema por tema, con las observaciones de Jorge y Julián.':v.tab==='kit'?'Qué herramientas recibe cada empresa y con qué cifras se sustenta.':'El pago de arranque: herramientas, plataforma y ruta metodológica.';x.f='chiva';x.corto=true;}
     else{x.p='Panel maestro · '+DIAS[new Date().getDay()]+' '+new Date().getDate()+' '+MESES[new Date().getMonth()];x.t='Así va el programa';x.s='Cali, Pereira y Manizales. 500 empresas de turismo, 3.000 sesiones.';x.f='chiva';}}
   return x;}
 function heroe(){var x=portada(),H=document.getElementById('hero'),F=document.getElementById('heroF');
@@ -1342,12 +1378,12 @@ function riel(){var R=document.getElementById('rail');if(!R)return;var D=S.D,o='
   if(D&&S.modo==='consultor'){var yo=D.consultor;o+='<div class="yo"><button class="fotob" data-a="foto" title="Cambiar tu foto" aria-label="Cambiar tu foto de perfil">'+avatar(yo)+'<i>'+ic('camera')+'</i></button><div><b>'+h(yo.nombre.replace(/^ENSAYO\s+/,''))+'</b><small>Consultor · '+h(yo.ciudad)+'</small><button class="lk fotol" data-a="foto">'+(yo.foto?'Cambiar foto':'Subir tu foto')+'</button></div></div><nav><button class="rn'+(S.v.c==='lista'?' on':'')+'" data-a="lista">'+ic('home')+'<span>Inicio</span></button><p class="tit">Mis empresas</p>';
     D.empresas.forEach(function(e){o+='<button class="rn'+(S.v.c!=='lista'&&S.v.eid===e.id?' on':'')+'" data-a="emp" data-id="'+e.id+'">'+ic(TIPO[tipoIcono(e.nombre)])+'<span>'+h(e.nombre)+'</span><i class="pt" aria-hidden="true">'+estados(e.sesiones).map(function(x){return '<i class="'+(x==='r'?'h':x)+'"></i>';}).join('')+'</i></button>';});o+='</nav>';}
   else if(D&&S.modo==='empresa'){o+='<div class="yo">'+icono(D.empresa)+'<div><b>'+h(D.empresa.nombre)+'</b><small>Empresa · '+h(D.empresa.ciudad)+'</small></div></div><nav><button class="rn on" data-a="inicio">'+ic('route')+'<span>Mi ruta</span></button></nav>';}
-  else if(D&&S.modo==='coord'){o+='<div class="yo"><span class="avatar">'+ic('chart_bar')+'</span><div><b>Coordinación</b><small>Tablero del programa</small></div></div><nav>'+[['resumen','Resumen','chart_bar'],['vivo','En vivo','video'],['consultores','Consultores','users'],['empresas','Empresas','building_store'],['sesiones','Sesiones','presentation'],['material','Material','file_text']].map(function(t){return '<button class="rn'+(!S.v.cid&&(S.v.tab||'resumen')===t[0]?' on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>';}).join('')+'</nav>';}
+  else if(D&&S.modo==='coord'){o+='<div class="yo"><span class="avatar">'+ic('chart_bar')+'</span><div><b>Coordinación</b><small>Tablero del programa</small></div></div><nav>'+[['resumen','Resumen','chart_bar'],['vivo','En vivo','video'],['consultores','Consultores','users'],['empresas','Empresas','building_store'],['sesiones','Sesiones','presentation'],['material','Material','file_text']].concat(HOJAS).map(function(t){return '<button class="rn'+(!S.v.cid&&(S.v.tab||'resumen')===t[0]?' on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>';}).join('')+'</nav>';}
   R.innerHTML=o;}
 function pintar(arriba){
   var ens=S.D&&(S.modo==='consultor'?S.D.consultor:S.modo==='empresa'?S.D.empresa:null),esE=S.D&&(ens?/^ENSAYO/.test(ens.nombre||''):(S.D.empresas||[]).some(function(e){return /^ENSAYO/.test(e.nombre||'');}));
   app.innerHTML=(esE?'<p class="ensayo">'+ic('alert_triangle')+'<span><b>Datos de ensayo.</b> Empresas y consultores inventados para probar los paneles. El programa inicia el miércoles 9 de diciembre.</span></p>':'')+(!S.modo?vSinEnlace():(S.modo==='coord'&&!S.D)?vClave():!S.D?vCarga():S.modo==='consultor'?vConsultor():S.modo==='empresa'?vEmpresario():vCoord());
-  document.body.classList.toggle('m-coord',S.modo==='coord'&&!!S.D);heroe();riel();miniaturas();listo();crearMeet();escalar();asegurarAulas();if(arriba&&S.modo==='coord'&&S.D)contar();
+  document.body.classList.toggle('m-coord',S.modo==='coord'&&!!S.D);heroe();riel();miniaturas();(function(){var t=document.querySelector('.ctabs .on'),c=t&&t.parentNode;if(c&&c.scrollWidth>c.clientWidth)c.scrollLeft=Math.max(0,t.offsetLeft-c.clientWidth/2+t.offsetWidth/2);})();listo();crearMeet();escalar();asegurarAulas();if(arriba&&S.modo==='coord'&&S.D)contar();
   if(arriba){window.scrollTo(0,0);app.classList.remove('entra');void app.offsetWidth;app.classList.add('entra');}}
 function copiar(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(ok);},function(){toast('El navegador no dejó copiar.');});else toast('El navegador no dejó copiar.');}
 /* bienvenida guiada: se muestra la primera vez y se puede volver a abrir desde Ayuda */
@@ -1414,6 +1450,8 @@ document.addEventListener('click',function(ev){
   else if(a==='entrar'){S.token=document.getElementById('clave').value;S.msg='';cargar().then(function(d){S.D=d;try{sessionStorage.setItem('pil_coord',S.token);}catch(e){}pintar(true);onbPrimera();},function(e){S.msg=e.message;pintar(false);});}
   else if(a==='cons'){v.cid=t.dataset.id;S.msg='';pintar(true);}
   else if(a==='csn'){v.sn=+t.dataset.i;pintar(false);var sf=document.querySelector('.sfic');if(sf)sf.scrollIntoView({block:'nearest'});}
+  else if(a==='imprimir'){window.print();}
+  else if(a==='docsOtra'){S.docsMal='';pintar(false);}
   else if(a==='ctab'){v.cid=null;v.tab=t.dataset.t;S.msg='';pintar(true);}
   else if(a==='fciu'){S.fc=t.dataset.c;pintar(false);}
   else if(a==='voz'){S.vozAb=!S.vozAb;pintar(false);}
@@ -1444,7 +1482,7 @@ function arrancar(){var hsh=location.hash.replace(/^#/,''),m=/^(c|e)=([0-9a-zA-Z
   pintar(true);cargar().then(function(d){S.D=d;pintar(true);onbPrimera();},function(e){S.msg=e.message;if(S.modo==='coord'){S.token=null;try{sessionStorage.removeItem('pil_coord');}catch(x){}}else S.modo=null;pintar(true);});}
 /* en vivo: el tablero de coordinación se vuelve a leer cada 20 segundos, una lectura a la vez; si falla, espera el doble (hasta 160 s) */
 var vivoEsp=20000;
-function vivoLee(){setTimeout(vivoLee,vivoEsp);if(S.leyendo||S.modo!=='coord'||!S.D||!S.token||document.hidden||S.ocupado)return;var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if((S.v.tab==='material'||S.v.tab==='sesiones')&&!S.v.cid)return;
+function vivoLee(){setTimeout(vivoLee,vivoEsp);if(S.leyendo||S.modo!=='coord'||!S.D||!S.token||document.hidden||S.ocupado)return;var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if((S.v.tab==='material'||S.v.tab==='sesiones'||S.v.tab==='anexo'||S.v.tab==='kit'||S.v.tab==='costeo')&&!S.v.cid)return;
   S.leyendo=true;rpc('pil_coordinacion_marca',{p_clave:S.token}).then(function(m){if(m&&m===S.marca)return S.D;return cargar().then(function(d){S.marca=m;return d;});},function(){return cargar();}).then(function(d){S.leyendo=false;vivoEsp=20000;S.D=d;S.vivoMal=false;S.vivoT=Date.now();var y=window.scrollY;app.classList.add('sinanim');pintar(false);window.scrollTo(0,y);},function(){S.leyendo=false;vivoEsp=Math.min(vivoEsp*2,160000);S.vivoMal=true;var p=document.getElementById('vivoP');if(p){p.classList.add('mal');p.lastChild.textContent='Sin conexión · muestra el último corte';}});}
 setTimeout(vivoLee,vivoEsp);
 /* «Abrir en vivo»: el panel deja un vale de un solo uso (60 s) y la presentación lo consume. La llave no va en el enlace. */
