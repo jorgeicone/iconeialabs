@@ -69,7 +69,7 @@ section{padding:34px 0 10px}
 .tag{font-size:12px;color:var(--mut);background:#f1f2f6;border-radius:6px;padding:2px 8px}
 .tag.int{background:#fff4e2;color:#8a5a00}
 .nota{margin:10px 0 0 40px;font-size:12.5px;color:#7a5a12;background:#fffaf0;border-left:3px solid #f0c060;padding:7px 10px;border-radius:0 8px 8px 0}
-.gx{margin:14px 0 0 40px}
+.gx{margin:14px 0 0 40px;overflow-x:auto;max-width:100%}
 /* revisión */
 .rv{background:#fafbfd;border-left:1px solid var(--line);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
 .rr{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 11px}
@@ -102,7 +102,7 @@ table.t th{text-align:left;font-size:12px;letter-spacing:.6px;text-transform:upp
 table.t td{border-bottom:1px solid #f0f1f5;padding:8px;vertical-align:top}
 table.t td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 table.t tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
-.who-c{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.who-c{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:normal;display:inline-block}
 .w-e{background:#e8f0ff;color:#2457c5}.w-c{background:#f3e8ff;color:#6b2bd9}.w-p{background:#f1f2f6;color:var(--mut)}
 .stk{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 12px}
 .stk i{display:block;height:100%}
@@ -143,10 +143,10 @@ table.t tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0
 .sig b{color:#fff}
 .pick{margin-top:10px;background:#fff4e2;color:#7a4a00;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
 .msg{font-size:12.5px;color:#9fe9ff;min-height:18px;margin-top:10px}
-.lock{max-width:460px;margin:80px auto;text-align:center;color:var(--ink2);padding:0 20px}
+.lock{max-width:460px;margin:80px auto;text-align:center;color:var(--ink2);padding:0 20px}.lockm{margin-top:40px;display:flex;flex-direction:column;gap:8px;align-items:center}.lockm .wm{font-family:Inter,sans-serif;font-weight:900;font-size:20px;color:var(--ink)}.lockm .wm span{color:#0a8fb8;font-weight:500}.lockm small{font-size:12px;color:var(--mut)}.hero a.hl{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,212,255,.6);text-underline-offset:3px}
 .lock h2{font-family:Fraunces,serif;color:var(--ink);margin-bottom:8px}
 .foot{font-size:12.5px;color:var(--mut);text-align:center;padding:0 20px 30px;line-height:1.7}
-.red{position:fixed;top:0;left:0;right:0;z-index:60;background:#b3261e;color:#fff;font-size:13.5px;font-weight:600;text-align:center;padding:8px 14px}
+.red{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#b3261e;color:#fff;font-size:13.5px;font-weight:600;text-align:center;padding:8px 14px}
 .x a{color:#2457c5;font-weight:600;text-decoration:none;border-bottom:1px solid #b9c9ee}
 .acep{margin-top:6px;border:0;border-radius:9px;background:var(--ink);color:#fff;padding:7px 12px;font-weight:700;font-size:13px}
 .avi{font-size:12.5px;color:var(--ink2);background:#f1f4fb;border-radius:9px;padding:8px 10px;margin-top:6px}
@@ -175,7 +175,7 @@ body.interno .solo-cam{display:none!important}
 @media print{
  @page{size:A4;margin:12mm 13mm 16mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8.5pt Inter,sans-serif;color:#59627a}@bottom-left{content:"© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs";font:8pt Inter,sans-serif;color:#59627a}}
  table.t thead{display:table-header-group!important}table.t tr{display:table-row!important}table.t td{display:table-cell!important;padding:6px 7px!important}table.t td[data-l]:before{content:none!important}table.t td.r{white-space:nowrap!important;text-align:right!important}.who-c{white-space:nowrap}
- .pi:has(.cal){page-break-inside:avoid}.cal div{page-break-inside:avoid}.shots{grid-template-columns:repeat(3,1fr)!important}.red,.toast{display:none!important}
+ .pi:has(.cal){page-break-inside:avoid}.cal div{page-break-inside:avoid}.shots{grid-template-columns:repeat(3,1fr)!important}.red,.toast{display:none!important}.ch,.shots,.pi:has(.shots){page-break-inside:avoid;break-inside:avoid}.ch h5{page-break-after:avoid;break-after:avoid}
  .ph .ali,.cov .ali{display:block!important}.cov .imk{margin-left:0}
  body{background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body>*:not(#print){display:none!important}
@@ -227,12 +227,12 @@ body.interno .solo-cam{display:none!important}
    <div>
     <div class="kick"><span class="p500">500</span>Mintic 500 empresas IA · Para la CCCE</div>
     <h1>Lo que necesitamos de la Cámara para firmar el acta de inicio</h1>
-    <p>Tres pedidos: responder las 18 preguntas de la sección 01, aceptar la oferta de arranque ICO-CCCE-2026-001 antes del 15 de diciembre y validar el kit y el reparto de entregables. Después van lo que confirmamos del anexo, las finanzas, nuestra recomendación desde la ejecución y los riesgos con el calendario.</p>
+    <p>Tres pedidos: <a class="hl" href="#s1">responder las 18 preguntas de la sección 01</a> a más tardar el viernes 11 de diciembre, <a class="hl" href="#i-p18">aceptar la oferta de arranque ICO-CCCE-2026-001</a> a más tardar el 15 de diciembre y <a class="hl" href="#i-p17">validar el kit y el reparto de entregables</a>. Después van lo que confirmamos del anexo, las finanzas, nuestra recomendación desde la ejecución y los riesgos con el calendario.</p>
     <div class="who">Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S.</b> e <b>ICONEialabs</b></div>
     <div class="soy solo-int">Estoy revisando como: <button data-r="jorge">Jorge</button><button data-r="julian">Julián</button></div><div class="pick solo-int" id="pick" hidden>Elige arriba quién eres (Jorge o Julián) para poder escribir.</div>
    </div>
    <div class="prog solo-int" id="prog"></div>
-   <div class="prog solo-cam"><h4>Cómo usar este documento</h4><div style="font-size:13.5px;color:#c9d3e6"><b style="color:#fff">18 preguntas · unos 45 minutos.</b> En <b style="color:#fff">01 Preguntas</b> cada punto tiene un espacio para su respuesta; puede escribirla o dictarla con nota de voz. En las demás secciones puede dejar comentarios. Todo se guarda solo.</div></div>
+   <div class="prog solo-cam"><h4>Cómo usar este documento</h4><div style="font-size:13.5px;color:#c9d3e6"><b style="color:#fff">18 temas con preguntas · unos 45 minutos (más si deben consultar internamente).</b> En <b style="color:#fff">01 Preguntas</b> cada punto tiene un espacio para su respuesta; puede escribirla o dictarla con nota de voz. En las demás secciones puede dejar comentarios. Todo se guarda solo.</div></div>
   </div>
  </div>
 </header>
@@ -267,7 +267,8 @@ function mezclar(x){if(MEZCLADO||!x)return;MEZCLADO=true;(x.items||[]).forEach(i
 const visibles=()=>ITEMS.filter(i=>MODO==="interno"||!i.interno);
 /* gráficos */
 function etiquetar(h){const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("table.t").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((td,i)=>{if(hs[i]&&hs[i]!=="#")td.setAttribute("data-l",hs[i])}))});return d.innerHTML}
-function lnk(t){return esc(t).replace(/\b([CFRV])(\d{2})\b/g,(m,a,b)=>ITEMS.some(i=>i.id===a.toLowerCase()+b)?`<a href="#i-${a.toLowerCase()+b}">${m}</a>`:m)}
+function lnk(t){return esc(t).replace(/\b([CFRV])(\d{2})\b/g,(m,a,b)=>ITEMS.some(i=>i.id===a.toLowerCase()+b)?`<a href="#i-${a.toLowerCase()+b}">${m}</a>`:m).replace(/\b(pregunta) (\d{1,2})\b/gi,(m,a,b)=>{const id="p"+String(b).padStart(2,"0");return ITEMS.some(i=>i.id===id)?`<a href="#i-${id}">${m}</a>`:m})}
+function etq(id){return /^p\d\d$/.test(id)?"Pregunta "+parseInt(id.slice(1),10):id.toUpperCase()}
 function graf(it,pr){const g=it.tabla;let h="";
  if(g==="costeo"){const tot=DATA.costeo.reduce((a,b)=>a+b[2],0),col=["#00b8e6","#3a8dff","#7b2fff","#b06bff","#c6152f","#9aa3b5"];
   h+=`<div class="stk">${DATA.costeo.map((c,i)=>`<i style="width:${c[2]/tot*100}%;background:${col[i]}" title="${esc(c[1])}"></i>`).join("")}</div><table class="t"><thead><tr><th>#</th><th>Ítem</th><th style="text-align:right">Valor</th></tr></thead><tbody>${DATA.costeo.map((c,i)=>`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col[i]};margin-right:6px"></span>${c[0]}</td><td>${esc(c[1])}</td><td class="r">${fmt(c[2])}</td></tr>`).join("")}</tbody><tfoot><tr><td></td><td>Total pago de arranque</td><td class="r">${fmt(tot)}</td></tr></tfoot></table>`}
@@ -287,7 +288,7 @@ function graf(it,pr){const g=it.tabla;let h="";
 function pintar(){
  $("#nav").innerHTML=DATA.secciones.map(s=>{const n=s.items.filter(i=>MODO==="interno"||!i.interno).length;return`<a href="#${s.id}"><b>${s.n}</b>${esc(s.nav||s.t)}<span class="cn">${n}</span></a>`}).join("");
  $("#main").innerHTML=DATA.secciones.map(s=>`<section id="${s.id}"><div class="sh"><img src="img/${s.img}.webp" alt=""><div class="in"><div class="nn">${s.n}</div><h2>${esc(s.t)}</h2><p>${esc(s.lead)}</p></div></div>
-  ${s.items.filter(i=>MODO==="interno"||!i.interno).map(it=>`<article class="it ${it.interno?"interno":""}" id="i-${it.id}"><div class="cx"><div class="top"><span class="id">${it.id.toUpperCase()}</span><h3>${esc(it.t)}</h3></div><div class="x">${lnk(it.x)}</div>${graf(it)}
+  ${s.items.filter(i=>MODO==="interno"||!i.interno).map(it=>`<article class="it ${it.interno?"interno":""}" id="i-${it.id}"><div class="cx"><div class="top"><span class="id">${etq(it.id)}</span><h3>${esc(it.t)}</h3></div><div class="x">${lnk(it.x)}</div>${graf(it)}
    <div class="tags"><span class="tag">${esc(it.src)}</span>${it.interno?'<span class="tag int">Solo interno: no va a la Cámara</span>':""}</div>
    ${MODO==="interno"&&it.int?`<div class="nota">Revisión con Julián: ${esc(it.int)}</div>`:""}</div>
    <div class="rv" data-i="${it.id}"></div></article>`).join("")}</section>`).join("");
@@ -310,12 +311,12 @@ function pintarRv(it){const box=document.querySelector(`.rv[data-i="${it.id}"]`)
    <div class="vz"><button class="mic"><i></i>Nota de voz</button>${aud}</div><div class="sv"></div></div>`}).join("")||'<div class="sv">Sin respuesta de la Cámara todavía.</div>';
 }
 function enlaceCamara(){return location.origin+location.pathname+"#c="+(MODO==="camara"?C:CK)}
-function sigItems(np){return[`<b>Responder las ${np} preguntas de la sección 01</b> antes de firmar el acta de inicio, en el enlace de la Cámara: ${esc(enlaceCamara())}`,`<b>Aceptar la oferta ICO-CCCE-2026-001 antes del 15 de diciembre</b> (pregunta P18): correo a jorgehugoperez@iconeialabs.com, desde la cuenta del representante legal o de la persona autorizada, con el asunto «ACEPTADO · Oferta ICO-CCCE-2026-001».`,`<b>Validar el kit y el reparto de entregables</b> (pregunta P17) y fijar la fecha del acta de inicio (P01).`,`<b>Contactos:</b> Julián Castiblanco, Ingenieros de Marketing S.A.S. · Ing. Jorge Hugo Pérez Gaona, ICONEialabs, jorgehugoperez@iconeialabs.com.`]}
+function sigItems(np,pdf){const donde=pdf?"en el enlace que les enviamos por correo":MODO==="camara"?"en esta misma página":`en el enlace de la Cámara: <a href="${esc(enlaceCamara())}">${esc(enlaceCamara())}</a>`;return[`<b>Responder los ${np} temas de la sección 01 a más tardar el viernes 11 de diciembre</b>, ${donde}, para fijar la fecha del acta de inicio.`,`<b>Aceptar la oferta ICO-CCCE-2026-001 a más tardar el 15 de diciembre</b> (pregunta 18): correo a jorgehugoperez@iconeialabs.com, desde la cuenta del representante legal o de la persona autorizada, con el asunto «ACEPTADO · Oferta ICO-CCCE-2026-001».`,`<b>Validar el kit y el reparto de entregables</b> (pregunta 17) y fijar la fecha del acta de inicio (pregunta 1).`,`<b>Contactos:</b> Julián Castiblanco, Ingenieros de Marketing S.A.S. · Ing. Jorge Hugo Pérez Gaona, ICONEialabs, jorgehugoperez@iconeialabs.com.`]}
 function resumen(){const v=visibles().filter(i=>!i.interno),n=v.length;
  const c=r=>({a:v.filter(i=>(REV[i.id+"|"+r]||{}).estado==="aprueba").length,c:v.filter(i=>(REV[i.id+"|"+r]||{}).estado==="cambia").length});
  const j=c("jorge"),u=c("julian"),amb=v.filter(i=>(REV[i.id+"|jorge"]||{}).estado==="aprueba"&&(REV[i.id+"|julian"]||{}).estado==="aprueba").length;
  const cam=v.filter(i=>i.sec==="s1"&&((REV[i.id+"|camara"]||{}).obs||VOZ.some(x=>x.item===i.id&&x.rol==="camara"))).length,np=v.filter(i=>i.sec==="s1").length;
- if(MODO==="interno")$("#prog").innerHTML=`<h4>Avance de la revisión · ${n} temas, unos 30 minutos por revisor</h4>
+ if(MODO==="interno")$("#prog").innerHTML=`<h4>Avance de la revisión · ${n} temas, unos 40 minutos por revisor</h4>
   <div class="pr"><div class="l"><span>Jorge</span><b>${Math.round((j.a+j.c)/n*100)}%</b></div><div class="bar"><i style="width:${(j.a+j.c)/n*100}%"></i></div><small>${j.a} aprueba · ${j.c} cambia · de ${n} temas</small></div>
   <div class="pr"><div class="l"><span>Julián</span><b>${Math.round((u.a+u.c)/n*100)}%</b></div><div class="bar"><i style="width:${(u.a+u.c)/n*100}%"></i></div><small>${u.a} aprueba · ${u.c} cambia · de ${n} temas</small></div>
   <div class="pr"><div class="l"><span>Aprobados por los dos</span><b>${Math.round(amb/n*100)}%</b></div><div class="bar"><i style="width:${amb/n*100}%"></i></div><small>${amb} de ${n} temas</small></div>`;
@@ -335,12 +336,12 @@ function guardarPend(){localStorage.setItem(PK,JSON.stringify(PEND));avisoRed()}
 async function guardar(id,patch){const k=id+"|"+ROL,d=Object.assign({estado:"",obs:""},PEND[k]||REV[k]||{},patch);
  const sv=document.querySelector(`.rv[data-i="${id}"] .rr.mine .sv`);if(sv)sv.textContent="Guardando…";GUARDANDO++;
  try{await rpc("pil_camara_guardar",{p_clave:CLAVE,p_item:id,p_rol:ROL,p_estado:d.estado,p_obs:d.obs});REV[k]=d;delete PEND[k];guardarPend();if(sv)sv.textContent="Guardado";resumen();return true}
- catch(e){if(e.srv&&/largo/.test(e.message)){if(sv)sv.textContent="Muy largo: máximo 6.000 caracteres"}else{PEND[k]=Object.assign({item:id,rol:ROL},d);guardarPend();if(sv)sv.textContent="Sin conexión: se guardará solo al volver la red"}return false}
+ catch(e){if(e.srv&&/largo/.test(e.message)){if(sv)sv.textContent="Muy largo: máximo 6.000 caracteres"}else if(e.srv&&/clave/.test(e.message)){if(sv)sv.textContent="Enlace no válido: pida el enlace de nuevo";toast("El enlace ya no es válido. Pida el enlace de nuevo; lo que escribió sigue en pantalla.",6000)}else{PEND[k]=Object.assign({item:id,rol:ROL},d);guardarPend();if(sv)sv.textContent="Sin conexión: se guardará solo al volver la red"}return false}
  finally{GUARDANDO--}}
-async function reintentar(){for(const k of Object.keys(PEND)){const d=PEND[k];try{await rpc("pil_camara_guardar",{p_clave:CLAVE,p_item:d.item,p_rol:d.rol,p_estado:d.estado,p_obs:d.obs});REV[k]={item:d.item,rol:d.rol,estado:d.estado,obs:d.obs};delete PEND[k]}catch(e){if(e.srv)delete PEND[k];else break}}guardarPend()}
+async function reintentar(){for(const k of Object.keys(PEND)){const d=PEND[k];try{await rpc("pil_camara_guardar",{p_clave:CLAVE,p_item:d.item,p_rol:d.rol,p_estado:d.estado,p_obs:d.obs});REV[k]={item:d.item,rol:d.rol,estado:d.estado,obs:d.obs};delete PEND[k]}catch(e){if(e.srv){delete PEND[k];toast("No se pudo guardar un cambio en "+etq(d.item)+": "+(/clave/.test(e.message)?"el enlace ya no es válido":"el servidor lo rechazó"),6000)}else break}}guardarPend()}
 window.addEventListener("online",()=>{reintentar().then(refrescar)});
 document.addEventListener("click",async e=>{
- const b=e.target.closest(".bt button");if(b){if(!ROL)return;const id=b.closest(".rv").dataset.i,k=id+"|"+ROL,cur=(REV[k]||{}).estado,ta=b.closest(".rr").querySelector("textarea");clearTimeout(tiempos[id]);ESPERA.delete(id);const patch={estado:cur===b.dataset.e?"":b.dataset.e};if(ta)patch.obs=ta.value;await guardar(id,patch);pintarRv(ITEMS.find(i=>i.id===id));const nb=document.querySelector(`.rv[data-i="${id}"] .rr.mine .bt button.${b.classList.contains("a")?"a":"c"}`);if(nb)nb.focus();return}
+ const b=e.target.closest(".bt button");if(b){if(!ROL)return;const id=b.closest(".rv").dataset.i,k=id+"|"+ROL,cur=(PEND[k]||REV[k]||{}).estado,ta=b.closest(".rr").querySelector("textarea");clearTimeout(tiempos[id]);ESPERA.delete(id);const patch={estado:cur===b.dataset.e?"":b.dataset.e};if(ta)patch.obs=ta.value;await guardar(id,patch);pintarRv(ITEMS.find(i=>i.id===id));const nb=document.querySelector(`.rv[data-i="${id}"] .rr.mine .bt button.${b.classList.contains("a")?"a":"c"}`);if(nb)nb.focus();return}
  const s=e.target.closest(".soy button");if(s){ROL=s.dataset.r;localStorage.setItem("dcam_rol",ROL);pintar();return}
  const ac=e.target.closest(".acep");if(ac){localStorage.setItem("dcam_av","1");const mm=ac.closest(".rr").querySelector(".mic");ac.closest(".avi").remove();if(mm)grabar(mm);return}
  const m=e.target.closest(".mic");if(m){if(MODO==="camara"&&!REC&&!localStorage.getItem("dcam_av")){const sv=m.closest(".rr").querySelector(".sv");if(!m.closest(".rr").querySelector(".avi"))sv.insertAdjacentHTML("beforebegin",`<div class="avi">Su nota de voz se guarda en la plataforma del programa para que la escuche el equipo de Ingenieros de Marketing S.A.S. e ICONEialabs, hasta el cierre del programa (Ley 1581 de 2012). La transcripción la hace el servicio de voz de su navegador (en Chrome, Google). Si prefiere, escriba su respuesta. Para retirar una nota: jorgehugoperez@iconeialabs.com.<br><button class="acep">Acepto y grabo</button></div>`);return}grabar(m);return}
@@ -348,7 +349,7 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("#bpdf")){imprimir(false);return}
  if(e.target.closest("#bpdfi")){imprimir(true);return}
  if(e.target.closest("#blink")){const u=enlaceCamara();try{await navigator.clipboard.writeText(u)}catch(_){prompt("Copia el enlace:",u)}$("#fmsg").textContent="Enlace copiado: "+u;toast("Enlace para la Cámara copiado");return}
- const na=e.target.closest(".nav a");if(na){document.querySelectorAll(".nav a").forEach(x=>x.classList.toggle("on",x===na))}
+ const na=e.target.closest('a[href^="#s"],a[href^="#i-"]');if(na){const t=document.getElementById(na.getAttribute("href").slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"})}if(na.closest(".nav"))document.querySelectorAll(".nav a").forEach(x=>x.classList.toggle("on",x===na))}
 });
 document.addEventListener("input",e=>{if(ROL&&e.target.matches(".rr.mine textarea")){const id=e.target.closest(".rv").dataset.i;clearTimeout(tiempos[id]);ESPERA.add(id);const v=e.target.value;tiempos[id]=setTimeout(()=>{ESPERA.delete(id);guardar(id,{obs:v})},900)}});
 /* notas de voz */
@@ -356,8 +357,8 @@ let REC=null;
 async function grabar(btn){
  if(REC){REC.stop();return}
  const id=btn.closest(".rv").dataset.i,sv=btn.closest(".rr").querySelector(".sv"),ta=btn.closest(".rr").querySelector("textarea");
- let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){toast("Permite el micrófono para grabar");return}
- const tipo=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){toast("Permita el micrófono para grabar");return}
+ const tipo=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
  const mr=new MediaRecorder(st,tipo?{mimeType:tipo,audioBitsPerSecond:32000}:{});const partes=[];let texto="";
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let sr=null;
  if(SR){sr=new SR();sr.lang="es-CO";sr.continuous=true;sr.interimResults=false;sr.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)texto+=ev.results[i][0].transcript+" "};try{sr.start()}catch(_){}}
@@ -376,32 +377,33 @@ const AUD={};let PL=null;
 async function tocar(b){const id=b.dataset.v;if(PL&&PL._id===id){PL.pause();PL=null;b.classList.remove("pl");return}if(PL){PL.pause();document.querySelectorAll(".au.pl").forEach(x=>x.classList.remove("pl"))}
  try{if(!AUD[id])AUD[id]=await rpc("pil_camara_audio",{p_clave:CLAVE,p_id:+id});const a=new Audio(AUD[id]);a._id=id;PL=a;b.classList.add("pl");a.onended=()=>{b.classList.remove("pl");PL=null};await a.play()}catch(_){b.classList.remove("pl");PL=null;const v=VOZ.find(x=>String(x.id)===String(id));toast(v&&v.texto?"No se pudo reproducir en este navegador. Dice: «"+v.texto.slice(0,180)+"»":"No se pudo reproducir en este navegador",7000)}}
 /* PDF */
-function imprimir(obs){obs=!!obs&&MODO==="interno";const hoy=new Date().toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});
+function imprimir(obs,solo){obs=!!obs&&MODO==="interno";const hoy=new Date().toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});
  const head=`<div class="ph"><div class="ic"><img src="icone.png" alt=""><div class="wm">ICONE<span>ialabs</span></div></div><div class="ali">Mintic 500 empresas IA · Documento para la CCCE</div><div class="imk"><img src="imk.png" alt=""></div></div>`;
  const secs=DATA.secciones.map(s=>{const its=s.items.filter(i=>!i.interno);return`<div class="psec"><h2><span>${s.n}</span>${esc(s.t)}</h2><div class="ld">${esc(s.lead)}</div>${its.map(it=>{const cam=REV[it.id+"|camara"]||{};
   const ob=obs?["jorge","julian"].map(r=>{const d=REV[it.id+"|"+r]||{};return d.estado||d.obs?`<div class="obs"><b>${NOM[r]}:</b> ${d.estado==="aprueba"?"Aprueba":d.estado==="cambia"?"Cambia":""} ${esc(d.obs||"")}</div>`:""}).join(""):"";
   const rsp=s.id==="s1"?`<div class="rsp"><b>Respuesta de la Cámara:</b> ${cam.obs?esc(cam.obs):"&nbsp;"}</div>`:(cam.obs?`<div class="rsp"><b>Comentario de la Cámara:</b> ${esc(cam.obs)}</div>`:"");
-  return`<div class="pi"><h3><i>${it.id.toUpperCase()}</i>${esc(it.t)}</h3><div class="x">${esc(it.x)}</div>${graf(it,true)}<div class="src">Fuente: ${esc(it.src)}</div>${rsp}${ob}</div>`}).join("")}</div>`}).join("");
+  return`<div class="pi"><h3><i>${etq(it.id)}</i>${esc(it.t)}</h3><div class="x">${esc(it.x)}</div>${graf(it,true)}<div class="src">Fuente: ${esc(it.src)}</div>${rsp}${ob}</div>`}).join("")}</div>`}).join("");
  $("#print").innerHTML=`<div class="cov"><img class="bg" src="img/f-cocora.webp" alt=""><div class="logos" style="padding:0"><div class="ic"><img src="icone.png" alt=""><div><div class="wm">ICONE<span>ialabs</span></div><div class="tagl">Método ICONE — Estrategia · Sistemas · Resultados</div></div></div><div class="ali">en alianza con</div><div class="imk"><img src="imk.png" alt=""></div></div>
-  <div>${obs?'<div class="uso">USO INTERNO · NO ENVIAR A LA CÁMARA</div>':""}<div class="kick"><span class="p500">500</span>Mintic 500 empresas IA</div><h1>Lo que necesitamos de la Cámara para firmar el acta de inicio</h1><p style="color:#c9d3e6;font-size:12pt;max-width:150mm">Documento para la Cámara Colombiana de Comercio Electrónico. Tres pedidos: responder las preguntas de la sección 01, aceptar la oferta de arranque ICO-CCCE-2026-001 antes del 15 de diciembre y validar el kit y el reparto de entregables.</p></div>
-  <div class="meta"><div><b>Para</b>Cámara Colombiana de Comercio Electrónico (CCCE)</div><div><b>De</b>Ingenieros de Marketing S.A.S. · ICONEialabs</div><div><b>Fecha</b>${hoy}</div><div><b>Marco</b>Anexo técnico MinTIC firmado el 2 de diciembre de 2026</div></div><div class="der">© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. · ICONE Viva, radicado DNDA 1-2026-175186 · www.iconeialabs.com</div></div>
+  <div>${obs?'<div class="uso">USO INTERNO · NO ENVIAR A LA CÁMARA</div>':""}<div class="kick"><span class="p500">500</span>Mintic 500 empresas IA</div><h1>Lo que necesitamos de la Cámara para firmar el acta de inicio</h1><p style="color:#c9d3e6;font-size:12pt;max-width:150mm">Documento para la Cámara Colombiana de Comercio Electrónico. Tres pedidos: responder las preguntas de la sección 01, aceptar la oferta de arranque ICO-CCCE-2026-001 a más tardar el 15 de diciembre y validar el kit y el reparto de entregables.</p></div>
+  <div class="meta"><div><b>Para</b>Cámara Colombiana de Comercio Electrónico (CCCE)</div><div><b>De</b>Ingenieros de Marketing S.A.S. · ICONEialabs</div><div><b>Fecha</b>8 de diciembre de 2026</div><div><b>Marco</b>Anexo técnico MinTIC firmado el 2 de diciembre de 2026</div></div><div class="der">© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. · ICONE Viva, radicado DNDA 1-2026-175186 · www.iconeialabs.com</div></div>
   <table class="pt"><thead><tr><td>${head}</td></tr></thead><tbody><tr><td>${secs}
-  <div class="psig"><h2>Qué sigue</h2><ol>${sigItems(DATA.secciones[0].items.length).map(x=>`<li>${x}</li>`).join("")}</ol></div>
+  <div class="psig"><h2>Qué sigue</h2><ol>${sigItems(DATA.secciones[0].items.length,true).map(x=>`<li>${x}</li>`).join("")}</ol></div>
   <div class="pfin"><div><div class="fl"></div><b>Ingenieros de Marketing S.A.S.</b>NIT 901.084.589-4 · Julián Castiblanco</div><div><div class="fl"></div><b>ICONEialabs</b>Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com</div></div>
   <div class="pder">© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. · ICONE Viva, radicado DNDA 1-2026-175186<br>ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados</div></td></tr></tbody></table>`;
- const imgs=[...document.querySelectorAll("#print img")];Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(()=>window.print(),150));
+ const imgs=[...document.querySelectorAll("#print img")];Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,3000))]).then(()=>{if(!solo)setTimeout(()=>window.print(),150)});
 }
+addEventListener("beforeprint",()=>{if(DATA&&!$("#print").innerHTML.trim())imprimir(false,true)});
 /* arranque */
-async function cargar(){const d=await rpc("pil_camara_leer",{p_clave:CLAVE},10000);if(d.doc&&!DATA){DATA=d.doc;armarItems()}REV={};(d.rev||[]).forEach(r=>REV[r.item+"|"+r.rol]=r);VOZ=d.voz||[];CK=d.ck||"";if(MODO==="interno"&&d.int){mezclar(d.int);armarItems()}}
+async function cargar(){const d=await rpc("pil_camara_leer",{p_clave:CLAVE},10000);if(d.doc&&!DATA){DATA=d.doc;armarItems()}REV={};(d.rev||[]).forEach(r=>REV[r.item+"|"+r.rol]=r);VOZ=d.voz||[];CK=d.ck||"";if(d.rol==="jorge"||d.rol==="julian"){ROL=d.rol;document.querySelectorAll(".soy").forEach(x=>x.innerHTML="Revisando como: <b>"+(d.rol==="jorge"?"Jorge":"Julián")+"</b>")}if(MODO==="interno"&&d.int){mezclar(d.int);armarItems()}}
 let ENVUELO=false;
 async function refrescar(){const a=document.activeElement;if(ENVUELO||document.hidden||REC||ESPERA.size||GUARDANDO||(a&&a.closest&&a.closest(".rv,#fin,textarea")))return;ENVUELO=true;
  try{if(Object.keys(PEND).length)await reintentar();await cargar();ITEMS.forEach(pintarRv);resumen()}catch(_){}finally{ENVUELO=false}}
 (async()=>{
- if(!MODO){document.body.innerHTML=`<div class="lock"><h2>Documento para la Cámara</h2><p>Abre el enlace completo que te enviaron para ver y revisar este documento.</p></div>`;return}
+ if(!MODO){document.body.innerHTML=`<div class="lock"><h2>Documento para la Cámara</h2><p>Abra el enlace completo que le enviaron para ver y revisar este documento.</p><div class="lockm"><span class="wm">ICONE<span>ialabs</span></span><small>© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. · www.iconeialabs.com</small></div></div>`;return}
  document.body.classList.add(MODO);avisoRed();
  let n=0;
  while(true){try{await cargar();break}catch(e){
-  if(e.srv&&/clave/.test(e.message)){sessionStorage.removeItem("dcam_k");sessionStorage.removeItem("dcam_c");document.body.innerHTML=`<div class="lock"><h2>Enlace no válido</h2><p>Pide de nuevo el enlace del documento.</p></div>`;return}
+  if(e.srv&&/clave/.test(e.message)){sessionStorage.removeItem("dcam_k");sessionStorage.removeItem("dcam_c");document.body.innerHTML=`<div class="lock"><h2>Enlace no válido</h2><p>Pida de nuevo el enlace del documento.</p><div class="lockm"><span class="wm">ICONE<span>ialabs</span></span><small>© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. · www.iconeialabs.com</small></div></div>`;return}
   n++;$("#main").innerHTML=`<div class="lock"><h2>Sin conexión</h2><p>No pudimos cargar el documento. Reintentando… (intento ${n})</p></div>`;await new Promise(r=>setTimeout(r,Math.min(30000,2000*2**Math.min(n,4))))}}
  pintar();setInterval(refrescar,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refrescar()});
  const obs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const id=x.target.id;document.querySelectorAll(".nav a").forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on&&a.scrollIntoView&&innerWidth<=860)a.parentNode.scrollLeft=a.offsetLeft-20})}}),{rootMargin:"-40% 0px -55% 0px"});
