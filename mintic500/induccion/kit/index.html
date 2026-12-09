@@ -58,7 +58,7 @@ a{color:var(--cyan)}
 #logo{width:26px;height:26px;border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22500%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23c6152f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2240.5%22%20text-anchor%3D%22middle%22%20font-family%3D%22Outfit%2CArial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E500%3C%2Ftext%3E%3C%2Fsvg%3E");background-size:contain;
   background-repeat:no-repeat;flex:0 0 auto}
 .wordmark{font-size:13px;font-weight:900;line-height:1;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-/* WORDMARK-ENTERO v1 · revisión interna: «Universidad Ean» se cortaba en celulares angostos */
+
 .wordmark{flex-shrink:0;overflow:visible}
 @media (max-width:400px){#livetxt{display:none} #live.avisa #livetxt{display:inline}}
 .wordmark span{color:var(--cyan);font-weight:500;letter-spacing:.6px}
@@ -84,7 +84,7 @@ main{max-width:720px;margin:0 auto;padding:22px 16px calc(var(--footh,96px) + 28
 .anon-caja label.anon{min-height:44px;display:flex;align-items:center;gap:10px}
 .anon-caja label.anon input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
 #mine,#pdf,#pbtn{min-height:44px}   /* TOQUE-MINIMO v2 (revisión interna nov 2026): Prompts medía 29 px; Mis respuestas y Guardar PDF, 40 */
-   /* MARCA-EAN-SIN-MAYUSCULAS v1 · «Ean» no se pasa a mayúsculas */
+   
 h1{font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 12px}
 .intro{color:var(--muted);font-size:1rem;line-height:1.55;margin:0 0 24px}
 .f{margin-bottom:18px}
@@ -278,9 +278,9 @@ const BLOQUES = {
   hola: {t:'Antes de empezar', kick:'Dos toques', intro:'Toca una opción en cada pregunta. En la pantalla solo sale cuántos van.', modo:'conteo', conteo:'consultores respondieron', campos:[{k:'ciudad', l:'¿En qué ciudad acompañas empresas?', op:['Cali','Pereira','Manizales','Todavía no sé']},{k:'exp', l:'¿Has acompañado antes a negocios a vender por canales digitales?', op:['Sí, muchas veces','Algunas veces','Es mi primera vez']}]},
   mira: {t:'Mira la pantalla', kick:'Inducción de consultores', intro:'En esta lámina no hay nada que escribir. Cuando toque, el ejercicio aparece solo aquí.', campos:[]},
   rol: {t:'Acompañar bien', kick:'Tu rol', intro:'Una línea basta. Si marcas que puede salir en la pantalla, la comentamos entre todos.', modo:'vitrina', campos:[{k:'bien', l:'Para ti, ¿qué es acompañar bien a una empresa en 8 horas?', ph:'Ej.: Que al final lo haga sola, sin llamarme', rows:2}]},
-  caso: {t:'Caso de ensayo: Hostal La Ceiba', kick:'Ejercicio', intro:'Hostal en Pereira. Diagnóstico de entrada: 33 de 100. Vende en persona y por recomendación, cobra en efectivo y no tiene catálogo.', modo:'conteo', conteo:'consultores respondieron', campos:[{k:'ruta', l:'¿Qué ruta le corresponde?', op:['Ruta A · Explorador','Ruta B · Vendedor','Ruta C · Líder']},{k:'prim', l:'¿Qué dejas funcionando primero con ella?', ph:'Ej.: Catálogo de habitaciones en WhatsApp Business con enlace de pago', rows:2}]},
+  caso: {t:'Caso de ensayo: Hostal La Ceiba', kick:'Ejercicio', intro:'Hostal en Pereira. Diagnóstico de entrada: 47 de 100. Vende por WhatsApp y redes, cobra por transferencia o QR y tiene las fotos sueltas en el celular.', modo:'conteo', conteo:'consultores respondieron', campos:[{k:'ruta', l:'¿Qué ruta le corresponde?', op:['Ruta A · Explorador','Ruta B · Vendedor','Ruta C · Líder']},{k:'prim', l:'¿Qué dejas funcionando primero con ella?', ph:'Ej.: Catálogo de habitaciones con tarifas en WhatsApp Business', rows:2}]},
   reglas: {t:'Tres preguntas rápidas', kick:'Reglas de oro', intro:'Una opción por pregunta. En la pantalla sale solo cuántos van; las respuestas las comentamos al final.', modo:'conteo', conteo:'consultores respondieron', clase:'ejercicio', campos:[{k:'r1', l:'¿Hasta cuándo tienes para cargar la evidencia de una sesión?', op:['El mismo día','Dentro del día siguiente','Al terminar las 8 horas']},{k:'r2', l:'¿Cuándo queda activada una empresa?', op:['Cuando abre su WhatsApp Business','Cuando funcionan juntas las tres soluciones, con pruebas','Cuando completa las 8 horas']},{k:'r3', l:'¿Puedes contar una misma hora para dos empresas?', op:['Sí, si las atiendo juntas','No, nunca']}]},
-  dudas: {t:'Tus dudas', kick:'Preguntas', intro:'Escríbela tal como te salga. Las respondemos ahora y las que queden van al canal de consultores.', modo:'vitrina', campos:[{k:'duda', l:'Mi duda', ph:'Ej.: ¿Qué hago si la empresa no tiene cuenta de Google?', rows:3}]},
+  dudas: {t:'Tus dudas', kick:'Preguntas', intro:'Escríbela tal como te salga. Las respondemos ahora y las que queden van al grupo de consultores.', modo:'vitrina', campos:[{k:'duda', l:'Mi duda', ph:'Ej.: ¿Qué hago si la empresa no tiene cuenta de Google?', rows:3}]},
   evaluacion: {t:'Evalúa la inducción', kick:'Un minuto', intro:'Diez preguntas: nueve de 1 a 10 y una que se escribe. Se leen sin tu nombre.', modo:'progreso', campos:[{k:'p1', l:'¿Qué tan clara estuvo la inducción?', tipo:'diez'},{k:'p2', l:'¿El ritmo fue el adecuado?', tipo:'diez'},{k:'p3', l:'¿Te sirvieron los ejercicios en el celular?', tipo:'diez'},{k:'p4', l:'¿Qué tanto puedes usar lo de hoy en tu primera sesión?', tipo:'diez'},{k:'p5', l:'Dominio del tema por parte de quien presentó', tipo:'diez'},{k:'p6', l:'Claridad al explicar', tipo:'diez'},{k:'p7', l:'¿Se resolvieron tus dudas?', tipo:'diez'},{k:'p8', l:'¿Funcionaron la plataforma y el kit?', tipo:'diez'},{k:'p9', l:'¿Recomendarías esta inducción a un colega consultor?', tipo:'diez'},{k:'p10', l:'Una cosa que mejorarías', ph:'Opcional', rows:2}]},
   cierre: {t:'Nos vemos en el panel', kick:'Para cerrar', intro:'Toca «Mis respuestas» y «Guardar PDF» si quieres llevarte lo que escribiste.', modo:'progreso', campos:[{k:'primero', l:'Lo primero que voy a hacer mañana en mi panel', ph:'Ej.: Entrar, revisar mis empresas y agendar las sesiones 1', rows:2}]}
 };
@@ -295,7 +295,7 @@ const SB_URL='https://nvgkhdrrxqdgxktfkioa.supabase.co', SB_KEY='sb_publishable_
 const AVISO='© 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.';
 /* El cliente de la sesión (sesion.json → cliente) encabeza el PDF. Si no viene, va el rótulo de la puerta. */
 const CLIENTE="Mintic 500 empresas IA · Inducción de consultores" || document.querySelector('#gate .kick').textContent.trim();
-/* un kit con marca propia (p. ej. «Universidad Ean») lleva esa marca al frente e ICONEialabs solo en la línea de derechos */
+
 const MARCA_PROPIA=!/^ICONE/i.test(document.querySelector('.wordmark').textContent.trim());
 
 /* CLASE-DE-BLOQUE v1 · evaluaciones y pruebas. La misma regla vive en inyectar.py (clase_de): si
@@ -427,7 +427,7 @@ function arrancar(){
     if(viendoGrupo) await cargarGrupo();
     pintar(); };
   $('#pdf').onclick=descargarPDF;
-  if(SES.estado!=='abierta'){ document.body.classList.add('cerrada'); viendoMias=true; $('#mine').classList.add('hide'); $('#grupo').classList.add('hide'); estado('','clase terminada'); pintar(); medirPie(); return; }
+  if(SES.estado!=='abierta'){ document.body.classList.add('cerrada'); viendoMias=true; $('#mine').classList.add('hide'); $('#grupo').classList.add('hide'); estado('','sesión terminada'); pintar(); medirPie(); return; }
   suscribir();
   pintar();
   medirPie();
@@ -511,9 +511,9 @@ function cerrarEnVivo(){
   $('#mine').classList.add('hide'); $('#grupo').classList.add('hide');
   try{ if(canal){ sb.removeChannel(canal); canal=null; } }catch(_){}
   const pend=(typeof PEND==='object'&&PEND)?Object.keys(PEND).length:0;
-  estado('', pend?'clase terminada · '+pend+' sin guardar':'clase terminada');
+  estado('', pend?'sesión terminada · '+pend+' sin guardar':'sesión terminada');
   pintar(); medirPie();
-  if(pend) try{ alert('La clase terminó. '+pend+(pend===1?' respuesta tuya no alcanzó':' respuestas tuyas no alcanzaron')+' a guardarse: cuéntaselo a tu presentador.'); }catch(_){}
+  if(pend) try{ alert('La sesión terminó. '+pend+(pend===1?' respuesta tuya no alcanzó':' respuestas tuyas no alcanzaron')+' a guardarse: cuéntaselo a tu presentador.'); }catch(_){}
 }
 
 /* ================= GUARDADO =================
@@ -646,7 +646,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 /* PIE-CON-AUTOR v1 · el lema de la casa va solo en los kits de ICONEialabs; con marca propia del
    cliente, ICONEialabs aparece únicamente en la línea de derechos */
 function pieCopia(){
-  return '<div class="pie-copia">'+(MARCA_PROPIA?'':'ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados<br>')+
+  return '<div class="pie-copia">'+'Ingenieros de Marketing S.A.S. en alianza con ICONEialabs<br>ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados<br>'+
     esc(AVISO)+'</div>';
 }
 
@@ -818,7 +818,7 @@ function pintarMias(app){
         '<div class="n">'+esc((PAR&&PAR.nombre)||'')+'</div>'+
         '<div class="m">'+esc((document.title||'').trim()||(SES&&SES.titulo)||'')+' · '+hoy+'</div></div>'+
         '<div class="kick">Tu cuaderno</div><h1>Lo que has escrito hoy</h1>'+
-        '<p class="intro">'+(SES&&SES.estado!=='abierta'?'Esta clase ya terminó. Aquí queda lo que escribiste; con <b>Guardar PDF</b> te lo llevas al celular.':'Todo queda guardado con tu nombre. Vuelve a esta dirección cuando quieras y lo encuentras. Con <b>Guardar PDF</b> te lo llevas al celular.')+
+        '<p class="intro">'+(SES&&SES.estado!=='abierta'?'Esta sesión ya terminó. Aquí queda lo que escribiste; con <b>Guardar PDF</b> te lo llevas al celular.':'Todo queda guardado con tu nombre. Vuelve a esta dirección cuando quieras y lo encuentras. Con <b>Guardar PDF</b> te lo llevas al celular.')+
         (fuera?' La evaluación y las pruebas no salen aquí ni en tu PDF.':'')+'</p>';
   let algo=false;
   Object.keys(BLOQUES).forEach(id=>{
