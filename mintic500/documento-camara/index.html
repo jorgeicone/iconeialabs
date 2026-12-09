@@ -179,7 +179,7 @@ body.interno .solo-cam{display:none!important}
 @media print{
  @page{size:A4;margin:12mm 13mm 16mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8.5pt Inter,sans-serif;color:#59627a}@bottom-left{content:"© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs";font:8pt Inter,sans-serif;color:#59627a}}
  table.t thead{display:table-header-group!important}table.t tr{display:table-row!important}table.t td{display:table-cell!important;padding:6px 7px!important}table.t td[data-l]:before{content:none!important}table.t td.r{white-space:nowrap!important;text-align:right!important}.who-c{white-space:nowrap}
- .pi:has(.cal){page-break-inside:avoid}.cal div{page-break-inside:avoid}.shots{grid-template-columns:repeat(3,1fr)!important}.red,.toast{display:none!important}.ch,.shots,.pi:has(.shots){page-break-inside:avoid;break-inside:avoid}.ch h5{page-break-after:avoid;break-after:avoid}
+ .pi:has(.cal){page-break-inside:avoid}.cal{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:12px}.cal div{page-break-inside:avoid}.cal b{font-size:12pt}.shots{grid-template-columns:repeat(3,1fr)!important}.red,.toast{display:none!important}.ch,.shots,.pi:has(.shots){page-break-inside:avoid;break-inside:avoid}.ch h5{page-break-after:avoid;break-after:avoid}
  .ph .ali,.cov .ali{display:block!important}.cov .imk{margin-left:0}.cov .logos{gap:6mm}.cov .ali{white-space:nowrap}
  body{background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body>*:not(#print){display:none!important}
@@ -305,7 +305,7 @@ function graf(it,pr){const g=it.tabla;let h="";
   h=`<div class="kpis">${DATA.kpis.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span><small>${esc(k[2])}</small></div>`).join("")}</div>
   <div class="charts uno"><div class="ch"><h5>Compras por redes sociales: canal más usado (% de compradores por redes, encuesta NielsenIQ)</h5>${DATA.cifras.map(c=>`<div class="hb"><span>${esc(c[0].replace(" como canal de compra más frecuente",""))}</span><div class="tr"><i style="width:${c[1]}%"></i></div><b>${c[1]} %</b></div>`).join("")}<small class="fte">Fuente: NielsenIQ, vía La República, jul 2026</small></div></div>`}
  if(g==="riesgos")h=`<table class="t"><thead><tr><th>Riesgo</th><th>Cómo lo mitigamos</th><th>Quién</th></tr></thead><tbody>${DATA.riesgos.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join("")}</tbody></table>`;
- if(g==="calendario")h=`<div class="cal">${DATA.calendario.map(c=>`<div class="${/^(6|20)$/.test(c[0])?"k":""}"><b>Día ${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>`;
+ if(g==="calendario")h=`<div class="cal">${DATA.calendario.map(c=>`<div class="${c[2]?"k":""}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>`;
  if(it.fotos)h+=`<div class="shots">${it.fotos.map(f=>`<figure><a href="img/${f}.webp" target="_blank" rel="noopener" title="Ver en grande"><img src="img/${f}.webp" alt=""${pr?"":' loading="lazy"'}></a><figcaption>${{consultor:"Panel del consultor",empresa:"Panel de la empresa",kit:"Kit de la empresa"}[f]||""}</figcaption></figure>`).join("")}</div>`;
  return h?`<div class="gx">${etiquetar(h)}</div>`:""}
 /* pintar */
