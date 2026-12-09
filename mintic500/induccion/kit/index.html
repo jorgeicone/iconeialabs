@@ -281,12 +281,12 @@ const BLOQUES = {
   caso: {t:'Caso de ensayo: Hostal La Ceiba', kick:'Ejercicio', intro:'Hostal en Pereira. Diagnóstico de entrada: 47 de 100. Vende por WhatsApp y redes, cobra por transferencia o QR y tiene las fotos sueltas en el celular.', modo:'conteo', conteo:'consultores respondieron', campos:[{k:'ruta', l:'¿Qué ruta le corresponde?', op:['Ruta A · Explorador','Ruta B · Vendedor','Ruta C · Líder']},{k:'prim', l:'¿Qué dejas funcionando primero con ella?', ph:'Ej.: Catálogo de habitaciones con tarifas en WhatsApp Business', rows:2}]},
   reglas: {t:'Tres preguntas rápidas', kick:'Reglas de oro', intro:'Una opción por pregunta. En la pantalla sale solo cuántos van; las respuestas las comentamos al final.', modo:'conteo', conteo:'consultores respondieron', clase:'ejercicio', campos:[{k:'r1', l:'¿Hasta cuándo tienes para cargar la evidencia de una sesión?', op:['El mismo día','Dentro del día siguiente','Al terminar las 8 horas']},{k:'r2', l:'¿Cuándo queda activada una empresa?', op:['Cuando abre su WhatsApp Business','Cuando funcionan juntas las tres soluciones, con pruebas','Cuando completa las 8 horas']},{k:'r3', l:'¿Puedes contar una misma hora para dos empresas?', op:['Sí, si las atiendo juntas','No, nunca']}]},
   dudas: {t:'Tus dudas', kick:'Preguntas', intro:'Escríbela tal como te salga. Las respondemos ahora y las que queden van al grupo de consultores.', modo:'vitrina', campos:[{k:'duda', l:'Mi duda', ph:'Ej.: ¿Qué hago si la empresa no tiene cuenta de Google?', rows:3}]},
-  evaluacion: {t:'Evalúa la inducción', kick:'Un minuto', intro:'Diez preguntas: nueve de 1 a 10 y una que se escribe. Se leen sin tu nombre.', modo:'progreso', campos:[{k:'p1', l:'¿Qué tan clara estuvo la inducción?', tipo:'diez'},{k:'p2', l:'¿El ritmo fue el adecuado?', tipo:'diez'},{k:'p3', l:'¿Te sirvieron los ejercicios en el celular?', tipo:'diez'},{k:'p4', l:'¿Qué tanto puedes usar lo de hoy en tu primera sesión?', tipo:'diez'},{k:'p5', l:'Dominio del tema por parte de quien presentó', tipo:'diez'},{k:'p6', l:'Claridad al explicar', tipo:'diez'},{k:'p7', l:'¿Se resolvieron tus dudas?', tipo:'diez'},{k:'p8', l:'¿Funcionaron la plataforma y el kit?', tipo:'diez'},{k:'p9', l:'¿Recomendarías esta inducción a un colega consultor?', tipo:'diez'},{k:'p10', l:'Una cosa que mejorarías', ph:'Opcional', rows:2}]},
+  evaluacion: {t:'Evalúa la inducción', kick:'Tres minutos', intro:'Diez preguntas: nueve de 1 a 10 y una que se escribe. Se leen sin tu nombre.', modo:'progreso', campos:[{k:'p1', l:'¿Qué tan clara estuvo la inducción?', tipo:'diez'},{k:'p2', l:'¿El ritmo fue el adecuado?', tipo:'diez'},{k:'p3', l:'¿Te sirvieron los ejercicios en el celular?', tipo:'diez'},{k:'p4', l:'¿Qué tanto puedes usar lo de hoy en tu primera sesión?', tipo:'diez'},{k:'p5', l:'Dominio del tema por parte de quien presentó', tipo:'diez'},{k:'p6', l:'Claridad al explicar', tipo:'diez'},{k:'p7', l:'¿Se resolvieron tus dudas?', tipo:'diez'},{k:'p8', l:'¿Funcionaron la plataforma y el kit?', tipo:'diez'},{k:'p9', l:'¿Recomendarías esta inducción a un colega consultor?', tipo:'diez'},{k:'p10', l:'Una cosa que mejorarías', ph:'Opcional', rows:2}]},
   cierre: {t:'Nos vemos en el panel', kick:'Para cerrar', intro:'Toca «Mis respuestas» y «Guardar PDF» si quieres llevarte lo que escribiste.', modo:'progreso', campos:[{k:'primero', l:'Lo primero que voy a hacer mañana en mi panel', ph:'Ej.: Entrar, revisar mis empresas y agendar las sesiones 1', rows:2}]}
 };
 
 const SLIDE_BLOQUE = {
-  1:'espera', 2:'hola', 3:'mira', 4:'mira', 5:'rol', 6:'mira', 7:'mira', 8:'mira', 9:'mira', 10:'caso', 11:'mira', 12:'mira', 13:'mira', 14:'mira', 15:'mira', 16:'mira', 17:'mira', 18:'reglas', 19:'mira', 20:'dudas', 21:'evaluacion', 22:'cierre'
+  1:'espera', 2:'hola', 3:'mira', 4:'mira', 5:'rol', 6:'mira', 7:'mira', 8:'mira', 9:'mira', 10:'caso', 11:'mira', 12:'mira', 13:'mira', 14:'mira', 15:'mira', 16:'mira', 17:'reglas', 18:'mira', 19:'dudas', 20:'evaluacion', 21:'cierre'
 };
 </script>
 <script>
@@ -646,7 +646,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 /* PIE-CON-AUTOR v1 · el lema de la casa va solo en los kits de ICONEialabs; con marca propia del
    cliente, ICONEialabs aparece únicamente en la línea de derechos */
 function pieCopia(){
-  return '<div class="pie-copia">'+'Ingenieros de Marketing S.A.S. en alianza con ICONEialabs<br>ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados<br>'+
+  return '<div class="pie-copia">'+'Ingenieros de Marketing S.A.S. en alianza con ICONEialabs<br>ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados<br>Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com<br>'+
     esc(AVISO)+'</div>';
 }
 
