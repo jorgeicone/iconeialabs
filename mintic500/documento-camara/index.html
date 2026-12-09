@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer}
 .imk{background:#fff;border-radius:10px;padding:4px 10px;display:flex}.imk img{height:58px}
 .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;padding:30px 0 34px;align-items:end}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#9fe9ff}
-.p500{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:10px;color:#fff}
+.p500{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
 h1{font-family:Fraunces,serif;font-weight:700;font-size:44px;line-height:1.05;margin:10px 0 12px;letter-spacing:-.5px}
 .hero p{color:#c9d3e6;font-size:15.5px;max-width:560px}
 .who{margin-top:16px;font-size:12.5px;color:#9fb3d1}.who b{color:#fff;font-weight:600}
@@ -163,7 +163,7 @@ body.interno .solo-cam{display:none!important}
  .it{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:1fr}
  .sh:before{background:rgba(5,13,31,.88)}
  html{scroll-padding-top:70px}
- .nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .nav .wrap{flex-wrap:wrap}}@media (max-width:600px){.nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
  .nav a{min-height:40px}
  table.t thead{display:none}table.t tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.t td{display:block;border:0!important;padding:2px 0!important;text-align:left!important;white-space:normal!important}
  table.t td[data-l]:before{content:attr(data-l) " · ";font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
@@ -227,12 +227,12 @@ body.interno .solo-cam{display:none!important}
    <div>
     <div class="kick"><span class="p500">500</span>Mintic 500 empresas IA · Para la CCCE</div>
     <h1>Lo que necesitamos de la Cámara para firmar el acta de inicio</h1>
-    <p>Tres pedidos: <a class="hl" href="#s1">responder las preguntas de la sección 01</a> a más tardar el miércoles 9 de diciembre, incluida la <a class="hl" href="#i-p17">validación del kit y del reparto de entregables</a>, y <a class="hl" href="#i-p18">aceptar la oferta de arranque ICO-CCCE-2026-001</a> a más tardar el 15 de diciembre, mejor antes de firmar el acta. Después van lo que confirmamos del anexo, las finanzas, nuestra recomendación desde la ejecución y los riesgos con el calendario.</p>
+    <p>Tres pedidos: <a class="hl" href="#s1">responder las preguntas de la sección 01</a> a más tardar el miércoles 9 de diciembre; <a class="hl" href="#i-p16">validar el kit y el reparto de entregables</a> (pregunta 16); y <a class="hl" href="#i-p17">aceptar la oferta de arranque ICO-CCCE-2026-001</a> (pregunta 17) a más tardar el 15 de diciembre. Después van lo que confirmamos del anexo, las finanzas, nuestra recomendación desde la ejecución y los riesgos con el calendario.</p>
     <div class="who">Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S.</b> e <b>ICONEialabs</b></div>
     <div class="soy solo-int">Estoy revisando como: <button data-r="jorge">Jorge</button><button data-r="julian">Julián</button></div><div class="pick solo-int" id="pick" hidden>Elige arriba quién eres (Jorge o Julián) para poder escribir.</div>
    </div>
    <div class="prog solo-int" id="prog"></div>
-   <div class="prog solo-cam"><h4>Cómo usar este documento</h4><div style="font-size:13.5px;color:#c9d3e6"><b style="color:#fff"><span class="np">18</span> temas con preguntas · unos 45 minutos (más si deben consultar internamente).</b> En <b style="color:#fff">01 Preguntas</b> cada punto tiene un espacio para su respuesta; puede escribirla o dictarla con nota de voz. En las demás secciones puede dejar comentarios. Todo se guarda solo.</div></div>
+   <div class="prog solo-cam"><h4>Cómo usar este documento</h4><div style="font-size:13.5px;color:#c9d3e6"><b style="color:#fff"><span class="np">17</span> temas, 27 preguntas · unos 50 minutos:</b> 01 Preguntas, unos 35 a 40; 03 y 04, que necesitan las preguntas 15, 16 y 17, unos 6; 02 y 05 son de consulta, unos 5. Las preguntas 1, 4, 12 y 15 pueden requerir consulta interna; el resto se puede responder antes. En <b style="color:#fff">01 Preguntas</b> cada punto tiene un espacio para su respuesta; puede escribirla o dictarla con nota de voz. En las demás secciones puede dejar comentarios. Todo se guarda solo.</div></div>
   </div>
  </div>
 </header>
@@ -281,7 +281,7 @@ function graf(it,pr){const g=it.tabla;let h="";
   <div class="charts uno"><div class="ch"><h5>Compras por redes sociales: canal más usado (% de compradores por redes, encuesta NielsenIQ)</h5>${DATA.cifras.map(c=>`<div class="hb"><span>${esc(c[0].replace(" como canal de compra más frecuente",""))}</span><div class="tr"><i style="width:${c[1]}%"></i></div><b>${c[1]} %</b></div>`).join("")}<small class="fte">Fuente: NielsenIQ, vía La República, jul 2026</small></div></div>`}
  if(g==="riesgos")h=`<table class="t"><thead><tr><th>Riesgo</th><th>Cómo lo mitigamos</th><th>Quién</th></tr></thead><tbody>${DATA.riesgos.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join("")}</tbody></table>`;
  if(g==="calendario")h=`<div class="cal">${DATA.calendario.map(c=>`<div class="${/^(6|20)$/.test(c[0])?"k":""}"><b>Día ${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>`;
- if(it.fotos)h+=`<div class="shots">${it.fotos.map(f=>`<figure><img src="img/${f}.webp" alt=""${pr?"":' loading="lazy"'}><figcaption>${{consultor:"Panel del consultor",empresa:"Panel de la empresa",kit:"Kit en el celular de la empresa"}[f]||""}</figcaption></figure>`).join("")}</div>`;
+ if(it.fotos)h+=`<div class="shots">${it.fotos.map(f=>`<figure><a href="img/${f}.webp" target="_blank" rel="noopener" title="Ver en grande"><img src="img/${f}.webp" alt=""${pr?"":' loading="lazy"'}></a><figcaption>${{consultor:"Panel del consultor",empresa:"Panel de la empresa",kit:"Kit de la empresa"}[f]||""}</figcaption></figure>`).join("")}</div>`;
  return h?`<div class="gx">${etiquetar(h)}</div>`:""}
 /* pintar */
 function pintar(){
@@ -310,17 +310,17 @@ function pintarRv(it){const box=document.querySelector(`.rv[data-i="${it.id}"]`)
    <div class="vz"><button class="mic"><i></i>Nota de voz</button>${aud}</div><div class="sv"></div></div>`}).join("")||'<div class="sv">Sin respuesta de la Cámara todavía.</div>';
 }
 function enlaceCamara(){return location.origin+location.pathname+"#c="+(MODO==="camara"?C:CK)}
-function sigItems(np,pdf){const donde=pdf?"en el enlace que les enviamos por correo":MODO==="camara"?"en esta misma página":`en el enlace de la Cámara: <a href="${esc(enlaceCamara())}">${esc(enlaceCamara())}</a>`;return[`<b>Responder los ${np} temas de la sección 01 a más tardar el miércoles 9 de diciembre</b>, ${donde}, para fijar la fecha del acta de inicio.`,`<b>Aceptar la oferta ICO-CCCE-2026-001 a más tardar el 15 de diciembre</b> (pregunta 18): correo a jorgehugoperez@iconeialabs.com, desde la cuenta del representante legal o de la persona autorizada, con el asunto «ACEPTADO · Oferta ICO-CCCE-2026-001».`,`<b>Validar el kit y el reparto de entregables</b> (pregunta 17), que va dentro de las respuestas del miércoles 9.`,`<b>Contactos:</b> Julián Castiblanco, Ingenieros de Marketing S.A.S., ceo@imk.global · Ing. Jorge Hugo Pérez Gaona, ICONEialabs, jorgehugoperez@iconeialabs.com.`]}
+function sigItems(np,pdf){const donde=pdf?"en el enlace que les enviamos por correo":MODO==="camara"?"en esta misma página":`en el enlace de la Cámara: <a href="${esc(enlaceCamara())}">${esc(enlaceCamara())}</a>`;return[`<b>Responder las preguntas 1 a 16 de la sección 01 a más tardar el miércoles 9 de diciembre</b>, incluida la 16 (validar el kit y el reparto de entregables), ${donde}. Con esas respuestas fijamos la fecha del acta de inicio; la pregunta 1 trabaja con el jueves 10.`,`<b>Aceptar la oferta ICO-CCCE-2026-001 a más tardar el 15 de diciembre</b> (pregunta 17): correo a jorgehugoperez@iconeialabs.com, desde la cuenta del representante legal o de la persona autorizada, con el asunto «ACEPTADO · Oferta ICO-CCCE-2026-001».`,`<b>Contactos:</b> Julián Castiblanco, Ingenieros de Marketing S.A.S., ceo@imk.global · Ing. Jorge Hugo Pérez Gaona, ICONEialabs, jorgehugoperez@iconeialabs.com.`]}
 function resumen(){const v=visibles().filter(i=>!i.interno),n=v.length;
  const c=r=>({a:v.filter(i=>(REV[i.id+"|"+r]||{}).estado==="aprueba").length,c:v.filter(i=>(REV[i.id+"|"+r]||{}).estado==="cambia").length});
  const j=c("jorge"),u=c("julian"),amb=v.filter(i=>(REV[i.id+"|jorge"]||{}).estado==="aprueba"&&(REV[i.id+"|julian"]||{}).estado==="aprueba").length;
  const cam=v.filter(i=>i.sec==="s1"&&((REV[i.id+"|camara"]||{}).obs||VOZ.some(x=>x.item===i.id&&x.rol==="camara"))).length,np=v.filter(i=>i.sec==="s1").length;
- if(MODO==="interno")$("#prog").innerHTML=`<h4>Avance de la revisión · ${n} temas, unos 40 minutos por revisor</h4>
+ if(MODO==="interno")$("#prog").innerHTML=`<h4>Avance de la revisión · ${n} temas y uno interno, unos 50 minutos por revisor (la sección 01, unos 20)</h4>
   <div class="pr"><div class="l"><span>Jorge</span><b>${Math.round((j.a+j.c)/n*100)}%</b></div><div class="bar"><i style="width:${(j.a+j.c)/n*100}%"></i></div><small>${j.a} aprueba · ${j.c} cambia · de ${n} temas</small></div>
   <div class="pr"><div class="l"><span>Julián</span><b>${Math.round((u.a+u.c)/n*100)}%</b></div><div class="bar"><i style="width:${(u.a+u.c)/n*100}%"></i></div><small>${u.a} aprueba · ${u.c} cambia · de ${n} temas</small></div>
   <div class="pr"><div class="l"><span>Aprobados por los dos</span><b>${Math.round(amb/n*100)}%</b></div><div class="bar"><i style="width:${amb/n*100}%"></i></div><small>${amb} de ${n} temas</small></div>`;
  const pend=v.filter(i=>["jorge","julian"].some(r=>(REV[i.id+"|"+r]||{}).estado==="cambia")).length;
- const SIG=`<div class="sig">${sigItems(np).map(x=>`<div><span>${x}</span></div>`).join("")}</div>`;
+ const SIG=`<p style="margin:0 0 8px;color:#c9d3e6">Confirmamos 10 puntos del anexo (sección 02) y quedan ${np} preguntas abiertas (sección 01).</p><div class="sig">${sigItems(np).map(x=>`<div><span>${x}</span></div>`).join("")}</div>`;
  $("#fin").innerHTML=MODO==="interno"?`<h2>Enviar a la Cámara</h2><p>Cuando los dos aprueben, descarga el PDF con la marca de ICONEialabs e Ingenieros de Marketing, o copia el enlace para que la Cámara responda las preguntas aquí mismo. Los temas marcados «Cambia» los ajusto con sus observaciones y notas de voz antes del envío.</p>
   <div class="sum"><div><b>${Math.round(amb/n*100)}%</b><span>${amb} de ${n} aprobados por los dos</span></div><div><b>${pend} de ${n}</b><span>temas con cambios pedidos</span></div><div><b>${VOZ.filter(x=>x.rol!=="camara"&&ITEMS.some(i=>i.id===x.item)).length}</b><span>notas de voz</span></div><div><b>${np?Math.round(cam/np*100):0}%</b><span>${cam} de ${np} preguntas respondidas por la Cámara</span></div></div>
   <p style="margin-top:14px"><b style="color:#fff">Qué sigue para la Cámara</b> (así cierra su vista y el PDF):</p>${SIG}
@@ -357,7 +357,7 @@ async function grabar(btn){
  if(REC){REC.stop();return}
  const id=btn.closest(".rv").dataset.i,sv=btn.closest(".rr").querySelector(".sv"),ta=btn.closest(".rr").querySelector("textarea");
  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){toast("Permita el micrófono para grabar");return}
- const tipo=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+ const tipo=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
  const mr=new MediaRecorder(st,tipo?{mimeType:tipo,audioBitsPerSecond:32000}:{});const partes=[];let texto="";
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let sr=null;
  if(SR){sr=new SR();sr.lang="es-CO";sr.continuous=true;sr.interimResults=false;sr.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)texto+=ev.results[i][0].transcript+" "};try{sr.start()}catch(_){}}
@@ -383,12 +383,12 @@ function imprimir(obs,solo){obs=!!obs&&MODO==="interno";const hoy=new Date().toL
   const rsp=s.id==="s1"?`<div class="rsp"><b>Respuesta de la Cámara:</b> ${cam.obs?esc(cam.obs):"&nbsp;"}</div>`:(cam.obs?`<div class="rsp"><b>Comentario de la Cámara:</b> ${esc(cam.obs)}</div>`:"");
   return`<div class="pi"><h3><i>${etq(it.id)}</i>${esc(it.t)}</h3><div class="x">${esc(it.x)}</div>${graf(it,true)}<div class="src">Fuente: ${esc(it.src)}</div>${rsp}${ob}</div>`}).join("")}</div>`}).join("");
  $("#print").innerHTML=`<div class="cov"><img class="bg" src="img/f-cocora.webp" alt=""><div class="logos" style="padding:0"><div class="ic"><img src="icone.png" alt=""><div><div class="wm">ICONE<span>ialabs</span></div><div class="tagl">Método ICONE — Estrategia · Sistemas · Resultados</div></div></div><div class="ali">en alianza con</div><div class="imk"><img src="imk.png" alt=""></div></div>
-  <div>${obs?'<div class="uso">USO INTERNO · NO ENVIAR A LA CÁMARA</div>':""}<div class="kick"><span class="p500">500</span>Mintic 500 empresas IA</div><h1>Lo que necesitamos de la Cámara para firmar el acta de inicio</h1><p style="color:#c9d3e6;font-size:12pt;max-width:150mm">Documento para la Cámara Colombiana de Comercio Electrónico. Tres pedidos: responder las preguntas de la sección 01 a más tardar el miércoles 9 de diciembre, validar el kit y el reparto de entregables (pregunta 17) y aceptar la oferta de arranque ICO-CCCE-2026-001 (pregunta 18) a más tardar el 15 de diciembre.</p></div>
+  <div>${obs?'<div class="uso">USO INTERNO · NO ENVIAR A LA CÁMARA</div>':""}<div class="kick"><span class="p500">500</span>Mintic 500 empresas IA</div><h1>Lo que necesitamos de la Cámara para firmar el acta de inicio</h1><p style="color:#c9d3e6;font-size:12pt;max-width:150mm">Documento para la Cámara Colombiana de Comercio Electrónico. Tres pedidos: responder las preguntas de la sección 01 a más tardar el miércoles 9 de diciembre, validar el kit y el reparto de entregables (pregunta 16) y aceptar la oferta de arranque ICO-CCCE-2026-001 (pregunta 17) a más tardar el 15 de diciembre.</p></div>
   <div class="meta"><div><b>Para</b>Cámara Colombiana de Comercio Electrónico (CCCE)</div><div><b>De</b>Ingenieros de Marketing S.A.S. · ICONEialabs</div><div><b>Fecha</b>Diciembre de 2026</div><div><b>Marco</b>Anexo técnico MinTIC firmado el 2 de diciembre de 2026</div></div><div class="der">© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. <br>ICONE Viva es obra de Ing. Jorge Hugo Pérez Gaona · ICONEialabs, radicado DNDA 1-2026-175186 · www.iconeialabs.com</div></div>
   <table class="pt"><thead><tr><td>${head}</td></tr></thead><tbody><tr><td>${secs}
-  <div class="psig"><h2>Qué sigue</h2><ol>${sigItems(DATA.secciones[0].items.filter(i=>!i.interno).length,true).map(x=>`<li>${x}</li>`).join("")}</ol></div>
-  <div class="pfin"><div><div class="fl"></div><b>Ingenieros de Marketing S.A.S.</b>NIT 901.084.589-4 · Julián Castiblanco</div><div><div class="fl"></div><b>ICONEialabs</b>Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com</div></div>
-  <div class="pder">© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. <br>ICONE Viva es obra de Ing. Jorge Hugo Pérez Gaona · ICONEialabs, radicado DNDA 1-2026-175186<br>ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados</div></td></tr></tbody></table>`;
+  <div class="psig"><h2>Qué sigue</h2><p>Confirmamos 10 puntos del anexo (sección 02) y quedan 17 preguntas abiertas (sección 01).</p><ol>${sigItems(DATA.secciones[0].items.filter(i=>!i.interno).length,true).map(x=>`<li>${x}</li>`).join("")}</ol></div>
+  <div style="break-inside:avoid;page-break-inside:avoid"><div class="pfin"><div><div class="fl"></div><b>Ingenieros de Marketing S.A.S.</b>NIT 901.084.589-4 · Julián Castiblanco</div><div><div class="fl"></div><b>ICONEialabs</b>Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com</div></div>
+  <div class="pder">© 2026 Ingenieros de Marketing S.A.S. e Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. <br>ICONE Viva es obra de Ing. Jorge Hugo Pérez Gaona · ICONEialabs, radicado DNDA 1-2026-175186<br>ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados</div></div></td></tr></tbody></table>`;
  const imgs=[...document.querySelectorAll("#print img")];Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,3000))]).then(()=>{if(!solo){BOTON=true;setTimeout(()=>window.print(),150)}});
 }
 let BOTON=false;addEventListener("beforeprint",()=>{if(DATA&&!BOTON)imprimir(false,true)});addEventListener("afterprint",()=>{BOTON=false});
