@@ -121,6 +121,10 @@ footer details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:c
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;line-height:1.4}
 .chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.cyan{background:var(--brand-soft);color:var(--brand)} .chip.gris{background:#eef1f6;color:var(--muted)} .chip.amar{background:var(--warn-soft);color:var(--warn)}
 .aviso{color:var(--warn);font-weight:600}
+.autok{display:flex;gap:10px;align-items:center;margin:0 0 16px;padding:10px 16px;border-radius:12px;background:#eef7f1;border:1px solid #b9dcc6;color:#17432a;font-size:15px;line-height:1.35}.autok span{flex:1}.autok svg{flex:none}
+.aut h3{margin:14px 0 4px;font-size:17px}.aut p{margin:0 0 10px;line-height:1.5}
+.autn{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.4}.autn svg{flex:none;margin-top:2px}.autn.si{background:#eef7f1;color:#17432a}.autn.no{background:#fff6dc;color:#5f4300}
+footer .priv{max-width:900px}footer .priv p{margin:8px 0 0;line-height:1.5}
 .ensayo{display:flex;gap:10px;align-items:center;margin:0 0 16px;padding:10px 16px;border-radius:12px;background:#fff6dc;border:1px solid #edd28a;color:#5f4300;font-size:15px;line-height:1.35}
 .ensayo svg{flex:none;width:20px;height:20px}
 .hitos{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.45}.hitos svg{flex:none;width:18px;height:18px;margin-top:2px}
@@ -950,7 +954,7 @@ body.m-coord{--sombra:0 1px 1px rgba(11,26,51,.04),0 2px 6px -2px rgba(11,26,51,
 </main>
 <footer>
   <div class="aliados" aria-label="Aliados del programa"><div><b>MinTIC</b>programa</div><div><b>Cámara Colombiana de Comercio Electrónico</b>operador</div><div><b>ICONEialabs</b>aliado tecnológico</div></div>
-  <span>Tus datos se usan solo para el acompañamiento de este programa (Ley 1581 de 2012).</span>
+  <details class="priv"><summary>Aviso de privacidad</summary><p>La Cámara Colombiana de Comercio Electrónico (CCCE) es la responsable del tratamiento de los datos de este programa, en el marco del Convenio de Asociación 1663-2026 con el Fondo Único de TIC. Los datos se usan solo para la inscripción y selección, el diagnóstico, el acompañamiento y la activación de canales de venta digital, el contacto y el seguimiento, la verificación de metas, los informes y evidencias, y la supervisión y el cierre del programa. La información se entrega al Ministerio TIC, que la recibe como responsable. No se comercializa ni se usa para fines ajenos al programa. ICONEialabs e Ingenieros de Marketing S.A.S la tratan por encargo, con obligación de confidencialidad.</p><p>Los titulares pueden conocer, actualizar, rectificar o pedir la supresión de sus datos, pedir prueba de la autorización o revocarla, en natalia.martinez@cce.org.co (CCCE) o minticresponde@mintic.gov.co (MinTIC), y presentar quejas ante la Superintendencia de Industria y Comercio. Aplican la Política de Privacidad de la CCCE (versión 5, diciembre de 2026), la Ley 1581 de 2012 y el Decreto 1377 de 2013. Las sesiones solo se graban con autorización de la empresa.</p></details>
   <details><summary>Créditos de las fotografías</summary><ul id="creditos"></ul></details>
   <span>Plataforma: ICONE Viva, de ICONEialabs, aliado tecnológico. www.iconeialabs.com</span>
   <span>ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.</span>
@@ -1087,8 +1091,7 @@ function crearMeet(){if(S.modo!=='consultor'||!S.D||S.v.c!=='empresa'||S.v.reag)
   if(!s.cita_inicio||esEnlace(s.cita_meet))return;var id=e.id+'/'+k,m=MT[id]||(MT[id]={n:0,va:false});if(m.va||m.n>=3)return;m.va=true;m.n++;
   meetAuto({p_token:S.token,p_empresa:e.id,p_n:k+1,p_inicio:s.cita_inicio}).then(function(){m.va=false;return refrescar(false);},function(){m.va=false;setTimeout(function(){if(m.n>=3)pintar(false);else crearMeet();},2500);});}
 function cargar(){
-  if(S.modo==='consultor')return rpc('pil_consultor_panel',{p_token:S.token});
-  if(S.modo==='empresa')return rpc('pil_empresa_panel',{p_token:S.token});
+  if(S.modo==='consultor'||S.modo==='empresa')return Promise.all([rpc(S.modo==='consultor'?'pil_consultor_panel':'pil_empresa_panel',{p_token:S.token}),rpc('pil_autorizaciones',{p_token:S.token}).catch(function(){return null;})]).then(function(x){x[0].aut=x[1];return x[0];});
   if(S.sup)return rpc('pil_supervision_tablero',{p_token:S.token});
   return Promise.all([rpc('pil_coordinacion_tablero',{p_clave:S.token}),rpc('pil_coordinacion_salas',{p_clave:S.token}).catch(function(){return {};}),S.eco?rpc('pil_ecosistema_tecnico',{p_clave:S.token}):null,S.eco?rpc('pil_ecosistema_pasos',{p_clave:S.token}).catch(function(){return [];}):null]).then(function(x){(x[0].empresas||[]).forEach(function(e){e.sala=x[1][e.id]||'';});if(x[2])x[0].tec=x[2];if(x[3])x[0].pasos=x[3];return x[0];});}
 function refrescar(arriba){return cargar().then(function(d){S.D=d;pintar(arriba);});}
@@ -1119,13 +1122,6 @@ function hechas(ses){return ses.filter(function(s){return s.estado!=='pendiente'
 function horas(ses){var t=0;ses.forEach(function(s,i){if(s.estado!=='pendiente')t+=ruta()[i].horas;});return t;}
 function sigIdx(ses){return ses.findIndex(function(s){return s.estado==='pendiente';});}
 function activada(ses){return ses[3].estado!=='pendiente';}
-/* Respuesta de la CCCE (P4): seguimiento dentro de los 6 días siguientes a la activación y todo a más tardar el 20 de diciembre. */
-var CIERRE_F='2026-12-20';
-function fISO(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-function vSeg(ses,k){if(k<4||!ses[3]||!ses[3].registrada_en)return null;var a=new Date(ses[3].registrada_en),d=new Date(a),x=new Date(a);d.setDate(d.getDate()+1);x.setDate(x.getDate()+6);
-  var dd=fISO(d),hh=fISO(x);if(hh>CIERRE_F)hh=CIERRE_F;var tx=function(f){return new Date(f+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long'});};return{d:dd,h:hh,td:tx(dd),th:tx(hh),fuera:fISO(new Date())>hh};}
-/* Formatos y expediente (respuestas de la CCCE P8, P9, P10 y P12): página aparte en piloto500/expediente/. */
-function expUrl(q){return location.href.split('#')[0].replace(/[^\/]*$/,'')+'expediente/#'+q;}
 function estadoEmp(ses){var n=hechas(ses);if(n===0)return['Sin iniciar','gris'];if(n===6)return['Ruta completa','ok'];if(activada(ses))return['Activada','ok'];return['En curso','cyan'];}
 function emp(){return S.D.empresas.find(function(e){return e.id===S.v.eid;});}
 function aviso(){return S.msg?'<div class="nota mal" role="alert">'+ic('alert_triangle')+'<div>'+h(S.msg)+'</div></div>':'';}
@@ -1160,10 +1156,10 @@ function local(iso){var d=new Date(iso);function z(n){return('0'+n).slice(-2);}r
 function tarjetaRuta(r,i,cls,dentro,boton){return '<li class="'+cls+'">'+(boton?'<button class="paso" '+boton+'>':'<div class="paso">')+'<span class="pimg">'+img('s'+r.n,500)+'<span class="num">'+r.n+'</span></span><span class="pc"><span class="fase">'+h(r.fase)+' · '+dur(r)+'</span><b>'+h(r.titulo)+'</b>'+dentro+'</span>'+(boton?'</button>':'</div>')+'</li>';}
 function vEmpresa(){
   var e=emp(),ses=e.sesiones,k=sigIdx(ses),st=estadoEmp(ses),o='<button class="volver" data-a="lista">'+ic('arrow_left')+'Mis empresas</button>'+aviso()+'<div class="g2"><div class="pila">';
-  if(k>=0){var s=ses[k],r=ruta()[k],a=S.ag,vs=vSeg(ses,k);
-    o+='<section class="tarj prox"><span class="sobre">'+ic('calendar_event')+'Próxima sesión</span><h2>Sesión '+r.n+' · '+h(r.titulo)+'</h2><p class="mut">'+dur(r)+' · '+h(r.entregable)+'</p>'+(vs?'<div class="nota '+(vs.fuera?'mal':'azul')+'">'+ic('calendar_event')+'<div><b>Ventana de seguimiento: del '+h(vs.td)+' al '+h(vs.th)+'.</b> El seguimiento va dentro de los 6 días siguientes a la activación y todo antes del 20 de diciembre.</div></div>':'');
+  if(k>=0){var s=ses[k],r=ruta()[k],a=S.ag;
+    o+='<section class="tarj prox"><span class="sobre">'+ic('calendar_event')+'Próxima sesión</span><h2>Sesión '+r.n+' · '+h(r.titulo)+'</h2><p class="mut">'+dur(r)+' · '+h(r.entregable)+'</p>';
     if(s.cita_inicio&&!S.v.reag)o+='<div class="citaok"><span class="cu">'+ic('clock')+h(cuando(s.cita_inicio))+'</span>'+meet(s)+'</div><div class="btns fila-h"><button class="cta" data-a="ses" data-n="'+k+'">Abrir la guía de la sesión'+ic('arrow_right')+'</button><button class="sec" data-a="reag">Cambiar la fecha</button>'+(esEnlace(s.cita_meet)?'<button class="sec" data-a="copiar" data-ok="Invitación copiada. Pégala en WhatsApp." data-t="'+h('Sesión '+r.n+' · '+r.titulo+'\n'+cuando(s.cita_inicio)+'\nReunión de Meet: '+s.cita_meet+'\nTu panel del programa: '+base()+'#e='+e.enlace)+'">'+ic('copy')+'Copiar la invitación</button>':'')+'</div>'+(esEnlace(s.cita_meet)?'':(MT[e.id+'/'+k]||{}).n>=3&&!(MT[e.id+'/'+k]||{}).va?'<div class="nota amar">'+ic('video')+'<div><b>La reunión de Meet todavía no se creó.</b> Google Calendar no respondió. <button class="lk" data-a="meetYa">Crear la reunión ahora</button></div></div>':'<div class="nota azul" role="status">'+ic('video')+'<div><b>Creando la reunión de Meet…</b> El enlace aparece aquí y en el panel de la empresa en unos segundos.</div></div>');
-    else o+='<div class="dos"><div><label for="agF" class="mut">Fecha</label><input id="agF" type="date" value="'+h(a.f)+'" data-ag="f"'+(vs?' min="'+vs.d+'"':'')+' max="'+(vs?vs.h:CIERRE_F)+'"></div><div><label for="agH" class="mut">Hora</label><input id="agH" type="time" value="'+h(a.h)+'" data-ag="h"></div></div>'+
+    else o+='<div class="dos"><div><label for="agF" class="mut">Fecha</label><input id="agF" type="date" value="'+h(a.f)+'" data-ag="f"></div><div><label for="agH" class="mut">Hora</label><input id="agH" type="time" value="'+h(a.h)+'" data-ag="h"></div></div>'+
       '<div class="auto">'+ic('video')+'<div><b>El enlace de Meet se crea solo</b><span>Al agendar, la reunión queda con su enlace en tu panel y en el de la empresa. No tienes que pegar nada.</span></div></div>'+
       '<details class="otro"><summary>Prefiero usar otro enlace de reunión</summary><label for="agM" class="mut">Enlace de la reunión</label><input id="agM" type="url" inputmode="url" placeholder="https://meet.google.com/…" value="'+h(a.m)+'" data-ag="m"></details>'+
       '<div class="btns"><button class="cta" data-a="agendar">'+ic('calendar_event')+'Agendar la sesión</button><button class="sec" data-a="ses" data-n="'+k+'">Abrir la guía sin agendar</button></div>';
@@ -1176,10 +1172,11 @@ function vEmpresa(){
   o+='</ol></div><div class="pila"><section class="tarj"><div class="perfil">'+anillo(estados(ses),84,hechas(ses)+'<small>de 6</small>')+'<div><h3>'+h(st[0])+'</h3><p class="mut">'+horas(ses)+' de 8 horas registradas</p><p class="mut">'+h(e.ciudad)+'</p></div></div>'+tramos(estados(ses))+'</section>';
   var dE=dxOk(e.diagnosticos.entrada)?e.diagnosticos.entrada:null,dS=dxOk(e.diagnosticos.salida)?e.diagnosticos.salida:null;
   o+='<section class="tarj"><div class="cab"><h2>Diagnóstico</h2>'+(dE||dS?leyenda(dE,dS):'')+'</div>'+(dE||dS?radar(dE&&dE._dim,dS&&dS._dim):'<p class="mut">Al diligenciarlo verás aquí el nivel del negocio y su radar por dimensión.</p>')+'<div>'+['entrada','salida'].map(function(m){var x=e.diagnosticos[m],ok=dxOk(x);return '<div class="sol '+(ok?'si':'')+'"><span class="tic" aria-hidden="true">'+(ok?ic('check'):'')+'</span><span>Diagnóstico de '+m+(ok?'<br>'+insignia(x):x?'<br>'+chip('Formulario anterior','amar'):'')+'</span><button class="sec corta" data-a="diag" data-m="'+m+'">'+(ok?'Ver resultado':x?'Actualizar':'Diligenciar')+'</button></div>';}).join('')+'</div></section>';
-  o+='<section class="tarj"><h2>Actas y firmas</h2><p class="mut">Acta de prueba funcional, acta de activación, matriz de continuidad y entrega con autonomía. El empresario firma desde su enlace o aquí, en tu dispositivo, si la sesión es presencial.</p><a class="sec" href="'+h(expUrl('c='+S.token+'&emp='+e.id))+'">'+ic('file_text')+'Abrir los formatos de esta empresa</a></section>';
   o+='<section class="tarj"><h2>Enlace de la empresa</h2><p class="mut">Envíaselo al empresario. Con él ve su ruta, entra a la reunión y confirma cada sesión.</p><button class="sec" data-a="copiar" data-t="'+h(base()+'#e='+e.enlace)+'">'+ic('copy')+'Copiar el enlace de la empresa</button></section>';
   return o+'</div></div>';
 }
+function autGr(e){var a=autDe(e.id);if(!a)return '';
+  return a.en?(a.grab?'<p class="autn si">'+ic('circle_check')+'<span>La empresa <b>autorizó</b> la grabación ('+h(cuando(a.en))+').</span></p>':'<p class="autn no">'+ic('alert_triangle')+'<span>La empresa <b>no autorizó</b> la grabación: no grabes. Deja capturas y el registro de la sesión como evidencia.</span></p>'):'<p class="autn no">'+ic('alert_triangle')+'<span>La empresa <b>todavía no responde</b> la autorización de datos y de grabación. Pídele que la responda en su panel antes de grabar.</span></p>';}
 function vSesion(){
   var e=emp(),k=S.v.n,r=ruta()[k],s=e.sesiones[k],ro=s.estado!=='pendiente',dis=ro?' disabled':'',pasos=r.pasos.map(function(_,i){return s.pasos[i]===true;}),np=pasos.filter(Boolean).length;
   var o='<button class="volver" data-a="emp" data-id="'+e.id+'">'+ic('arrow_left')+h(e.nombre)+'</button>';
@@ -1190,7 +1187,7 @@ function vSesion(){
   if(k===5&&!e.diagnosticos.salida)o+='<button class="sec" data-a="diag" data-m="salida">'+ic('checklist')+'Diligenciar el diagnóstico de salida</button>';
   o+='</section><section class="tarj"><div class="cab"><h2>Guía de la sesión</h2></div><div class="avance"><div class="prog"><i id="avP" style="width:'+Math.round(np*100/r.pasos.length)+'%"></i></div><span id="avT">'+np+' de '+r.pasos.length+' pasos</span></div><div>';
   r.pasos.forEach(function(p,i){var g=(r.guia||[])[i];o+='<label class="chk paso"><input type="checkbox" data-c="paso" data-i="'+i+'"'+(pasos[i]?' checked':'')+dis+'><span><b>'+h(p)+'</b>'+(g?'<em>'+g.min+' min</em><small>'+h(g.d)+'</small>'+(g.di?'<q>'+h(g.di)+'</q>':''):'')+'</span></label>';});
-  o+='</div></section></div><div class="pila"><section class="tarj"><h2>Material de la sesión</h2>'+material(r,true,e)+'</section><section class="tarj"><h2>Grabación</h2><label for="enl" class="mut">Enlace de la grabación en Drive o del informe de read.ai</label><input id="enl" type="url" inputmode="url" placeholder="https://" value="'+h(s.grabacion)+'" data-c="grab"'+dis+'>';
+  o+='</div></section></div><div class="pila"><section class="tarj"><h2>Material de la sesión</h2>'+material(r,true,e)+'</section><section class="tarj"><h2>Grabación</h2>'+autGr(e)+'<label for="enl" class="mut">Enlace de la grabación en Drive o del informe de read.ai</label><input id="enl" type="url" inputmode="url" placeholder="https://" value="'+h(s.grabacion)+'" data-c="grab"'+dis+'>';
   r.extra.forEach(function(x,i){o+='<label for="x'+i+'" class="mut">'+h(x)+'</label><input id="x'+i+'" type="text" value="'+h(s.extra[i]||'')+'" data-c="extra" data-i="'+i+'"'+dis+'>';});
   o+='</section><section class="tarj"><h2>Evidencias</h2><div class="evid" id="evid">';
   s.evidencias.forEach(function(ev){o+=evHtml(ev,!ro);});
@@ -1302,15 +1299,25 @@ function preparar(n,ses){var prev=null;for(var i=n-2;i>=0;i--){if(ses[i].recomen
   o+='<p class="mut">Ten esto listo para aprovechar la sesión:</p><ul class="prep">'+((ruta()[n-1].listo&&ruta()[n-1].listo.length?ruta()[n-1].listo:PREP[n])||[]).concat(PREP_BASE).map(function(x){return '<li>'+ic('check')+'<span>'+h(x)+'</span></li>';}).join('')+'</ul>';
   return o+'</section>';}
 /* ── empresa ── */
+/* Autorización de datos y de grabación (Política de Privacidad de la CCCE, versión 5, capítulo del Convenio 1663-2026) */
+var POL='Política de Privacidad de la Cámara Colombiana de Comercio Electrónico (versión 5, diciembre de 2026)';
+function autDe(id){var A=S.D&&S.D.aut;return A?(A[id]||{}):null;}
+function cAut(e){var a=autDe(e.id);if(!a)return '';
+  if(a.en&&!S.autCamb)return '<p class="autok">'+ic('circle_check')+'<span>Autorizaste el tratamiento de tus datos ('+h(cuando(a.en))+'). '+(a.grab?'<b>Sí autorizas</b> que tus sesiones se graben.':'<b>No autorizas</b> que tus sesiones se graben.')+'</span><button class="sec corta" data-a="autC">Cambiar</button></p>';
+  return '<section class="tarj prox aut"><span class="sobre">'+ic('clipboard_check')+'Antes de empezar</span><h2>Autorización de tus datos</h2>'+
+   '<p>La <b>Cámara Colombiana de Comercio Electrónico</b> es la responsable de tus datos en este programa (Convenio de Asociación 1663-2026 con el Fondo Único de TIC). Se usan <b>solo</b> para: inscribirte y verificar requisitos, hacer el diagnóstico de tu negocio, acompañarte y activar tus canales de venta, contactarte y hacer seguimiento, y dejar los informes y evidencias que el programa debe entregar.</p>'+
+   '<p>Tu información y las evidencias de tus sesiones se entregan al <b>Ministerio TIC</b>, que las recibe como responsable para supervisar y cerrar el programa. No se venden ni se usan para otra cosa.</p>'+
+   '<p class="mut">Puedes conocer, actualizar, corregir o pedir que se borren tus datos, y retirar esta autorización, escribiendo a natalia.martinez@cce.org.co (Cámara) o a minticresponde@mintic.gov.co (MinTIC). También puedes quejarte ante la Superintendencia de Industria y Comercio. Aplica la '+POL+' y la Ley 1581 de 2012.</p>'+
+   '<h3>¿Autorizas que tus sesiones se graben?</h3><p class="mut">La grabación es opcional y solo sirve como evidencia del acompañamiento. Si dices que no, tu consultor no graba y el programa sigue igual.</p>'+
+   '<div class="btns fila-h"><button class="cta" data-a="autS" data-v="1">Autorizo mis datos y la grabación</button><button class="sec" data-a="autS" data-v="0">Autorizo mis datos, sin grabación</button></div></section>';}
 function vEmpresario(){
   var e=S.D.empresa,ses=S.D.sesiones,k=ses.findIndex(function(s){return s.estado==='registrada';}),sig=sigIdx(ses);if(S.v.c==='diag')return vDiag(e,S.v.diag,'empresa');
-  var o=aviso();
+  var o=aviso()+cAut(e);
   if(k>=0){var d=S.borr||(S.borr={ok:null,cal:[0,0,0],txt:''});
     o+='<section class="tarj prox"><span class="sobre">'+ic('clipboard_check')+'Tu consultor registró una sesión</span><h2>Confirma tu sesión '+(k+1)+'</h2><p>Se registró la sesión «'+h(ruta()[k].titulo)+'», de '+dur(ruta()[k])+'. ¿La sesión se hizo?</p><div class="sino"><button data-a="ok" data-v="1" class="'+(d.ok===true?'on':'')+'">Sí, se hizo</button><button data-a="ok" data-v="0" class="'+(d.ok===false?'on no':'')+'">No se hizo</button></div>';
     if(d.ok===true)PREG.forEach(function(p,i){o+='<p class="preg">'+h(p)+'</p><div class="esc" role="group" aria-label="'+h(p)+'">';for(var n=1;n<=10;n++)o+='<button data-a="cal" data-i="'+i+'" data-v="'+n+'" class="'+(d.cal[i]===n?'on':'')+'">'+n+'</button>';o+='</div><div class="ext mut"><span>1 = nada</span><span>10 = mucho</span></div>';});
     if(d.ok!==null)o+='<label for="txtE" class="mut">'+(d.ok?'Algo que mejorarías (opcional)':'Cuéntanos qué pasó')+'</label><textarea id="txtE" rows="2">'+h(d.txt)+'</textarea><button class="cta" data-a="enviar">Enviar</button>';
     o+='</section>';}
-  o+='<section class="tarj"><h2>Tus documentos</h2><p class="mut">Revisa y firma aquí tus actas del programa. La firma es electrónica, dentro de la plataforma, sin papel.</p><a class="sec" href="'+h(expUrl('e='+S.token))+'">'+ic('file_text')+'Ver y firmar mis documentos</a></section>';
   o+='<div class="g2"><div class="pila">';
   if(sig>=0&&ses[sig].cita_inicio){var f=faltan(ses[sig].cita_inicio);o+='<section class="tarj '+(k>=0?'':'prox')+'"><span class="sobre">'+ic('calendar_event')+(paso(ses[sig].cita_inicio,ruta()[sig].horas)?'Esta sesión ya pasó · tu consultor la registra o la vuelve a agendar':'Tu próxima sesión')+'</span><div class="perfil">'+hoja(ses[sig].cita_inicio)+'<div><h2>Sesión '+(sig+1)+' · '+h(ruta()[sig].titulo)+'</h2>'+(f?'<p class="falta-dias">'+f+'</p>':'')+'</div></div><div class="citaok"><span class="cu">'+ic('clock')+h(cuando(ses[sig].cita_inicio))+'</span>'+meet(ses[sig])+'</div><div class="entr">'+ic('target')+'<div><small>Vas a salir con</small>'+h(ruta()[sig].entregable)+'</div></div>'+material(ruta()[sig],false,S.D.empresa)+'</section>';}
   else if(sig>=0)o+='<section class="tarj">'+vacio('agenda','Sesión '+(sig+1)+' · '+ruta()[sig].titulo,'Todavía no está agendada. Cuando tu consultor la agende, aquí aparecen la fecha y el enlace de la reunión.')+material(ruta()[sig],false,S.D.empresa)+'</section>';
@@ -1504,7 +1511,7 @@ var CIERRE=+new Date('2026-12-21T00:00:00-05:00'); /* todo cierra a más tardar 
 function terr(){return S.D&&S.D.territorio||'';}
 function sup(){return !!(S.D&&S.D.supervision);}
 function lec(){return terr()||sup();}
-function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M?M.vivo.length:''],['seguimiento','Seguimiento','clipboard_check',M?M.riesgo:''],['consultores','Consultores','users',M?S.D.consultores.length:''],['empresas','Empresas','building_store',M?M.tot:''],['formatos','Formatos','file_text','']];
+function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M?M.vivo.length:''],['seguimiento','Seguimiento','clipboard_check',M?M.riesgo:''],['consultores','Consultores','users',M?S.D.consultores.length:''],['empresas','Empresas','building_store',M?M.tot:'']];
   if(lec())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.map(function(x){return x.concat(['']);}));
   return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),[['tecnico','Técnico','flag','']]):T;}
 function eco(){return !!(S.eco&&S.D&&S.D.tec);}
@@ -1594,8 +1601,7 @@ function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit dig
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(lec()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
-  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):t==='formatos'?vCoordFormatos():vCoordResumen(M));}
-function vCoordFormatos(){return '<section class="tarj"><div class="cab"><h2>Formatos y expediente</h2><span class="mas">Respuestas de la CCCE: P8, P9, P10 y P12</span></div><p>'+(sup()?'Consulta las actas firmadas de cada empresa, la matriz de continuidad, las fichas de herramientas y el informe, y descarga los consolidados.':'Actas de prueba funcional, de activación y de entrega con firma electrónica dentro de la plataforma, matriz de continuidad por empresa y consolidada, fichas de herramientas, transferencia, informe final y accesos de consulta para el MinTIC.')+'</p><div class="btns"><a class="cta" href="'+h(expUrl(sup()?'s='+S.token:terr()?'t='+S.token:'coordinacion'))+'">'+ic('file_text')+'Abrir formatos y expediente</a></div></section>';}
+  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
 function vCoordCons(){
   var c=S.D.consultores.find(function(x){return x.id===S.v.cid;}),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;});
   var o='<button class="volver" data-a="coord">'+ic('arrow_left')+'Consultores</button>'+aviso()+'<div class="g2"><div class="pila"><section class="tarj"><h2>Mapa de sesiones</h2>';
@@ -1688,7 +1694,6 @@ document.addEventListener('click',function(ev){
   else if(a==='reag'){v.reag=true;pintar(false);}
   else if(a==='agendar'){var g=S.ag;if(!/^\d{4}-\d{2}-\d{2}$/.test(g.f)||!/^\d{2}:\d{2}$/.test(g.h)){S.msg='Elige la fecha y la hora.';return pintar(false);}
     if(g.m.trim()&&!/^https:\/\/\S+$/.test(g.m.trim())){S.msg=ERR.enlace_no_valido;return pintar(false);}
-    var vs0=vSeg(emp().sesiones,sigIdx(emp().sesiones));if(g.f>(vs0?vs0.h:CIERRE_F)||(vs0&&g.f<vs0.d)){S.msg=vs0?'El seguimiento va entre el '+vs0.td+' y el '+vs0.th+': hasta 6 días después de la activación y antes del 20 de diciembre.':'El programa cierra el 20 de diciembre: agenda antes de esa fecha.';return pintar(false);}
     var d=new Date(g.f+'T'+g.h+':00');v.reag=false;accion(agendar({p_token:S.token,p_empresa:v.eid,p_n:sigIdx(emp().sesiones)+1,p_inicio:d.toISOString(),p_meet:g.m.trim()||null}),false).then(function(){if(!S.msg)toast('Sesión agendada. El enlace de Meet ya está en los dos paneles.');});}
   else if(a==='quita'){accion(guardarYa().then(function(){return rpc('pil_evidencia_quitar',{p_token:S.token,p_evidencia:t.dataset.id});}),false);}
   else if(a==='cerrar'){if(S.ocupado)return;S.ocupado=true;S.msg='';guardarYa().then(function(){return rpc('pil_sesion_cerrar',{p_token:S.token,p_empresa:v.eid,p_n:v.n+1});}).then(function(r){
@@ -1716,6 +1721,8 @@ document.addEventListener('click',function(ev){
   else if(a==='enviar'){var b=S.borr;b.txt=document.getElementById('txtE').value;if(b.ok&&b.cal.indexOf(0)>=0){S.msg=ERR.calificacion_incompleta;return pintar(false);}if(!b.ok&&!b.txt.trim()){S.msg=ERR.falta_explicacion;return pintar(false);}
     var kk=S.D.sesiones.findIndex(function(s){return s.estado==='registrada';});accion(rpc('pil_sesion_confirmar',{p_token:S.token,p_n:kk+1,p_ok:b.ok,p_cal:b.ok?b.cal:null,p_texto:b.txt}).then(function(){S.borr=null;}),true);}
   else if(a==='copiar'){copiar(t.dataset.t,t.dataset.ok||'Enlace copiado.');}
+  else if(a==='autC'){S.autCamb=true;pintar(false);}
+  else if(a==='autS'){S.autCamb=false;accion(rpc('pil_empresa_autorizar',{p_token:S.token,p_grab:t.dataset.v==='1'}),false);}
   else if(a==='entrar'){S.token=document.getElementById('clave').value;S.msg='';cargar().then(function(d){S.D=d;try{sessionStorage.setItem('pil_coord',S.token);}catch(e){}pintar(true);onbPrimera();},function(e){S.msg=e.message;pintar(false);});}
   else if(a==='cons'){v.cid=t.dataset.id;S.msg='';pintar(true);}
   else if(a==='csn'){v.sn=+t.dataset.i;pintar(false);var sf=document.querySelector('.sfic');if(sf)sf.scrollIntoView({block:'nearest'});}
