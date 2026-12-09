@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261208zc -->
+<!-- vx:vx:piloto500-20261209a -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1523,7 +1523,7 @@ function contar(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: red
 var HOJAS=[['anexo','Anexo técnico','checklist'],['kit','Kit digital','bulb'],['costeo','Costeo','credit_card']],ANEXO='https://iconeialabs.com/mintic500/anexo/';
 function vCoordAnexo(){return '<section class="tarj hojat"><div class="cab"><h2>Revisión del anexo técnico</h2><span class="mat-b"><button class="sec corta" data-a="copiar" data-t="'+ANEXO+'" data-ok="Enlace copiado.">'+ic('copy')+'Copiar enlace</button><a class="sec corta ab" href="'+ANEXO+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir en otra pestaña</a></span></div><p class="mut">El anexo firmado el 2 de diciembre, tema por tema. Cada entregable tiene su estado y un espacio para observaciones. Lo que escriban tú y Julián se guarda solo y lo ven los dos.</p><iframe class="hojaf" src="'+ANEXO+'" title="Revisión del anexo técnico" loading="lazy"></iframe></section>';}
 function docs(){if(S.docs||S.docsVa)return;S.docsVa=true;S.docsMal='';rpc('pil_coordinacion_docs',{p_clave:S.token}).then(function(d){S.docs=d||{};},function(e){S.docsMal=e.message||'No se pudo cargar.';}).then(function(){S.docsVa=false;if(S.modo==='coord'&&(S.v.tab==='kit'||S.v.tab==='costeo'))pintar(false);});}
-function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit digital para mipymes de turismo':'Costeo de arranque para la Cámara';
+function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit digital para mipymes de turismo':'Oferta de servicios y herramientas para la Cámara';
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(terr()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
