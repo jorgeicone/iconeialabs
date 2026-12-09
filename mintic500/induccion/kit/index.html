@@ -311,7 +311,7 @@ function enPDF(id,b){ return typeof b.pdf==='boolean' ? b.pdf : !claseBloque(id,
 const HAY_EVAL=Object.keys(BLOQUES).some(id=>claseBloque(id,BLOQUES[id])==='evaluacion');
 /* QUIEN-VE-QUE v1 · se dice en la puerta, también a quien entra con enlace personal */
 const AVISO_FACILITADOR='Lo que llenes aquí se guarda solo y lo ve tu presentador al mismo tiempo.'+
-  (HAY_EVAL?' La evaluación de la clase se ve en promedios; si escribes un comentario, se lee tal como lo escribes, sin tu nombre.':'');
+  (HAY_EVAL?' La evaluación de la sesión se ve en promedios; si escribes un comentario, se lee tal como lo escribes, sin tu nombre.':'');
 document.getElementById('gfac').textContent=AVISO_FACILITADOR;
 
 /* identidad de dispositivo — la RLS exige que coincida con la cabecera */
@@ -384,7 +384,7 @@ async function entrar(){
     SES=ses;
     let {data:par}=await conTiempo(sb.from('aula_participantes').select('*')
         .eq('sesion_id',ses.id).eq('dispositivo',DISP).maybeSingle());
-    /* CUADERNO-ABIERTO v1 (revisión interna nov 2026) · la clase terminó, pero lo escrito sigue siendo de la persona:
+    /* CUADERNO-ABIERTO v1 (revisión interna nov 2026) · la sesión terminó, pero lo escrito sigue siendo de la persona:
        quien ya estuvo en esta sesión desde este celular entra a leer su cuaderno. Nadie nuevo entra. */
     if(ses.estado!=='abierta'){
       if(!par) throw new Error('Esa sesión ya está cerrada.');
