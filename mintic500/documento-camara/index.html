@@ -257,7 +257,7 @@ let K=(H.match(/[#&]k=([\w-]+)/)||[])[1],C=(H.match(/[#&]c=([\w-]+)/)||[])[1];
 if(!K&&!C){K=sessionStorage.getItem("dcam_k");if(!K)C=sessionStorage.getItem("dcam_c")}
 if(K&&C)C=null;
 if(K)sessionStorage.setItem("dcam_k",K);if(C)sessionStorage.setItem("dcam_c",C);
-const BORRADOR=false; // pasa a false cuando Julián apruebe: abre la vista de la Cámara y quita la marca de borrador del PDF
+const BORRADOR=true; // pasa a false cuando Julián apruebe: abre la vista de la Cámara y quita la marca de borrador del PDF
 const MODO=K?"interno":(C?"camara":"");const CLAVE=K||C;
 let ROL=MODO==="camara"?"camara":(localStorage.getItem("dcam_rol")||"");
 let REV={},VOZ=[],CK="";
