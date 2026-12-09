@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261209c -->
+<!-- vx:vx:piloto500-20261209d -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -718,6 +718,23 @@ tr[data-a]:hover td{background:#f8faff}
 .btns.fila-w{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
 .btns.fila-w>*{width:auto}
 .cta.corta{width:auto;padding:8px 18px;font-size:13.5px}
+.arr0 .nota{margin-top:12px}
+.arr{display:grid;gap:10px}
+.paso{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:var(--rc);align-items:start}
+.paso.on{background:#f6faf8;border-color:#cfe8dc}
+.pchk{width:30px;height:30px;border-radius:9px;border:2px solid #9fb0c8;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff}
+.pchk:hover{border-color:var(--brand)}
+.paso.on .pchk{background:#0e9f6e;border-color:#0e9f6e}
+.pchk svg{width:18px;height:18px}
+.pcu>b{font:700 16px var(--head,var(--body));color:var(--navy);display:block}
+.paso.on .pcu>b{color:#4b5b73}
+.pme{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:5px;font-size:13px;color:var(--muted)}
+.pme span{display:inline-flex;align-items:center;gap:5px}
+.pme svg{width:15px;height:15px}
+.pme .ok{color:#075e41}
+.pcu ol{margin:10px 0 0;padding-left:20px;font-size:14.5px;display:grid;gap:5px}
+.pno{display:flex;gap:8px;margin:10px 0 0;font-size:13.5px;color:#6b4300;background:var(--warn-soft);border-radius:10px;padding:8px 11px}
+.pno svg{width:16px;height:16px;flex:none;margin-top:2px}
 #ccce .cuentas{margin-bottom:10px}
 #ccce .nota{margin-top:8px}
 #ccce .btns{margin-top:12px;align-items:center}
@@ -1072,7 +1089,7 @@ function crearMeet(){if(S.modo!=='consultor'||!S.D||S.v.c!=='empresa'||S.v.reag)
 function cargar(){
   if(S.modo==='consultor')return rpc('pil_consultor_panel',{p_token:S.token});
   if(S.modo==='empresa')return rpc('pil_empresa_panel',{p_token:S.token});
-  return Promise.all([rpc('pil_coordinacion_tablero',{p_clave:S.token}),rpc('pil_coordinacion_salas',{p_clave:S.token}).catch(function(){return {};}),S.eco?rpc('pil_ecosistema_tecnico',{p_clave:S.token}):null]).then(function(x){(x[0].empresas||[]).forEach(function(e){e.sala=x[1][e.id]||'';});if(x[2])x[0].tec=x[2];return x[0];});}
+  return Promise.all([rpc('pil_coordinacion_tablero',{p_clave:S.token}),rpc('pil_coordinacion_salas',{p_clave:S.token}).catch(function(){return {};}),S.eco?rpc('pil_ecosistema_tecnico',{p_clave:S.token}):null,S.eco?rpc('pil_ecosistema_pasos',{p_clave:S.token}).catch(function(){return [];}):null]).then(function(x){(x[0].empresas||[]).forEach(function(e){e.sala=x[1][e.id]||'';});if(x[2])x[0].tec=x[2];if(x[3])x[0].pasos=x[3];return x[0];});}
 function refrescar(arriba){return cargar().then(function(d){S.D=d;pintar(arriba);});}
 function accion(p,arriba){if(S.ocupado)return;S.ocupado=true;S.msg='';return p.then(function(){return refrescar(arriba);}).catch(function(e){S.msg=e.message;pintar(false);}).then(function(){S.ocupado=false;});}
 /* utilidades */
@@ -1355,6 +1372,14 @@ function vCoordSeg(M){var E=S.D.empresas,tot=M.tot,c={mal:0,sinini:0,sinag:0,por
 function terrs(){if(S.terrs||S.terrsVa)return;S.terrsVa=true;rpc('pil_coordinacion_territorios',{p_clave:S.token}).then(function(d){S.terrs=d||[];},function(){S.terrs=[];}).then(function(){S.terrsVa=false;if(S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'){var x=document.getElementById('terrs');if(x)x.outerHTML=cTerrs();}});}
 function cTerrs(){if(!S.terrs){terrs();return '<section class="tarj" id="terrs"><h2>Coordinadores de territorio</h2><div class="esq" style="height:120px"></div></section>';}
   return '<section class="tarj" id="terrs"><div class="cab"><h2>Coordinadores de territorio</h2><span class="mas">Cada uno entra con su enlace y ve solo su ciudad</span></div><div class="terrs">'+S.terrs.map(function(t){var c=t.ciudad;return '<div class="terr"><b>'+ic('map_pin')+h(c)+'</b><label class="mut" for="tn'+c+'">Nombre</label><input id="tn'+c+'" type="text" value="'+h(t.nombre||'')+'" placeholder="Nombre del coordinador" autocomplete="off"><label class="mut" for="tc'+c+'">Celular con WhatsApp</label><input id="tc'+c+'" type="text" inputmode="tel" value="'+h(t.celular||'')+'" placeholder="300 123 4567" autocomplete="off"><label class="mut" for="tm'+c+'">Correo</label><input id="tm'+c+'" type="email" value="'+h(t.correo||'')+'" placeholder="correo@ejemplo.com" autocomplete="off"><div class="btns"><button class="sec corta" data-a="terrG" data-c="'+c+'">'+ic('check')+'Guardar</button><button class="sec corta" data-a="copiar" data-t="'+h(base()+'#t='+t.enlace)+'" data-ok="Enlace del panel de '+c+' copiado.">'+ic('copy')+'Copiar su enlace</button><a class="sec corta" href="'+h(base()+'#t='+t.enlace)+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir</a></div></div>';}).join('')+'</div></section>';}
+/* ── lista de arranque: solo en el panel del ecosistema ── */
+function vEcoArranque(){var P=S.D.pasos||[],he=P.filter(function(x){return x.hecho;}).length,sig=P.filter(function(x){return !x.hecho;})[0],B=[],o='';
+  P.forEach(function(x){var b=B[B.length-1];if(!b||b.n!==x.bloque){b={n:x.bloque,l:[]};B.push(b);}b.l.push(x);});
+  o+='<section class="tarj arr0"><div class="dbu"><b>'+pc(he,P.length)+' %</b><span>'+he+' de '+P.length+' pasos hechos</span><div class="prog"><i style="width:'+pc(he,P.length)+'%"></i></div></div>'+(sig?'<div class="nota amar">'+ic('target')+'<div><b>Lo que sigue:</b> '+h(sig.titulo)+(sig.cuando?' · '+h(sig.cuando):'')+'</div></div>':'<div class="nota ok">'+ic('circle_check')+'<div><b>Todo hecho.</b> No queda ningún paso pendiente.</div></div>')+'</section>';
+  B.forEach(function(b){var hb=b.l.filter(function(x){return x.hecho;}).length;
+    o+='<section class="tarj"><div class="cab"><h2>'+h(b.n)+'</h2><span class="mas">'+pc(hb,b.l.length)+' % · '+hb+' de '+b.l.length+'</span></div><div class="arr">'+b.l.map(function(x){
+      return '<div class="paso'+(x.hecho?' on':'')+'"><button class="pchk" data-a="pasoM" data-id="'+h(x.id)+'" data-h="'+(x.hecho?'0':'1')+'" aria-pressed="'+(x.hecho?'true':'false')+'" aria-label="'+(x.hecho?'Quitar la marca de hecho':'Marcar como hecho')+'">'+(x.hecho?ic('check'):'')+'</button><div class="pcu"><b>'+h(x.titulo)+'</b><div class="pme">'+(x.quien?'<span>'+ic('users')+h(x.quien)+'</span>':'')+(x.cuando?'<span>'+ic('clock')+h(x.cuando)+'</span>':'')+(x.hecho?'<span class="ok">'+ic('circle_check')+'Hecho · '+cuando(x.hecho)+'</span>':'')+'</div>'+(x.hecho?'':'<ol>'+(x.pasos||[]).map(function(t){return '<li>'+h(t)+'</li>';}).join('')+'</ol>'+(x.nota?'<p class="pno">'+ic('bulb')+'<span>'+h(x.nota)+'</span></p>':''))+'</div></div>';}).join('')+'</div></section>';});
+  return o;}
 /* ── empresas desde la hoja de inscripción de la CCCE (solo maestro y ecosistema) ── */
 var CCM={sin_hoja:'Falta configurar la hoja de la CCCE.',hoja_no_responde:'Google no respondió. Intenta de nuevo en un momento.',plantilla:'La hoja cambió de formato y no se encontraron estas columnas: ',llave:'Esta llave no puede traer empresas.',base:'La base no aceptó la carga.',red:'No hubo conexión. Intenta de nuevo.',error:'El script de Google no pudo leer la hoja.'};
 function ccce(esc,demo){if(S.ccceVa)return;S.ccceVa=true;pintar(false);fetch(C.url+'/functions/v1/pil-importar',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify({clave:S.token,escribir:!!esc,demo:!!demo})}).then(function(r){return r.json();}).then(function(j){S.ccce=j||{ok:false,motivo:'red'};if(esc&&j&&j.ok){toast((j.nuevas+j.cambiadas)+' empresas quedaron cargadas desde la hoja de la CCCE.');return cargar().then(function(d){if(d)S.D=d;});}},function(){S.ccce={ok:false,motivo:'red'};}).then(function(){S.ccceVa=false;pintar(false);});}
@@ -1464,7 +1489,7 @@ function cm(){var now=Date.now(),R=ruta(),E=S.D.empresas,nomC={};S.D.consultores
 function terr(){return S.D&&S.D.territorio||'';}
 function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M?M.vivo.length:''],['seguimiento','Seguimiento','clipboard_check',M?M.riesgo:''],['consultores','Consultores','users',M?S.D.consultores.length:''],['empresas','Empresas','building_store',M?M.tot:'']];
   if(terr())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.map(function(x){return x.concat(['']);}));
-  return eco()?[T[0],['paneles','Paneles','route','']].concat(T.slice(1),[['tecnico','Técnico','flag','']]):T;}
+  return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),[['tecnico','Técnico','flag','']]):T;}
 function eco(){return !!(S.eco&&S.D&&S.D.tec);}
 function cTabs(M){var T=cLista(M);
   return '<div class="cbar"><div class="ctabs" role="tablist">'+T.map(function(t){var on=S.v.tab===t[0];return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+t[1]+(t[3]!==''?'<span class="n'+(t[0]==='vivo'&&t[3]?' viv':t[0]==='seguimiento'&&t[3]?' rie':'')+'">'+t[3]+'</span>':'')+'</button>';}).join('')+'</div><span class="vivo'+(S.vivoMal?' mal':'')+'" id="vivoP" aria-live="polite"><i></i><span>'+(S.vivoMal?'Sin conexión · muestra el último corte':'En vivo · '+horaC(S.vivoT||Date.now()))+'</span></span></div>';}
@@ -1552,7 +1577,7 @@ function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit dig
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(terr()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
-  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
+  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
 function vCoordCons(){
   var c=S.D.consultores.find(function(x){return x.id===S.v.cid;}),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;});
   var o='<button class="volver" data-a="coord">'+ic('arrow_left')+'Consultores</button>'+aviso()+'<div class="g2"><div class="pila"><section class="tarj"><h2>Mapa de sesiones</h2>';
@@ -1584,6 +1609,7 @@ function portada(){var D=S.D,v=S.v,x={p:'Cali, Pereira y Manizales',t:'Seis sesi
     else if(v.tab==='sesiones'){var rs=D.ruta[Math.max(0,Math.min(5,v.sn||0))];x.p='Panel maestro · Las sesiones del programa';x.t='Sesión '+rs.n+' · '+rs.titulo;x.s=rs.objetivo;x.f='s'+rs.n;x.corto=true;}
     else if(v.tab==='anexo'||v.tab==='kit'||v.tab==='costeo'){x.p='Panel maestro · Hojas de trabajo';x.t=v.tab==='anexo'?'Revisión del anexo técnico':v.tab==='kit'?'Estudio del kit digital':'Costeo para la Cámara';x.s=v.tab==='anexo'?'El anexo firmado, tema por tema, con las observaciones de Jorge y Julián.':v.tab==='kit'?'Qué herramientas recibe cada empresa y con qué cifras se sustenta.':'El pago de arranque: herramientas, plataforma y ruta metodológica.';x.f='chiva';x.corto=true;}
     else if(terr()){var tt=terr(),ts=v.tab==='seguimiento';x.p='Panel de territorio · '+tt+' · '+DIAS[new Date().getDay()]+' '+new Date().getDate()+' '+MESES[new Date().getMonth()];x.t=ts?'Seguimiento de '+tt:'Así va '+tt;x.s=(D.yo&&D.yo.nombre?nombreCorto(D.yo.nombre)+', respondes':'Respondes')+' por '+D.empresas.length+' empresas y '+D.consultores.length+' consultores. La meta del territorio son '+META[tt]+' empresas activadas.';x.f=fotoCiudad(tt);x.corto=ts;}
+    else if(eco()&&v.tab==='arranque'){x.p='Panel del ecosistema · Solo Jorge Hugo';x.t='Lista de arranque';x.s='Lo que hay que hacer para empezar, en orden, con el paso a paso de cada cosa.';x.f='chiva';x.corto=true;}
     else if(eco()&&(v.tab==='paneles'||v.tab==='tecnico')){x.p='Panel del ecosistema · Solo Jorge Hugo';x.t=v.tab==='paneles'?'Todos los paneles, en uno':'Estado técnico de la plataforma';x.s=v.tab==='paneles'?'Qué pasa en el maestro, en los tres territorios, con cada consultor y con cada empresa.':'Servicios encendidos, base de datos, versiones y lo último que se movió.';x.f='chiva';x.corto=true;}
     else if(v.tab==='seguimiento'){x.p='Panel maestro · Seguimiento';x.t='Seguimiento empresa por empresa';x.s='Qué le falta a cada empresa y a quién llamar.';x.f='chiva';x.corto=true;}
     else{x.p=(eco()?'Panel del ecosistema · ':'Panel maestro · ')+DIAS[new Date().getDay()]+' '+new Date().getDate()+' '+MESES[new Date().getMonth()];x.t=eco()?'El ecosistema completo':'Así va el programa';x.s='Cali, Pereira y Manizales. 500 empresas de turismo, 3.000 sesiones.';x.f='chiva';}}
@@ -1678,6 +1704,7 @@ document.addEventListener('click',function(ev){
   else if(a==='agCierra'){S.agt.ab=false;agPinta();}
   else if(a==='agPre'){agPregunta(agMias()[+t.dataset.i][0],+t.dataset.i);}
   else if(a==='agWa'){var cel=String(agCel()||'').replace(/\D/g,'');if(cel.length===10)cel='57'+cel;t.href='https://wa.me/'+(cel.length>=11?cel:'')+'?text='+encodeURIComponent(agAlertas());return;}
+  else if(a==='pasoM'){var pid=t.dataset.id,ph=t.dataset.h==='1',px=(S.D.pasos||[]).filter(function(x){return x.id===pid;})[0];if(px){px.hecho=ph?new Date().toISOString():null;pintar(false);rpc('pil_ecosistema_paso_marcar',{p_clave:S.token,p_id:pid,p_hecho:ph}).catch(function(e){px.hecho=ph?null:new Date().toISOString();toast('No se pudo guardar la marca. Intenta de nuevo.');pintar(false);});}}
   else if(a==='ccceV'){ccce(false,false);}
   else if(a==='ccceC'){ccce(true,false);}
   else if(a==='ccceD'){ccce(true,true);}
