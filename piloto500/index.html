@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261209b -->
+<!-- vx:vx:piloto500-20261209c -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1364,7 +1364,7 @@ function cCcce(){var R=S.ccce,o='<section class="tarj" id="ccce"><div class="cab
   if(!R)o+='<p class="mut">Revisa la hoja para ver cuántas empresas están listas. Nada se carga hasta que lo confirmes.</p>';
   else if(!R.ok)o+=ccN('mal','alert_triangle','<b>No se pudo leer la hoja.</b> '+h(CCM[R.motivo]||CCM.error)+(R.falta?h(R.falta.join(', ')):''));
   else{var pen=R.nuevas+R.cambiadas,pr=R.problemas||[];
-    o+='<div class="cuentas"><span><em>'+pc(R.listas,R.total)+' %</em>'+R.listas+' de '+R.total+' inscritas están listas</span><span><em>'+R.nuevas+'</em>Nuevas por cargar</span><span><em>'+R.cambiadas+'</em>Con cambios en la hoja</span><span><em>'+R.cargadas+'</em>Ya cargadas en el programa</span></div>';
+    o+='<div class="cuentas"><span><em>'+pc(R.listas,R.total)+' %</em>'+R.listas+' de '+R.total+' inscritas están listas</span><span><em>'+R.nuevas+'</em>'+(R.escrito?'Nuevas cargadas':'Nuevas por cargar')+'</span><span><em>'+R.cambiadas+'</em>'+(R.escrito?'Actualizadas':'Con cambios en la hoja')+'</span><span><em>'+R.cargadas+'</em>Ya cargadas en el programa</span></div>';
     var cs=Object.keys(R.ciudades||{});if(cs.length)o+='<p class="mut ccl">Por territorio: '+cs.map(function(c){return h(c)+' '+R.ciudades[c];}).join(' · ')+'</p>';
     if(R.escrito)o+=ccN('ok','circle_check','<b>Carga hecha.</b> Las empresas nuevas quedan sin consultor: asígnalas en la pestaña Empresas.');
     else if(!pen&&!R.demo&&!pr.length)o+=ccN('ok','circle_check','<b>Todo al día.</b> No hay empresas nuevas ni cambios en la hoja.');
