@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261209a -->
+<!-- vx:vx:piloto500-20261209b -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -717,6 +717,12 @@ tr[data-a]:hover td{background:#f8faff}
 .cuentas em{font:700 22px var(--display);font-style:normal;color:var(--navy)}
 .btns.fila-w{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
 .btns.fila-w>*{width:auto}
+.cta.corta{width:auto;padding:8px 18px;font-size:13.5px}
+#ccce .cuentas{margin-bottom:10px}
+#ccce .nota{margin-top:8px}
+#ccce .btns{margin-top:12px;align-items:center}
+.ccl{margin:0 0 4px}
+.ccp{margin:6px 0 0;padding-left:18px;font-size:13.5px}
 @media (min-width:700px){.cuentas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* seguimiento por empresa y coordinadores de territorio */
 .ctabs .n.rie{background:var(--bad);color:#fff}
@@ -1349,6 +1355,25 @@ function vCoordSeg(M){var E=S.D.empresas,tot=M.tot,c={mal:0,sinini:0,sinag:0,por
 function terrs(){if(S.terrs||S.terrsVa)return;S.terrsVa=true;rpc('pil_coordinacion_territorios',{p_clave:S.token}).then(function(d){S.terrs=d||[];},function(){S.terrs=[];}).then(function(){S.terrsVa=false;if(S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'){var x=document.getElementById('terrs');if(x)x.outerHTML=cTerrs();}});}
 function cTerrs(){if(!S.terrs){terrs();return '<section class="tarj" id="terrs"><h2>Coordinadores de territorio</h2><div class="esq" style="height:120px"></div></section>';}
   return '<section class="tarj" id="terrs"><div class="cab"><h2>Coordinadores de territorio</h2><span class="mas">Cada uno entra con su enlace y ve solo su ciudad</span></div><div class="terrs">'+S.terrs.map(function(t){var c=t.ciudad;return '<div class="terr"><b>'+ic('map_pin')+h(c)+'</b><label class="mut" for="tn'+c+'">Nombre</label><input id="tn'+c+'" type="text" value="'+h(t.nombre||'')+'" placeholder="Nombre del coordinador" autocomplete="off"><label class="mut" for="tc'+c+'">Celular con WhatsApp</label><input id="tc'+c+'" type="text" inputmode="tel" value="'+h(t.celular||'')+'" placeholder="300 123 4567" autocomplete="off"><label class="mut" for="tm'+c+'">Correo</label><input id="tm'+c+'" type="email" value="'+h(t.correo||'')+'" placeholder="correo@ejemplo.com" autocomplete="off"><div class="btns"><button class="sec corta" data-a="terrG" data-c="'+c+'">'+ic('check')+'Guardar</button><button class="sec corta" data-a="copiar" data-t="'+h(base()+'#t='+t.enlace)+'" data-ok="Enlace del panel de '+c+' copiado.">'+ic('copy')+'Copiar su enlace</button><a class="sec corta" href="'+h(base()+'#t='+t.enlace)+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir</a></div></div>';}).join('')+'</div></section>';}
+/* ── empresas desde la hoja de inscripción de la CCCE (solo maestro y ecosistema) ── */
+var CCM={sin_hoja:'Falta configurar la hoja de la CCCE.',hoja_no_responde:'Google no respondió. Intenta de nuevo en un momento.',plantilla:'La hoja cambió de formato y no se encontraron estas columnas: ',llave:'Esta llave no puede traer empresas.',base:'La base no aceptó la carga.',red:'No hubo conexión. Intenta de nuevo.',error:'El script de Google no pudo leer la hoja.'};
+function ccce(esc,demo){if(S.ccceVa)return;S.ccceVa=true;pintar(false);fetch(C.url+'/functions/v1/pil-importar',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify({clave:S.token,escribir:!!esc,demo:!!demo})}).then(function(r){return r.json();}).then(function(j){S.ccce=j||{ok:false,motivo:'red'};if(esc&&j&&j.ok){toast((j.nuevas+j.cambiadas)+' empresas quedaron cargadas desde la hoja de la CCCE.');return cargar().then(function(d){if(d)S.D=d;});}},function(){S.ccce={ok:false,motivo:'red'};}).then(function(){S.ccceVa=false;pintar(false);});}
+function ccN(c,i,t){return '<div class="nota '+c+'">'+ic(i)+'<div>'+t+'</div></div>';}
+function cCcce(){var R=S.ccce,o='<section class="tarj" id="ccce"><div class="cab"><h2>Empresas de la CCCE</h2><span class="mas">Hoja de inscripción · entran las filas «Listo para Cohorte»</span></div>';
+  if(S.ccceVa)return o+'<div class="esq" style="height:96px"></div></section>';
+  if(!R)o+='<p class="mut">Revisa la hoja para ver cuántas empresas están listas. Nada se carga hasta que lo confirmes.</p>';
+  else if(!R.ok)o+=ccN('mal','alert_triangle','<b>No se pudo leer la hoja.</b> '+h(CCM[R.motivo]||CCM.error)+(R.falta?h(R.falta.join(', ')):''));
+  else{var pen=R.nuevas+R.cambiadas,pr=R.problemas||[];
+    o+='<div class="cuentas"><span><em>'+pc(R.listas,R.total)+' %</em>'+R.listas+' de '+R.total+' inscritas están listas</span><span><em>'+R.nuevas+'</em>Nuevas por cargar</span><span><em>'+R.cambiadas+'</em>Con cambios en la hoja</span><span><em>'+R.cargadas+'</em>Ya cargadas en el programa</span></div>';
+    var cs=Object.keys(R.ciudades||{});if(cs.length)o+='<p class="mut ccl">Por territorio: '+cs.map(function(c){return h(c)+' '+R.ciudades[c];}).join(' · ')+'</p>';
+    if(R.escrito)o+=ccN('ok','circle_check','<b>Carga hecha.</b> Las empresas nuevas quedan sin consultor: asígnalas en la pestaña Empresas.');
+    else if(!pen&&!R.demo&&!pr.length)o+=ccN('ok','circle_check','<b>Todo al día.</b> No hay empresas nuevas ni cambios en la hoja.');
+    if(R.demo)o+=ccN('amar','alert_triangle','<b>'+(R.demo===1?'1 fila es de demostración':R.demo+' filas son de demostración')+'</b> (FORM-DEMO o correo de ejemplo) y no se cargan como empresas reales.');
+    if(pr.length)o+=ccN('mal','alert_triangle','<b>'+(pr.length===1?'1 fila no se puede cargar.':pr.length+' filas no se pueden cargar.')+'</b><ul class="ccp">'+pr.slice(0,12).map(function(x){return '<li>Fila '+h(x.fila)+' · '+h(x.nombre||'sin nombre')+': '+h(x.motivo)+'</li>';}).join('')+(pr.length>12?'<li>y '+(pr.length-12)+' más</li>':'')+'</ul>');}
+  o+='<div class="btns fila-w"><button class="sec corta" data-a="ccceV">'+ic('search')+(R?'Revisar de nuevo':'Revisar la hoja')+'</button>';
+  if(R&&R.ok&&!R.escrito&&R.nuevas+R.cambiadas>0)o+='<button class="cta corta" data-a="ccceC">'+ic('check')+'Cargar '+(R.nuevas+R.cambiadas)+' empresas</button>';
+  if(R&&R.ok&&R.demo&&eco())o+='<button class="sec corta" data-a="ccceD">'+ic('users')+'Cargar las filas demo como ensayo</button>';
+  return o+'</div></section>';}
 /* ── panel del ecosistema: todos los paneles y el estado técnico ── */
 function mb(b){return b>=1048576?(b/1048576).toFixed(b>=104857600?0:1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';}
 function vEcoPaneles(M){var D=S.D,T=S.terrs||[],q=(S.qp||'').toLowerCase(),o='';if(!S.terrs)terrs();
@@ -1414,7 +1439,7 @@ function agPregunta(q,pre){var A=S.agt;if(A.va||!q)return;A.h.push({rol:'yo',tex
   function local(){var r=agLocal(q);A.h.push({rol:'agente',texto:r||'Por ahora respondo las preguntas de la lista con los datos de este panel. Las preguntas libres se responden cuando se encienda el agente con inteligencia artificial.'});}
   fetch(C.url+'/functions/v1/pil-agente',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify({rol:agRol(),llave:S.token,pregunta:q,historial:hist})}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok&&j.texto){A.ia=true;A.h.push({rol:'agente',texto:j.texto});}else{if(j&&j.motivo==='sin_ia')A.ia=false;if(j&&j.motivo==='tope')A.h.push({rol:'agente',texto:'Hoy ya se usó el cupo de preguntas libres del programa. Te respondo con los datos del panel.'});local();}},function(){local();}).then(function(){A.va=false;agPinta();});}
 /* ── panel maestro: se actualiza solo cada 20 segundos ── */
-var ACC={agendar:['calendar_event','agendó la sesión'],cerrar:['clipboard_check','cerró la sesión'],confirmar:['circle_check','confirmó la sesión'],asignar:['users','pasó a otro consultor']};
+var ACC={agendar:['calendar_event','agendó la sesión'],cerrar:['clipboard_check','cerró la sesión'],confirmar:['circle_check','confirmó la sesión'],asignar:['users','pasó a otro consultor'],importar:['users','trajo empresas de la hoja de la CCCE']};
 function hace(iso){var m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'ahora':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d';}
 function horaC(t){var d=new Date(t),H=d.getHours();return(H%12===0?12:H%12)+':'+('0'+d.getMinutes()).slice(-2)+' '+(H<12?'a. m.':'p. m.');}
 function enCuanto(ms){var m=Math.max(1,Math.round(ms/6e4));return m<60?'En '+m+' min':'En '+Math.round(m/60)+' h';}
@@ -1476,7 +1501,7 @@ function vCoordResumen(M){var R=ruta(),tot=M.tot,o='';
   else{var px=M.hoy.concat(M.man).filter(function(x){return x.t>M.now&&x.s.e==='pendiente';})[0];o+='<p class="mut">'+(px?'No hay sesiones en curso. La próxima es la de '+h(px.e.nombre)+', '+(local(new Date(px.t).toISOString()).f===local(new Date().toISOString()).f?'hoy':'mañana')+' a las '+horaC(px.t)+'.':'No hay sesiones en curso ni agendadas para hoy o mañana.')+'</p>';}
   o+='<h3 class="sub">Agenda de hoy · '+M.hoy.length+(M.hoy.length===1?' sesión':' sesiones')+'</h3>'+(M.hoy.length?'<div class="ags">'+M.hoy.slice(0,7).map(function(x){return cFila(x,M);}).join('')+'</div>'+(M.hoy.length>7?'<p class="mut">y '+(M.hoy.length-7)+' más en la pestaña En vivo.</p>':''):'<p class="mut">Hoy no hay sesiones agendadas.</p>')+'</section></div>';
   o+='<div class="pila"><section class="tarj"><h2>Qué mirar hoy</h2><div class="alertas">'+cAlertas(M)+'</div></section></div></div>';
-  o+=(terr()?'':cTerrs())+'<div class="ciudades'+(terr()?' una':'')+'">'+Object.keys(META).filter(function(c){return !terr()||c===terr();}).map(function(c){var x=M.ciu[c];return '<div class="ciudad">'+img(c,960)+'<div><b>'+c+'</b><div class="cnum"><span><em>'+x.emp+'</em>empresas</span><span><em>'+x.ini+'</em>iniciaron</span><span><em>'+x.act+'</em>activadas</span><span><em>'+x.hrs+'</em>horas</span></div><div class="prog"><i style="width:'+Math.min(100,x.act*100/META[c])+'%"></i></div><span class="n"><b>'+pc(x.act,META[c])+' %</b> de la meta · '+x.act+' de '+META[c]+' activadas</span></div></div>';}).join('')+'</div>';
+  o+=(terr()?'':cCcce()+cTerrs())+'<div class="ciudades'+(terr()?' una':'')+'">'+Object.keys(META).filter(function(c){return !terr()||c===terr();}).map(function(c){var x=M.ciu[c];return '<div class="ciudad">'+img(c,960)+'<div><b>'+c+'</b><div class="cnum"><span><em>'+x.emp+'</em>empresas</span><span><em>'+x.ini+'</em>iniciaron</span><span><em>'+x.act+'</em>activadas</span><span><em>'+x.hrs+'</em>horas</span></div><div class="prog"><i style="width:'+Math.min(100,x.act*100/META[c])+'%"></i></div><span class="n"><b>'+pc(x.act,META[c])+' %</b> de la meta · '+x.act+' de '+META[c]+' activadas</span></div></div>';}).join('')+'</div>';
   o+='<div class="g2 par"><section class="tarj"><div class="cab"><h2>Embudo por sesión</h2><div class="ley2"><span><i style="background:var(--brand)"></i>Confirmada</span><span><i style="background:#9dbdf5"></i>Por confirmar</span></div></div><div class="embudo">'+R.map(function(r,i){var a=M.emb[i],c=M.embC[i];return '<div class="eb"><span class="en">'+r.n+'</span><span class="et"><b>'+h(r.titulo)+'</b><span class="ebar"><i style="width:'+(tot?c*100/tot:0)+'%"></i><i class="p" style="width:'+(tot?(a-c)*100/tot:0)+'%"></i></span></span><span class="ev2"><b>'+pc(a,tot)+' %</b><small>'+a+' de '+tot+'</small></span></div>';}).join('')+'</div><p class="mut">Empresas que ya hicieron cada sesión, de '+tot+' en total.</p></section>';
   var dd=[],mx=1,hoy=new Date();hoy.setHours(12,0,0,0);for(var i=13;i>=0;i--){var d=new Date(+hoy-i*864e5),f=local(d.toISOString()).f,n=M.dias[f]||0;dd.push({d:d,n:n});if(n>mx)mx=n;}
   o+='<section class="tarj"><div class="cab"><h2>Sesiones por día</h2><span class="mas">Últimos 14 días · '+dd.reduce(function(a,x){return a+x.n;},0)+' sesiones</span></div><div class="dias d14" role="img" aria-label="Sesiones registradas por día">'+dd.map(function(x){return '<div'+(x.d.getDay()===0||x.d.getDay()===6?' class="fs"':'')+'><span class="n">'+(x.n||'')+'</span><i style="height:'+Math.round(x.n*100/mx)+'%"></i><span class="d">'+x.d.getDate()+'</span></div>';}).join('')+'</div><p class="mut">'+dd[0].d.getDate()+' '+MESES[dd[0].d.getMonth()]+' a '+dd[13].d.getDate()+' '+MESES[dd[13].d.getMonth()]+'. '+M.ev+' evidencias recibidas'+(M.sinGrab?' · '+M.sinGrab+' sesiones sin grabación':'')+'.</p></section></div>';
@@ -1577,7 +1602,7 @@ function riel(){var R=document.getElementById('rail');if(!R)return;var D=S.D,o='
   R.innerHTML=o;}
 function pintar(arriba){
   var ens=S.D&&(S.modo==='consultor'?S.D.consultor:S.modo==='empresa'?S.D.empresa:null),esE=S.D&&(ens?/^ENSAYO/.test(ens.nombre||''):(S.D.empresas||[]).some(function(e){return /^ENSAYO/.test(e.nombre||'');}));
-  app.innerHTML=(esE?'<p class="ensayo">'+ic('alert_triangle')+'<span><b>Datos de ensayo.</b> Empresas y consultores inventados para probar los paneles. El programa inicia el miércoles 9 de diciembre.</span></p>':'')+(!S.modo?vSinEnlace():(S.modo==='coord'&&!S.D)?vClave():!S.D?vCarga():S.modo==='consultor'?vConsultor():S.modo==='empresa'?vEmpresario():vCoord());
+  app.innerHTML=(esE?'<p class="ensayo">'+ic('alert_triangle')+'<span><b>Datos de ensayo.</b> Empresas y consultores inventados para probar los paneles. El programa inicia el jueves 10 de diciembre.</span></p>':'')+(!S.modo?vSinEnlace():(S.modo==='coord'&&!S.D)?vClave():!S.D?vCarga():S.modo==='consultor'?vConsultor():S.modo==='empresa'?vEmpresario():vCoord());
   document.body.classList.toggle('m-coord',S.modo==='coord'&&!!S.D);heroe();riel();miniaturas();agPinta();(function(){var t=document.querySelector('.ctabs .on'),c=t&&t.parentNode;if(c&&c.scrollWidth>c.clientWidth)c.scrollLeft=Math.max(0,t.offsetLeft-c.clientWidth/2+t.offsetWidth/2);})();listo();crearMeet();escalar();asegurarAulas();if(arriba&&S.modo==='coord'&&S.D)contar();
   if(arriba){window.scrollTo(0,0);app.classList.remove('entra');void app.offsetWidth;app.classList.add('entra');}}
 function copiar(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(ok);},function(){toast('El navegador no dejó copiar.');});else toast('El navegador no dejó copiar.');}
@@ -1653,6 +1678,9 @@ document.addEventListener('click',function(ev){
   else if(a==='agCierra'){S.agt.ab=false;agPinta();}
   else if(a==='agPre'){agPregunta(agMias()[+t.dataset.i][0],+t.dataset.i);}
   else if(a==='agWa'){var cel=String(agCel()||'').replace(/\D/g,'');if(cel.length===10)cel='57'+cel;t.href='https://wa.me/'+(cel.length>=11?cel:'')+'?text='+encodeURIComponent(agAlertas());return;}
+  else if(a==='ccceV'){ccce(false,false);}
+  else if(a==='ccceC'){ccce(true,false);}
+  else if(a==='ccceD'){ccce(true,true);}
   else if(a==='ecoG'){S.ocupado=true;rpc('pil_ecosistema_guardar',{p_clave:S.token,p_correo:document.getElementById('ecoC').value,p_celular:document.getElementById('ecoT').value}).then(function(){toast('Tus datos de alertas quedaron guardados.');return cargar();}).then(function(d){if(d)S.D=d;},function(e){toast(e.message);}).then(function(){S.ocupado=false;pintar(false);});}
   else if(a==='segf'){S.fs=t.dataset.c;S.sx=null;pintar(false);}
   else if(a==='segx'){if(ev.target.closest('a'))return;S.sx=S.sx===t.dataset.id?null:t.dataset.id;document.getElementById('tbS').innerHTML=filasSeg(cm());}
