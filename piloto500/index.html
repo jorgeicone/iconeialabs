@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261210b -->
+<!-- vx:vx:piloto500-20261210c -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -811,6 +811,17 @@ tr[data-a]:hover td{background:#f8faff}
 .sgpie{display:inline-flex;align-self:flex-start;background:none;border:1px solid var(--line2);border-radius:99px;padding:8px 14px;font:600 14px var(--body);color:var(--brand);cursor:pointer}
 @media (min-width:900px){.sgpie{display:none}}
 @media print{#sg,#usr{display:none!important}}
+.rvs{border:1.5px solid var(--brand);margin-bottom:16px}
+.rvs textarea{width:100%;font:inherit;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;resize:vertical}
+.rvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.rvb .sec.on{background:var(--ok-soft);border-color:var(--ok);color:#075e41}
+.rvb .sec.on.aj{background:var(--warn-soft);border-color:var(--warn);color:#6b4300}
+.rvb .sec.rec{background:#c6152f;border-color:#c6152f;color:#fff;animation:late 1.2s infinite}
+@keyframes late{50%{opacity:.7}}
+.rvv{display:grid;gap:8px;margin-top:10px}
+.rvn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rvn small{color:var(--muted);font-size:13px}
+.rvn p{flex-basis:100%;margin:0;color:var(--muted);font-style:italic}
 .terrs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .terr{border:1px solid var(--line);border-radius:var(--rc);padding:14px 16px;display:grid;gap:5px;min-width:0}
 .terr>b{display:flex;align-items:center;gap:7px;font:700 17px var(--head,var(--body));color:var(--navy);margin-bottom:4px}
@@ -1140,7 +1151,7 @@ var GUIA=[
  ['Prepara tu equipo','En el celular, instala la aplicación Google Meet desde Play Store o App Store y entra con tu cuenta. En el computador no se instala nada: el enlace abre en el navegador.'],
  ['El día de la sesión','Abre este panel cinco minutos antes y toca «Entrar a la reunión». Permite el uso de la cámara y del micrófono, y toca «Unirme» o «Solicitar unirse». Si te pide esperar, tu consultor te deja entrar.'],
  ['Si algo falla','Revisa la señal, cierra otras aplicaciones y vuelve a tocar el enlace. Si no logras entrar, escríbele a tu consultor.']];
-var ERR={sugerencia_corta:'Escribe la sugerencia con un poco más de detalle.',sugerencias_tope:'Ya enviaste muchas sugerencias hoy. Vuelve a intentar mañana.',codigo_invalido:'Ese código de usuario no es de este panel. Revísalo o pídelo a la coordinación del programa.',enlace_invalido:'Este enlace no es válido. Pide uno nuevo a la coordinación.',clave_invalida:'La clave no es correcta.',sesion_cerrada:'Esta sesión ya está cerrada y no se puede cambiar.',
+var ERR={dato_invalido:'No se pudo guardar. Revisa el texto y vuelve a intentar.',voz_tope:'Ya hay muchas notas de voz en esta sección.',sugerencia_corta:'Escribe la sugerencia con un poco más de detalle.',sugerencias_tope:'Ya enviaste muchas sugerencias hoy. Vuelve a intentar mañana.',codigo_invalido:'Ese código de usuario no es de este panel. Revísalo o pídelo a la coordinación del programa.',enlace_invalido:'Este enlace no es válido. Pide uno nuevo a la coordinación.',clave_invalida:'La clave no es correcta.',sesion_cerrada:'Esta sesión ya está cerrada y no se puede cambiar.',
  sesion_anterior_pendiente:'Primero hay que cerrar la sesión anterior.',nada_por_confirmar:'Esta sesión ya estaba confirmada.',demasiadas_evidencias:'Esta sesión ya tiene el máximo de 12 evidencias.',
  calificacion_incompleta:'Responde las tres preguntas de 1 a 10.',falta_explicacion:'Cuéntanos qué pasó para poder revisarlo.',enlace_no_valido:'El enlace debe empezar por https:// y estar completo.',sesion_no_encontrada:'No se encontró esa sesión.',respuestas_invalidas:'No se pudo guardar el diagnóstico.',sin_correo:'El envío del enlace por correo todavía no está activo. Entra con tu enlace personal; si no lo tienes, pídelo a la coordinación del programa.',datos:'Escribe tu correo completo y tu celular de 10 dígitos.',datos_no_coinciden:'El correo y el celular no coinciden con un consultor registrado.',demasiados_intentos:'Demasiados intentos. Espera 15 minutos y vuelve a probar.',foto_no_valida:'No se pudo guardar la foto. Prueba con otra imagen.'};
 var IC=window.PIL_ICONOS||{};
@@ -1729,7 +1740,7 @@ function vCoordResumen(M){var R=ruta(),tot=M.tot,o='';
   else{var px=M.hoy.concat(M.man).filter(function(x){return x.t>M.now&&x.s.e==='pendiente';})[0];o+='<p class="mut">'+(px?'No hay sesiones en curso. La próxima es la de '+h(px.e.nombre)+', '+(local(new Date(px.t).toISOString()).f===local(new Date().toISOString()).f?'hoy':'mañana')+' a las '+horaC(px.t)+'.':'No hay sesiones en curso ni agendadas para hoy o mañana.')+'</p>';}
   o+='<h3 class="sub">Agenda de hoy · '+M.hoy.length+(M.hoy.length===1?' sesión':' sesiones')+'</h3>'+(M.hoy.length?'<div class="ags">'+M.hoy.slice(0,7).map(function(x){return cFila(x,M);}).join('')+'</div>'+(M.hoy.length>7?'<p class="mut">y '+(M.hoy.length-7)+' más en la pestaña En vivo.</p>':''):'<p class="mut">Hoy no hay sesiones agendadas.</p>')+'</section></div>';
   o+='<div class="pila"><section class="tarj"><h2>Qué mirar hoy</h2><div class="alertas">'+cAlertas(M)+'</div></section></div></div>';
-  o+=(lec()?'':cCcce()+cTerrs())+'<div class="ciudades'+(terr()?' una':'')+'">'+Object.keys(META).filter(function(c){return !terr()||c===terr();}).map(function(c){var x=M.ciu[c];return '<div class="ciudad">'+img(c,960)+'<div><b>'+c+'</b><div class="cnum"><span><em>'+x.emp+'</em>empresas</span><span><em>'+x.ini+'</em>iniciaron</span><span><em>'+x.act+'</em>activadas</span><span><em>'+x.hrs+'</em>horas</span></div><div class="prog"><i style="width:'+Math.min(100,x.act*100/META[c])+'%"></i></div><span class="n"><b>'+pc(x.act,META[c])+' %</b> de la meta · '+x.act+' de '+META[c]+' activadas</span></div></div>';}).join('')+'</div>';
+  o+=(lec()?'':cCcce()+cTerrs()+cSupRev())+'<div class="ciudades'+(terr()?' una':'')+'">'+Object.keys(META).filter(function(c){return !terr()||c===terr();}).map(function(c){var x=M.ciu[c];return '<div class="ciudad">'+img(c,960)+'<div><b>'+c+'</b><div class="cnum"><span><em>'+x.emp+'</em>empresas</span><span><em>'+x.ini+'</em>iniciaron</span><span><em>'+x.act+'</em>activadas</span><span><em>'+x.hrs+'</em>horas</span></div><div class="prog"><i style="width:'+Math.min(100,x.act*100/META[c])+'%"></i></div><span class="n"><b>'+pc(x.act,META[c])+' %</b> de la meta · '+x.act+' de '+META[c]+' activadas</span></div></div>';}).join('')+'</div>';
   o+='<div class="g2 par"><section class="tarj"><div class="cab"><h2>Embudo por sesión</h2><div class="ley2"><span><i style="background:var(--brand)"></i>Confirmada</span><span><i style="background:#9dbdf5"></i>Por confirmar</span></div></div><div class="embudo">'+R.map(function(r,i){var a=M.emb[i],c=M.embC[i];return '<div class="eb"><span class="en">'+r.n+'</span><span class="et"><b>'+h(r.titulo)+'</b><span class="ebar"><i style="width:'+(tot?c*100/tot:0)+'%"></i><i class="p" style="width:'+(tot?(a-c)*100/tot:0)+'%"></i></span></span><span class="ev2"><b>'+pc(a,tot)+' %</b><small>'+a+' de '+tot+'</small></span></div>';}).join('')+'</div><p class="mut">Empresas que ya hicieron cada sesión, de '+tot+' en total.</p></section>';
   var dd=[],mx=1,hoy=new Date();hoy.setHours(12,0,0,0);for(var i=13;i>=0;i--){var d=new Date(+hoy-i*864e5),f=local(d.toISOString()).f,n=M.dias[f]||0;dd.push({d:d,n:n});if(n>mx)mx=n;}
   o+='<section class="tarj"><div class="cab"><h2>Sesiones por día</h2><span class="mas">Últimos 14 días · '+dd.reduce(function(a,x){return a+x.n;},0)+' sesiones</span></div><div class="dias d14" role="img" aria-label="Sesiones registradas por día">'+dd.map(function(x){return '<div'+(x.d.getDay()===0||x.d.getDay()===6?' class="fs"':'')+'><span class="n">'+(x.n||'')+'</span><i style="height:'+Math.round(x.n*100/mx)+'%"></i><span class="d">'+x.d.getDate()+'</span></div>';}).join('')+'</div><p class="mut">'+dd[0].d.getDate()+' '+MESES[dd[0].d.getMonth()]+' a '+dd[13].d.getDate()+' '+MESES[dd[13].d.getMonth()]+'. '+M.ev+' evidencias recibidas'+(M.sinGrab?' · '+M.sinGrab+' sesiones sin grabación':'')+'.</p></section></div>';
@@ -1780,7 +1791,7 @@ function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit dig
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(lec()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
-  return cTabs(M)+aviso()+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
+  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
 function vCoordCons(){
   var c=S.D.consultores.find(function(x){return x.id===S.v.cid;}),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;});
   var o='<button class="volver" data-a="coord">'+ic('arrow_left')+'Consultores</button>'+aviso()+'<div class="g2"><div class="pila"><section class="tarj"><h2>Mapa de sesiones</h2>';
@@ -1901,11 +1912,47 @@ function vEcoSug(){if(!S.sgs){sgs();return '<section class="tarj"><h2>Sugerencia
     return '<div class="sgi sgj"><div><span class="chip '+(tarde?'mal':e[1])+'">'+(s.e==='recibida'?(hrs>=48?'Vencida: pasaron 48 horas':'Por responder · faltan '+Math.max(0,48-hrs)+' h'):e[0])+'</span><small>'+(PN[s.panel]||s.panel)+(s.ciudad?' · '+h(s.ciudad):'')+(s.quien?' · '+h(s.quien):'')+' · '+cuando(s.f)+'</small></div><p>'+h(s.t)+'</p>'+
       (s.e==='recibida'?'<label class="mut" for="sr'+s.id+'">Respuesta</label><textarea id="sr'+s.id+'" rows="2" maxlength="1500" placeholder="Qué ya lo resuelve, o cómo y cuándo se haría"></textarea><div class="btns"><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="ya_existe">Ya se puede hacer</button><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="se_hara">Se va a hacer</button><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="no_por_ahora">No por ahora</button></div>':(s.r?'<p class="sgr"><b>Respuesta:</b> '+h(s.r)+'</p>':''))+'</div>';}).join('');
   return o+'</section>';}
+/* ── revisión del panel de supervisión, sección por sección: aprobar, pedir ajuste, comentario y nota de voz ── */
+var RVN={resumen:'Resumen',vivo:'En vivo',seguimiento:'Seguimiento',consultores:'Consultores',empresas:'Empresas'},RVE={aprueba:['Aprobada','ok'],ajusta:['Con ajuste pedido','amar']},RVREC=null,RVAUD={},RVPL=null;
+function rvCarga(){if(S.rvVa)return;S.rvVa=true;rpc('pil_supervision_rev_leer',{p_token:S.token}).then(function(d){var R={};(d.rev||[]).forEach(function(r){R[r.s]=r;});S.rv={rev:R,voz:d.voz||[]};},function(){S.rv={rev:{},voz:[]};}).then(function(){S.rvVa=false;pintar(false);});}
+function rvVozL(V,quien){return V.length?'<div class="rvv">'+V.map(function(v,i){return '<div class="rvn"><button class="sec corta" data-a="rvToca" data-v="'+v.id+'">'+ic('wave_sine')+'Nota de voz '+(i+1)+'</button><small>'+(quien&&v.q?h(v.q)+' · ':'')+cuando(v.f)+'</small>'+(v.t?'<p>«'+h(v.t)+'»</p>':'')+'</div>';}).join('')+'</div>':'';}
+function cRv(t){if(!RVN[t])return '';if(!S.rv){rvCarga();return '<section class="tarj rvs"><h2>Tu revisión de esta sección</h2><div class="esq" style="height:90px"></div></section>';}
+  var r=S.rv.rev[t]||{e:'',o:''},e=RVE[r.e],V=S.rv.voz.filter(function(v){return v.s===t;}),g=RVREC&&RVREC.s===t;
+  return '<section class="tarj rvs"><div class="cab"><h2>Tu revisión de «'+RVN[t]+'»</h2>'+(e?chip(e[0],e[1]):chip('Sin revisar','gris'))+'</div><p class="mut">Aprueba esta sección o pide un ajuste, y deja tu comentario escrito o en nota de voz. Con eso se deja la versión definitiva del tablero.</p>'+
+   '<div class="rvb"><button class="sec corta'+(r.e==='aprueba'?' on':'')+'" data-a="rvE" data-e="aprueba">'+ic('check')+'Aprobar</button><button class="sec corta'+(r.e==='ajusta'?' on aj':'')+'" data-a="rvE" data-e="ajusta">'+ic('alert_triangle')+'Pedir ajuste</button><button class="sec corta'+(g?' rec':'')+'" data-a="rvVoz">'+ic('wave_sine')+'<span>'+(g?'Detener y guardar':'Nota de voz')+'</span></button><small class="mut" id="rvS">'+h(S.rvMsg||'')+'</small></div>'+
+   '<label class="mut" for="rvO">Comentario</label><textarea id="rvO" rows="3" maxlength="6000" placeholder="Qué ajustarías o qué te pareció">'+h(r.o||'')+'</textarea>'+rvVozL(V,false)+'</section>';}
+function rvGuarda(t,x){var r=S.rv.rev[t]||(S.rv.rev[t]={s:t,e:'',o:''});if(x.e!==undefined)r.e=x.e;if(x.o!==undefined)r.o=x.o;S.rvMsg='Guardando…';
+  return rpc('pil_supervision_rev_guardar',{p_token:S.token,p_seccion:t,p_estado:r.e,p_obs:r.o}).then(function(){S.rvMsg='Guardado';},function(e){S.rvMsg=e.message;});}
+function rvGrabar(t){if(RVREC){RVREC.mr.stop();return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('Este navegador no permite grabar. Escribe el comentario.');return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    var tipo=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].filter(function(x){return MediaRecorder.isTypeSupported(x);})[0]||'',mr=new MediaRecorder(st,tipo?{mimeType:tipo,audioBitsPerSecond:32000}:{}),partes=[],texto='',SR=window.SpeechRecognition||window.webkitSpeechRecognition,sr=null;
+    if(SR){sr=new SR();sr.lang='es-CO';sr.continuous=true;sr.interimResults=false;sr.onresult=function(ev){for(var i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)texto+=ev.results[i][0].transcript+' ';};try{sr.start();}catch(e){}}
+    mr.ondataavailable=function(ev){if(ev.data.size)partes.push(ev.data);};
+    mr.onstop=function(){st.getTracks().forEach(function(k){k.stop();});if(sr)try{sr.stop();}catch(e){}RVREC=null;S.rvMsg='Subiendo la nota de voz…';pintar(false);
+      setTimeout(function(){var blob=new Blob(partes,{type:mr.mimeType||'audio/webm'});if(blob.size<800){S.rvMsg='La grabación quedó muy corta.';pintar(false);return;}
+        var f=new FileReader();f.onload=function(){var url=f.result;texto=texto.trim();rpc('pil_supervision_voz_guardar',{p_token:S.token,p_seccion:t,p_audio:url,p_texto:texto}).then(function(id){RVAUD[id]=url;S.rv.voz.push({id:id,s:t,t:texto,f:new Date().toISOString()});S.rvMsg=texto?'Nota de voz guardada y transcrita':'Nota de voz guardada';},function(e){S.rvMsg='No se subió el audio. '+e.message;}).then(function(){pintar(false);});};f.readAsDataURL(blob);},500);};
+    mr.start(1000);RVREC={mr:mr,s:t};S.rvMsg='Grabando… habla con calma (máximo 3 minutos)';pintar(false);setTimeout(function(){if(RVREC&&RVREC.mr===mr)mr.stop();},180000);
+  },function(){toast('Permite el micrófono para grabar la nota de voz.');});}
+function rvToca(id){if(RVPL){RVPL.pause();var mismo=RVPL._id===id;RVPL=null;if(mismo)return;}
+  (RVAUD[id]?Promise.resolve(RVAUD[id]):rpc('pil_supervision_voz_audio',{p_llave:S.token,p_voz:+id})).then(function(u){if(!u)throw 0;RVAUD[id]=u;var a=new Audio(u);a._id=id;RVPL=a;a.onended=function(){RVPL=null;};return a.play();}).catch(function(){RVPL=null;toast('No se pudo reproducir la nota en este navegador.');});}
+/* lo que respondió la supervisión: lo ven el maestro y el ecosistema */
+function supRev(){if(S.supR||S.supRVa)return;S.supRVa=true;rpc('pil_coordinacion_sup_rev',{p_clave:S.token}).then(function(d){S.supR=d||{rev:[],voz:[]};},function(){S.supR={rev:[],voz:[]};}).then(function(){S.supRVa=false;var x=document.getElementById('supRev');if(x)x.outerHTML=cSupRev();});}
+function cSupRev(){if(!S.supR){supRev();return '<section class="tarj" id="supRev"><h2>Revisión de la supervisión</h2><div class="esq" style="height:90px"></div></section>';}
+  var R=S.supR.rev||[],V=S.supR.voz||[],o='<section class="tarj" id="supRev"><div class="cab"><h2>Revisión de la supervisión</h2><span class="mas">Lo que aprobaron, lo que piden ajustar y sus notas de voz, por sección del tablero</span></div>';
+  if(!R.length&&!V.length)return o+'<div class="nota">'+ic('clipboard_check')+'<div>Todavía no hay respuestas. En el enlace de supervisión, cada sección tiene los botones Aprobar, Pedir ajuste y Nota de voz.</div></div></section>';
+  Object.keys(RVN).forEach(function(s){var rs=R.filter(function(r){return r.s===s;}),vs=V.filter(function(v){return v.s===s;});if(!rs.length&&!vs.length)return;
+    o+='<div class="sgi sgj"><div><b>'+RVN[s]+'</b>'+rs.map(function(r){var e=RVE[r.e];return (e?chip(e[0],e[1]):chip('Solo comentario','gris'))+'<small>'+h(r.q||'Supervisión')+' · '+cuando(r.f)+'</small>';}).join('')+'</div>'+rs.filter(function(r){return r.o;}).map(function(r){return '<p class="sgr">'+h(r.o)+'</p>';}).join('')+rvVozL(vs,true)+'</div>';});
+  return o+'</section>';}
+document.addEventListener('change',function(ev){var i=ev.target;if(i&&i.id==='rvO'&&sup()&&S.rv){rvGuarda(S.v.tab||'resumen',{o:i.value}).then(function(){var s=document.getElementById('rvS');if(s)s.textContent=S.rvMsg;});}});
 function onbPrimera(){tuInicia();var visto=null;try{visto=localStorage.getItem(onbLlave());}catch(e){}if(!visto)abrirOnb();}
 (function creditos(){var u=document.getElementById('creditos');if(!u)return;u.innerHTML=Object.keys(FOTOS).map(function(k){var f=FOTOS[k];return '<li>'+h(f.d)+'. Foto: '+h(f.a)+', '+h(f.l)+', vía <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.t.replace(/ /g,'_'))+'" target="_blank" rel="noopener">Wikimedia Commons</a>.</li>';}).join('');})();
 /* eventos */
 document.addEventListener('click',function(ev){
   var t=ev.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,v=S.v;
+  if(a==='rvE'){var rt=S.v.tab||'resumen',rc=S.rv.rev[rt]||{},ro=document.getElementById('rvO');rvGuarda(rt,{e:rc.e===t.dataset.e?'':t.dataset.e,o:ro?ro.value:rc.o}).then(function(){pintar(false);});pintar(false);return;}
+  if(a==='rvVoz'){var ro2=document.getElementById('rvO'),rt2=S.v.tab||'resumen';if(ro2&&S.rv&&ro2.value!==((S.rv.rev[rt2]||{}).o||''))rvGuarda(rt2,{o:ro2.value});rvGrabar(rt2);return;}
+  if(a==='rvToca'){rvToca(t.dataset.v);return;}
   if(a==='sgAbre'){if(!S.D||!S.token)return;sgPinta('');sgCarga().then(function(){var s=document.getElementById('sg');if(s&&s.classList.contains('on'))sgPinta('');});return;}
   if(a==='sgCierra'){sgEl().classList.remove('on');return;}
   if(a==='sgEnvia'){var sx=document.getElementById('sgX').value;if(sx.trim().length<8){sgPinta('Escribe la sugerencia con un poco más de detalle.');return;}if(S.sgVa)return;S.sgVa=true;rpc('pil_sugerencia_enviar',{p_llave:S.token,p_codigo:terr()?tuCod():'',p_texto:sx}).then(function(){S.sgs=null;return sgCarga();}).then(function(){S.sgVa=false;sgPinta('',true);},function(e){S.sgVa=false;sgPinta(e.message);});return;}
