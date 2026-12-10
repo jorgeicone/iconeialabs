@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pista Panel maestro · Mintic 500 empresas IA</title>
+<meta name="description" content="En cinco minutos sabes leer el programa completo, intervenir lo que está en vivo, decidir a quién llamar y mantener al día el material de las sesiones.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ICONE Pista™ · Panel maestro">
+<meta property="og:description" content="En cinco minutos sabes leer el programa completo, intervenir lo que está en vivo, decidir a quién llamar y mantener al día el material de las sesiones.">
+<meta property="og:url" content="https://iconeialabs.com/mintic500/pista/maestro/">
+<meta property="og:image" content="https://iconeialabs.com/mintic500/pista/maestro/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c6152f'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='25' fill='%23fff'%3E500%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a3a;--navy2:#0c2552;--linea:#1d3564;--rojo:#c6152f;--naranja:#ff8c00;--cyan:#00d4ff;--txt:#eaf1ff;--mut:#a9bbdb;
+--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--navy);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.pant{position:fixed;inset:0;display:flex;flex-direction:column}
+.fondos{position:absolute;inset:0;z-index:0}
+.fondos div{position:absolute;inset:-30px;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s ease;filter:blur(14px) saturate(1.1)}
+.fondos div.on{opacity:.44}
+.velo{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,26,58,.97) 0%,rgba(7,26,58,.9) 42%,rgba(7,26,58,.62) 100%)}
+.top,.prog,.caps,main,.nav,.legal{position:relative;z-index:2}
+.top{display:flex;align-items:center;gap:12px;padding:calc(12px + var(--st)) calc(20px + var(--sr)) 8px calc(20px + var(--sl))}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font:800 14px Outfit,sans-serif;color:#fff;flex:none}
+.ctx{min-width:0;flex:1}.ctx b{display:block;font:700 15px Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctx small{color:var(--mut);font-size:12px}
+.pastilla{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,212,255,.35);border-radius:99px;padding:6px 10px;white-space:nowrap}
+.tb{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--linea);background:rgba(12,37,82,.7);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.tb:hover{border-color:var(--cyan)}
+.tb svg{width:18px;height:18px}
+.prog{display:flex;gap:6px;padding:4px calc(20px + var(--sr)) 0 calc(20px + var(--sl))}
+.prog i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--naranja);transition:width .25s linear}
+.caps{display:flex;gap:6px;padding:10px calc(20px + var(--sr)) 0 calc(20px + var(--sl));overflow-x:auto;scrollbar-width:none}
+.caps::-webkit-scrollbar{display:none}
+.caps button{min-height:36px;border-radius:99px;border:1px solid var(--linea);background:rgba(12,37,82,.55);padding:0 12px;font-size:13px;color:var(--mut);white-space:nowrap}
+.caps button.on{background:var(--naranja);border-color:var(--naranja);color:#111;font-weight:600}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;align-items:flex-start;padding:16px calc(24px + var(--sr)) 16px calc(24px + var(--sl))}
+.caja{margin:auto;width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.caja.movil{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.ojo{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+h1{font:700 clamp(28px,3.6vw,48px)/1.08 Outfit,sans-serif;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--naranja)}
+.s{margin-top:14px;font-size:clamp(15px,1.3vw,18px);color:var(--mut);line-height:1.5}
+.pts{margin-top:22px;display:grid;gap:10px}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 14px;border-radius:14px;background:rgba(12,37,82,.62);border:1px solid var(--linea)}
+.pt .k{grid-row:span 2;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);padding-top:3px;min-width:96px}
+.pt b{font:600 15px Outfit,sans-serif}
+.pt p{font-size:14px;color:#c8d6ef;line-height:1.45}
+.puente{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:46px;border-radius:12px;padding:0 18px;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0}
+.btn.pri{background:var(--naranja);color:#111}
+.btn.sec{background:transparent;border:1px solid var(--linea);color:var(--txt)}
+.pantalla{position:relative;border-radius:14px;overflow:hidden;background:#0b1220;border:1px solid #2a4373;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.pantalla .barra{height:26px;background:#0f1b33;display:flex;align-items:center;gap:6px;padding:0 10px}
+.pantalla .barra i{width:9px;height:9px;border-radius:50%;background:#2c3f63}
+.pantalla .barra span{margin-left:8px;font:500 10px 'JetBrains Mono',monospace;color:#6f86ad}
+.pantalla img{display:block;width:100%;height:auto}
+.cel{max-width:300px;margin:0 auto;border-radius:34px;padding:10px;background:#0b1220;border:1px solid #2a4373;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.cel img{display:block;width:100%;border-radius:26px}
+.vozt{margin-top:16px;font-size:13px;color:var(--mut);display:none}
+.nav{display:flex;align-items:center;gap:8px;padding:8px calc(20px + var(--sr)) 6px calc(20px + var(--sl))}
+.nav .cnt{flex:1;font:500 12px 'JetBrains Mono',monospace;color:var(--mut)}
+.legal{padding:6px calc(20px + var(--sr)) calc(10px + var(--sb)) calc(20px + var(--sl));font-size:11px;line-height:1.45;color:#b5c4df;border-top:1px solid rgba(29,53,100,.7)}
+#portada{position:fixed;inset:0;z-index:10;background:var(--navy);display:flex;align-items:stretch}
+#portada .pf{position:absolute;inset:0;background-size:cover;background-position:right top;opacity:.55}
+#portada .v1{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(7,26,58,.94) 45%,rgba(7,26,58,.35) 100%)}
+#portada .v2{position:absolute;inset:0;background:linear-gradient(0deg,var(--navy) 0%,rgba(7,26,58,0) 40%)}
+#portada .pc{position:relative;z-index:2;margin:auto 0;padding:calc(28px + var(--st)) calc(28px + var(--sr)) calc(28px + var(--sb)) calc(clamp(24px,6vw,90px) + var(--sl));max-width:760px;overflow-y:auto;max-height:100%}
+.marcas{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+.marcas .m{display:flex;align-items:center;gap:10px}
+.marcas img{height:40px;width:auto;background:#fff;border-radius:8px;padding:4px}
+.marcas .x{color:var(--mut);font-size:13px}
+.marcas small{font-size:11px;color:var(--mut);line-height:1.3}
+#portada h2{font:800 clamp(34px,5vw,64px)/1.03 Outfit,sans-serif;letter-spacing:-.015em}
+#portada h2 em{font-style:normal;color:var(--naranja)}
+#portada .pub{margin-top:10px;font:500 13px 'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase}
+#portada .prom{margin-top:18px;font-size:clamp(16px,1.5vw,19px);color:#c8d6ef;line-height:1.5;max-width:600px}
+#portada .acc{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+#portada .dur{margin-top:16px;font-size:13px;color:var(--mut)}
+#portada .firma{margin-top:30px;font-size:11px;color:#b5c4df;line-height:1.5;max-width:620px}
+.oculto{display:none!important}
+@media (max-width:860px){
+ .caja,.caja.movil{grid-template-columns:1fr;gap:18px}
+ .vis{order:2}.cel{max-width:230px}
+ .pastilla,.tb .tx{display:none}
+ .caps button{padding:0 11px}.caps button .tx{display:none}
+ h1{font-size:28px}
+ .pt .k{min-width:0}.pt{grid-template-columns:1fr}.pt .k{grid-row:auto}
+ .legal{font-size:10px}
+ .velo{background:rgba(7,26,58,.9)}
+}
+@media (max-height:520px) and (orientation:landscape){.caps{display:none}.legal{font-size:10px;padding-top:3px}.caja{gap:20px}h1{font-size:26px}.pts{margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="pant" id="pant" aria-hidden="true">
+  <div class="fondos" id="fondos"></div>
+  <div class="velo"></div>
+  <div class="top">
+    <span class="logo" aria-hidden="true">500</span>
+    <span class="ctx"><b>Panel maestro</b><small>ICONE Pista™ · Mintic 500 empresas IA</small></span>
+    <span class="pastilla" id="pasti">Escena 1 de N</span>
+    <button class="tb" id="bSon" aria-pressed="true" title="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="ondas" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="tx" id="tSon">Sonido</span></button>
+    <a class="tb" href="https://iconeialabs.com/piloto500/#coordinacion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span class="tx">Ir al panel</span></a>
+  </div>
+  <div class="prog" id="prog"></div>
+  <div class="caps" id="caps"></div>
+  <main><div class="caja" id="escena"></div></main>
+  <div class="nav">
+    <span class="cnt" id="cnt"></span>
+    <button class="tb" id="bPausa"><span id="tPausa">Pausar</span></button>
+    <button class="tb" id="bAtras" aria-label="Escena anterior">←<span class="tx">Atrás</span></button>
+    <button class="tb" id="bSig" aria-label="Escena siguiente"><span class="tx">Siguiente</span>→</button>
+  </div>
+  <p class="legal">© 2026 Jorge Hugo Pérez Gaona — ICONEialabs · ICONE Pista™, radicado DNDA 1-2026-181959 · dentro de la plataforma ICONE Viva, radicado DNDA 1-2026-175186. Uso licenciado, no transferible. La titularidad no se cede.</p>
+</div>
+
+<div id="portada">
+  <div class="pf" style="background-image:url('img/portada.webp')"></div><div class="v1"></div><div class="v2"></div>
+  <div class="pc">
+    <div class="marcas">
+      <span class="m"><img src="img/imk.png" alt="Ingenieros de Marketing S.A.S."><small>Ingenieros de<br>Marketing S.A.S.</small></span>
+      <span class="x">en alianza con</span>
+      <span class="m"><img src="img/icone.png" alt="ICONEialabs"><small>ICONEialabs</small></span>
+    </div>
+    <div class="pub">ICONE Pista™ · Para la coordinación del programa</div>
+    <h2>Pista <em>Panel maestro</em></h2>
+    <p class="prom">En cinco minutos sabes leer el programa completo, intervenir lo que está en vivo, decidir a quién llamar y mantener al día el material de las sesiones.</p>
+    <div class="acc">
+      <button class="btn pri" id="bEmp">▶ Empezar con sonido</button>
+      <button class="btn sec" id="bLeer">Leer sin sonido</button>
+      <a class="btn sec" href="https://iconeialabs.com/piloto500/#coordinacion" target="_blank" rel="noopener">Ir al panel ↗</a>
+    </div>
+    <p class="dur">5 escenas · unos 3 minutos · se puede leer sin audio</p>
+    <p class="firma">Programa Mintic 500 empresas IA. Convoca MinTIC · Opera la Cámara Colombiana de Comercio Electrónico · Ejecutan Ingenieros de Marketing S.A.S. e ICONEialabs.<br>© 2026 Jorge Hugo Pérez Gaona — ICONEialabs · ICONE Pista™, radicado DNDA 1-2026-181959 · dentro de la plataforma ICONE Viva, radicado DNDA 1-2026-175186. Uso licenciado, no transferible. La titularidad no se cede.</p>
+  </div>
+</div>
+
+<script>
+var ESCENAS=[{"img": "img/s1.webp", "bg": "img/f1.webp", "ojo": "Resumen", "cap": "Resumen", "t": "El programa completo en <em>seis porcentajes</em>.", "s": "Se refresca solo cada veinte segundos.", "pts": [["Entrada", "Clave de coordinación", "Se entra por iconeialabs.com/piloto500 con la clave de coordinación. No se escribe en ningún grupo."], ["Franja azul", "Porcentaje primero", "Empresas que iniciaron, sesiones, horas, confirmaciones, activadas y calificación. Debajo, la cuenta."], ["Más abajo", "Ahora mismo y qué mirar", "Sesiones en curso, la agenda de hoy, alertas, ciudades contra su meta y el embudo por sesión."]], "audio": "", "dur": 37, "voz": "Este es el panel maestro, el tablero de la coordinación. Se entra con la clave de coordinación, que no se escribe en ningún grupo. La franja azul resume el programa en seis cifras, siempre con el porcentaje primero y la cuenta debajo: empresas que iniciaron, sesiones realizadas, horas, confirmaciones, empresas activadas y calificación. Se refresca sola cada veinte segundos. Más abajo están las sesiones en curso, la agenda de hoy, lo que hay que mirar, las tres ciudades contra su meta y el embudo por sesión. Pasemos a lo que está en vivo.", "cta": false, "alt": "Captura del panel maestro: El programa completo en seis porcentajes."}, {"img": "img/s2.webp", "bg": "img/f2.webp", "ojo": "En vivo", "cap": "En vivo", "t": "Lo que pasa <em>ahora</em>, con la puerta abierta.", "s": "Puedes entrar a cualquier sesión en curso.", "pts": [["Sesiones en curso", "Entrar al Meet", "Cada sesión en curso trae el botón para entrar a la reunión y el código de la sala."], ["Ver la presentación", "Con cuidado", "Abre la presentación conectada a la sala: quien la abre mueve las láminas de los celulares."], ["Pasaron sin cerrar", "La lista de la derecha", "Las sesiones que ya pasaron y no tienen registro. Ahí se llama primero."]], "audio": "", "dur": 32, "voz": "La pestaña En vivo muestra las sesiones que están pasando ahora. Cada una trae «Entrar al Meet», el código de la sala y «Ver la presentación». Ojo con ese botón: abre la presentación conectada, y quien la abre mueve las láminas que ven los celulares de la empresa; úsalo solo para acompañar. A la derecha están las sesiones que ya pasaron y no se han cerrado: son las primeras llamadas del día. Para saber a quién más llamar, está Seguimiento.", "cta": false, "alt": "Captura del panel maestro: Lo que pasa ahora, con la puerta abierta."}, {"img": "img/s3.webp", "bg": "img/f3.webp", "ojo": "Seguimiento", "cap": "Seguimiento", "t": "Qué le falta a cada empresa y <em>a quién llamar</em>.", "s": "Una fila por empresa, con sus seis sesiones.", "pts": [["Seis controles", "Lo que exige el programa", "Próxima sesión agendada, grabación, evidencias, confirmación y diagnóstico de entrada."], ["La tabla", "Busca y toca una fila", "Busca por empresa o consultor; al tocar una fila ves sus seis sesiones y qué falta en cada una."], ["Excel", "Descargar el detalle", "El botón descarga todo para Excel, con modalidad, hora real de inicio y de fin, y duración."]], "audio": "", "dur": 34, "voz": "Seguimiento responde dos preguntas: qué le falta a cada empresa y a quién llamar. Arriba, seis controles con lo que exige el programa: empresas que piden acción, próxima sesión agendada, grabación, evidencias, confirmación de la empresa y diagnóstico de entrada. Debajo, la tabla empresa por empresa. Buscas por empresa o por consultor, y al tocar una fila ves sus seis sesiones con lo que falta en cada una. El botón de descarga lo deja todo en Excel, con modalidad y horas reales. Ahora, las personas.", "cta": false, "alt": "Captura del panel maestro: Qué le falta a cada empresa y a quién llamar."}, {"img": "img/s4.webp", "bg": "img/f4.webp", "ojo": "Consultores y empresas", "cap": "Personas", "t": "Cada consultor y cada empresa, con su <em>semáforo</em>.", "s": "Dos tablas que se descargan para Excel.", "pts": [["Consultores", "Avance y calificación", "Empresas, sesiones, horas, confirmación, calificación y activadas. Toca una fila para el detalle."], ["Enlaces", "Copiar los personales", "Desde aquí copias los enlaces de los consultores y pasas una empresa a otro consultor."], ["Empresas", "Filtra por ciudad", "Ruta, horas, nivel digital y próxima sesión de cada empresa, en Cali, Pereira o Manizales."]], "audio": "", "dur": 30, "voz": "En Consultores tienes una fila por consultor: empresas a cargo, sesiones, horas, avance, confirmación, calificación y empresas activadas. Al tocar una fila ves el detalle; desde ahí copias su enlace personal o pasas una empresa a otro consultor. En Empresas filtras por Cali, Pereira o Manizales y ves la ruta, las horas, el nivel digital y la próxima sesión de cada una. Las dos tablas se descargan para Excel. Queda la parte de contenido.", "cta": false, "alt": "Captura del panel maestro: Cada consultor y cada empresa, con su semáforo."}, {"img": "img/s5.webp", "bg": "img/f5.webp", "ojo": "Sesiones y material", "cap": "Contenido", "t": "El contenido de las sesiones se <em>mantiene aquí</em>.", "s": "Lo que cambies lo ven consultores y empresas.", "pts": [["Sesiones", "La ficha completa", "Objetivo, guía paso a paso, qué tener listo y vista previa de la presentación y del kit."], ["Sala en vivo", "Probar con una empresa", "Eliges una empresa, ves el código de su sala y abres la presentación conectada."], ["Material y hojas", "Enlaces y documentos", "En Material pegas presentación y kit de cada sesión. Anexo técnico, Kit digital y Costeo son las hojas de trabajo."]], "audio": "", "dur": 35, "voz": "La pestaña Sesiones muestra la ficha completa de cada una: objetivo, guía paso a paso, qué tener listo y la vista previa de la presentación y del kit. Desde «Sala para abrir en vivo» eliges una empresa y abres su presentación conectada. En Material se pegan los enlaces de la presentación y del kit de cada sesión, y aparecen de una en los paneles de consultores y empresas. Anexo técnico, Kit digital y Costeo son las hojas de trabajo. Con eso, el programa entero se lleva desde aquí.", "cta": true, "alt": "Captura del panel maestro: El contenido de las sesiones se mantiene aquí."}];
+var MOVIL=false;
+var i=0,av=new Audio(),son=true,pausa=false,tmr=null,vista=false,habla=null;
+av.preload='none';
+try{var g=localStorage.getItem('pista_son');if(g==='0')son=false;}catch(e){}
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+(function(){var f=$('fondos'),p=$('prog'),c=$('caps');
+ ESCENAS.forEach(function(e,k){var d=document.createElement('div');d.dataset.src=e.bg;f.appendChild(d);
+  var b=document.createElement('i');b.appendChild(document.createElement('b'));p.appendChild(b);
+  var x=document.createElement('button');x.innerHTML='<span>'+(k+1)+'</span><span class="tx"> · '+esc(e.cap)+'</span>';x.setAttribute('aria-label','Escena '+(k+1)+': '+e.cap);x.onclick=function(){ir(k,true);};c.appendChild(x);});
+})();
+function fondo(k){var d=$('fondos').children[k];if(d&&!d.style.backgroundImage)d.style.backgroundImage="url('"+d.dataset.src+"')";}
+function pintar(){var e=ESCENAS[i],h='';
+ h+='<div class="txt"><div class="ojo">'+e.ojo+'</div><h1>'+e.t+'</h1><p class="s">'+e.s+'</p><div class="pts">';
+ e.pts.forEach(function(p){h+='<div class="pt"><span class="k">'+p[0]+'</span><b>'+p[1]+'</b><p>'+p[2]+'</p></div>';});
+ h+='</div>';
+ if(e.cta)h+='<div class="puente"><a class="btn pri" href="https://iconeialabs.com/piloto500/#coordinacion" target="_blank" rel="noopener">Ir al panel ↗</a><button class="btn sec" onclick="ir(0,true)">Ver de nuevo</button></div>';
+ h+='</div><div class="vis">'+(MOVIL?'<div class="cel"><img src="'+e.img+'" alt="'+esc(e.alt)+'"></div>':'<div class="pantalla"><div class="barra"><i></i><i></i><i></i><span>iconeialabs.com/piloto500</span></div><img src="'+e.img+'" alt="'+esc(e.alt)+'"></div>')+'</div>';
+ var c=$('escena');c.className='caja'+(MOVIL?' movil':'');c.innerHTML=h;c.parentNode.scrollTop=0;
+ [].forEach.call($('fondos').children,function(d,k){if(k===i)fondo(k);d.classList.toggle('on',k===i);});
+ [].forEach.call($('caps').children,function(b,k){b.classList.toggle('on',k===i);if(k===i&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});});
+ [].forEach.call($('prog').children,function(b,k){b.firstChild.style.width=k<i?'100%':'0';});
+ $('pasti').textContent='Escena '+(i+1)+' de '+ESCENAS.length;$('cnt').textContent=(i+1)+' / '+ESCENAS.length+' · '+e.cap;
+ $('bAtras').disabled=i===0;}
+function barra(p){var b=$('prog').children[i];if(b)b.firstChild.style.width=Math.min(100,p)+'%';}
+function parar(){clearTimeout(tmr);tmr=null;try{av.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();habla=null;}
+function siguiente(){if(i<ESCENAS.length-1)ir(i+1,false);else{barra(100);pausa=true;$('tPausa').textContent='Reproducir';}}
+function cronometro(){var ms=Math.max(9000,ESCENAS[i].dur*1000*.55),t0=Date.now();barra(100);
+ tmr=setTimeout(function(){if(!pausa)siguiente();},ms);}
+function voz(){var e=ESCENAS[i];if(!window.speechSynthesis){cronometro();return;}
+ var u=new SpeechSynthesisUtterance(e.voz.replace(/<[^>]+>/g,''));u.lang='es-CO';u.rate=1.02;
+ var vs=speechSynthesis.getVoices().filter(function(v){return /^es/i.test(v.lang);});if(vs.length)u.voice=vs.filter(function(v){return /CO|US|MX|419/.test(v.lang);})[0]||vs[0];
+ var t0=Date.now(),est=e.dur*1000;u.onboundary=function(){barra((Date.now()-t0)/est*100);};
+ u.onend=function(){if(habla===u&&!pausa){barra(100);siguiente();}};u.onerror=function(){if(habla===u){habla=null;cronometro();}};
+ habla=u;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function sonar(){var e=ESCENAS[i];
+ if(!son){cronometro();return;}
+ if(!e.audio){voz();return;}
+ av.setAttribute('src',e.audio);try{av.load();}catch(x){}
+ var p=av.play();if(p&&p.catch)p.catch(function(){voz();});}
+av.ontimeupdate=function(){if(av.duration)barra(av.currentTime/av.duration*100);};
+av.onended=function(){if(!pausa)siguiente();};
+av.onerror=function(){if(son&&ESCENAS[i].audio)voz();};
+function ir(k,manual){parar();i=Math.max(0,Math.min(ESCENAS.length-1,k));pintar();
+ if(manual&&pausa){pausa=false;$('tPausa').textContent='Pausar';}
+ if(!pausa)sonar();precalentar();}
+function precalentar(){var k=i+1;var f=function(){fondo(k);var im=new Image();if(ESCENAS[k])im.src=ESCENAS[k].img;};if(k<ESCENAS.length){if(window.requestIdleCallback)requestIdleCallback(f);else setTimeout(f,400);}}
+function ponSon(v){son=v;try{localStorage.setItem('pista_son',v?'1':'0');}catch(e){}$('bSon').setAttribute('aria-pressed',v);$('tSon').textContent=v?'Sonido':'Sin sonido';$('ondas').style.display=v?'':'none';}
+function empezar(conSon){ponSon(conSon);$('portada').classList.add('oculto');$('pant').removeAttribute('aria-hidden');vista=true;pausa=false;
+ if(conSon){try{av.src=ESCENAS[0].audio||'';}catch(e){}}
+ ir(0,true);}
+$('bEmp').onclick=function(){empezar(true);};
+$('bLeer').onclick=function(){empezar(false);};
+$('bSon').onclick=function(){ponSon(!son);parar();if(!pausa)sonar();};
+$('bPausa').onclick=function(){if(pausa){pausa=false;$('tPausa').textContent='Pausar';if(!son)cronometro();else if(ESCENAS[i].audio&&av.src&&av.currentTime>0&&!av.ended)av.play().catch(function(){voz();});else sonar();}else{pausa=true;$('tPausa').textContent='Reproducir';clearTimeout(tmr);try{av.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();habla=null;}};
+$('bAtras').onclick=function(){ir(i-1,true);};
+$('bSig').onclick=function(){ir(i+1,true);};
+document.addEventListener('keydown',function(ev){if(!vista)return;var t=ev.target&&ev.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||(ev.target&&ev.target.isContentEditable))return;
+ if(ev.key==='ArrowRight'||ev.key==='PageDown'){ev.preventDefault();ir(i+1,true);}else if(ev.key==='ArrowLeft'||ev.key==='PageUp'){ev.preventDefault();ir(i-1,true);}});
+ponSon(son);pintar();
+</script>
+</body>
+</html>
