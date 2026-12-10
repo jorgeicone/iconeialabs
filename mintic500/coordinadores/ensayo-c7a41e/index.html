@@ -312,6 +312,16 @@ p{margin:0}
 .slide.portada .pil-qr{width:9.5em!important;height:9.5em!important}
 .slide.portada .fechases{transform:scale(.75);transform-origin:left center;margin:4px 0!important}
 .slide.portada .sig{font-size:12px!important;opacity:.7;margin-top:16px!important;padding:5px 10px!important}
+.tl1{margin-top:18px;background:rgba(7,22,52,.6);border:1px solid var(--line-soft);border-radius:16px;padding:16px 20px}
+.tl1t{font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.tl1r{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.tl1r::before{content:'';position:absolute;left:12%;right:12%;top:14px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),#ff8c00,#2ee6a8)}
+.tl1r div{position:relative;text-align:center;padding-top:36px}
+.tl1r div::before{content:'';position:absolute;top:6px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(108,182,255,.25)}
+.tl1r .act::before{background:#ff8c00;box-shadow:0 0 0 5px rgba(255,140,0,.3)}.tl1r .sg::before{background:#2ee6a8;box-shadow:0 0 0 5px rgba(46,230,168,.25)}
+.tl1r span{display:block;font-family:var(--display);font-weight:900;font-size:24px;color:#fff}
+.tl1r b{display:block;font-size:17px;color:#dbe6f8;margin-top:4px}.tl1r i{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:2px}
+.tl1r .act i{color:#ffb35c;font-weight:700}
 .roles.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .cal{display:grid;grid-template-columns:2fr 1fr 1.6fr 1fr;gap:8px;margin-top:16px}
 .cal div{border-radius:12px;padding:12px 14px;color:#071634}.cal b{display:block;font-family:var(--display);font-size:20px}.cal span{font-size:16px;font-weight:600}
@@ -847,7 +857,7 @@ body.live .slide.viva .live-mount{min-height:32vh;display:flex;flex-direction:co
   </div></section>
   <!-- 4 · El programa en cifras -->
   <section class="slide foto" data-block="mira" data-min="3" data-titulo="El programa en cifras" data-bloque="mira"><div class="inner">
-<div class="kick">Lo que se promete y cuándo</div><h2>500 empresas, <em>8 horas cada una, cierre el 20 de diciembre</em></h2><div class="cifras"><div><span class="n">500</span><p>unidades productivas · énfasis en alojamiento turístico y prioridad a las afectadas por el terremoto</p></div><div><span class="n">250 · 125 · 125</span><p>metas de Cali · Pereira · Manizales: empresas activadas, no inscritas</p></div><div><span class="n">8 h</span><p>efectivas por empresa: 6 hasta la activación y 2 de seguimiento</p></div><div><span class="n">20 dic</span><p>cierre del programa. Comité de seguimiento lunes, miércoles y viernes 10:30 a. m.</p></div></div><div class="cal"><div class="c0"><b>Días 1 y 2</b><span>Sesiones 1 y 2, luego 3 y 4: activación</span></div><div class="c1"><b>+2 días</b><span>Seguimiento 1</span></div><div class="c2"><b>+4 días</b><span>Seguimiento 2 y cierre · tope sábado 19</span></div><div class="c3"><b>Jue 17</b><span>Meta: 100 % activadas</span></div></div><p class="pie">Las empresas arrancan por olas, una cada día del 10 al 16 de diciembre. Su panel ya trae estos plazos: cuando una empresa se sale de ellos, aparece la alerta.</p>
+<div class="kick">Lo que se promete y cuándo</div><h2>500 empresas, <em>8 horas cada una, cierre el 20 de diciembre</em></h2><div class="cifras"><div><span class="n">500</span><p>unidades productivas · énfasis en alojamiento turístico y prioridad a las afectadas por el terremoto</p></div><div><span class="n">250 · 125 · 125</span><p>metas de Cali · Pereira · Manizales: empresas activadas, no inscritas</p></div><div><span class="n">8 h</span><p>efectivas por empresa: 6 hasta la activación y 2 de seguimiento</p></div><div><span class="n">20 dic</span><p>cierre del programa. Comité de seguimiento lunes, miércoles y viernes 10:30 a. m.</p></div></div><div class="tl1"><div class="tl1t">Ejemplo · una empresa que arranca el lunes 14</div><div class="tl1r"><div><span>Lun 14</span><b>Sesiones 1 y 2</b><i>3 h</i></div><div class="act"><span>Mar 15</span><b>Sesiones 3 y 4</b><i>Activación</i></div><div class="sg"><span>Jue 17</span><b>Seguimiento 1</b><i>2 días después</i></div><div class="sg"><span>Sáb 19</span><b>Seguimiento 2 y cierre</b><i>4 días después</i></div></div></div><p class="pie">Las empresas arrancan por olas del 10 al 16 de diciembre. Meta: todas activadas el jueves 17. Tope: sábado 19. Si una empresa se sale de su fecha, aparece la alerta en tu panel.</p>
   </div></section>
   <!-- 5 · La ruta y la activación -->
   <section class="slide " data-block="mira" data-min="3" data-titulo="La ruta y la activación" data-bloque="mira"><div class="inner">
