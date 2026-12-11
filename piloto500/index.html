@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261211n -->
+<!-- vx:vx:piloto500-20261211o -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1381,6 +1381,15 @@ button.hoy1:hover .hpie i svg{transform:translateX(3px)}
 .fcl dd{margin:0;font-size:15px;overflow-wrap:anywhere}
 .fcl dd.nd{color:var(--muted);font-style:italic}
 /*fcl-fin*/
+/* Equipo del territorio en el panel del consultor (eqt) */
+.eqt .eq1{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.eqt .eq1:first-of-type{border-top:0;padding-top:2px}
+.eqt .eqd{min-width:0;display:grid;gap:3px}
+.eqt .eqr{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.eqt .eqc{font-size:.86rem;opacity:.8;overflow-wrap:anywhere}
+.eqt .btns{margin-top:6px;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+.eqt .btns>*{width:auto;flex:0 1 auto;padding:8px 13px;min-height:40px}
+/*eqt-fin*/
 
 </style>
 </head>
@@ -1673,6 +1682,7 @@ function vConsultor(){
   prox.slice(0,6).forEach(function(p){o+='<button class="cita" data-a="emp" data-id="'+p.e.id+'">'+hoja(p.c)+'<span><b>'+h(p.e.nombre)+'</b><small>'+(paso(p.c,ruta()[p.k].horas)?'<span class="aviso">Ya pasó: regístrala o vuelve a agendarla · </span>':'')+h(horaDe(p.c))+' · Sesión '+(p.k+1)+', '+h(ruta()[p.k].titulo)+'</small></span>'+ic('chevron_right')+'</button>';});
   o+='</section>';
   if(tareas.length){o+='<section class="tarj"><h2>Qué sigue</h2>';tareas.slice(0,5).forEach(function(t){o+='<button class="cita" style="grid-template-columns:36px 1fr auto" data-a="emp" data-id="'+t.e.id+'"><span class="ico" style="width:36px;height:36px;border-radius:11px">'+ic(t.i)+'</span><span><b>'+h(t.t)+'</b><small>'+h(t.e.nombre)+'</small></span>'+ic('chevron_right')+'</button>';});o+='</section>';}
+  o+=equipoTerr();
   return o+'</div></div>';
 }
 function pista6(ses){var k=sigIdx(ses);return '<span class="pista6" aria-hidden="true">'+ses.map(function(x,i){var c=x.estado==='confirmada'?'h':x.estado==='registrada'?'r':i===k&&x.cita_inicio?'a':i===k?'s':'';return '<i class="'+c+'" title="Sesión '+(i+1)+'"></i>';}).join('')+'</span>';}
@@ -1701,6 +1711,9 @@ function vEmpresa(){
   o+='<section class="tarj"><h2>Enlace de la empresa</h2><p class="mut">Envíaselo al empresario. Con él ve su ruta, entra a la reunión y confirma cada sesión.</p><button class="sec" data-a="copiar" data-t="'+h(base()+'#e='+e.enlace)+'">'+ic('copy')+'Copiar el enlace de la empresa</button></section>';
   return o+'</div></div>';
 }
+function equipoTerr(){var q=S.D.equipo||[];if(!q.length)return '';var ciu=(S.D.consultor||{}).ciudad||'';
+  return '<section class="tarj eqt"><div class="cab"><h2>Tu equipo en '+h(ciu)+'</h2><span class="mas">A quién acudir</span></div>'+q.map(function(p){var cel=String(p.celular||'').replace(/\D/g,''),ok=cel.length===10,rol=p.rol==='coordinador'?'Coordinación del territorio':'Profesional de apoyo';
+    return '<div class="eq1">'+avatar(p)+'<div class="eqd"><span class="eqr">'+rol+'</span><b>'+h(p.nombre)+'</b><span class="eqc">'+(ok?h(cel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')):'Sin celular')+(p.correo?' · '+h(p.correo):'')+'</span><div class="btns fila-h">'+(ok?'<a class="sec corta" href="https://wa.me/57'+cel+'" target="_blank" rel="noopener">'+ic('brand_whatsapp')+'WhatsApp</a><a class="sec corta" href="tel:+57'+cel+'">'+ic('device_mobile')+'Llamar</a>':'')+(p.correo?'<a class="sec corta" href="mailto:'+h(p.correo)+'">'+ic('file_text')+'Correo</a>':'')+'</div></div></div>';}).join('')+'</section>';}
 function fichaCli(e){var cel=String(e.celular||'').replace(/\D/g,''),w=cel.length===10?'https://wa.me/57'+cel:'',lug=[e.municipio&&e.municipio!==e.ciudad?e.municipio:'',e.ciudad].filter(Boolean).join(' · '),
   F=[['Empresa',e.nombre],['Razón social',e.razon_social],['NIT',e.nit],['Emprendedor',e.contacto,1],['Celular',e.celular,1],['Correo',e.correo,1],['Ciudad',lug,1],['Dirección',e.direccion],['Actividad',e.actividad],['Sector',e.sector],['Enfoque',e.enfoque],['Prioridad',e.prioridad],['Código de sala',e.sala]].filter(function(x){return x[1]||x[2];}),
   tx=F.map(function(x){return x[0]+': '+(x[1]||'Sin dato');}).join('\n');
