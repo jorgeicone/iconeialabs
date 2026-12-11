@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261211s -->
+<!-- vx:vx:piloto500-20261211t -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2265,7 +2265,7 @@ function sup(){return !!(S.D&&S.D.supervision);}
 function lec(){return terr()||sup();}
 function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M?M.vivo.length:''],['seguimiento','Seguimiento','clipboard_check',M?M.riesgo:''],['consultores','Consultores','users',M?S.D.consultores.length:''],['empresas','Empresas','building_store',M?M.tot:'']];
   if(!sup())T.splice(3,0,['evidencias','Evidencias','photo','']);
-  if(lec())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.filter(function(x){return !(dir()&&x[0]==='costeo');}).map(function(x){return x.concat(['']);}));
+  if(lec())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.filter(function(x){return eco()||x[0]!=='costeo';}).map(function(x){return x.concat(['']);}));
   return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),[['sugerencias','Sugerencias','bulb',S.sgs?S.sgs.filter(function(s){return s.e==='recibida';}).length||'':''],['tecnico','Técnico','flag','']]):T;}
 function eco(){return !!(S.eco&&S.D&&S.D.tec);}
 function dir(){return S.eco&&S.D&&S.D.dir||null;}
@@ -2358,7 +2358,7 @@ function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit dig
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(lec()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
-  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='evidencias'&&!sup()?vCoordEv(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='anexo'?vCoordAnexo():t==='kit'||(t==='costeo'&&!dir())?vCoordDoc(t):vCoordResumen(M));}
+  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='evidencias'&&!sup()?vCoordEv(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='anexo'?vCoordAnexo():t==='kit'||(t==='costeo'&&eco())?vCoordDoc(t):vCoordResumen(M));}
 /* ── Consultores a fondo: métricas por consultor, cómo lo califican, qué evaluó él, puntualidad y alertas ── */
 var KCT=6; /* horas para contar un registro como «a tiempo» después del cierre agendado */
 function kcUno(c,now){var R=ruta(),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;}),
