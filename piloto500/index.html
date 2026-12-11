@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261210c -->
+<!-- vx:vx:piloto500-20261211a -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -243,6 +243,18 @@ input:disabled,textarea:disabled{background:#f5f7fa;color:var(--ink2)}
 .evid:empty{display:none}
 .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0;animation:aparece .3s both}
 .ev img{width:100%;height:84px;object-fit:cover;border-radius:8px}
+.ev a.evi{display:block;border-radius:8px;overflow:hidden}
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;min-width:240px;max-width:520px}
+.evg .ev{padding:5px}.evg .ev img,.evg .ev .doc{height:66px}
+.tev td{vertical-align:top}.tev td>b{display:block}.tev td>small{display:block;color:var(--muted);font-size:12px}
+.tev tr.evc td{background:#f3f6fb;padding:10px 12px;border-top:2px solid var(--line)}
+.tev tr.evc b{display:inline-flex;align-items:center;gap:7px;margin-right:12px}.tev tr.evc b svg{width:17px;height:17px;color:var(--brand)}
+.tev tr.evc span{color:var(--muted);font-size:12.5px}
+.tev .filtros select{width:auto;min-width:180px;border-radius:99px}
+.tev a.chip{text-decoration:none}.tev a.chip svg{width:14px;height:14px}
+.tev td:last-child{white-space:nowrap;font-size:13px;color:var(--ink2)}
+.evsin{display:flex;flex-wrap:wrap;gap:6px}
+.vacio2{padding:26px 12px;text-align:center;color:var(--muted)}
 .ev .doc{height:84px;display:grid;place-items:center;color:var(--muted);font-size:12px;background:#f3f5f9;border-radius:8px}
 .ev small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ev button{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(7,22,52,.75);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -1231,7 +1243,9 @@ function esEnlace(r){return /^https:\/\//.test(r||'');}
 function host(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return 'Enlace';}}
 function evHtml(ev,quita){var b=quita?'<button data-a="quita" data-id="'+ev.id+'" aria-label="Quitar '+h(ev.nombre)+'">'+ic('x')+'</button>':'';
   if(esEnlace(ev.ruta))return '<div class="ev"><a class="doc lnk" href="'+h(ev.ruta)+'" target="_blank" rel="noopener">'+ic('link')+'<span>Abrir enlace</span></a><small>'+h(ev.nombre)+'</small>'+b+'</div>';
-  var u=S.miniaturas[ev.ruta];return '<div class="ev">'+(u?'<img src="'+u+'" alt="">':'<span class="doc" data-mini="'+h(ev.ruta)+'">'+(/\.pdf$/i.test(ev.ruta)?'PDF':'Cargando…')+'</span>')+'<small>'+h(ev.nombre)+'</small>'+b+'</div>';}
+  return '<div class="ev">'+miniHtml(ev.ruta,S.miniaturas[ev.ruta])+'<small>'+h(ev.nombre)+'</small>'+b+'</div>';}
+function miniHtml(r,u){var pdf=/\.pdf$/i.test(r);if(!u)return '<span class="doc" data-mini="'+h(r)+'">'+(pdf?'PDF':'Cargando…')+'</span>';
+  return '<a class="'+(pdf?'doc lnk':'evi')+'" href="'+h(u)+'" target="_blank" rel="noopener">'+(pdf?ic('file_text')+'<span>Abrir PDF</span>':'<img src="'+h(u)+'" alt="" loading="lazy">')+'</a>';}
 var VER=String(Math.floor(Date.now()/3e5));function ver(u){if(!/iconeialabs\.com\/piloto500\//.test(u)||/[?&]v=/.test(u))return u;var k=u.indexOf('#'),a=k<0?u:u.slice(0,k),b=k<0?'':u.slice(k);return a+(a.indexOf('?')<0?'?':'&')+'v='+VER+b;}
 /* Aula en vivo de ICONE Viva: una sala por empresa y por sesión. El código es el de la empresa más el número de sesión. */
 function codAula(e,n){return e&&e.sala?e.sala+n:'';}
@@ -1357,15 +1371,23 @@ function comprimir(f){return new Promise(function(ok,mal){if(!/^image\//.test(f.
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok({b:b,ext:'jpg',tipo:'image/jpeg'}):mal(new Error('No se pudo leer la imagen.'));},'image/jpeg',0.8);};
   im.onerror=function(){URL.revokeObjectURL(u);mal(new Error('No se pudo leer la imagen.'));};im.src=u;});}
 function fotoPerfil(f){return new Promise(function(ok,mal){if(!/^image\//.test(f.type))return mal(new Error('Elige una imagen.'));var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var L=256,c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=L;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,L,L);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.82));};im.onerror=function(){URL.revokeObjectURL(u);mal(new Error('No se pudo leer la imagen.'));};im.src=u;});}
+/* Evidencias: el almacén está cerrado a la llave pública. Subir y abrir pasan por la función pil-evidencias,
+   que valida la llave de quien pide y entrega enlaces firmados que vencen en una hora. */
+var EVM={clave_invalida:'Tu enlace no tiene permiso para esto.',enlace_invalido:'Tu enlace no tiene permiso para esto.',sesion_cerrada:'La sesión ya está confirmada: no recibe más archivos.',demasiadas_evidencias:'Esta sesión ya tiene el máximo de archivos.',tipo_invalido:'Solo se aceptan imágenes o PDF.'};
+function evFn(o){o.llave=S.token;return fetch(C.url+'/functions/v1/pil-evidencias',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json();});}
 function subir(files,rol,e,n){var st=document.getElementById('subiendo'),lista=Array.prototype.slice.call(files),i=0;
   function sig(){if(i>=lista.length)return Promise.resolve();var f=lista[i++];if(st)st.textContent='Subiendo '+i+' de '+lista.length+'…';
     return comprimir(f).then(function(x){if(x.b.size>5242880)throw new Error('El archivo pesa más de 5 MB.');
-      var ruta=e.id+'/'+e.archivos+'/'+n+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+x.ext;
-      return fetch(C.url+'/storage/v1/object/'+C.bucket+'/'+ruta,{method:'POST',headers:{apikey:C.llave,'Content-Type':x.tipo},body:x.b}).then(function(r){if(!r.ok)throw new Error('No se pudo subir el archivo.');
-        return rpc('pil_evidencia_registrar',{p_token:S.token,p_rol:rol,p_empresa:e.id,p_n:n,p_ruta:ruta,p_nombre:f.name||'captura pegada.png'});});}).then(sig);}
+      return evFn({a:'subir',rol:rol,empresa:e.id,n:n,ext:x.ext}).then(function(j){if(!j||!j.ok)throw new Error(EVM[j&&j.motivo]||'No se pudo subir el archivo.');
+        return fetch(j.url,{method:'PUT',headers:{apikey:C.llave,'Content-Type':x.tipo},body:x.b}).then(function(r){if(!r.ok)throw new Error('No se pudo subir el archivo.');
+          return rpc('pil_evidencia_registrar',{p_token:S.token,p_rol:rol,p_empresa:e.id,p_n:n,p_ruta:j.ruta,p_nombre:f.name||'captura pegada.png'});});});}).then(sig);}
   return sig();}
-function miniaturas(){Array.prototype.forEach.call(app.querySelectorAll('[data-mini]'),function(el){var r=el.dataset.mini;if(/\.pdf$/i.test(r)||S.miniaturas[r]===false||S.miniaturas[r])return;S.miniaturas[r]=false;
-  fetch(C.url+'/storage/v1/object/'+C.bucket+'/'+r,{headers:{apikey:C.llave}}).then(function(x){if(!x.ok)throw 0;return x.blob();}).then(function(b){S.miniaturas[r]=URL.createObjectURL(b);Array.prototype.forEach.call(app.querySelectorAll('[data-mini]'),function(x){if(x.dataset.mini!==r)return;var im=document.createElement('img');im.src=S.miniaturas[r];im.alt='';x.parentNode.replaceChild(im,x);});},function(){el.textContent='Archivo';});});}
+function miniaturas(){var P=[],ya=Date.now();S.miniT=S.miniT||{};
+  Object.keys(S.miniT).forEach(function(r){if(ya-S.miniT[r]>3e6){delete S.miniT[r];delete S.miniaturas[r];}});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mini]'),function(el){var r=el.dataset.mini,u=S.miniaturas[r];if(u){miniPon(r,u);return;}if(u===false)return;S.miniaturas[r]=false;P.push(r);});
+  function lote(){if(!P.length)return;var L=P.splice(0,200);evFn({a:'firmar',rutas:L}).then(function(j){var U=j&&j.ok&&j.urls||{};L.forEach(function(r){if(U[r]){S.miniaturas[r]=U[r];S.miniT[r]=Date.now();miniPon(r,U[r]);}else miniPon(r,'');});},function(){L.forEach(function(r){delete S.miniaturas[r];miniPon(r,'');});}).then(lote);}
+  lote();}
+function miniPon(r,u){Array.prototype.forEach.call(document.querySelectorAll('[data-mini]'),function(x){if(x.dataset.mini!==r)return;if(!u){x.textContent='No disponible';return;}var d=document.createElement('div');d.innerHTML=miniHtml(r,u);x.parentNode.replaceChild(d.firstChild,x);});}
 /* ── diagnóstico ── */
 function radar(a,b){var W=380,H=300,cx=190,cy=150,R=100,n=DIM.length,o='<svg class="radar" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Radar del diagnóstico por dimensión">';
   function pt(i,v){var g=-Math.PI/2+i*2*Math.PI/n,r=R*v/100;return[+(cx+r*Math.cos(g)).toFixed(1),+(cy+r*Math.sin(g)).toFixed(1)];}
@@ -1524,6 +1546,51 @@ function vCoordSeg(M){var E=S.D.empresas,tot=M.tot,c={mal:0,sinini:0,sinag:0,por
   var o='<div class="kpis seis">'+k('alert_triangle',c.mal,tot,'empresas necesitan acción hoy',true)+k('calendar_event',pend-c.sinag,pend,'empresas con ruta por terminar tienen la próxima sesión agendada')+k('video',gr,M.ses,'sesiones realizadas tienen grabación')+k('photo',ev,M.ses,'sesiones realizadas tienen evidencias')+k('clipboard_check',M.conf,M.ses,'sesiones confirmadas por la empresa')+k('target',dg,tot,'empresas con diagnóstico de entrada')+'</div>';
   var F=[['','Todas',tot],['mal','Acción hoy',c.mal],['sinini','Sin empezar',c.sinini],['sinag','Sin agendar',c.sinag],['porconf','Por confirmar',c.porconf],['sinsop','Sin grabación o evidencia',c.sinsop],['ok','Al día',c.ok]];
   o+='<section class="tarj te tseg"><div class="cab"><h2>Seguimiento empresa por empresa'+(terr()?' · '+h(terr()):'')+'</h2><span class="mas">Toca una fila para ver sus seis sesiones</span></div><div class="filtros"><div class="busca">'+ic('search')+'<input id="buscaS" type="search" placeholder="Buscar por empresa o consultor" aria-label="Buscar empresa" value="'+h(S.qs||'')+'"></div><button class="sec corta" data-a="csvS">'+ic('file_text')+'Descargar el libro de Excel</button></div><div class="segs segw">'+F.map(function(f){return '<button class="'+((S.fs||'')===f[0]?'on':'')+'" data-a="segf" data-c="'+f[0]+'">'+f[1]+'<em>'+pc(f[2],tot)+' % · '+f[2]+'</em></button>';}).join('')+'</div><div class="tabla"><table><thead><tr><th>Empresa</th><th>Qué pasa</th><th>Ruta</th><th>Desde la sesión 1</th><th>Próxima sesión</th><th>Con grabación</th><th>Evidencias</th><th>Confirmadas</th><th>Nivel digital</th></tr></thead><tbody id="tbS">'+filasSeg(M)+'</tbody></table></div><div class="ley mut"><span><i class="sem mal"></i>Hay que actuar hoy</span><span><i class="sem med"></i>Tiene pendientes</span><span><i class="sem ok"></i>Al día</span><span><i class="c"></i>Confirmada</span><span><i class="r"></i>Por confirmar</span><span><i class="a"></i>Agendada</span><span><i class="n"></i>La empresa dice que no se hizo</span></div></section>';
+  return o;}
+/* Evidencias (maestro, ecosistema y territorio): todo lo recogido, por consultor, empresa y sesión.
+   Los archivos se abren con enlaces firmados que pide miniaturas(); el territorio solo recibe su ciudad. */
+S.evf={q:'',c:'',n:'',t:'',max:60};
+function evCarga(){if(S.evVa)return;S.evVa=true;rpc('pil_coordinacion_evidencias',{p_clave:S.token}).then(function(d){S.evd=d||{ev:[],gr:[],fmt:[]};S.evMal=false;},function(){S.evMal=true;S.evd=S.evd||{ev:[],gr:[],fmt:[]};}).then(function(){S.evVa=false;S.evT=Date.now();if(S.modo==='coord'&&S.v.tab==='evidencias'&&!S.v.cid){var a=document.activeElement;if(!a||a.id!=='buscaV')pintar(false);else evRepinta();}});}
+function evModelo(){var D=S.evd,E={},Cn={},G={};S.D.empresas.forEach(function(e){E[e.id]=e;});S.D.consultores.forEach(function(c){Cn[c.id]=c;});
+  function g(e,n){var k=e+'|'+n;return G[k]||(G[k]={e:E[e],n:n,ar:[],en:[],gr:null,f:''});}
+  D.ev.forEach(function(x){if(!E[x.e])return;var o=g(x.e,x.n);(esEnlace(x.r)?o.en:o.ar).push(x);if(x.f>o.f)o.f=x.f;});
+  D.gr.forEach(function(x){if(!E[x.e])return;var o=g(x.e,x.n);o.gr=x.u;if(x.f&&x.f>o.f)o.f=x.f;});
+  var L=Object.keys(G).map(function(k){var o=G[k];o.c=Cn[o.e.consultor_id]||{id:'',nombre:'Sin consultor asignado',ciudad:''};return o;});
+  L.sort(function(a,b){return a.c.nombre.localeCompare(b.c.nombre)||a.e.nombre.localeCompare(b.e.nombre)||a.n-b.n;});return L;}
+function evFiltra(L){var f=S.evf,q=(f.q||'').toLowerCase().trim();return L.filter(function(o){
+    if(f.c&&o.c.id!==f.c)return false;if(f.n&&String(o.n)!==f.n)return false;
+    if(f.t==='ar'&&!o.ar.length)return false;if(f.t==='en'&&!o.en.length)return false;if(f.t==='gr'&&!o.gr)return false;
+    return !q||(o.e.nombre+' '+o.c.nombre).toLowerCase().indexOf(q)>=0;});}
+function evFilas(L){var f=S.evf,max=f.max||60,o='',ult='',V=L.slice(0,max);
+  if(!L.length)return '<tr><td colspan="5"><div class="vacio2">'+(S.evd.ev.length+S.evd.gr.length?'Nada coincide con ese filtro.':'Todavía no hay evidencias. Aparecen aquí apenas un consultor sube un archivo, pega un enlace o deja la grabación de una sesión.')+'</div></td></tr>';
+  V.forEach(function(x){if(x.c.id!==ult){ult=x.c.id;var T=L.filter(function(y){return y.c.id===ult;}),na=0,ne=0,ng=0,em={};T.forEach(function(y){na+=y.ar.length;ne+=y.en.length;if(y.gr)ng++;em[y.e.id]=1;});
+      o+='<tr class="evc"><td colspan="5"><b>'+ic('user')+h(x.c.nombre)+'</b><span>'+(x.c.ciudad?h(x.c.ciudad)+' · ':'')+Object.keys(em).length+' empresas · '+na+' archivos · '+ne+' enlaces · '+ng+' grabaciones</span></td></tr>';}
+    var t=f.t,its=(t&&t!=='ar'?'':x.ar.map(function(a){return '<div class="ev">'+miniHtml(a.r,S.miniaturas[a.r])+'<small title="'+h(a.nom)+'">'+h(a.nom)+'</small></div>';}).join(''))+(t&&t!=='en'?'':x.en.map(function(a){return '<div class="ev"><a class="doc lnk" href="'+h(a.r)+'" target="_blank" rel="noopener">'+ic('link')+'<span>Abrir enlace</span></a><small title="'+h(a.r)+'">'+h(a.nom)+'</small></div>';}).join(''));
+    o+='<tr><td><b>'+h(x.e.nombre)+'</b><small>'+h(x.e.ciudad)+'</small></td><td><b>Sesión '+x.n+'</b><small>'+h((S.D.ruta[x.n-1]||{}).titulo||'')+'</small></td><td>'+(its?'<div class="evg">'+its+'</div>':'<span class="mut">—</span>')+'</td><td>'+(x.gr?'<a class="chip ok" href="'+h(x.gr)+'" target="_blank" rel="noopener">'+ic('video')+'Ver grabación</a>':'<span class="chip amar">Sin grabación</span>')+'</td><td>'+(x.f?cuando(x.f):'')+'</td></tr>';});
+  if(L.length>max)o+='<tr><td colspan="5"><button class="sec corta" data-a="evmas">Mostrar más ('+(L.length-max)+' sesiones más)</button></td></tr>';
+  return o;}
+function evRepinta(){var b=document.getElementById('tbV');if(!b||!S.evd){pintar(false);return;}b.innerHTML=evFilas(evFiltra(evModelo()));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-a="evf"]'),function(x){x.classList.toggle('on',(S.evf.t||'')===x.dataset.c);});miniaturas();}
+function vCoordEv(M){if(!S.evd||Date.now()-(S.evT||0)>6e4)evCarga();
+  if(!S.evd)return '<section class="tarj"><h2>Evidencias</h2><div class="esq" style="height:220px"></div></section>';
+  var D=S.evd,L=evModelo(),tot=M.tot,ses=M.ses,conEv=0,conGr=0,emp={},na=0,ne=0,f=S.evf;
+  S.D.empresas.forEach(function(e){e.ses.forEach(function(x){if(x.e!=='pendiente'){if(x.ev)conEv++;if(x.g)conGr++;}});});
+  L.forEach(function(x){emp[x.e.id]=1;na+=x.ar.length;ne+=x.en.length;});
+  function k(i,n,t,txt){var p=pc(n,t);return '<div class="kpi"><span class="ic">'+ic(i)+'</span><b>'+p+'%</b><span><em>'+n+' de '+t+'</em> '+txt+'</span><div class="prog"><i style="width:'+p+'%"></i></div></div>';}
+  var o='<div class="kpis seis">'+k('photo',conEv,ses,'sesiones realizadas tienen evidencias')+k('video',conGr,ses,'sesiones realizadas tienen grabación')+k('building_store',Object.keys(emp).length,tot,'empresas ya tienen algo recogido')+'<div class="kpi"><span class="ic">'+ic('file_text')+'</span><b>'+(na+ne+D.gr.length)+'</b><span><em>'+na+' archivos · '+ne+' enlaces · '+D.gr.length+' grabaciones</em> recogidos en total</span></div></div>';
+  var cs=S.D.consultores.slice().sort(function(a,b){return a.nombre.localeCompare(b.nombre);}),con={};L.forEach(function(x){con[x.c.id]=1;});
+  var F=[['','Todo'],['ar','Archivos'],['en','Enlaces'],['gr','Grabaciones']];
+  o+='<section class="tarj te tev"><div class="cab"><h2>Evidencias por consultor'+(terr()?' · '+h(terr()):'')+'</h2><span class="mas">'+(S.evMal?'No se pudo actualizar · ':'')+'Los archivos se abren con un enlace que vence en una hora</span></div>'
+    +'<div class="filtros"><div class="busca">'+ic('search')+'<input id="buscaV" type="search" placeholder="Buscar por empresa o consultor" aria-label="Buscar evidencias" value="'+h(f.q||'')+'"></div>'
+    +'<select id="evC" aria-label="Consultor"><option value="">Todos los consultores</option>'+cs.map(function(c){return '<option value="'+c.id+'"'+(f.c===c.id?' selected':'')+'>'+h(c.nombre)+'</option>';}).join('')+'</select>'
+    +'<select id="evN" aria-label="Sesión"><option value="">Las 6 sesiones</option>'+[1,2,3,4,5,6].map(function(n){return '<option value="'+n+'"'+(f.n===String(n)?' selected':'')+'>Sesión '+n+'</option>';}).join('')+'</select>'
+    +'<button class="sec corta" data-a="evact">'+ic('search')+'Actualizar</button></div>'
+    +'<div class="segs segw">'+F.map(function(x){return '<button class="'+((f.t||'')===x[0]?'on':'')+'" data-a="evf" data-c="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>'
+    +'<div class="tabla"><table><thead><tr><th>Empresa</th><th>Sesión</th><th>Archivos y enlaces</th><th>Grabación</th><th>Última entrega</th></tr></thead><tbody id="tbV">'+evFilas(evFiltra(L))+'</tbody></table></div></section>';
+  var sin=cs.filter(function(c){return !con[c.id];});
+  if(cs.length)o+='<section class="tarj"><div class="cab"><h2>Consultores sin nada recogido</h2><span class="mas">'+pc(sin.length,cs.length)+'% · '+sin.length+' de '+cs.length+' consultores</span></div>'+(sin.length?'<div class="evsin">'+sin.map(function(c){return '<span class="chip amar">'+h(c.nombre)+(c.ciudad?' · '+h(c.ciudad):'')+'</span>';}).join('')+'</div>':'<p class="mut">Todos los consultores ya tienen al menos una evidencia.</p>')+'</section>';
+  if(D.fmt&&D.fmt.length){var En={};S.D.empresas.forEach(function(e){En[e.id]=e;});
+    o+='<section class="tarj te"><div class="cab"><h2>Actas y formatos del expediente</h2><span class="mas">'+D.fmt.length+' documentos</span></div><div class="tabla"><table><thead><tr><th>Empresa</th><th>Documento</th><th>Código</th><th>Firmas vigentes</th><th>Actualizado</th></tr></thead><tbody>'+D.fmt.map(function(x){var e=En[x.e];return e?'<tr><td><b>'+h(e.nombre)+'</b><small>'+h(e.ciudad)+'</small></td><td>'+h(String(x.t||'').replace(/_/g,' '))+'</td><td>'+h(x.c||'')+'</td><td>'+(x.fi?'<span class="chip ok">'+x.fi+'</span>':'<span class="chip amar">Sin firmar</span>')+'</td><td>'+(x.f?cuando(x.f):'')+'</td></tr>':'';}).join('')+'</tbody></table></div></section>';}
   return o;}
 /* Coordinadores de territorio (solo el panel maestro): a quién pertenece cada enlace y su celular para las alertas. */
 function terrs(){if(S.terrs||S.terrsVa)return;S.terrsVa=true;rpc('pil_coordinacion_territorios',{p_clave:S.token}).then(function(d){S.terrs=d||[];return rpc('pil_coordinacion_territorio_usuarios',{p_clave:S.token}).then(function(u){S.terrU=u;},function(){S.terrU=null;}).then(function(){if(eco())return rpc('pil_ecosistema_maestro_usuarios',{p_clave:S.token}).then(function(u){S.maeU=u;},function(){S.maeU=null;});});},function(){S.terrs=[];}).then(function(){S.terrsVa=false;if(S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'){var x=document.getElementById('terrs');if(x)x.outerHTML=cTerrs();}});}
@@ -1702,6 +1769,7 @@ function terr(){return S.D&&S.D.territorio||'';}
 function sup(){return !!(S.D&&S.D.supervision);}
 function lec(){return terr()||sup();}
 function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo','video',M?M.vivo.length:''],['seguimiento','Seguimiento','clipboard_check',M?M.riesgo:''],['consultores','Consultores','users',M?S.D.consultores.length:''],['empresas','Empresas','building_store',M?M.tot:'']];
+  if(!sup())T.splice(3,0,['evidencias','Evidencias','photo','']);
   if(lec())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.map(function(x){return x.concat(['']);}));
   return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),[['sugerencias','Sugerencias','bulb',S.sgs?S.sgs.filter(function(s){return s.e==='recibida';}).length||'':''],['tecnico','Técnico','flag','']]):T;}
 function eco(){return !!(S.eco&&S.D&&S.D.tec);}
@@ -1791,7 +1859,7 @@ function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit dig
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(lec()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
-  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
+  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='evidencias'&&!sup()?vCoordEv(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='anexo'?vCoordAnexo():t==='kit'||t==='costeo'?vCoordDoc(t):vCoordResumen(M));}
 function vCoordCons(){
   var c=S.D.consultores.find(function(x){return x.id===S.v.cid;}),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;});
   var o='<button class="volver" data-a="coord">'+ic('arrow_left')+'Consultores</button>'+aviso()+'<div class="g2"><div class="pila"><section class="tarj"><h2>Mapa de sesiones</h2>';
@@ -1827,6 +1895,7 @@ function portada(){var D=S.D,v=S.v,x={p:'Cali, Pereira y Manizales',t:'Seis sesi
     else if(eco()&&v.tab==='sugerencias'){x.p='Panel del ecosistema · Solo Jorge Hugo';x.t='Sugerencias de mejora';x.s='Lo que piden desde los paneles, con respuesta en máximo 48 horas.';x.f='chiva';x.corto=true;}
     else if(eco()&&v.tab==='arranque'){x.p='Panel del ecosistema · Solo Jorge Hugo';x.t='Lista de arranque';x.s='Lo que hay que hacer para empezar, en orden, con el paso a paso de cada cosa.';x.f='chiva';x.corto=true;}
     else if(eco()&&(v.tab==='paneles'||v.tab==='tecnico')){x.p='Panel del ecosistema · Solo Jorge Hugo';x.t=v.tab==='paneles'?'Todos los paneles, en uno':'Estado técnico de la plataforma';x.s=v.tab==='paneles'?'Qué pasa en el maestro, en los tres territorios, con cada consultor y con cada empresa.':'Servicios encendidos, base de datos, versiones y lo último que se movió.';x.f='chiva';x.corto=true;}
+    else if(v.tab==='evidencias'){x.p=(eco()?'Panel del ecosistema':'Panel maestro')+' · Evidencias';x.t='Todo lo recogido por cada consultor';x.s='Archivos, enlaces, grabaciones y actas, por consultor, empresa y sesión.';x.f='chiva';x.corto=true;}
     else if(v.tab==='seguimiento'){x.p='Panel maestro · Seguimiento';x.t='Seguimiento empresa por empresa';x.s='Qué le falta a cada empresa y a quién llamar.';x.f='chiva';x.corto=true;}
     else{x.p=(eco()?'Panel del ecosistema · ':'Panel maestro · ')+DIAS[new Date().getDay()]+' '+new Date().getDate()+' '+MESES[new Date().getMonth()];x.t=eco()?'El ecosistema completo':'Así va el programa';x.s='Cali, Pereira y Manizales. 500 empresas de turismo, 3.000 sesiones.';x.f='chiva';}}
   return x;}
@@ -1890,7 +1959,7 @@ function tuEntra(c,silencio){var m=mae(),cc=String(c).trim().toUpperCase();retur
     S.tu=u;try{localStorage.setItem(tuLl(),cc);}catch(e){}tuCierra();pintar(false);},function(e){S.tu=null;if(/código/.test(e.message)){try{if(m)sessionStorage.removeItem('pil_mae_cod');else localStorage.removeItem(tuLl());}catch(x){}}tuPinta(silencio&&!/código/.test(e.message)?'':e.message);});}
 function tuInicia(){if(!tuA()){tuCierra();return;}if(S.tu)return;var c=tuCod();if(mae()){c='';try{c=sessionStorage.getItem('pil_mae_cod')||'';}catch(e){}}if(c)tuEntra(c,true);else tuPinta('');}
 function tuLog(a,d){if(!tuA()||!S.tu)return;tuRpc('accion',{p_codigo:tuCod(),p_accion:a,p_detalle:d||''}).catch(function(){});}
-var TUA={ctab:'Abrió la pestaña',csvS:'Exportó el seguimiento',csvC:'Exportó consultores',csvE:'Exportó empresas',imprimir:'Imprimió',agWa:'Envió sus alertas a WhatsApp',agPre:'Preguntó al agente',cons:'Abrió un consultor',segx:'Abrió una empresa',copiar:'Copió un dato',terrG:'Guardó un coordinador de territorio',reasignar:'Reasignó una empresa',enlaces:'Copió los enlaces',ccceC:'Cambió el estado ante la Cámara',ccceD:'Cambió el estado ante la Cámara',sgEnvia:'Envió una sugerencia'};
+var TUA={ctab:'Abrió la pestaña',evf:'Filtró las evidencias',csvS:'Exportó el seguimiento',csvC:'Exportó consultores',csvE:'Exportó empresas',imprimir:'Imprimió',agWa:'Envió sus alertas a WhatsApp',agPre:'Preguntó al agente',cons:'Abrió un consultor',segx:'Abrió una empresa',copiar:'Copió un dato',terrG:'Guardó un coordinador de territorio',reasignar:'Reasignó una empresa',enlaces:'Copió los enlaces',ccceC:'Cambió el estado ante la Cámara',ccceD:'Cambió el estado ante la Cámara',sgEnvia:'Envió una sugerencia'};
 document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.id==='tuC'){ev.preventDefault();document.querySelector('[data-a=tuEntra]').click();}if(ev.key==='Escape'){var s=document.getElementById('sg');if(s&&s.classList.contains('on'))s.classList.remove('on');}});
 /* ── sugerencias de mejora: botón al final del menú de todos los paneles ── */
 var SGE={recibida:['En revisión','amar'],ya_existe:['Ya se puede hacer','ok'],se_hara:['Se va a hacer','ok'],no_por_ahora:['No por ahora','gris']};
@@ -2020,6 +2089,9 @@ document.addEventListener('click',function(ev){
   else if(a==='ccceC'){ccce(true,false);}
   else if(a==='ccceD'){ccce(true,true);}
   else if(a==='ecoG'){S.ocupado=true;rpc('pil_ecosistema_guardar',{p_clave:S.token,p_correo:document.getElementById('ecoC').value,p_celular:document.getElementById('ecoT').value}).then(function(){toast('Tus datos de alertas quedaron guardados.');return cargar();}).then(function(d){if(d)S.D=d;},function(e){toast(e.message);}).then(function(){S.ocupado=false;pintar(false);});}
+  else if(a==='evf'){S.evf.t=t.dataset.c;evRepinta();}
+  else if(a==='evmas'){S.evf.max=(S.evf.max||60)+120;evRepinta();}
+  else if(a==='evact'){S.evd=null;pintar(false);}
   else if(a==='segf'){S.fs=t.dataset.c;S.sx=null;pintar(false);}
   else if(a==='segx'){if(ev.target.closest('a'))return;S.sx=S.sx===t.dataset.id?null:t.dataset.id;document.getElementById('tbS').innerHTML=filasSeg(cm());}
   else if(a==='csvS'){libro('seguimiento');}
@@ -2035,6 +2107,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('onb').classList.contains('on'))cerrarOnb();});
 app.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.classList.contains('evU')){ev.preventDefault();app.querySelector('[data-a=evLink]').click();}if(ev.key==='Enter'&&(ev.target.id==='inC'||ev.target.id==='inT')){ev.preventDefault();app.querySelector('[data-a=ingresar]').click();}if(ev.key==='Enter'&&ev.target.matches('tr[data-a]'))ev.target.click();if(ev.key==='Enter'&&ev.target.id==='clave')app.querySelector('[data-a=entrar]').click();});
 app.addEventListener('change',function(ev){var t=ev.target;if(t.id==='seE'){S.v.se=t.value;pintar(false);return;}
+  if(t.id==='evC'||t.id==='evN'){S.evf[t.id==='evC'?'c':'n']=t.value;S.evf.max=60;evRepinta();return;}
   if(t.dataset.c==='paso'){guardarLuego();listo();}
   else if(t.id==='arch'&&t.files.length){var e=emp(),n=S.v.n+1,fs=t.files;accion(guardarYa().then(function(){return subir(fs,'consultor',e,n);}),false);}});
 app.addEventListener('input',function(ev){var t=ev.target;
@@ -2042,6 +2115,7 @@ app.addEventListener('input',function(ev){var t=ev.target;
   else if(t.id==='busca'){S.q=t.value;document.getElementById('tb').innerHTML=filas();}
   else if(t.id==='buscaE'){S.qe=t.value;document.getElementById('tbE').innerHTML=filasEmp(cm());}
   else if(t.id==='buscaP'){S.qp=t.value;var Mp=cm(),qq=t.value.toLowerCase();document.getElementById('tbP').innerHTML=ecoFilas(S.D.consultores.map(resumen).filter(function(x){return !qq||(x.c.nombre+' '+x.c.ciudad).toLowerCase().indexOf(qq)>=0;}),S.D.empresas.filter(function(e){return !qq||(e.nombre+' '+e.ciudad+' '+(Mp.nomC[e.consultor_id]||'')).toLowerCase().indexOf(qq)>=0;}),Mp);}
+  else if(t.id==='buscaV'){S.evf.q=t.value;S.evf.max=60;evRepinta();}
   else if(t.id==='buscaS'){S.qs=t.value;document.getElementById('tbS').innerHTML=filasSeg(cm());}});
 document.addEventListener('paste',function(ev){if(S.modo!=='consultor'||S.v.c!=='sesion'||!S.D)return;var fs=(ev.clipboardData||{}).files;if(!fs||!fs.length)return;var e=emp();if(e.sesiones[S.v.n].estado!=='pendiente')return;ev.preventDefault();var n=S.v.n+1,copia=Array.prototype.slice.call(fs);accion(guardarYa().then(function(){return subir(copia,'consultor',e,n);}),false);});
 document.getElementById('fotoIn').addEventListener('change',function(ev){var t=ev.target;if(!t.files.length)return;var ff=t.files[0];t.value='';fotoPerfil(ff).then(function(d){return accion(rpc('pil_consultor_foto',{p_token:S.token,p_foto:d}),false);}).then(function(){if(!S.msg)toast('Foto guardada.');},function(e){toast(e.message);});});
