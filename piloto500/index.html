@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261211u -->
+<!-- vx:vx:piloto500-20261211v -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1409,7 +1409,7 @@ button.hoy1:hover .hpie i svg{transform:translateX(3px)}
 .nvcL button{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;min-height:52px}
 .nvcL button span{display:flex;flex-direction:column;flex:1;min-width:0}.nvcL small{font-size:13px;font-weight:400;opacity:.8}
 @media(max-width:760px){.asgF{grid-template-columns:1fr}.asgF button{width:100%}}
-/*asg-fin*/
+.pracc{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#fff0d6;border:1px solid #e9c46a;color:#6b4a00;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}.ensayo.pracb{background:#fff0d6;border-color:#e9c46a}/*asg-fin*//*prac-fin*/
 
 </style>
 </head>
@@ -1672,30 +1672,33 @@ function sigIdx(ses){return ses.findIndex(function(s){return s.estado==='pendien
 function activada(ses){return ses[3].estado!=='pendiente';}
 function estadoEmp(ses){var n=hechas(ses);if(n===0)return['Sin iniciar','gris'];if(n===6)return['Ruta completa','ok'];if(activada(ses))return['Activada','ok'];return['En curso','cyan'];}
 function emp(){return S.D.empresas.find(function(e){return e.id===S.v.eid;});}
+function prac(e){return !!e&&(e.practica===true||e.prioridad==='Práctica del consultor');}
+function pracChip(e){return prac(e)?'<span class="pracc">Práctica</span>':'';}
 function aviso(){return S.msg?'<div class="nota mal" role="alert">'+ic('alert_triangle')+'<div>'+h(S.msg)+'</div></div>':'';}
 function base(){return location.href.split('#')[0];}
 /* ── consultor ── */
 function vConsultor(){
   var v=S.v;if(v.c==='sesion')return vSesion();if(v.c==='diag')return vDiag(emp(),v.diag,'consultor');if(v.c==='empresa')return vEmpresa();
   var es=S.D.empresas,hs=0,act=0,prox=[],tareas=[];
-  es.forEach(function(e){hs+=horas(e.sesiones);if(activada(e.sesiones))act++;var k=sigIdx(e.sesiones);
+  var rs=es.filter(function(e){return !prac(e);});
+  es.forEach(function(e){if(!prac(e)){hs+=horas(e.sesiones);if(activada(e.sesiones))act++;}var k=sigIdx(e.sesiones);
     if(k>=0&&e.sesiones[k].cita_inicio)prox.push({e:e,k:k,c:e.sesiones[k].cita_inicio});
     if(e.sesiones.some(function(s){return s.estado==='registrada';}))tareas.push({e:e,t:'Pide la confirmación',i:'clipboard_check'});
     else if(k>=0&&!e.sesiones[k].cita_inicio)tareas.push({e:e,t:'Agenda la sesión '+(k+1),i:'calendar_event'});
     if(k===0&&!e.diagnosticos.entrada)tareas.push({e:e,t:'Diligencia el diagnóstico de entrada',i:'checklist'});});
   prox.sort(function(a,b){return a.c<b.c?-1:1;});
-  var venc=prox.filter(function(p){return paso(p.c,ruta()[p.k].horas);}),fut=prox.filter(function(p){return !paso(p.c,ruta()[p.k].horas);}),nx=fut[0],tot=es.length*8,pend=venc.length+tareas.length;
+  var venc=prox.filter(function(p){return paso(p.c,ruta()[p.k].horas);}),fut=prox.filter(function(p){return !paso(p.c,ruta()[p.k].horas);}),nx=fut[0],tot=rs.length*8,pend=venc.length+tareas.length;
   var o='<div class="hoyc">'+
    '<button class="hoy1 prim" '+(nx?'data-a="emp" data-id="'+nx.e.id+'"':'disabled')+'><span class="hk">'+ic('calendar_event')+'Tu próxima sesión</span>'+(nx?'<b class="hn">'+h(nx.e.nombre)+'</b><span class="hs">Sesión '+(nx.k+1)+' · '+h(ruta()[nx.k].titulo)+'</span><span class="hpie"><em>'+h(cuandoRel(nx.c))+'</em><i>Abrir '+ic('chevron_right')+'</i></span>':'<b class="hn">Sin sesiones agendadas</b><span class="hs">Abre una empresa y agenda la próxima.</span>')+'</button>'+
    '<button class="hoy1'+(pend?' alerta':'')+'" '+(pend?'data-a="emp" data-id="'+(venc[0]?venc[0].e.id:tareas[0].e.id)+'"':'disabled')+'><span class="hk">'+ic('clipboard_check')+'Pendientes</span><b class="hn"><span class="cnt">'+pend+'</span> '+(pend===1?'pendiente':'pendientes')+'</b><span class="hs">'+(pend?(venc.length?venc.length+' sesión'+(venc.length===1?'':'es')+' por registrar · ':'')+(tareas.length?tareas.length+' por agendar, confirmar o diagnosticar':''):'Todo al día. Buen trabajo.')+'</span>'+(pend?'<span class="hpie"><em>Empieza por '+h((venc[0]||tareas[0]).e.nombre.replace(/^ENSAYO /,''))+'</em><i>Ir '+ic('chevron_right')+'</i></span>':'')+'</button>'+
-   '<div class="hoy1"><span class="hk">'+ic('clock')+'Avance de tus empresas</span><b class="hn"><span class="cnt">'+pc(hs,tot)+'</span> %</b><span class="hs">'+hs+' de '+tot+' horas de acompañamiento</span><span class="hbar"><i style="width:'+pc(hs,tot)+'%"></i></span><span class="hs">'+pc(act,es.length)+' % activadas ('+act+' de '+es.length+') · se activan en la sesión 4</span></div></div>';
+   '<div class="hoy1"><span class="hk">'+ic('clock')+'Avance de tus empresas</span><b class="hn"><span class="cnt">'+pc(hs,tot)+'</span> %</b><span class="hs">'+hs+' de '+tot+' horas de acompañamiento</span><span class="hbar"><i style="width:'+pc(hs,tot)+'%"></i></span><span class="hs">'+pc(act,rs.length)+' % activadas ('+act+' de '+rs.length+') · se activan en la sesión 4</span></div></div>';
   o+=nuevasCons();
   if(window.PIL_CONTENIDO)o+='<details class="hitos2"><summary>'+ic('calendar_event')+'<b>Calendario del programa</b><small>Cuándo va cada sesión y la fecha de cierre</small>'+ic('chevron_right','fl')+'</summary><p>'+h(PIL_CONTENIDO.hitos)+'</p></details>';
-  o+='<div class="g2"><div class="pila"><div class="cab"><h2>Mis empresas</h2><span class="mas">'+es.length+' en total</span></div>';
+  o+='<div class="g2"><div class="pila"><div class="cab"><h2>Mis empresas</h2><span class="mas">'+(rs.length===es.length?es.length+' en total':rs.length+(rs.length===1?' real':' reales')+' · '+(es.length-rs.length)+' de práctica')+'</span></div>';
   if(!es.length)o+='<section class="tarj">'+vacio('montes','Todavía no tienes empresas','Cuando la coordinación te asigne empresas, aparecen aquí con su avance.')+'</section>';
   o+='<div class="lista dos-col">';
   es.forEach(function(e){var st=estadoEmp(e.sesiones),sc=e.sesiones.some(function(s){return s.estado==='registrada';}),k=sigIdx(e.sesiones),s=k>=0?e.sesiones[k]:null;
-    o+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b></div>'+pista6(e.sesiones)+
+    o+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b>'+pracChip(e)+'</div>'+pista6(e.sesiones)+
        '<div class="f2">'+chip(st[0],st[1])+'<span>'+ic('map_pin')+h(e.ciudad)+'</span><span>'+ic('clock')+horas(e.sesiones)+' de 8 h</span></div><div class="f2">'+
        (sc?'<span class="aviso">Falta la confirmación de la empresa</span>':!s?'<span>Ruta completa</span>':s.cita_inicio?'<span>'+ic('calendar_event')+'Sesión '+(k+1)+' agendada</span>':'<span class="aviso">Sesión '+(k+1)+' sin agendar</span>')+'</div></div>'+ic('chevron_right','ir')+'</button>';});
   o+='</div></div><div class="pila"><section class="tarj"><div class="cab"><h2>Tu agenda</h2><span class="mas">'+(prox.length?prox.length+' agendada'+(prox.length===1?'':'s'):'')+'</span></div>';
@@ -2589,8 +2592,9 @@ function riel(){var R=document.getElementById('rail');if(!R)return;var D=S.D,o='
   else if(D&&S.modo==='coord'){o+=(tuA()?'<button type="button" class="yo yob" data-a="tuMenu" aria-label="Usuario del panel">':'<div class="yo">')+'<span class="avatar">'+ic(tuA()?'user':'chart_bar')+'</span><div><b>'+(tuA()&&S.tu?h(S.tu.nombre||tuR(S.tu.rol)):eco()?'Ecosistema':dir()?'Dirección del programa':sup()?h(D.yo&&D.yo.nombre||'Supervisión'):terr()?h(D.yo&&D.yo.nombre||'Coordinación de '+terr()):'Coordinación')+'</b><small>'+(eco()?h(ecoQuien()):dir()?h(dir().nombre||'Entregables y apoyo al proceso'):sup()?'Solo consulta y exportación':terr()?(S.tu?TUR[S.tu.rol]+' · ':'Territorio · ')+h(terr()):S.tu?tuR(S.tu.rol):'Tablero del programa')+'</small></div>'+(tuA()?ic('chevron_right')+'</button>':'</div>')+'<nav>'+cLista(null).map(function(t){return '<button class="rn'+(!S.v.cid&&(S.v.tab||'resumen')===t[0]?' on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>';}).join('')+sgBtn()+'</nav>';}
   R.innerHTML=o;var pb=document.getElementById('sgPie');if(pb)pb.hidden=!D;}
 function pintar(arriba){
+  var pr=S.D&&(S.modo==='empresa'?prac(S.D.empresa):S.modo==='consultor'&&S.v&&(S.v.c==='empresa'||S.v.c==='sesion'||S.v.c==='diag')&&prac(emp()));
   var ens=S.D&&(S.modo==='consultor'?S.D.consultor:S.modo==='empresa'?S.D.empresa:null),esE=S.D&&(ens?/^ENSAYO/.test(ens.nombre||''):(S.D.empresas||[]).some(function(e){return /^ENSAYO/.test(e.nombre||'');}));
-  app.innerHTML=(esE?'<p class="ensayo">'+ic('alert_triangle')+'<span><b>Datos de ensayo.</b> Empresas y consultores inventados para probar los paneles. El programa inicia el jueves 10 de diciembre.</span></p>':'')+(!S.modo?vSinEnlace():(S.modo==='coord'&&!S.D)?vClave():!S.D?vCarga():S.modo==='consultor'?vConsultor():S.modo==='empresa'?vEmpresario():vCoord());
+  app.innerHTML=(pr?'<p class="ensayo pracb">'+ic('alert_triangle')+'<span><b>Empresa de práctica.</b> '+(S.modo==='empresa'?'Este panel es de ensayo: lo usa un consultor para practicar. No es una empresa real del programa.':'No es una empresa real: es para que ensayes agendar, registrar y cerrar sesiones. No cuenta en tus cifras ni en las del programa.')+'</span></p>':'')+(esE?'<p class="ensayo">'+ic('alert_triangle')+'<span><b>Datos de ensayo.</b> Empresas y consultores inventados para probar los paneles. El programa inicia el jueves 10 de diciembre.</span></p>':'')+(!S.modo?vSinEnlace():(S.modo==='coord'&&!S.D)?vClave():!S.D?vCarga():S.modo==='consultor'?vConsultor():S.modo==='empresa'?vEmpresario():vCoord());
   document.body.classList.toggle('m-coord',S.modo==='coord'&&!!S.D);heroe();riel();miniaturas();agPinta();wspPinta();evDespues();kcDespues();(function(){var t=document.querySelector('.ctabs .on'),c=t&&t.parentNode;if(c&&c.scrollWidth>c.clientWidth)c.scrollLeft=Math.max(0,t.offsetLeft-c.clientWidth/2+t.offsetWidth/2);})();listo();crearMeet();escalar();asegurarAulas();if(arriba&&S.D)contar();
   if(arriba){window.scrollTo(0,0);app.classList.remove('entra');void app.offsetWidth;app.classList.add('entra');}}
 function copiar(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(ok);},function(){toast('El navegador no dejó copiar.');});else toast('El navegador no dejó copiar.');}
