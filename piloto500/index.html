@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261211o -->
+<!-- vx:vx:piloto500-20261211p -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1390,6 +1390,12 @@ button.hoy1:hover .hpie i svg{transform:translateX(3px)}
 .eqt .btns{margin-top:6px;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
 .eqt .btns>*{width:auto;flex:0 1 auto;padding:8px 13px;min-height:40px}
 /*eqt-fin*/
+/* Panel del empresario en la empresa del consultor (pemp) */
+.pemp a.cta,.pemp a.sec{text-decoration:none}
+.pemp .btns{flex-wrap:wrap}
+.pemp .btns>*{white-space:nowrap}
+@media(min-width:700px){.pemp .btns>*{flex:1 1 auto}}
+/*pemp-fin*/
 
 </style>
 </head>
@@ -1700,6 +1706,7 @@ function vEmpresa(){
       '<div class="btns"><button class="cta" data-a="agendar">'+ic('calendar_event')+'Agendar la sesión</button><button class="sec" data-a="ses" data-n="'+k+'">Abrir la guía sin agendar</button></div>';
     o+='</section>';}
   else o+='<div class="nota ok">'+ic('circle_check')+'<div><b>Ruta completa.</b> Esta empresa terminó sus seis sesiones.</div></div>';
+  o+=panelEmp(e);
   o+=fichaCli(e);
   o+='<div class="cab"><h2>La ruta</h2><span class="mas">6 sesiones · 8 horas</span></div><ol class="ruta">';
   ruta().forEach(function(r,i){var s=ses[i],cls=s.estado==='pendiente'?(i===k?'sig':'pend'):'hecha',
@@ -1708,12 +1715,14 @@ function vEmpresa(){
   o+='</ol></div><div class="pila"><section class="tarj"><div class="perfil">'+anillo(estados(ses),84,hechas(ses)+'<small>de 6</small>')+'<div><h3>'+h(st[0])+'</h3><p class="mut">'+horas(ses)+' de 8 horas registradas</p><p class="mut">'+h(e.ciudad)+'</p></div></div>'+tramos(estados(ses))+'</section>';
   var dE=dxOk(e.diagnosticos.entrada)?e.diagnosticos.entrada:null,dS=dxOk(e.diagnosticos.salida)?e.diagnosticos.salida:null;
   o+='<section class="tarj"><div class="cab"><h2>Diagnóstico</h2>'+(dE||dS?leyenda(dE,dS):'')+'</div>'+(dE||dS?radar(dE&&dE._dim,dS&&dS._dim):'<p class="mut">Al diligenciarlo verás aquí el nivel del negocio y su radar por dimensión.</p>')+'<div>'+['entrada','salida'].map(function(m){var x=e.diagnosticos[m],ok=dxOk(x);return '<div class="sol '+(ok?'si':'')+'"><span class="tic" aria-hidden="true">'+(ok?ic('check'):'')+'</span><span>Diagnóstico de '+m+(ok?'<br>'+insignia(x):x?'<br>'+chip('Formulario anterior','amar'):'')+'</span><button class="sec corta" data-a="diag" data-m="'+m+'">'+(ok?'Ver resultado':x?'Actualizar':'Diligenciar')+'</button></div>';}).join('')+'</div></section>';
-  o+='<section class="tarj"><h2>Enlace de la empresa</h2><p class="mut">Envíaselo al empresario. Con él ve su ruta, entra a la reunión y confirma cada sesión.</p><button class="sec" data-a="copiar" data-t="'+h(base()+'#e='+e.enlace)+'">'+ic('copy')+'Copiar el enlace de la empresa</button></section>';
   return o+'</div></div>';
 }
 function equipoTerr(){var q=S.D.equipo||[];if(!q.length)return '';var ciu=(S.D.consultor||{}).ciudad||'';
   return '<section class="tarj eqt"><div class="cab"><h2>Tu equipo en '+h(ciu)+'</h2><span class="mas">A quién acudir</span></div>'+q.map(function(p){var cel=String(p.celular||'').replace(/\D/g,''),ok=cel.length===10,rol=p.rol==='coordinador'?'Coordinación del territorio':'Profesional de apoyo';
     return '<div class="eq1">'+avatar(p)+'<div class="eqd"><span class="eqr">'+rol+'</span><b>'+h(p.nombre)+'</b><span class="eqc">'+(ok?h(cel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')):'Sin celular')+(p.correo?' · '+h(p.correo):'')+'</span><div class="btns fila-h">'+(ok?'<a class="sec corta" href="https://wa.me/57'+cel+'" target="_blank" rel="noopener">'+ic('brand_whatsapp')+'WhatsApp</a><a class="sec corta" href="tel:+57'+cel+'">'+ic('device_mobile')+'Llamar</a>':'')+(p.correo?'<a class="sec corta" href="mailto:'+h(p.correo)+'">'+ic('file_text')+'Correo</a>':'')+'</div></div></div>';}).join('')+'</section>';}
+function panelEmp(e){var u=base()+'#e='+e.enlace,cel=String(e.celular||'').replace(/\D/g,''),nom=String(e.contacto||'').split(' ')[0],
+  tx='Hola'+(nom?' '+nom:'')+'. Soy '+((S.D.consultor||{}).nombre||'del equipo consultor')+' y te acompaño en el programa Mintic 500 empresas IA. Este es el panel de '+e.nombre+': ahí ves la ruta de las seis sesiones, entras a cada reunión y confirmas cada sesión.\n'+u+'\nGuarda este enlace, es personal de tu empresa.';
+  return '<section class="tarj pemp"><div class="cab"><h2>Panel del empresario</h2><span class="mas">Entrégaselo tú</span></div><p class="mut">Es el panel de '+h(e.nombre)+'. Con este enlace el empresario ve su ruta, entra a la reunión y confirma cada sesión.</p><div class="btns fila-h"><a class="cta" href="'+h(u)+'" target="_blank" rel="noopener">'+ic('arrow_right')+'Abrir el panel del empresario</a>'+(cel.length===10?'<a class="sec" href="https://wa.me/57'+cel+'?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener">'+ic('brand_whatsapp')+'Enviar por WhatsApp</a>':'')+(e.correo?'<a class="sec" href="mailto:'+h(e.correo)+'?subject='+encodeURIComponent('Tu panel del programa Mintic 500 empresas IA')+'&body='+encodeURIComponent(tx)+'">'+ic('file_text')+'Enviar por correo</a>':'')+'<button class="sec" data-a="copiar" data-ok="Enlace copiado. Pégalo donde quieras." data-t="'+h(u)+'">'+ic('copy')+'Copiar el enlace</button></div></section>';}
 function fichaCli(e){var cel=String(e.celular||'').replace(/\D/g,''),w=cel.length===10?'https://wa.me/57'+cel:'',lug=[e.municipio&&e.municipio!==e.ciudad?e.municipio:'',e.ciudad].filter(Boolean).join(' · '),
   F=[['Empresa',e.nombre],['Razón social',e.razon_social],['NIT',e.nit],['Emprendedor',e.contacto,1],['Celular',e.celular,1],['Correo',e.correo,1],['Ciudad',lug,1],['Dirección',e.direccion],['Actividad',e.actividad],['Sector',e.sector],['Enfoque',e.enfoque],['Prioridad',e.prioridad],['Código de sala',e.sala]].filter(function(x){return x[1]||x[2];}),
   tx=F.map(function(x){return x[0]+': '+(x[1]||'Sin dato');}).join('\n');
