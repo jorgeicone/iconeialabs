@@ -672,7 +672,7 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <p class="lede">Antes de construir hay que medir. Lo que anotemos hoy es tu punto de partida: al final lo repetimos y comparas.</p>
     <div class="agenda"><div class="yo"><b>Sesión 1 · 1 hora</b>Diagnóstico y ruta</div><div><b>Sesión 2 · 2 horas</b>Catálogo y canal de venta</div><div><b>Sesión 3 · 2 horas</b>Marketplace, pagos y entrega</div><div><b>Sesión 4 · 1 hora</b>Gestión financiera y activación</div><div><b>Sesión 5 · 1 hora</b>Seguimiento 1</div><div><b>Sesión 6 · 1 hora</b>Seguimiento 2 y cierre</div></div>
     <div class="steps par"><div class="step"><div class="l">1</div><div><h4>Conoces la ruta y cuentas tu negocio en una frase</h4><p>5 minutos</p></div></div><div class="step"><div class="l">2</div><div><h4>Contamos cómo vendes hoy, tal como es</h4><p>22 minutos</p></div></div><div class="step"><div class="l">3</div><div><h4>Le ponemos número a tu meta y elegimos tu ruta</h4><p>10 minutos</p></div></div><div class="step"><div class="l">4</div><div><h4>Recibes tu panel: tu ruta, tus citas y tus entregas</h4><p>8 minutos</p></div></div></div>
-    <div class="note"><b>Hoy sales con</b>Diagnóstico de entrada, nivel digital, meta de ventas y ruta individual</div>
+    <div class="note"><b>Hoy sales con</b>Diagnóstico de entrada, nivel digital, meta de ventas y plan individual con tareas, responsables y fechas</div>
   </div></section>
   <!-- 3 · Paso 1 · Presentar la ruta y conocer el negocio -->
   <section class="slide franja foto viva" data-block="act1" data-min="5" data-titulo="Paso 1 · Presentar la ruta y conocer el negocio" data-bloque="act1"><div class="inner">
@@ -696,8 +696,8 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
   <section class="slide franja foto viva" data-block="act3" data-min="10" data-titulo="Paso 3 · Definir la meta de ventas y la ruta" data-bloque="act3"><div class="inner">
     <div class="kick">Paso 3 de 4 · 10 minutos · en tu celular: Mi meta y mi ruta</div>
     <h2>Le ponemos número a tu meta y elegimos tu ruta</h2>
-    <ul class="pts"><li>Ves tu nivel digital y tu radar</li><li>Acuerdas una meta mensual con tu consultor</li><li>Eliges tus tres herramientas: canal, marketplace y cuentas</li></ul>
-    <div class="note"><b>En tu kit escribes</b>Ventas del último mes · Meta de ventas mensuales al terminar · Mis tres herramientas: canal, marketplace y cuentas</div>
+    <ul class="pts"><li>Ves tu nivel digital y tu radar</li><li>Acuerdas una meta mensual con tu consultor</li><li>Eliges tus tres herramientas: canal, marketplace y cuentas</li><li>Queda tu plan: tareas, quién las hace y cuándo</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Ventas del último mes · Meta de ventas mensuales al terminar · Mis tres herramientas: canal, marketplace y cuentas · Mi plan: tareas, quién y cuándo</div>
     <div class="live-mount" data-live="act3" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
@@ -712,7 +712,7 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <div class="kick">Antes de la próxima sesión</div>
     <h2>Hoy sales con una foto clara de cómo vendes, con una meta de ventas con número y con tu ruta.</h2>
     <div class="steps"><div class="step"><div class="l">1</div><div><h4>Reúne la lista de lo que vendes, con precios y con lo que te cuesta cada cosa</h4></div></div><div class="step"><div class="l">2</div><div><h4>Ten en el celular 10 fotos buenas de tus productos y las 5 preguntas que más te hacen los clientes</h4></div></div><div class="step"><div class="l">3</div><div><h4>Instala WhatsApp Business (no borres tu WhatsApp), llena nombre, dirección y horario, y ten a la mano la aplicación de tu banco o billetera</h4></div></div></div>
-    <div class="note"><b>Queda en tu panel</b>Diagnóstico de entrada, nivel digital, meta de ventas y ruta individual</div>
+    <div class="note"><b>Queda en tu panel</b>Diagnóstico de entrada, nivel digital, meta de ventas y plan individual con tareas, responsables y fechas</div>
     <div class="live-mount" data-live="tarea" data-modo="progreso"></div>
   </div></section>
   <!-- 8 · Cierre -->
@@ -3308,7 +3308,7 @@ let VCOD=null, VCLA=null, VSES=null, VDATA=null, VTIMER=null, VVISTOS=new Set();
 /* VORDEN · VCAMPOS · VTIT · VSEM · VMETA los genera inyectar.py a partir de bloques.js.
    VMETA[bloque] = {clase:'evaluacion'|'prueba'|'', tipos:{campo:'diez'|'op'}, modo, proyecta:[…]} */
 const VORDEN=["act1", "act2", "act3", "tarea", "cierre"];
-const VCAMPOS={"act1": [["c1", "Qué ofrezco y a quién"]], "act2": [["c1", "Cómo me encontró"], ["c2", "Cómo me pagó"], ["c3", "Qué casi hace que no me compre"]], "act3": [["c1", "Ventas del último mes"], ["c2", "Meta de ventas mensuales al terminar"], ["c3", "Mis tres herramientas: canal, marketplace y cuentas"]], "tarea": [["compromiso", "¿Qué vas a tener listo y para cuándo?"]], "cierre": [["llevo", "¿Qué venta se te escapó este mes por no tener cómo mostrar o cobrar?"]]};
+const VCAMPOS={"act1": [["c1", "Qué ofrezco y a quién"]], "act2": [["c1", "Cómo me encontró"], ["c2", "Cómo me pagó"], ["c3", "Qué casi hace que no me compre"]], "act3": [["c1", "Ventas del último mes"], ["c2", "Meta de ventas mensuales al terminar"], ["c3", "Mis tres herramientas: canal, marketplace y cuentas"], ["c4", "Mi plan: tareas, quién y cuándo"]], "tarea": [["compromiso", "¿Qué vas a tener listo y para cuándo?"]], "cierre": [["llevo", "¿Qué venta se te escapó este mes por no tener cómo mostrar o cobrar?"]]};
 const VTIT={"espera": "Ya estás dentro", "mira": "Hoy miramos cómo vendes, le ponemos número a tu meta y elegimos tu ruta.", "act1": "Mi negocio en una frase", "act2": "Cómo me compran hoy", "act3": "Mi meta y mi ruta", "paso4": "Recibes tu panel: tu ruta, tus citas y tus entregas", "tarea": "Tu tarea", "cierre": "Gracias por hoy"};
 const VSEM={};
 const VMETA={"act1": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act2": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act3": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "tarea": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}, "cierre": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}};

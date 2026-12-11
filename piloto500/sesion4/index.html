@@ -687,8 +687,8 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
   <section class="slide franja foto viva" data-block="act2" data-min="12" data-titulo="Paso 2 · Registrar ingresos y egresos" data-bloque="act2"><div class="inner">
     <div class="kick">Paso 2 de 4 · 12 minutos · en tu celular: Mis cuentas</div>
     <h2>Tus cuentas quedan al día en tu herramienta</h2>
-    <ul class="pts"><li>Anotas los ingresos y los gastos del último mes</li><li>Registras los pedidos de prueba</li><li>Queda la rutina: cada venta se anota el mismo día</li></ul>
-    <div class="note"><b>En tu kit escribes</b>Ventas del último mes · Gastos del último mes · Lo que me quedó</div>
+    <ul class="pts"><li>Anotas los ingresos y los gastos del último mes</li><li>Ves tu flujo de caja: lo que entra, lo que sale y lo que queda</li><li>Exportas tu hoja a Excel o PDF y queda la rutina diaria</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Ventas del último mes · Gastos del último mes · Lo que me quedó · Dónde guardé la copia exportada</div>
     <div class="live-mount" data-live="act2" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
@@ -696,8 +696,8 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
   <section class="slide franja foto viva" data-block="act3" data-min="13" data-titulo="Paso 3 · Probar las tres soluciones de punta a punta" data-bloque="act3"><div class="inner">
     <div class="kick">Paso 3 de 4 · 13 minutos · en tu celular: Mi prueba completa</div>
     <h2>Las tres soluciones funcionan juntas, sin ayuda</h2>
-    <ul class="pts"><li>Repites el recorrido completo sin tu consultor</li><li>Canal, marketplace y cuentas, comprobados</li><li>Tu empresa queda activada</li></ul>
-    <div class="note"><b>En tu kit escribes</b>Qué me salió sin ayuda · Qué tengo que practicar</div>
+    <ul class="pts"><li>Repites el recorrido completo sin tu consultor</li><li>Tu cuenta segura: recuperación, doble factor y respaldo</li><li>Tu empresa queda activada</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Qué me salió sin ayuda · Doble factor activo en · Qué tengo que practicar</div>
     <div class="live-mount" data-live="act3" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
@@ -3308,7 +3308,7 @@ let VCOD=null, VCLA=null, VSES=null, VDATA=null, VTIMER=null, VVISTOS=new Set();
 /* VORDEN · VCAMPOS · VTIT · VSEM · VMETA los genera inyectar.py a partir de bloques.js.
    VMETA[bloque] = {clase:'evaluacion'|'prueba'|'', tipos:{campo:'diez'|'op'}, modo, proyecta:[…]} */
 const VORDEN=["act1", "act2", "act3", "tarea", "cierre"];
-const VCAMPOS={"act1": [["c1", "Producto 1: costo, precio y ganancia"], ["c2", "Productos 2 y 3: costo, precio y ganancia"]], "act2": [["c1", "Ventas del último mes"], ["c2", "Gastos del último mes"], ["c3", "Lo que me quedó"]], "act3": [["c1", "Qué me salió sin ayuda"], ["c2", "Qué tengo que practicar"]], "tarea": [["compromiso", "¿Qué vas a tener listo y para cuándo?"]], "cierre": [["llevo", "¿Cuál de tus productos te deja más ganancia, ahora que lo calculaste?"]]};
+const VCAMPOS={"act1": [["c1", "Producto 1: costo, precio y ganancia"], ["c2", "Productos 2 y 3: costo, precio y ganancia"]], "act2": [["c1", "Ventas del último mes"], ["c2", "Gastos del último mes"], ["c3", "Lo que me quedó"], ["c4", "Dónde guardé la copia exportada"]], "act3": [["c1", "Qué me salió sin ayuda"], ["c2", "Doble factor activo en"], ["c3", "Qué tengo que practicar"]], "tarea": [["compromiso", "¿Qué vas a tener listo y para cuándo?"]], "cierre": [["llevo", "¿Cuál de tus productos te deja más ganancia, ahora que lo calculaste?"]]};
 const VTIT={"espera": "Ya estás dentro", "mira": "Hoy sabes cuánto ganas y tu empresa queda activada.", "act1": "Mis costos y mis precios", "act2": "Mis cuentas", "act3": "Mi prueba completa", "paso4": "Tu empresa queda activada y con fechas de seguimiento", "tarea": "Tu tarea", "cierre": "Gracias por hoy"};
 const VSEM={};
 const VMETA={"act1": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act2": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act3": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "tarea": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}, "cierre": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}};

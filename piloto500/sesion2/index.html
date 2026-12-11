@@ -702,8 +702,8 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
   <section class="slide franja foto viva" data-block="act3" data-min="20" data-titulo="Paso 4 · Dejar respuestas y condiciones de pago y entrega" data-bloque="act3"><div class="inner">
     <div class="kick">Paso 4 de 4 · 20 minutos · en tu celular: Mis respuestas y mis condiciones</div>
     <h2>Tu negocio responde y dice sus condiciones aunque estés ocupado</h2>
-    <ul class="pts"><li>Mensaje de bienvenida y de ausencia</li><li>Tres respuestas rápidas con tus preguntas frecuentes</li><li>Un mensaje con tus condiciones: reserva, pago, cancelación y entrega</li></ul>
-    <div class="note"><b>En tu kit escribes</b>Mis tres respuestas rápidas · Mis condiciones de pago · Mis condiciones de entrega o de servicio</div>
+    <ul class="pts"><li>Mensaje de bienvenida y de ausencia</li><li>Tres respuestas rápidas con tus preguntas frecuentes</li><li>Tus condiciones publicadas: reserva, pago, cancelación, entrega, cambios y devoluciones</li></ul>
+    <div class="note"><b>En tu kit escribes</b>Mis tres respuestas rápidas · Mis condiciones de pago · Mis condiciones de entrega o de servicio · Mis cambios y devoluciones</div>
     <div class="live-mount" data-live="act3" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
@@ -3308,7 +3308,7 @@ let VCOD=null, VCLA=null, VSES=null, VDATA=null, VTIMER=null, VVISTOS=new Set();
 /* VORDEN · VCAMPOS · VTIT · VSEM · VMETA los genera inyectar.py a partir de bloques.js.
    VMETA[bloque] = {clase:'evaluacion'|'prueba'|'', tipos:{campo:'diez'|'op'}, modo, proyecta:[…]} */
 const VORDEN=["act1", "act2", "act3", "tarea", "cierre"];
-const VCAMPOS={"act1": [["c1", "Productos que cargué hoy"], ["c2", "El enlace de mi catálogo"]], "act2": [["c1", "Con qué voy a cobrar"], ["c2", "Quién me pidió y qué"], ["c3", "Resultado del cobro de prueba"]], "act3": [["c1", "Mis tres respuestas rápidas"], ["c2", "Mis condiciones de pago"], ["c3", "Mis condiciones de entrega o de servicio"]], "tarea": [["compromiso", "¿Qué vas a tener listo y para cuándo?"]], "cierre": [["llevo", "¿A qué tres clientes les vas a enviar tu catálogo esta semana?"]]};
+const VCAMPOS={"act1": [["c1", "Productos que cargué hoy"], ["c2", "El enlace de mi catálogo"]], "act2": [["c1", "Con qué voy a cobrar"], ["c2", "Quién me pidió y qué"], ["c3", "Resultado del cobro de prueba"]], "act3": [["c1", "Mis tres respuestas rápidas"], ["c2", "Mis condiciones de pago"], ["c3", "Mis condiciones de entrega o de servicio"], ["c4", "Mis cambios y devoluciones"]], "tarea": [["compromiso", "¿Qué vas a tener listo y para cuándo?"]], "cierre": [["llevo", "¿A qué tres clientes les vas a enviar tu catálogo esta semana?"]]};
 const VTIT={"espera": "Ya estás dentro", "mira": "Hoy tu WhatsApp queda como una tienda: catálogo, cobro y respuestas.", "act1": "Mi catálogo", "paso2": "Tu WhatsApp queda como una tienda con enlace propio", "act2": "Mi pedido y mi cobro", "act3": "Mis respuestas y mis condiciones", "tarea": "Tu tarea", "cierre": "Gracias por hoy"};
 const VSEM={};
 const VMETA={"act1": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act2": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act3": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "tarea": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}, "cierre": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}};
