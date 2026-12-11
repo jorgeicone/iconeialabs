@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261211q -->
+<!-- vx:vx:piloto500-20261211r -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1625,7 +1625,7 @@ function durTxt(m){return m===null?'':(m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%
 function cargar0(){
   if(S.modo==='consultor'||S.modo==='empresa')return Promise.all([rpc(S.modo==='consultor'?'pil_consultor_panel':'pil_empresa_panel',{p_token:S.token}),rpc('pil_autorizaciones',{p_token:S.token}).catch(function(){return null;})]).then(function(x){x[0].aut=x[1];return x[0];});
   if(S.sup)return rpc('pil_supervision_tablero',{p_token:S.token});
-  return Promise.all([rpc('pil_coordinacion_tablero',{p_clave:S.token}),rpc('pil_coordinacion_salas',{p_clave:S.token}).catch(function(){return {};}),S.eco?rpc('pil_ecosistema_tecnico',{p_clave:S.token}):null,S.eco?rpc('pil_ecosistema_pasos',{p_clave:S.token}).catch(function(){return [];}):null]).then(function(x){(x[0].empresas||[]).forEach(function(e){e.sala=x[1][e.id]||'';});if(x[2])x[0].tec=x[2];if(x[3])x[0].pasos=x[3];return x[0];});}
+  return Promise.all([rpc('pil_coordinacion_tablero',{p_clave:S.token}),rpc('pil_coordinacion_salas',{p_clave:S.token}).catch(function(){return {};}),S.eco?rpc('pil_ecosistema_tecnico',{p_clave:S.token}).catch(function(){return rpc('pil_direccion_yo',{p_clave:S.token}).then(function(y){return {_dir:y};});}):null,S.eco?rpc('pil_ecosistema_pasos',{p_clave:S.token}).catch(function(){return [];}):null]).then(function(x){(x[0].empresas||[]).forEach(function(e){e.sala=x[1][e.id]||'';});if(x[2]&&x[2]._dir)x[0].dir=x[2]._dir;else if(x[2])x[0].tec=x[2];if(x[3])x[0].pasos=x[3];return x[0];});}
 function refrescar(arriba){return cargar().then(function(d){S.D=d;pintar(arriba);});}
 function accion(p,arriba){if(S.ocupado)return;S.ocupado=true;S.msg='';return p.then(function(){return refrescar(arriba);}).catch(function(e){S.msg=e.message;pintar(false);}).then(function(){S.ocupado=false;});}
 /* utilidades */
@@ -2157,7 +2157,7 @@ function agMias(){var D=S.D,now=Date.now(),R=ruta();
    ['¿Qué debo tener listo?',function(){if(k<0)return 'No te quedan sesiones por preparar.';var l=(R[k].listo&&R[k].listo.length?R[k].listo:[]);return 'Para la sesión '+(k+1)+', «'+R[k].titulo+'», ten listo:\n'+(l.length?l.map(function(x){return '- '+x;}).join('\n'):'- Lo que te indicó tu consultor.')+'\n- Un computador o celular con cámara y buena conexión.';}],
    ['¿Cómo entro a la reunión?',function(){return '- Unos minutos antes, abre este panel.\n- Toca «Entrar a la reunión» en tu próxima sesión: se abre Google Meet.\n- Si te pide una cuenta, entra con tu correo de Google.\n- Ten a la mano el código de sala para abrir el kit en tu celular.';}],
    ['¿Qué he logrado hasta ahora?',function(){var x=ses.map(function(s,i){return s.estado!=='pendiente'?'- Sesión '+(i+1)+' «'+R[i].titulo+'»: '+R[i].entregable+'.':'';}).filter(Boolean);return x.length?'Llevas '+pc(x.length,6)+' % de la ruta ('+x.length+' de 6 sesiones):\n'+x.join('\n'):'Todavía no has hecho la primera sesión.';}]];}
-function agAlertas(){var P=agMias(),t=P[0][1]();return 'Mintic 500 empresas IA · '+(S.modo==='coord'?(eco()?'Ecosistema':sup()?'Supervisión':terr()?'Territorio '+terr():'Panel maestro'):S.modo==='consultor'?'Consultor':'Empresa')+' · '+cuando(new Date().toISOString())+'\n\n'+P[0][0]+'\n'+t;}
+function agAlertas(){var P=agMias(),t=P[0][1]();return 'Mintic 500 empresas IA · '+(S.modo==='coord'?(eco()?'Ecosistema':sup()?'Supervisión':terr()?'Territorio '+terr():dir()?'Dirección del programa':'Panel maestro'):S.modo==='consultor'?'Consultor':'Empresa')+' · '+cuando(new Date().toISOString())+'\n\n'+P[0][0]+'\n'+t;}
 function agCel(){var D=S.D;return eco()?(D.tec.yo&&D.tec.yo.celular):terr()?(D.yo&&D.yo.celular):S.modo==='consultor'?D.consultor.celular:S.modo==='empresa'?D.empresa.celular:'';}
 /* Soporte: botón fijo en todos los paneles que abre WhatsApp con la línea de ICONEialabs y dice desde dónde escriben. */
 var WSP='573124443740';
@@ -2268,6 +2268,7 @@ function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo'
   if(lec())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.map(function(x){return x.concat(['']);}));
   return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),[['sugerencias','Sugerencias','bulb',S.sgs?S.sgs.filter(function(s){return s.e==='recibida';}).length||'':''],['tecnico','Técnico','flag','']]):T;}
 function eco(){return !!(S.eco&&S.D&&S.D.tec);}
+function dir(){return S.eco&&S.D&&S.D.dir||null;}
 function ecoQuien(){var y=S.D&&S.D.tec&&S.D.tec.yo;return y&&y.invitado&&y.nombre?'Acceso de '+y.nombre:'Solo Jorge Hugo';}
 function cTabs(M){var T=cLista(M);
   return '<div class="cbar"><div class="ctabs" role="tablist">'+T.map(function(t){var on=S.v.tab===t[0];return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+t[1]+(t[3]!==''?'<span class="n'+(t[0]==='vivo'&&t[3]?' viv':t[0]==='seguimiento'&&t[3]?' rie':'')+'">'+t[3]+'</span>':'')+'</button>';}).join('')+'</div><span class="vivo'+(S.vivoMal?' mal':'')+'" id="vivoP" aria-live="polite"><i></i><span>'+(S.vivoMal?'Sin conexión · muestra el último corte':'En vivo · '+horaC(S.vivoT||Date.now()))+'</span></span></div>';}
@@ -2554,7 +2555,7 @@ function riel(){var R=document.getElementById('rail');if(!R)return;var D=S.D,o='
   if(D&&S.modo==='consultor'){var yo=D.consultor;o+='<div class="yo"><button class="fotob" data-a="foto" title="Cambiar tu foto" aria-label="Cambiar tu foto de perfil">'+avatar(yo)+'<i>'+ic('camera')+'</i></button><div><b>'+h(yo.nombre.replace(/^ENSAYO\s+/,''))+'</b><small>Consultor · '+h(yo.ciudad)+'</small><button class="lk fotol" data-a="foto">'+(yo.foto?'Cambiar foto':'Subir tu foto')+'</button></div></div><nav><button class="rn'+(S.v.c==='lista'?' on':'')+'" data-a="lista">'+ic('home')+'<span>Inicio</span></button><p class="tit">Mis empresas</p>';
     D.empresas.forEach(function(e){o+='<button class="rn'+(S.v.c!=='lista'&&S.v.eid===e.id?' on':'')+'" data-a="emp" data-id="'+e.id+'">'+ic(TIPO[tipoIcono(e.nombre)])+'<span>'+h(e.nombre)+'</span><i class="pt" aria-hidden="true">'+estados(e.sesiones).map(function(x){return '<i class="'+(x==='r'?'h':x)+'"></i>';}).join('')+'</i></button>';});o+=sgBtn()+'</nav>';}
   else if(D&&S.modo==='empresa'){o+='<div class="yo">'+icono(D.empresa)+'<div><b>'+h(D.empresa.nombre)+'</b><small>Empresa · '+h(D.empresa.ciudad)+'</small></div></div><nav><button class="rn on" data-a="inicio">'+ic('route')+'<span>Mi ruta</span></button>'+sgBtn()+'</nav>';}
-  else if(D&&S.modo==='coord'){o+=(tuA()?'<button type="button" class="yo yob" data-a="tuMenu" aria-label="Usuario del panel">':'<div class="yo">')+'<span class="avatar">'+ic(tuA()?'user':'chart_bar')+'</span><div><b>'+(tuA()&&S.tu?h(S.tu.nombre||tuR(S.tu.rol)):eco()?'Ecosistema':sup()?h(D.yo&&D.yo.nombre||'Supervisión'):terr()?h(D.yo&&D.yo.nombre||'Coordinación de '+terr()):'Coordinación')+'</b><small>'+(eco()?h(ecoQuien()):sup()?'Solo consulta y exportación':terr()?(S.tu?TUR[S.tu.rol]+' · ':'Territorio · ')+h(terr()):S.tu?tuR(S.tu.rol):'Tablero del programa')+'</small></div>'+(tuA()?ic('chevron_right')+'</button>':'</div>')+'<nav>'+cLista(null).map(function(t){return '<button class="rn'+(!S.v.cid&&(S.v.tab||'resumen')===t[0]?' on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>';}).join('')+sgBtn()+'</nav>';}
+  else if(D&&S.modo==='coord'){o+=(tuA()?'<button type="button" class="yo yob" data-a="tuMenu" aria-label="Usuario del panel">':'<div class="yo">')+'<span class="avatar">'+ic(tuA()?'user':'chart_bar')+'</span><div><b>'+(tuA()&&S.tu?h(S.tu.nombre||tuR(S.tu.rol)):eco()?'Ecosistema':dir()?'Dirección del programa':sup()?h(D.yo&&D.yo.nombre||'Supervisión'):terr()?h(D.yo&&D.yo.nombre||'Coordinación de '+terr()):'Coordinación')+'</b><small>'+(eco()?h(ecoQuien()):dir()?h(dir().nombre||'Entregables y apoyo al proceso'):sup()?'Solo consulta y exportación':terr()?(S.tu?TUR[S.tu.rol]+' · ':'Territorio · ')+h(terr()):S.tu?tuR(S.tu.rol):'Tablero del programa')+'</small></div>'+(tuA()?ic('chevron_right')+'</button>':'</div>')+'<nav>'+cLista(null).map(function(t){return '<button class="rn'+(!S.v.cid&&(S.v.tab||'resumen')===t[0]?' on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>';}).join('')+sgBtn()+'</nav>';}
   R.innerHTML=o;var pb=document.getElementById('sgPie');if(pb)pb.hidden=!D;}
 function pintar(arriba){
   var ens=S.D&&(S.modo==='consultor'?S.D.consultor:S.modo==='empresa'?S.D.empresa:null),esE=S.D&&(ens?/^ENSAYO/.test(ens.nombre||''):(S.D.empresas||[]).some(function(e){return /^ENSAYO/.test(e.nombre||'');}));
@@ -2586,7 +2587,7 @@ function cerrarOnb(){var el=document.getElementById('onb');el.classList.remove('
 /* ── usuarios del panel de territorio: coordinador y asistente comparten el panel, cada uno con su código ── */
 var TUR={coordinador:'Coordinador',asistente:'Asistente del coordinador'};
 var TURM={coordinador:'Coordinador del programa',asistente:'Asistente de coordinación'};
-function mae(){return S.modo==='coord'&&!!S.D&&!terr()&&!eco()&&!sup();}
+function mae(){return S.modo==='coord'&&!!S.D&&!terr()&&!eco()&&!sup()&&!dir();}
 function tuA(){return !!terr()||mae();}
 function tuR(r){return (mae()?TURM:TUR)[r];}
 function tuRpc(f,x){var a=mae()?{p_clave:S.token}:{p_token:S.token};Object.keys(x).forEach(function(k){a[k]=x[k];});return rpc((mae()?'pil_maestro_':'pil_territorio_')+f,a);}
