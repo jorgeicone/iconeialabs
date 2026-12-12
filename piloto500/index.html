@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261212k -->
+<!-- vx:piloto500-20261212l -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1802,11 +1802,24 @@ L.push('5. Una herramienta de gestión financiera aplicada a su operación.');
 L.push('6. Seguimiento y continuidad de las soluciones.');
 L.push('');L.push('Requisitos: operar en Cali, Pereira o Manizales; tener productos o servicios para vender; 8 horas disponibles; internet y un computador, tableta o celular; disposición para habilitar un canal transaccional y un marketplace; capacidad de atender pedidos y entregas; aceptar las condiciones y posibles comisiones de los canales; autorizar el tratamiento de datos. No hace falta vender hoy por internet.');
 L.push('');L.push('Ayúdame a explicarle el programa a esta empresa y a prepararla para aprovecharlo.');return L.join('\n');}
+function zapiaPrompts(r,e){var q=e?e.nombre:'la empresa',L=['Prompts sugeridos para Zapia · '+q+' · Sesión '+r.n+': '+r.titulo,'(Primero pega en Zapia el botón 1 o el 2, y después usa estos prompts)',''];
+['Con lo que te pegué, arma un guion de la sesión '+r.n+' minuto a minuto para '+q+', en lenguaje sencillo.',
+'Escribe el mensaje de WhatsApp para recordarle al empresario la sesión '+r.n+': qué debe tener listo y el enlace de la reunión.',
+'Dame 5 preguntas para abrir la sesión y entender el negocio de '+q+' en menos de 10 minutos.',
+'Con el tipo de negocio de '+q+', ¿qué canal transaccional le conviene más (tienda en línea, catálogo de WhatsApp, enlace de pago) y por qué?',
+'¿En qué marketplace de Colombia le conviene empezar a '+q+'? Dame los pasos para registrarse y las comisiones que debe revisar.',
+'Propón una herramienta financiera sencilla para '+q+' y explícame cómo enseñarle a registrar ventas y gastos en 15 minutos.',
+'Escribe 3 descripciones de producto cortas y vendedoras para '+q+', listas para publicar.',
+'Dame las 5 objeciones más probables del empresario en esta sesión y cómo responder cada una con empatía.',
+'¿Qué evidencia concreta debo dejar de esta sesión (captura, enlace, foto) para probar que el entregable quedó funcionando?',
+'Resume en 5 líneas qué quedó funcionando, qué sigue y qué tarea le dejo al empresario para la próxima sesión.'
+].forEach(function(p,i){L.push((i+1)+'. '+p);});return L.join('\n');}
 function zapiaBtn(r,e){function b(n,t,s,txt,ok){return '<button class="zb3" data-a="copiar" data-t="'+h(txt)+'" data-ok="'+ok+'" style="--d:'+(n-1)*.18+'s"><span class="zn">'+n+'</span><span class="zt"><b>'+t+'</b><small>'+s+'</small></span><span class="zlogo" aria-hidden="true">Z</span></button>';}
 return '<section class="tarj zapb"><div class="cab"><h2><span class="zlogo" aria-hidden="true">Z</span>Zapia</h2></div><p class="mut">Toca un botón, se copia la información y la pegas en Zapia.</p><div class="z3">'+
 b(1,'Esta sesión','Contexto y paso a paso de la sesión '+r.n,zapiaTxt(r,e),'Sesión copiada. Pégala en Zapia.')+
 b(2,'Las 6 sesiones','Contexto y paso a paso de toda la ruta',zapiaTodo(e),'Las 6 sesiones copiadas. Pégalas en Zapia.')+
 b(3,'El programa y su web','Qué es, qué recibe la empresa y requisitos',zapiaProg(e),'Programa copiado. Pégalo en Zapia.')+
+b(4,'Prompts sugeridos','10 pedidos listos para usar en Zapia',zapiaPrompts(r,e),'Prompts copiados. Pégalos en Zapia.')+
 '</div><a class="sec corta ab zab" href="http://zapia.com/p/Jorgehugoperez" target="_blank" rel="noopener">'+ic('external_link')+'Abrir Zapia</a></section>';}
 function vSesion(){
   var e=emp(),k=S.v.n,r=ruta()[k],s=e.sesiones[k],ro=s.estado!=='pendiente',dis=ro?' disabled':'',pasos=r.pasos.map(function(_,i){return s.pasos[i]===true;}),np=pasos.filter(Boolean).length;
