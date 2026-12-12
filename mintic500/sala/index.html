@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sala en vivo · ICONE Viva</title>
+<style>
+:root{--navy:#071634;--ink:#0b1a33;--mut:#5b6b85;--cy:#00d4ff;--bl:#0b57d0;--ok:#1f9d62}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f2f4f8;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 22px}header small{color:var(--cy);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}h1{margin:4px 0 0;font-size:24px}
+.vivo{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ee07a;margin-right:6px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.3}}
+main{max-width:1280px;margin:16px auto 40px;padding:0 16px;display:grid;grid-template-columns:340px 1fr;gap:14px}
+.t{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px -14px rgba(7,22,52,.35)}.t h2{margin:0 0 10px;font-size:16px}
+.lam{font-size:13px;color:var(--mut)}.lam b{display:block;font-size:22px;color:var(--ink);margin:4px 0}.prog{height:10px;background:#e6ebf3;border-radius:99px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--cy))}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.big div{background:#f4f7fc;border-radius:12px;padding:10px}.big b{display:block;font-size:26px}.big span{font-size:12px;color:var(--mut)}
+.chip{display:inline-block;background:#e8f1ff;color:var(--bl);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.bl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bl button{border:1px solid #d5dce8;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px}.bl button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.feed{max-height:70vh;overflow:auto}.it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 4px;border-bottom:1px solid #eef1f6;font-size:14px}.it b{font-size:13.5px}.it small{color:var(--mut);font-size:12px}.it p{grid-column:1/-1;margin:0;white-space:pre-wrap}.it.nv{animation:nv 2.5s}@keyframes nv{0%{background:#e9fbf1}100%{background:transparent}}
+.agg{display:grid;gap:6px;margin-bottom:12px}.agg div{display:grid;grid-template-columns:190px 1fr 44px;gap:8px;align-items:center;font-size:13px}.agg u{display:block;height:9px;background:#e6ebf3;border-radius:99px;text-decoration:none;overflow:hidden}.agg u i{display:block;height:100%;background:var(--bl)}
+.pp{max-height:40vh;overflow:auto;font-size:13px;columns:1}.pp div{padding:3px 0;border-bottom:1px solid #f1f3f7}
+.err{background:#fde8ea;color:#8a0b15;padding:14px;border-radius:12px;grid-column:1/-1}
+footer{text-align:center;color:var(--mut);font-size:12px;margin:0 0 20px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><small>ICONE Viva · sala en vivo</small><h1 id="tit"><span class="vivo"></span>Cargando…</h1></header>
+<main id="m"></main><footer>© 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Se actualiza cada 5 segundos.</footer>
+<script>
+var SB='https://nvgkhdrrxqdgxktfkioa.supabase.co',AK='sb_publishable_d1RrtE7S-9a8e8mGKRRjxQ_4HU_nkDl',H=new URLSearchParams(location.hash.slice(1)),COD=H.get('c'),K=H.get('k'),S={b:null},VISTOS={};
+function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hora(t){return new Date(t).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit',second:'2-digit'});}
+async function carga(){
+ if(!COD||!K){document.getElementById('m').innerHTML='<div class="err">Abre este tablero con el enlace privado de la sala (#c=CÓDIGO&k=CLAVE).</div>';return;}
+ var r;try{r=await fetch(SB+'/rest/v1/rpc/aula_tablero',{method:'POST',headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:COD,p_clave:K})});if(!r.ok)throw 0;r=await r.json();}catch(e){document.getElementById('tit').innerHTML='Sin conexión, reintento…';return;}
+ var s=r.sesion,P={},R=r.respuestas||[];(r.participantes||[]).forEach(function(p){P[p.id]=p.nombre;});
+ document.getElementById('tit').innerHTML='<span class="vivo"></span>'+h(s.titulo||s.codigo)+' · '+h(s.codigo);
+ var bloques={},quien={};R.forEach(function(x){if(x.campo.charAt(0)==='_')return;(bloques[x.bloque]=bloques[x.bloque]||[]).push(x);quien[x.participante_id]=1;});
+ var bs=Object.keys(bloques);if(!S.b||(!bloques[S.b]&&S.b!=='*'))S.b=bloques[s.bloque_activo]?s.bloque_activo:'*';
+ var ult=R.length?R.reduce(function(a,b){return a.actualizado>b.actualizado?a:b;}).actualizado:null,hace=Date.now()-60000,act=Object.keys(R.reduce(function(o,x){if(Date.parse(x.actualizado)>hace)o[x.participante_id]=1;return o;},{})).length;
+ var o='<div><section class="t"><h2>Dónde va</h2><div class="lam">Lámina '+(s.lamina||'?')+' de '+(s.lamina_total||'?')+'<b>'+h(s.lamina_titulo||'')+'</b>En el celular: <span class="chip">'+h(s.bloque_activo||'—')+'</span></div><div class="prog"><i style="width:'+Math.round((s.lamina||0)*100/(s.lamina_total||1))+'%"></i></div><div class="lam">En esta lámina desde las '+(s.lamina_desde?hora(s.lamina_desde):'—')+'</div>'+
+ '<div class="big"><div><b>'+(r.participantes||[]).length+'</b><span>conectados</span></div><div><b>'+Object.keys(quien).length+'</b><span>han respondido algo</span></div><div><b>'+act+'</b><span>respondieron en el último minuto</span></div><div><b>'+(ult?hora(ult):'—')+'</b><span>última respuesta</span></div></div></section>'+
+ '<section class="t" style="margin-top:14px"><h2>Conectados ('+(r.participantes||[]).length+')</h2><div class="pp">'+(r.participantes||[]).slice().reverse().map(function(p){return '<div>'+(quien[p.id]?'✅ ':'⏳ ')+h(p.nombre)+'</div>';}).join('')+'</div></section></div>';
+ var L=S.b==='*'?R.filter(function(x){return x.campo.charAt(0)!=='_';}):(bloques[S.b]||[]);
+ var agg='';if(S.b!=='*'){var C={};L.forEach(function(x){var v=String(x.valor||'');if(/^[A-Z] · /.test(v)||/^\d{1,2}$/.test(v)){var k=x.campo;(C[k]=C[k]||{});C[k][v]=(C[k][v]||0)+1;}});
+  agg=Object.keys(C).map(function(k){var t=Object.values(C[k]).reduce(function(a,b){return a+b;},0),nums=Object.keys(C[k]).every(function(v){return /^\d+$/.test(v);});if(nums){var sum=0;for(var v in C[k])sum+=v*C[k][v];return '<div><span><b>'+h(k)+'</b> · promedio</span><u><i style="width:'+(sum/t*10)+'%"></i></u><b>'+(sum/t).toFixed(1).replace('.',',')+'</b></div>';}
+   return Object.keys(C[k]).sort().map(function(v){return '<div><span>'+h(k)+': '+h(v)+'</span><u><i style="width:'+Math.round(C[k][v]*100/t)+'%"></i></u><b>'+C[k][v]+'</b></div>';}).join('');}).join('');}
+ o+='<section class="t"><h2>Qué están respondiendo</h2><div class="bl">'+['*'].concat(bs).map(function(b){return '<button data-b="'+h(b)+'" class="'+(S.b===b?'on':'')+'">'+(b==='*'?'Todo':h(b))+' '+(b==='*'?'':'('+bloques[b].length+')')+'</button>';}).join('')+'</div>'+(agg?'<div class="agg">'+agg+'</div>':'')+
+ '<div class="feed">'+L.slice().sort(function(a,b){return a.actualizado<b.actualizado?1:-1;}).slice(0,300).map(function(x){var k=x.id||x.participante_id+x.bloque+x.campo,nv=VISTOS[k]!==undefined&&VISTOS[k]!==x.actualizado||(Object.keys(VISTOS).length&&VISTOS[k]===undefined);VISTOS[k]=x.actualizado;return '<div class="it'+(nv?' nv':'')+'"><b>'+h(P[x.participante_id]||'—')+'</b><small>'+h(x.bloque)+' · '+h(x.campo)+' · '+hora(x.actualizado)+'</small><p>'+h(x.valor)+'</p></div>';}).join('')+'</div></section>';
+ var fe=document.querySelector('.feed'),st=fe?fe.scrollTop:0;document.getElementById('m').innerHTML=o;if(document.querySelector('.feed'))document.querySelector('.feed').scrollTop=st;
+ document.querySelectorAll('.bl button').forEach(function(b){b.onclick=function(){S.b=b.dataset.b;carga();};});
+}
+carga();setInterval(carga,5000);
+</script></body></html>
