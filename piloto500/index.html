@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261212h -->
+<!-- vx:piloto500-20261212i -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2766,7 +2766,7 @@ function cSupRev(){if(!S.supR){supRev();return '<section class="tarj" id="supRev
     o+='<div class="sgi sgj"><div><b>'+RVN[s]+'</b>'+rs.map(function(r){var e=RVE[r.e];return (e?chip(e[0],e[1]):chip('Solo comentario','gris'))+'<small>'+h(r.q||'Supervisión')+' · '+cuando(r.f)+'</small>';}).join('')+'</div>'+rs.filter(function(r){return r.o;}).map(function(r){return '<p class="sgr">'+h(r.o)+'</p>';}).join('')+rvVozL(vs,true)+'</div>';});
   return o+'</section>';}
 document.addEventListener('change',function(ev){var i=ev.target;if(i&&i.id==='rvO'&&sup()&&S.rv){rvGuarda(S.v.tab||'resumen',{o:i.value}).then(function(){var s=document.getElementById('rvS');if(s)s.textContent=S.rvMsg;});}});
-function onbPrimera(){tuInicia();var visto=null;try{visto=localStorage.getItem(onbLlave());}catch(e){}if(!visto)abrirOnb();}
+function onbPrimera(){if(S.vista&&eco()){S.vista=false;try{sessionStorage.removeItem('pil_vista');}catch(e){}var vb=document.getElementById('vistaB');if(vb)vb.remove();}tuInicia();var visto=null;try{visto=localStorage.getItem(onbLlave());}catch(e){}if(!visto)abrirOnb();}
 (function creditos(){var u=document.getElementById('creditos');if(!u)return;u.innerHTML=Object.keys(FOTOS).map(function(k){var f=FOTOS[k];return '<li>'+h(f.d)+'. Foto: '+h(f.a)+', '+h(f.l)+', vía <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.t.replace(/ /g,'_'))+'" target="_blank" rel="noopener">Wikimedia Commons</a>.</li>';}).join('');})();
 /* eventos */
 document.addEventListener('click',function(ev){
