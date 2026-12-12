@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:vx:piloto500-20261212a -->
+<!-- vx:vx:piloto500-20261212b -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1426,6 +1426,7 @@ body.acab{overflow:hidden}
 .acmod .caja.ancha{max-width:860px;padding:0}.acmod .caja h2{font-family:var(--display);margin:0 0 8px;font-size:21px}
 .acmod label.mut{display:block;margin:12px 0 4px;font-size:14px}.acmod input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line2);border-radius:10px;font:inherit;font-size:16px}
 .acmod .chk{margin-top:12px;border-color:var(--line)}
+.acrub{margin-top:12px}.acrub summary{cursor:pointer;color:var(--brand);font-size:14px}.acrub .acpad{margin-top:8px}.acley{font-size:11.5px;line-height:1.45;color:var(--muted);margin:14px 0 0}
 .acpad{display:block;width:100%;height:140px;border:1.5px dashed var(--line2);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
 .acmod .lk{background:none;border:0;color:var(--brand);font:inherit;font-size:13.5px;padding:6px 0;cursor:pointer;text-decoration:underline}
 .acbar{position:sticky;top:0;background:#fff;padding:12px 16px;border-bottom:1px solid var(--line);margin:0;z-index:2}
@@ -2933,15 +2934,16 @@ function actaEmp(){var P=actaPend();if(!P.length)return '';var s=P[0];
 /* ventana de firma. op: {eid,n,rol,cerrar(fn que cierra la sesión antes de firmar)} */
 var ACDOC={};
 function actaFirma(op){var pres=S.modo==='consultor'&&op.rol==='empresa',emp0=S.modo==='consultor'?emp2(op.eid):S.D.empresa,r=ruta()[op.n-1];
-  var nom=op.rol==='consultor'?((S.D.consultor||{}).nombre||''):(emp0&&(emp0.contacto||emp0.emprendedor)||''),doc=op.rol==='consultor'?(localStorage.getItem('pil_doc_c')||''):'';
+  var nom=op.rol==='consultor'?((S.D.consultor||{}).nombre||''):(emp0&&(emp0.contacto||emp0.emprendedor)||''),doc=op.rol==='consultor'?(localStorage.getItem('pil_doc_c')||''):pres?'':(localStorage.getItem('pil_doc_e')||'');
   var m=document.createElement('div');m.className='acmod';m.innerHTML='<div class="caja" role="dialog" aria-modal="true" aria-labelledby="acT"><h2 id="acT">'+(op.cerrar?'Firma el acta y cierra la sesión '+op.n:op.rol==='consultor'?'Firma el acta de la sesión '+op.n:'Firma del emprendedor · sesión '+op.n)+'</h2>'+
-   '<p class="mut">'+(pres?'Entrega el dispositivo a la persona de <b>'+h(emp0?emp0.nombre:'la empresa')+'</b> para que firme aquí. ':'')+'Sesión «'+h(r.titulo)+'». Firmas al aceptar desde tu enlace personal: quedan tu nombre, tu documento, la fecha, la hora y la huella del contenido del acta. La rúbrica es opcional.</p>'+
+   '<p class="mut">'+(pres?'Entrega el dispositivo a la persona de <b>'+h(emp0?emp0.nombre:'la empresa')+'</b> para que firme aquí. ':'')+'Sesión «'+h(r.titulo)+'». Revisa tus datos y firma con un clic.</p>'+
    '<label class="mut" for="acN">Nombre completo</label><input id="acN" autocomplete="name" value="'+h(nom)+'"><label class="mut" for="acD">Número de documento</label><input id="acD" inputmode="numeric" autocomplete="off" value="'+h(doc)+'">'+
-   '<label class="mut">Rúbrica con el dedo o el ratón (opcional)</label><canvas class="acpad" id="acP"></canvas><button class="lk" data-acx="borra">Borrar el trazo</button>'+
-   '<label class="chk"><input type="checkbox" id="acA"><span>Acepto y firmo electrónicamente el acta de esta sesión. Declaro que la revisé y que la información es cierta. Esta aceptación tiene la misma validez que mi firma manuscrita (Ley 527 de 1999 y Decreto 2364 de 2012).</span></label><div id="acE" role="alert"></div>'+
-   '<div class="actab"><button class="cta" data-acx="ok">'+(op.cerrar?'Firmar y cerrar la sesión':'Firmar')+'</button>'+(op.cerrar?'':'<button class="sec corta" data-acx="ver">Leer el acta</button>')+'<button class="sec corta" data-acx="no">Cancelar</button></div></div>';
+   '<details class="acrub"><summary>Agregar rúbrica con el dedo (opcional)</summary><canvas class="acpad" id="acP"></canvas><button class="lk" data-acx="borra">Borrar el trazo</button></details>'+
+   '<div id="acE" role="alert"></div><p class="acley">Al hacer clic en «Acepto y firmo» acepto el contenido del acta de esta sesión y la firmo electrónicamente. Esta firma es válida y tiene los mismos efectos que la firma manuscrita, conforme a la Ley 527 de 1999 y al Decreto 2364 de 2012. Quedan registrados mi nombre, mi documento, la fecha, la hora y la huella del contenido.</p>'+
+   '<div class="actab"><button class="cta" data-acx="ok">'+(op.cerrar?'Acepto y firmo · cerrar la sesión':'Acepto y firmo')+'</button>'+(op.cerrar?'':'<button class="sec corta" data-acx="ver">Leer el acta</button>')+'<button class="sec corta" data-acx="no">Cancelar</button></div></div>';
   document.body.appendChild(m);document.body.classList.add('acab');var cv=m.querySelector('#acP'),ctx,dib=false,hay=false;
   function aj(){var b=cv.getBoundingClientRect();cv.width=b.width*2;cv.height=b.height*2;ctx=cv.getContext('2d');ctx.scale(2,2);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0b1a33';}aj();
+  m.querySelector('.acrub').addEventListener('toggle',function(){if(this.open&&!hay)aj();});
   function pos(ev){var b=cv.getBoundingClientRect();return [ev.clientX-b.left,ev.clientY-b.top];}
   cv.onpointerdown=function(ev){ev.preventDefault();dib=true;hay=true;var p=pos(ev);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]+.1,p[1]+.1);ctx.stroke();try{cv.setPointerCapture(ev.pointerId);}catch(x){}};
   cv.onpointermove=function(ev){if(!dib)return;var p=pos(ev);ctx.lineTo(p[0],p[1]);ctx.stroke();};cv.onpointerup=cv.onpointercancel=function(){dib=false;};
@@ -2951,15 +2953,15 @@ function actaFirma(op){var pres=S.modo==='consultor'&&op.rol==='empresa',emp0=S.
     if(x==='borra'){ctx.clearRect(0,0,cv.width,cv.height);hay=false;}
     else if(x==='no')fin();
     else if(x==='ver')actaVer(op.eid,op.n);
-    else if(x==='ok'){var N=m.querySelector('#acN').value.trim(),D=m.querySelector('#acD').value.trim(),A=m.querySelector('#acA').checked;
-      if(N.length<5||!/^[0-9A-Za-z.\- ]{5,20}$/.test(D))return err(ERR.firma_incompleta);if(!A)return err(ERR.falta_aceptar);
+    else if(x==='ok'){var N=m.querySelector('#acN').value.trim(),D=m.querySelector('#acD').value.trim();
+      if(N.length<5||!/^[0-9A-Za-z.\- ]{5,20}$/.test(D))return err(ERR.firma_incompleta);
       var tr=null;if(hay){var c2=document.createElement('canvas');c2.width=360;c2.height=Math.round(360*cv.height/cv.width);var g=c2.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c2.width,c2.height);g.drawImage(cv,0,0,c2.width,c2.height);tr=c2.toDataURL('image/jpeg',.8);}
       b.disabled=true;b.textContent='Firmando…';
       (op.cerrar?op.cerrar():Promise.resolve(true)).then(function(ok){if(!ok){fin();return null;}
         return rpc('pil_acta_firmar',{p_token:S.token,p_empresa:op.eid,p_n:op.n,p_rol:op.rol,p_nombre:N,p_documento:D,p_trazo:tr,p_acepto:true}).then(function(j){
-          if(op.rol==='consultor')try{localStorage.setItem('pil_doc_c',D);}catch(x){}
+          try{if(op.rol==='consultor')localStorage.setItem('pil_doc_c',D);else if(!pres)localStorage.setItem('pil_doc_e',D);}catch(x){}
           fin();toast(j&&j.firmada?'Acta firmada por las dos partes.':op.rol==='consultor'?'Firmaste el acta. Falta la firma del emprendedor.':'Firma registrada. Gracias.');return refrescar(false).then(function(){if(op.cerrar&&!(j&&j.firmada))actaOtra(op);});});})
-      .catch(function(e2){b.disabled=false;b.textContent=op.cerrar?'Firmar y cerrar la sesión':'Firmar';err(e2.message);if(op.cerrar)refrescar(false).catch(function(){});});}});}
+      .catch(function(e2){b.disabled=false;b.textContent=op.cerrar?'Acepto y firmo · cerrar la sesión':'Acepto y firmo';err(e2.message);if(op.cerrar)refrescar(false).catch(function(){});});}});}
 /* tras cerrar: ¿firma el emprendedor aquí mismo? */
 function actaOtra(op){var m=document.createElement('div');m.className='acmod';m.innerHTML='<div class="caja" role="dialog" aria-modal="true"><h2>Sesión cerrada y acta firmada por ti</h2><p>Falta la firma del emprendedor. Si está contigo, puede firmar ahora en este dispositivo. Si no, le aparece en su panel al confirmar la sesión.</p><div class="actab"><button class="cta" data-acx="aqui">'+ic('users')+'El emprendedor firma aquí</button><button class="sec corta" data-acx="no">Que firme desde su panel</button></div></div>';
   document.body.appendChild(m);m.addEventListener('click',function(ev){var b=ev.target.closest('[data-acx]');if(!b)return;m.remove();if(b.dataset.acx==='aqui')actaFirma({eid:op.eid,n:op.n,rol:'empresa'});});}
