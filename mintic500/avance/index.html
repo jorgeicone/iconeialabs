@@ -259,6 +259,31 @@ section[id]{scroll-margin-top:70px}
 .sk{opacity:.35}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
+.fr{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 6px;border-radius:99px;background:#2fbf7114;border:1px solid #2fbf7140;color:#9fe8bf;font-weight:700;font-size:12px}
+.fr svg{width:18px;height:18px;transform:rotate(-90deg)}.fr .bk{stroke:#2fbf7133}.fr .pg{stroke:#2fbf71;transition:stroke-dashoffset 1s linear}
+.fr.fl{animation:fl .9s}@keyframes fl{0%{background:#2fbf7166}100%{background:#2fbf7114}}
+.shb{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:13px;box-shadow:0 8px 20px -10px #25d366}
+.shb svg{width:16px;height:16px}
+.fsb{position:absolute;left:14px;top:58px;z-index:7;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:99px;background:#060c1fa6;backdrop-filter:blur(8px);border:1px solid #ffffff2a;color:#e6ecff;font-weight:800;font-size:12.5px}
+.fsb svg{width:15px;height:15px}
+.sto:fullscreen{height:100vh;max-height:none;border-radius:0;border:0}.sto:-webkit-full-screen{height:100vh;border-radius:0}
+.sto:fullscreen .sl1 .big{font-size:clamp(80px,14vw,180px)}.sto:fullscreen .sl1 .tx{font-size:clamp(20px,2.4vw,32px);max-width:900px}
+.car{display:grid;gap:16px;margin-top:6px}
+.crr .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}.crr .hd b{font-family:var(--disp);font-size:17px}.crr .hd span{font-size:12.5px;color:var(--mut);text-align:right}
+.trk{position:relative;height:34px;border-radius:12px;background:repeating-linear-gradient(90deg,#ffffff08 0 calc(10% - 1px),#ffffff14 calc(10% - 1px) 10%);background-color:#091233;border:1px solid var(--ln);overflow:visible}
+.trk .run{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:linear-gradient(90deg,#1fa9cc33,#1fa9cc);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.trk .ag{position:absolute;left:0;bottom:3px;height:6px;border-radius:4px;background:#d9822b;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .2s}
+.trk .me{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;color:#0b1430;font:800 11px/28px var(--disp);text-align:center;box-shadow:0 0 0 3px #1fa9cc,0 6px 14px -4px #000;transition:left 1.4s cubic-bezier(.2,.8,.2,1);left:0;z-index:2}
+.trk .gh{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #ffffffb0;z-index:1}
+.trk .gh i{position:absolute;bottom:-19px;left:-30px;width:60px;text-align:center;font-style:normal;font-size:10.5px;font-weight:800;color:#dfe6ff;letter-spacing:.02em}
+.crr .ft{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-size:12.5px;color:var(--mut)}.crr .ft em{font-style:normal;font-weight:800}
+.crr.on .trk{border-color:#1fa9cc}
+.mdl{position:fixed;inset:0;z-index:60;background:#030814e8;backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+.mdl img{max-height:72vh;max-width:92vw;border-radius:18px;box-shadow:0 30px 70px -20px #000;border:1px solid #ffffff22}
+.mdl .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.mdl .bt button{padding:12px 18px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;background:#1d2b57}.mdl .bt .p{background:linear-gradient(135deg,#25d366,#128c7e)}
+.mdl p{color:var(--mut);font-size:12.5px;text-align:center;max-width:420px}
+.cf{position:fixed;top:-12px;z-index:55;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cf 2.6s cubic-bezier(.25,.6,.5,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.9}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:520px){.w{padding:12px 12px 50px}.pl{height:48px;padding:0 9px;gap:7px}.pl img{width:32px;height:32px}.pl b{font-size:11.5px;white-space:normal;line-height:1.1}.pl span{font-size:9.5px}.pl{height:56px}.al{font-size:9px}.card{padding:16px;border-radius:18px}.det{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -367,7 +392,7 @@ function vStories(){var D=S.D,e=D.empresas,meta=D.meta,hoy=new Date().toLocaleDa
   L[3+cc.length].v='El programa cierra el 20 de diciembre. '+(dq()===1?'Queda un día.':'Quedan '+dq()+' días.')+' Para llegar a las '+meta+' necesitamos '+nn.r+' empresas nuevas y '+nn.a+' primeras citas cada día. Hoy vamos a '+b.r+' y '+b.a+'. '+(sm[1]==='Vamos atrasados'?'Vamos atrasados: es momento de acelerar.':sm[1]+'.');
   L.splice(1,0,L.pop());S.sn=L.length;S.voces=L.map(function(x){return x.v||'';});if(S.si==null||S.si>=L.length)S.si=0;
   var o='<section class="sto" id="sto"><div class="segs">'+L.map(function(x,i){return '<i><b style="width:'+(i<S.si?100:0)+'%"></b></i>';}).join('')+'</div>'+
-   '<button class="voz'+(S.vz?' on':'')+'" data-a="voz" aria-label="Escuchar el avance"><span class="eq"><i></i><i></i><i></i></span><b>'+(S.vz?'Pausar':'Escuchar')+'</b></button><div class="stop"><span class="vivo'+(S.ok?'':' off')+'"><i></i>'+(S.ok?'EN VIVO':'SIN CONEXIÓN')+'</span><span>MinTIC 500 Empresas con IA</span></div>';
+   '<button class="fsb" data-a="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button><button class="voz'+(S.vz?' on':'')+'" data-a="voz" aria-label="Escuchar el avance"><span class="eq"><i></i><i></i><i></i></span><b>'+(S.vz?'Pausar':'Escuchar')+'</b></button><div class="stop"><span class="vivo'+(S.ok?'':' off')+'"><i></i>'+(S.ok?'EN VIVO':'SIN CONEXIÓN')+'</span><span>MinTIC 500 Empresas con IA</span></div>';
   L.forEach(function(x,i){o+='<div class="sl1'+(i===S.si?' on':'')+'"><div class="bg" style="background-image:url(img/'+x.bg+'.webp)"></div><div class="ct2"><div class="kk">'+x.k+'</div>'+
     (x.trio?'<div class="trio">'+x.trio.map(function(t){return '<div><b>'+fm(t[0])+'</b><span>'+t[1]+'</span></div>';}).join('')+'</div>':'<div class="big">'+x.big+'</div>')+
     '<div class="tx">'+x.tx+'</div>'+(x.pb!=null?'<div class="pb"><i data-pw="'+Math.max(x.pb,1.5)+'"></i></div>':'')+
@@ -430,13 +455,68 @@ function vRitmo(){var d=(S.D.dias||[]).slice();while(d.length>4&&!(d[0].registra
 function vSesiones(){var s=S.D.sesiones||{};var o='<div class="ses"><div><b>'+fm(s.agendadas)+'</b><span>Sesiones agendadas</span></div><div><b>'+fm(s.realizadas)+'</b><span>Sesiones realizadas</span></div><div><b>'+fm(s.total)+'</b><span>Sesiones del programa a hoy (6 por empresa)</span></div></div>';
   if(s.proxima)o+='<div class="prox">Próxima sesión: <b>'+h(hora(s.proxima))+'</b> (hora de Colombia).</div>';return o;}
 
+var INI='2026-12-10';
+function plan(){var a=new Date(INI+'T12:00:00'),b=new Date(CIERRE+'T12:00:00'),t=new Date(hoyB()+'T12:00:00'),N=Math.round((b-a)/864e5)+1,e=Math.min(Math.max(Math.round((t-a)/864e5)+1,0),N);return e/N;}
+function vCarrera(){var k=plan();return '<div class="car">'+(S.D.ciudades||[]).map(function(c){var v=Math.min(pc(c.registradas,c.meta),100),va=Math.min(pc(c.agendadas,c.meta),100),id=Math.round(c.meta*k),df=c.registradas-id;
+  return '<div class="crr'+(S.ciu===c.ciudad?' on':'')+'"><div class="hd"><b>'+h(c.ciudad)+'</b><span>'+fm(c.registradas)+' de '+fm(c.meta)+' · '+pf(v)+'</span></div><div class="trk"><div class="run" data-w="'+Math.max(v,1.5)+'"></div><div class="ag" data-w="'+va+'"></div><div class="gh" style="left:'+(k*100)+'%"><i>HOY: '+fm(id)+'</i></div><div class="me" data-l="'+Math.max(v,2)+'">'+h(c.ciudad.slice(0,3).toUpperCase())+'</div></div>'+
+  '<div class="ft"><span>'+(df>=0?'<em style="color:#7fe0a8">Adelante por '+fm(df)+'</em>':'<em style="color:#ff9a9d">Faltan '+fm(-df)+'</em> para ir al día')+'</span><span><i style="display:inline-block;width:10px;height:4px;border-radius:2px;background:#d9822b;vertical-align:middle;margin-right:4px"></i>'+fm(c.agendadas)+' con cita</span></div></div>';}).join('')+
+  '<p class="nota">La línea punteada es donde debería ir cada ciudad hoy si avanzara parejo del 10 al 20 de diciembre.</p></div>';}
+/* frescura en vivo */
+function frescura(){var el=$('frt'),pg=$('frp');if(!el||!S.tf)return;var sg=Math.max(Math.floor((Date.now()-S.tf)/1000),0);el.textContent=sg<5?'Actualizado ahora':'Actualizado hace '+(sg<60?sg+' s':Math.floor(sg/60)+' min');if(pg)pg.style.strokeDashoffset=(50.27*(1-Math.min(sg,30)/30)).toFixed(2);var cd=$('cdown');if(cd)cd.textContent=cuentaReg();}
+setInterval(frescura,1000);
+function flash(){var f=$('fr');if(f){f.classList.remove('fl');void f.offsetWidth;f.classList.add('fl');}}
+/* confeti */
+function confeti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var C=['#1fa9cc','#9a72f0','#d9822b','#2fbf71','#ffd166','#fff'];for(var i=0;i<46;i++){var d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'vw';d.style.background=C[i%C.length];d.style.setProperty('--x',(Math.random()*160-80)+'px');d.style.setProperty('--r',(Math.random()*900-450)+'deg');d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(function(x){return function(){x.remove();};}(d),3400);}}
+/* pantalla completa */
+function pantalla(){var st=$('sto');if(!st)return;var fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}var rq=st.requestFullscreen||st.webkitRequestFullscreen;if(rq){try{var r=rq.call(st);if(r&&r.catch)r.catch(function(){});}catch(e){}}if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}}
+/* imagen para compartir */
+function img(src){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src=src;});}
+function rr(x,a,b,w,hh,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+hh,r);x.arcTo(a+w,b+hh,a,b+hh,r);x.arcTo(a,b+hh,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function tarjeta(){var D=S.D,e=D.empresas,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+  var F=function(w,sz,f){return w+' '+sz+'px '+(f||'Outfit')+', system-ui, sans-serif';};
+  return Promise.all([img('img/atardecer.webp'),img('img/imk.png'),img('img/icone.png'),document.fonts?document.fonts.load('800 40px Outfit').then(function(){return document.fonts.load('600 30px "Plus Jakarta Sans"');}):0]).then(function(r){var bg=r[0],lk=r[1],li=r[2];
+  x.fillStyle='#060c1f';x.fillRect(0,0,W,H);
+  if(bg){var sc=Math.max(W/bg.width,H/bg.height),bw=bg.width*sc,bh=bg.height*sc;x.globalAlpha=.55;x.drawImage(bg,(W-bw)/2,(H-bh)/2,bw,bh);x.globalAlpha=1;}
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060c1fcc');g.addColorStop(.35,'#060c1fee');g.addColorStop(1,'#060c1f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* marcas 50/50 */
+  var plate=function(px,lg,t1,t2){x.fillStyle='#ffffff';rr(x,px,70,420,120,28);x.fill();if(lg)x.drawImage(lg,px+22,92,76,76);x.fillStyle='#0b1430';x.font=F('800',29);x.fillText(t1,px+114,124);x.fillStyle='#4a5880';x.font=F('600',22,'"Plus Jakarta Sans"');x.fillText(t2,px+114,158);};
+  plate(60,lk,'Ingenieros de','Marketing S.A.S.');plate(600,li,'ICONEialabs','Tecnología y datos');
+  x.fillStyle='#cfd8f5';x.font=F('700',22,'"Plus Jakarta Sans"');x.textAlign='center';x.fillText('en alianza',540,124);x.fillText('con',540,152);
+  x.fillStyle='#7fe3ff';x.font=F('800',30);x.fillText('MINTIC 500 EMPRESAS CON IA',540,280);
+  x.fillStyle='#eef3ff';x.font=F('700',40);x.fillText('Avance contra la meta',540,334);
+  x.fillStyle='#9aa8cf';x.font=F('600',28,'"Plus Jakarta Sans"');x.fillText(new Date(D.corte).toLocaleString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}),540,380);
+  /* anillo */
+  var v=pc(e.registradas,D.meta),cx=540,cy=700,R=250;x.lineWidth=40;x.lineCap='round';x.strokeStyle='#1d2b57';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
+  var gr=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);gr.addColorStop(0,'#7fe3ff');gr.addColorStop(1,'#1fa9cc');x.strokeStyle=gr;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(v,1)/100);x.stroke();
+  x.fillStyle='#fff';x.font=F('800',190);x.fillText(fm(e.registradas),cx,cy+40);x.fillStyle='#9aa8cf';x.font=F('700',44);x.fillText('de '+fm(D.meta)+' empresas',cx,cy+110);
+  x.fillStyle='#7fe3ff';x.font=F('800',52);x.fillText(pf(v).replace(' ',' ')+' de la meta',cx,cy-135);
+  /* tres cifras */
+  var T=[[e.aprobadas,'aprobadas'],[e.con_consultor,'con consultor'],[e.agendadas,'con cita']],cw=300;T.forEach(function(t,i){var px=90+i*(cw+15);x.fillStyle='#0d1838';rr(x,px,1040,cw,170,26);x.fill();x.strokeStyle='#1d2b57';x.lineWidth=2;x.stroke();x.fillStyle=i===2?'#ffb46b':'#fff';x.font=F('800',76);x.fillText(fm(t[0]),px+cw/2,1128);x.fillStyle='#9aa8cf';x.font=F('600',26,'"Plus Jakarta Sans"');x.fillText(t[1],px+cw/2,1176);});
+  /* ciudades */
+  x.textAlign='left';var y=1290;(D.ciudades||[]).forEach(function(c){var p=Math.min(pc(c.registradas,c.meta),100);x.fillStyle='#eef3ff';x.font=F('800',36);x.fillText(c.ciudad,90,y);x.textAlign='right';x.fillStyle='#9aa8cf';x.font=F('700',30);x.fillText(fm(c.registradas)+' / '+fm(c.meta)+'  ·  '+pf(p).replace(' ',' '),990,y);x.textAlign='left';
+    x.fillStyle='#1d2b57';rr(x,90,y+18,900,22,11);x.fill();x.fillStyle='#1fa9cc';rr(x,90,y+18,Math.max(900*p/100,22),22,11);x.fill();y+=110;});
+  /* cierre */
+  var m={meta:D.meta,reg:e.registradas,ag:e.agendadas},n=nec(m),sm=semaf(ritmoBase(m).r,n.r);
+  x.fillStyle='#1a1230';rr(x,90,1620,900,150,30);x.fill();x.strokeStyle='#d9822b88';x.lineWidth=2;x.stroke();
+  x.fillStyle='#ffb46b';x.font=F('800',40);x.fillText('Cierre 20 de diciembre · '+(dq()===1?'queda 1 día':'quedan '+dq()+' días'),130,1680);
+  x.fillStyle=sm[0];x.beginPath();x.arc(144,1730,12,0,Math.PI*2);x.fill();x.fillStyle='#eef3ff';x.font=F('600',30,'"Plus Jakarta Sans"');x.fillText(sm[1]+': hacen falta '+fm(n.r)+' empresas por día',168,1741);
+  x.textAlign='center';x.fillStyle='#6b79a3';x.font=F('600',22,'"Plus Jakarta Sans"');x.fillText('Cámara Colombiana de Comercio Electrónico · MinTIC',540,1860);
+  return cv;});}
+function compartir(){toast2('Armando la imagen…');tarjeta().then(function(cv){var url=cv.toDataURL('image/png'),md=document.createElement('div');md.className='mdl';
+  md.innerHTML='<img alt="Avance contra la meta" src="'+url+'"><div class="bt"><button class="p" data-m="s">Compartir</button><button data-m="d">Descargar</button><button data-m="x">Cerrar</button></div><p>Lista para WhatsApp o estados. Solo lleva cifras, sin enlaces ni claves.</p>';document.body.appendChild(md);
+  md.addEventListener('click',function(ev){var b=ev.target.closest('[data-m]');if(!b){if(ev.target===md)md.remove();return;}var q=b.getAttribute('data-m');if(q==='x'){md.remove();return;}
+    cv.toBlob(function(bl){var nm='avance-mintic500-'+hoyB()+'.png',f=new File([bl],nm,{type:'image/png'});
+      if(q==='s'&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Avance MinTIC 500',text:'Así vamos en MinTIC 500 Empresas con IA'}).catch(function(){});}
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}},'image/png');});
+  var t=$('tst');if(t)t.classList.remove('on');});}
+function toast2(t){var el=document.getElementById('tst');if(!el){el=document.createElement('div');el.id='tst';el.className='toast';document.body.appendChild(el);}el.innerHTML='<i>📸</i><span>'+t+'</span>';el.classList.add('on');}
 function pintar(){var D=S.D,m=M(),v=pc(m.reg,m.meta),cort=new Date(D.corte);
   var chips='<div class="chips"><button class="chip'+(!S.ciu?' on':'')+'" data-c="">Todo el programa<b>'+fm(D.empresas.registradas)+'</b></button>'+(D.ciudades||[]).map(function(c){return '<button class="chip'+(S.ciu===c.ciudad?' on':'')+'" data-c="'+h(c.ciudad)+'">'+h(c.ciudad)+'<b>'+fm(c.registradas)+'</b></button>';}).join('')+'</div>';
   var o='<header class="top"><div class="duo"><div class="pl"><img src="img/imk.png" alt=""><div><b>Ingenieros de Marketing S.A.S.</b><span>Lidera el programa</span></div></div><span class="al">en<br>alianza<br>con</span><div class="pl ic"><img src="img/icone.png" alt=""><div><b>ICONE<em>ialabs</em></b><span>Tecnología y datos</span></div></div></div></header>'+
-  vStories()+'<div class="sub" style="margin-top:12px">'+(D.lectura?'<span class="rf" style="cursor:default">Vista de consulta</span>':'')+'<span class="rf" style="cursor:default;color:#ffb46b;border-color:#d9822b88">Cierre 20 dic · <span id="cdown">'+cuentaReg()+'</span></span><span>Corte <span id="corte">'+h(horaC(cort))+'</span> · se actualiza solo cada 30 s</span><button class="rf" data-a="rf">Actualizar</button></div>'+chips+
+  vStories()+'<div class="sub" style="margin-top:12px">'+(D.lectura?'<span class="rf" style="cursor:default">Vista de consulta</span>':'')+'<span class="rf" style="cursor:default;color:#ffb46b;border-color:#d9822b88">Cierre 20 dic · <span id="cdown">'+cuentaReg()+'</span></span><span class="fr" id="fr" title="Se actualiza solo cada 30 segundos"><svg viewBox="0 0 20 20"><circle class="bk" cx="10" cy="10" r="8" fill="none" stroke-width="3"/><circle class="pg" id="frp" cx="10" cy="10" r="8" fill="none" stroke-width="3" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span id="frt">Actualizado ahora</span></span><span>Corte <span id="corte">'+h(horaC(cort))+'</span> · se renueva solo cada 30 s</span><button class="rf" data-a="rf">Actualizar</button><button class="shb" data-a="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Compartir imagen</button></div>'+chips+
   '<section id="s-hoy" class="card rv" style="margin-top:4px"><div class="hero"><div class="ring">'+ring(v,260,18,'#1fa9cc','h')+'<div class="c"><div class="n"><span data-cnt="'+m.reg+'">'+fm(m.reg)+'</span><small> / '+fm(m.meta)+'</small></div><div class="p">'+pf(v)+' de la meta</div><div class="l">empresas registradas'+(S.ciu?' en '+h(S.ciu):'')+'</div></div></div>'+
   '<div><div class="k">Cómo vamos</div><p class="frase" style="margin-top:8px">'+frase(m)+'</p><div class="minis"><div class="mini"><b>'+dq()+'</b><span>días para el cierre (20 dic)</span></div><div class="mini"><b>'+fm(Math.max(m.meta-m.reg,0))+'</b><span>empresas faltan para la meta</span></div><div class="mini"><b style="color:'+semaf(ritmoBase(m).r,nec(m).r)[0]+'">'+fm(nec(m).r)+'</b><span>empresas por día hacen falta</span></div><div class="mini"><b style="color:#ffb46b">'+pf(pc(m.ag,m.meta))+'</b><span>de la meta ya tiene cita</span></div></div></div></div></section>'+
-  '<section id="s-500" class="card rv" style="margin-top:14px"><div class="k">Las '+fm(m.meta)+', una por una</div><h2>Cada cuadro es una empresa de la meta</h2>'+v500(m)+'</section>'+
+  '<section id="s-car" class="card rv" style="margin-top:14px"><div class="k">Carrera al 20 de diciembre</div><h2>Dónde va cada ciudad y dónde debería ir hoy</h2>'+vCarrera()+'</section>'+'<section id="s-500" class="card rv" style="margin-top:14px"><div class="k">Las '+fm(m.meta)+', una por una</div><h2>Cada cuadro es una empresa de la meta</h2>'+v500(m)+'</section>'+
   '<div class="g g2"><section id="s-emb" class="card rv"><div class="k">Embudo de empresas</div><h2>De la inscripción a la primera cita</h2>'+vEmbudo(m)+'</section>'+
   '<div style="display:grid;gap:14px"><section class="card rv"><div class="k">Consultores</div><h2>Totales, los que entraron y los activos</h2>'+vConsultores(m)+(S.ciu?'<p class="nota" style="margin-top:8px">«Ya entraron a su panel» se ve solo en el total del programa.</p>':'')+'</section>'+
   '<section class="card rv"><div class="k">Ritmo diario</div><h2>Lo que entra, se aprueba y se agenda cada día</h2><div class="lg" style="margin:0 0 4px"><span><i style="background:var(--c1)"></i>Registradas</span><span><i style="background:var(--c2)"></i>Aprobadas</span><span><i style="background:var(--c3)"></i>Agendadas (sesión 1)</span></div><div class="chart">'+vRitmo()+'</div><p class="nota" style="margin-top:4px">Todo el programa. Toca una barra para ver el día.</p></section></div></div>'+
@@ -452,6 +532,7 @@ function animar(){var first=S.first;S.first=false;
     Array.prototype.forEach.call(document.querySelectorAll('.dots'),function(x){x.classList.add('in');});
     Array.prototype.forEach.call(document.querySelectorAll('.arc'),function(a){a.style.strokeDashoffset=a.getAttribute('data-o');});
     Array.prototype.forEach.call(document.querySelectorAll('[data-w]'),function(b){b.style.width=b.getAttribute('data-w')+'%';});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(b){b.style.left=b.getAttribute('data-l')+'%';});
     if(first)Array.prototype.forEach.call(document.querySelectorAll('[data-cnt]'),function(el){var to=+el.getAttribute('data-cnt'),t0=null;if(!to)return;
       (function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1100,1);k=1-Math.pow(1-k,3);el.textContent=fm(Math.round(to*k));if(k<1)requestAnimationFrame(f);})(performance.now());});
     var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08}):null;
@@ -469,6 +550,8 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-go
   else if(t.hasAttribute('data-ciu')){var c=t.getAttribute('data-ciu');S.ciu=S.ciu===c?'':c;S.sr=null;pintar();window.scrollTo({top:0,behavior:'smooth'});}
   else if(t.getAttribute('data-a')==='rf'){traer();}
   else if(t.getAttribute('data-a')==='voz'){vozTog();}
+  else if(t.getAttribute('data-a')==='sh'){compartir();}
+  else if(t.getAttribute('data-a')==='fs'){pantalla();}
   else if(t.getAttribute('data-a')==='go'){var v=($('llv').value||'').trim();if(!v)return;S.llave=v;try{localStorage.setItem(LS,v);}catch(e){}traer();}});
 function tipShow(ev){var tp=$('tip'),dd0=ev.target.closest&&ev.target.closest('[data-d]');
   if(dd0){var q=dd0.getAttribute('data-d').split('|'),st=+q[3];tp.innerHTML='<b>'+h(q[0])+' · cupo '+q[1]+' de '+q[2]+'</b><div><i style="background:'+(st?EST[st-1][2]:'#33467f')+'"></i>'+(st?EST[st-1][1]:'Por llegar')+'</div>';var p0=ev.touches?ev.touches[0]:ev;tp.style.opacity=1;tp.style.left=Math.min(p0.clientX+14,innerWidth-tp.offsetWidth-8)+'px';tp.style.top=(p0.clientY+window.scrollY-tp.offsetHeight-12)+'px';return;}
@@ -479,8 +562,8 @@ function tipShow(ev){var tp=$('tip'),dd0=ev.target.closest&&ev.target.closest('[
 (function(){var x0=0,y0=0,ht;document.addEventListener('pointerdown',function(e){if(!e.target.closest('#sto'))return;x0=e.clientX;y0=e.clientY;S.moved=false;ht=setTimeout(function(){S.hold=1;},220);});
   document.addEventListener('pointerup',function(e){clearTimeout(ht);if(S.hold){S.hold=0;S.t0=Date.now()-((parseFloat((document.querySelectorAll('.segs i b')[S.si]||{style:{}}).style.width)||0)/100*SLD);S.moved=true;setTimeout(function(){S.moved=false;},50);return;}
     if(!e.target.closest('#sto'))return;var dx=e.clientX-x0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-y0)){S.moved=true;stIr(S.si+(dx<0?1:-1));setTimeout(function(){S.moved=false;},50);}});})();
-function navObs(){if(!window.IntersectionObserver)return;if(S.no)S.no.disconnect();S.no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){S.nav=e.target.id;Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===S.nav);});}});},{rootMargin:'-40% 0px -55% 0px'});
-  ['s-hoy','s-500','s-emb','s-ciu','s-sim'].forEach(function(id){var x=document.getElementById(id);if(x)S.no.observe(x);});}
+function navObs(){if(!window.IntersectionObserver)return;if(S.no)S.no.disconnect();S.no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){S.nav=e.target.id==='s-car'?'s-hoy':e.target.id;Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===S.nav);});}});},{rootMargin:'-40% 0px -55% 0px'});
+  ['s-hoy','s-car','s-500','s-emb','s-ciu','s-sim'].forEach(function(id){var x=document.getElementById(id);if(x)S.no.observe(x);});}
 function toast(t){var el=document.getElementById('tst');if(!el){el=document.createElement('div');el.id='tst';el.className='toast';document.body.appendChild(el);}el.innerHTML='<i>🎉</i><span>'+t+'</span>';el.classList.add('on');if(navigator.vibrate)navigator.vibrate([20,40,20]);clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},5200);}
 function deltas(a,b){var o=[];(b.ciudades||[]).forEach(function(c){var p=(a.ciudades||[]).filter(function(x){return x.ciudad===c.ciudad;})[0];if(!p)return;
   var d1=c.registradas-p.registradas,d2=c.agendadas-p.agendadas,d3=c.aprobadas-p.aprobadas;
@@ -493,7 +576,7 @@ document.addEventListener('mousemove',tipShow);document.addEventListener('touchs
 function entrada(msg){$('app').innerHTML='<div class="lock"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:30px">Avance <span>contra la meta</span></h1><p class="sub" style="justify-content:center">Escribe tu clave de coordinación o abre el enlace personal que te enviaron.</p><input id="llv" type="password" autocomplete="off" placeholder="Clave"><button class="go" data-a="go">Entrar</button><div class="err">'+h(msg||'')+'</div></div>';}
 
 function traer(){if(!S.llave){entrada();return;}
-  return rpc().then(function(d){var k=JSON.stringify(Object.assign({},d,{corte:0}));if(S.D&&k===S.kd&&S.ok){S.D=d;var ce=document.getElementById('corte');if(ce)ce.textContent=horaC(new Date(d.corte));return;}var dl=S.D?deltas(S.D,d):[];S.kd=k;S.D=d;S.ok=true;pintar();if(dl.length)toast(dl.join(' · '));},function(e){if(e.clave){try{localStorage.removeItem(LS);}catch(x){}S.llave=null;entrada('Esa clave no es válida.');return;}
+  return rpc().then(function(d){S.tf=Date.now();flash();var k=JSON.stringify(Object.assign({},d,{corte:0}));if(S.D&&k===S.kd&&S.ok){S.D=d;var ce=document.getElementById('corte');if(ce)ce.textContent=horaC(new Date(d.corte));return;}var dl=S.D?deltas(S.D,d):[];S.kd=k;S.D=d;S.ok=true;pintar();frescura();if(dl.length){toast(dl.join(' · '));confeti();}},function(e){if(e.clave){try{localStorage.removeItem(LS);}catch(x){}S.llave=null;entrada('Esa clave no es válida.');return;}
     S.ok=false;if(S.D)pintar();else entrada('No hay conexión. Vuelve a intentar.');});}
 
 S.llave=leerLlave();traer();
