@@ -69,10 +69,11 @@ h2{font:700 19px/1.2 var(--disp);margin:4px 0 14px}
 .ring .n small{font-size:.38em;color:var(--mut);font-weight:700;letter-spacing:0}
 .ring .p{margin-top:6px;font:800 15px var(--disp);color:#7fe3ff;background:#1fa9cc1f;padding:3px 10px;border-radius:99px}
 .ring .l{font-size:12px;color:var(--mut);margin-top:6px}
+.minis{}@media(min-width:900px){.minis{grid-template-columns:repeat(4,1fr)!important}}
 .frase{font:600 clamp(19px,3.4vw,25px)/1.35 var(--disp);letter-spacing:-.01em}
 .frase em{font-style:normal;color:#7fe3ff}
 .frase strong{color:#ffb46b;font-weight:700}
-.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .mini{background:#ffffff08;border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
 .mini b{display:block;font:800 24px/1.1 var(--disp)}
 .mini span{font-size:11.5px;color:var(--mut);line-height:1.3;display:block}
@@ -295,6 +296,7 @@ function frase(m){var c=S.ciu?(' en '+S.ciu):'',falt=Math.max(m.meta-m.reg,0),s;
   if(sin>0)s+='Lo que sigue: <strong>agendar la primera sesión de '+fm(sin)+'</strong>; '+(m.ag?'solo '+fm(m.ag)+(m.ag===1?' tiene':' tienen')+' cita.':'ninguna tiene cita todavía.');
   else if(m.con)s+='Todas tienen su primera sesión agendada. ';
   if(falt>0&&sin<=0)s+=' Faltan '+fm(falt)+' empresas para la meta.';
+  var n=nec(m),b=ritmoBase(m);if(falt>0&&dq()>0)s+=' Para cerrar el 20 de diciembre hacen falta <strong>'+fm(n.r)+' empresas nuevas por día</strong> durante '+dq()+' días; hoy vamos a '+fm(b.r)+'.';
   return s;}
 
 function ring(v,size,stroke,col,id){var r=(size-stroke)/2,C=2*Math.PI*r,o=C*(1-Math.min(v,100)/100);
@@ -341,13 +343,14 @@ var SLD=7000;
 function vStories(){var D=S.D,e=D.empresas,meta=D.meta,hoy=new Date().toLocaleDateString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long'});
   var sin=e.con_consultor-e.agendadas,b=ritmoBase({reg:e.registradas}),dr=Math.max(meta-e.registradas,0)/Math.max(b.r,1);
   var L=[];
-  L.push({bg:'emprendedora',k:'Hoy, '+hoy,big:fm(e.registradas)+'<small> / '+fm(meta)+'</small>',tx:'empresas ya están dentro del programa. Vamos en el <em>'+pf(pc(e.registradas,meta))+'</em> de la meta.',pb:pc(e.registradas,meta)});
+  L.push({bg:'emprendedora',k:'Hoy, '+hoy+' · faltan '+dq()+' días',big:fm(e.registradas)+'<small> / '+fm(meta)+'</small>',tx:'empresas ya están dentro del programa. Vamos en el <em>'+pf(pc(e.registradas,meta))+'</em> de la meta.',pb:pc(e.registradas,meta)});
   L.push({bg:'tienda',k:'Lo que sigue',big:fm(Math.max(sin,0)),tx:sin>0?'empresas con consultor esperan su <em>primera cita</em>. Ya tienen fecha '+fm(e.agendadas)+'.':'Todas las empresas con consultor ya tienen su primera cita.',pb:pc(e.agendadas,Math.max(e.con_consultor,1)),ft:['<b>'+fm(e.agendadas)+'</b> con cita','<b>'+fm(e.con_consultor)+'</b> con consultor']});
   (D.ciudades||[]).forEach(function(c){L.push({bg:c.ciudad.toLowerCase(),k:c.ciudad,big:fm(c.registradas)+'<small> / '+fm(c.meta)+'</small>',tx:'empresas en '+h(c.ciudad)+'. '+(c.agendadas===1?'<em>1</em> ya tiene su primera cita.':c.agendadas?'<em>'+fm(c.agendadas)+'</em> ya tienen su primera cita.':'Ninguna tiene cita todavía.'),pb:pc(c.registradas,c.meta),ft:[c.coordinador?'Coordina <b>'+h(String(c.coordinador.nombre).split(' ').slice(0,2).join(' '))+'</b>':'','<b>'+fm(c.consultores)+'</b> consultores'],ciu:c.ciudad});});
   var cs=D.consultores;
   L.push({bg:'cafetal',k:'Consultores',trio:[[cs.total,'en total'],[cs.registrados,'ya entraron'],[cs.activos,'con empresa']],tx:'acompañan a las empresas, uno a uno, en sus seis sesiones.'});
-  L.push({bg:'atardecer',k:'Si seguimos así',big:'<span style="font-size:.5em;letter-spacing:-.02em">'+h(fechaDM(dr))+'</span>',tx:'llegaríamos a las 500 empresas al ritmo de hoy ('+b.r+' por día).',go:1});
-  S.sn=L.length;if(S.si==null||S.si>=L.length)S.si=0;
+  var nn=nec({meta:meta,reg:e.registradas,ag:e.agendadas}),sm=semaf(b.r,nn.r);
+  L.push({bg:'atardecer',k:'Cierre: 20 de diciembre',big:dq()+'<small> días</small>',tx:'Para llegar a las '+fm(meta)+' hacen falta <em>'+fm(nn.r)+' empresas nuevas</em> y <em>'+fm(nn.a)+' primeras citas</em> por día. Hoy vamos a '+fm(b.r)+' y '+fm(b.a)+'.',ft:['<b style="color:'+sm[0]+'">●</b> '+sm[1],'Cuenta regresiva <b>'+cuentaReg()+'</b>'],go:1});
+  L.splice(1,0,L.pop());S.sn=L.length;if(S.si==null||S.si>=L.length)S.si=0;
   var o='<section class="sto" id="sto"><div class="segs">'+L.map(function(x,i){return '<i><b style="width:'+(i<S.si?100:0)+'%"></b></i>';}).join('')+'</div>'+
    '<div class="stop"><span class="vivo'+(S.ok?'':' off')+'"><i></i>'+(S.ok?'EN VIVO':'SIN CONEXIÓN')+'</span><span>MinTIC 500 Empresas con IA</span></div>';
   L.forEach(function(x,i){o+='<div class="sl1'+(i===S.si?' on':'')+'"><div class="bg" style="background-image:url(img/'+x.bg+'.webp)"></div><div class="ct2"><div class="kk">'+x.k+'</div>'+
@@ -372,15 +375,23 @@ function v500(m){var o='<div class="lg5">'+EST.map(function(e,i){return '<button
   return o+'</div><p class="nota" style="margin-top:10px">Toca un color para resaltarlo. Pasa el dedo o el mouse por un cuadro para ver su estado.</p>';}
 function ritmoBase(m){var d=(S.D.dias||[]).filter(function(x){return x.d>='2026-12-10';}),n=Math.max(d.length,1),r=0,a=0;d.forEach(function(x){r+=x.registradas;a+=x.agendadas;});
   var f=S.ciu?(m.reg/Math.max(S.D.empresas.registradas,1)):1;return {r:Math.max(1,Math.round(r*f/n)),a:Math.max(1,Math.round(a*f/n))};}
+var CIERRE='2026-12-20';
+function hoyB(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Bogota'});}
+function dq(){var a=new Date(hoyB()+'T12:00:00'),b=new Date(CIERRE+'T12:00:00');return Math.max(Math.round((b-a)/864e5)+1,0);}
+function nec(m){var d=Math.max(dq(),1);return {r:Math.ceil(Math.max(m.meta-m.reg,0)/d),a:Math.ceil(Math.max(m.meta-m.ag,0)/d)};}
+function semaf(act,need){if(!need)return ['#2fbf71','Meta cumplida'];var k=act/need;return k>=1?['#2fbf71','Vamos al día']:k>=.6?['#e0a526','Hay que acelerar']:['#e5484d','Vamos atrasados'];}
+function cuentaReg(){var fin=new Date(CIERRE+'T23:59:59-05:00'),ms=Math.max(fin-new Date(),0),d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);return d+' d '+hh+' h '+mm+' min';}
+setInterval(function(){var x=document.getElementById('cdown');if(x)x.textContent=cuentaReg();},20000);
 function fecha(dias){var d=new Date();d.setDate(d.getDate()+Math.ceil(dias));return d.toLocaleDateString('es-CO',{timeZone:'America/Bogota',weekday:'short',day:'numeric',month:'long'});}
 function fechaDM(dias){var d=new Date();d.setDate(d.getDate()+Math.ceil(dias));return d.toLocaleDateString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'long'});}
 function vSim(m){var b=ritmoBase(m);if(S.sr==null){S.sr=b.r;S.sa=b.a;}
-  return '<div class="sim"><div style="display:grid;gap:14px"><div class="sl"><label>Empresas nuevas por día<b id="srv">'+S.sr+'</b></label><input type="range" min="1" max="60" value="'+S.sr+'" id="sr"><div class="hint">Ritmo real desde el 10 dic: '+b.r+' por día</div></div>'+
-   '<div class="sl"><label>Primeras citas por día<b id="sav">'+S.sa+'</b></label><input type="range" min="1" max="60" value="'+S.sa+'" id="sa"><div class="hint">Ritmo real desde el 10 dic: '+b.a+' por día</div></div></div><div class="res" id="simr">'+simRes(m)+'</div></div>';}
-function simRes(m){var fr=Math.max(m.meta-m.reg,0),fa=Math.max(m.meta-m.ag,0),dr=fr/S.sr,da=fa/S.sa;
-  return '<div><span>Llegamos a '+fm(m.meta)+' registradas</span><b>'+(fr?h(fecha(dr)):'¡Meta cumplida!')+'</b><span>'+(fr?'en '+fm(Math.ceil(dr))+' días':'')+'</span></div>'+
-   '<div class="o"><span>Las '+fm(m.meta)+' con su primera cita</span><b>'+(fa?h(fecha(Math.max(da,dr))):'¡Listo!')+'</b><span>'+(fa?'en '+fm(Math.ceil(Math.max(da,dr)))+' días':'')+'</span></div>'+
-   '<div style="grid-column:1/-1"><span>Para cerrar la meta en 30 días hacen falta</span><b>'+fm(Math.ceil(fr/30))+' empresas y '+fm(Math.ceil(fa/30))+' citas por día</b><span>Proyección simple con el ritmo que elijas; no es un compromiso.</span></div>';}
+  return '<div class="sim"><div style="display:grid;gap:14px"><div class="sl"><label>Empresas nuevas por día<b id="srv">'+S.sr+'</b></label><input type="range" min="1" max="'+Math.max(80,nec(m).r+20)+'" value="'+S.sr+'" id="sr"><div class="hint">Ritmo real desde el 10 dic: '+b.r+' por día · hacen falta '+nec(m).r+'</div></div>'+
+   '<div class="sl"><label>Primeras citas por día<b id="sav">'+S.sa+'</b></label><input type="range" min="1" max="'+Math.max(80,nec(m).a+20)+'" value="'+S.sa+'" id="sa"><div class="hint">Ritmo real desde el 10 dic: '+b.a+' por día · hacen falta '+nec(m).a+'</div></div></div><div class="res" id="simr">'+simRes(m)+'</div></div>';}
+function simRes(m){var d=dq(),fr=Math.max(m.meta-m.reg,0),fa=Math.max(m.meta-m.ag,0),r20=Math.min(m.meta,m.reg+S.sr*d),a20=Math.min(r20,m.ag+S.sa*d),n=nec(m),s1=semaf(S.sr,n.r),s2=semaf(S.sa,n.a),LB=function(x){return x[1]==='Vamos al día'?'Con este ritmo llegamos':x[1]==='Hay que acelerar'?'Con este ritmo quedamos cerca':x[1]==='Meta cumplida'?x[1]:'Con este ritmo no alcanza';};s1=[s1[0],LB(s1)];s2=[s2[0],LB(s2)];
+  var lleg=fr&&S.sr*d>=fr?' · llegamos el '+h(fechaDM(fr/S.sr-1)):'';
+  return '<div style="border-color:'+s1[0]+'66"><span>Registradas al 20 de diciembre</span><b>'+fm(r20)+' de '+fm(m.meta)+'</b><span style="color:'+s1[0]+'">'+pf(pc(r20,m.meta))+' · '+s1[1]+lleg+'</span></div>'+
+   '<div class="o" style="border-color:'+s2[0]+'66"><span>Con primera cita al 20 de diciembre</span><b>'+fm(a20)+' de '+fm(m.meta)+'</b><span style="color:'+s2[0]+'">'+pf(pc(a20,m.meta))+' · '+s2[1]+'</span></div>'+
+   '<div style="grid-column:1/-1"><span>Para cerrar completos el 20 de diciembre ('+d+' días, contando hoy) hacen falta</span><b>'+fm(n.r)+' empresas y '+fm(n.a)+' citas por día</b><span>Mueve los controles para ver qué pasa con otro ritmo. Es una proyección simple, no un compromiso.</span></div>';}
 function vRitmo(){var d=(S.D.dias||[]).slice();while(d.length>4&&!(d[0].registradas||d[0].aprobadas||d[0].agendadas))d.shift();
   var W=Math.max(320,Math.min(640,($('app').clientWidth||640)-60)),H=W<500?230:220,pl=28,pb=26,max=1;d.forEach(function(x){max=Math.max(max,x.registradas,x.aprobadas,x.agendadas);});
   var step=(W-pl)/d.length,bw=Math.max(6,Math.min(18,(step-16)/3)),o='<svg viewBox="0 0 '+W+' '+H+'" id="rit">';
@@ -397,14 +408,14 @@ function vSesiones(){var s=S.D.sesiones||{};var o='<div class="ses"><div><b>'+fm
 function pintar(){var D=S.D,m=M(),v=pc(m.reg,m.meta),cort=new Date(D.corte);
   var chips='<div class="chips"><button class="chip'+(!S.ciu?' on':'')+'" data-c="">Todo el programa<b>'+fm(D.empresas.registradas)+'</b></button>'+(D.ciudades||[]).map(function(c){return '<button class="chip'+(S.ciu===c.ciudad?' on':'')+'" data-c="'+h(c.ciudad)+'">'+h(c.ciudad)+'<b>'+fm(c.registradas)+'</b></button>';}).join('')+'</div>';
   var o='<header class="top"><div class="duo"><div class="pl"><img src="img/imk.png" alt=""><div><b>Ingenieros de Marketing S.A.S.</b><span>Lidera el programa</span></div></div><span class="al">en<br>alianza<br>con</span><div class="pl ic"><img src="img/icone.png" alt=""><div><b>ICONE<em>ialabs</em></b><span>Tecnología y datos</span></div></div></div></header>'+
-  vStories()+'<div class="sub" style="margin-top:12px">'+(D.lectura?'<span class="rf" style="cursor:default">Vista de consulta</span>':'')+'<span>Corte <span id="corte">'+h(horaC(cort))+'</span> · se actualiza solo cada 30 s</span><button class="rf" data-a="rf">Actualizar</button></div>'+chips+
+  vStories()+'<div class="sub" style="margin-top:12px">'+(D.lectura?'<span class="rf" style="cursor:default">Vista de consulta</span>':'')+'<span class="rf" style="cursor:default;color:#ffb46b;border-color:#d9822b88">Cierre 20 dic · <span id="cdown">'+cuentaReg()+'</span></span><span>Corte <span id="corte">'+h(horaC(cort))+'</span> · se actualiza solo cada 30 s</span><button class="rf" data-a="rf">Actualizar</button></div>'+chips+
   '<section id="s-hoy" class="card rv" style="margin-top:4px"><div class="hero"><div class="ring">'+ring(v,260,18,'#1fa9cc','h')+'<div class="c"><div class="n"><span data-cnt="'+m.reg+'">'+fm(m.reg)+'</span><small> / '+fm(m.meta)+'</small></div><div class="p">'+pf(v)+' de la meta</div><div class="l">empresas registradas'+(S.ciu?' en '+h(S.ciu):'')+'</div></div></div>'+
-  '<div><div class="k">Cómo vamos</div><p class="frase" style="margin-top:8px">'+frase(m)+'</p><div class="minis"><div class="mini"><b>'+fm(Math.max(m.meta-m.reg,0))+'</b><span>empresas faltan para la meta</span></div><div class="mini"><b style="color:#ffb46b">'+pf(pc(m.ag,m.meta))+'</b><span>de la meta ya tiene cita</span></div><div class="mini"><b>'+fm(m.ca)+'</b><span>consultores trabajando con empresas</span></div></div></div></div></section>'+
+  '<div><div class="k">Cómo vamos</div><p class="frase" style="margin-top:8px">'+frase(m)+'</p><div class="minis"><div class="mini"><b>'+dq()+'</b><span>días para el cierre (20 dic)</span></div><div class="mini"><b>'+fm(Math.max(m.meta-m.reg,0))+'</b><span>empresas faltan para la meta</span></div><div class="mini"><b style="color:'+semaf(ritmoBase(m).r,nec(m).r)[0]+'">'+fm(nec(m).r)+'</b><span>empresas por día hacen falta</span></div><div class="mini"><b style="color:#ffb46b">'+pf(pc(m.ag,m.meta))+'</b><span>de la meta ya tiene cita</span></div></div></div></div></section>'+
   '<section id="s-500" class="card rv" style="margin-top:14px"><div class="k">Las '+fm(m.meta)+', una por una</div><h2>Cada cuadro es una empresa de la meta</h2>'+v500(m)+'</section>'+
   '<div class="g g2"><section id="s-emb" class="card rv"><div class="k">Embudo de empresas</div><h2>De la inscripción a la primera cita</h2>'+vEmbudo(m)+'</section>'+
   '<div style="display:grid;gap:14px"><section class="card rv"><div class="k">Consultores</div><h2>Totales, los que entraron y los activos</h2>'+vConsultores(m)+(S.ciu?'<p class="nota" style="margin-top:8px">«Ya entraron a su panel» se ve solo en el total del programa.</p>':'')+'</section>'+
   '<section class="card rv"><div class="k">Ritmo diario</div><h2>Lo que entra, se aprueba y se agenda cada día</h2><div class="lg" style="margin:0 0 4px"><span><i style="background:var(--c1)"></i>Registradas</span><span><i style="background:var(--c2)"></i>Aprobadas</span><span><i style="background:var(--c3)"></i>Agendadas (sesión 1)</span></div><div class="chart">'+vRitmo()+'</div><p class="nota" style="margin-top:4px">Todo el programa. Toca una barra para ver el día.</p></section></div></div>'+
-  '<section id="s-sim" class="card rv" style="margin-top:14px"><div class="k">Simulador</div><h2>¿Cuándo llegamos? Mueve el ritmo</h2>'+vSim(m)+'</section>'+
+  '<section id="s-sim" class="card rv" style="margin-top:14px"><div class="k">Simulador · cierre 20 de diciembre</div><h2>¿Llegamos a las 500? Mueve el ritmo</h2>'+vSim(m)+'</section>'+
   '<section id="s-ciu" style="margin-top:22px"><div class="k">Territorios</div><h2>Cada ciudad contra su meta, con su coordinador</h2>'+vCiudades()+'</section>'+
   '<section class="card rv" style="margin-top:14px"><div class="k">Sesiones</div><h2>Agenda del programa</h2>'+vSesiones()+'</section>'+
   '<p class="nota">Cifras tomadas en vivo de la base del programa. No cuentan las empresas de práctica de los consultores ni los datos de ensayo. «Aprobada» es la empresa que el coordinador de su ciudad revisó y entregó a un consultor. «Agendamiento listo» es la empresa con su primera sesión en el calendario. Metas: Cali 250, Pereira 125, Manizales 125.</p>'+
