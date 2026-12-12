@@ -39,7 +39,7 @@ a{color:inherit}
 .pl b{display:block;font:700 13.5px/1.15 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl span{display:block;font-size:11px;color:#56638a;white-space:nowrap}
 .pl em{font-style:normal;color:#14a7c9}
-.al{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;line-height:1.2;flex:none}
+.al{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;line-height:1.2;flex:none}
 h1{font:800 clamp(26px,5.4vw,44px)/1.05 var(--disp);letter-spacing:-.02em;margin:22px 0 6px}
 h1 span{background:linear-gradient(90deg,#7fe3ff,#b9a2ff 60%,#ffb46b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px}
@@ -209,7 +209,7 @@ h2{font:700 19px/1.2 var(--disp);margin:4px 0 14px}
 .sl1 .ct2{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 30px;z-index:5;pointer-events:none}
 .sl1 .go2{pointer-events:auto}
 @media(min-width:900px){.sl1 .ct2{right:auto;width:58%;padding:34px}}
-.sl1 .kk{font:800 11px var(--txt);letter-spacing:.18em;text-transform:uppercase;color:#bfefff;opacity:0;transform:translateY(10px);transition:.5s .15s}
+.sl1 .kk{font:800 12.5px var(--txt);letter-spacing:.18em;text-transform:uppercase;color:#bfefff;opacity:0;transform:translateY(10px);transition:.5s .15s}
 .sl1 .big{font:800 clamp(64px,22vw,120px)/.9 var(--disp);letter-spacing:-.04em;margin:8px 0 2px;opacity:0;transform:translateY(24px);transition:.7s .25s cubic-bezier(.2,.8,.2,1)}
 .sl1 .big small{font-size:.32em;letter-spacing:0;color:#c8d3f5;font-weight:700}
 .sl1 .tx{font:600 19px/1.35 var(--disp);color:#e6ecff;max-width:440px;opacity:0;transform:translateY(16px);transition:.6s .4s}
@@ -222,7 +222,7 @@ h2{font:700 19px/1.2 var(--disp);margin:4px 0 14px}
 .sl1 .go2{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;background:linear-gradient(135deg,#1478a0,#4f5fd0);font-weight:800;font-size:14px;color:#fff;opacity:0;transition:opacity .5s .6s;position:relative;z-index:6}
 .sl1.on .kk,.sl1.on .big,.sl1.on .tx{opacity:1;transform:none}
 .sl1.on .pb,.sl1.on .ft2,.sl1.on .go2{opacity:1}
-.sl1 .trio{display:flex;gap:18px;margin:12px 0 4px;opacity:0;transform:translateY(20px);transition:.7s .25s}
+.sl1 .trio{display:flex;gap:clamp(14px,3vw,48px);margin:12px 0 4px;opacity:0;transform:translateY(20px);transition:.7s .25s}
 .sl1.on .trio{opacity:1;transform:none}
 .trio div{text-align:left}.trio b{display:block;font:800 clamp(40px,13vw,64px)/1 var(--disp);letter-spacing:-.03em}.trio span{font-size:12px;color:#c8d3f5;font-weight:700}
 .segs{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
@@ -240,11 +240,11 @@ h2{font:700 19px/1.2 var(--disp);margin:4px 0 14px}
 .cap{position:absolute;left:14px;right:14px;top:104px;z-index:6;font:600 13px/1.4 var(--txt);color:#fff;background:#060c1fb8;backdrop-filter:blur(8px);border-radius:12px;padding:8px 11px;opacity:0;transition:opacity .3s;pointer-events:none}
 .cap.on{opacity:1}
 .tz{position:absolute;top:0;bottom:0;z-index:4}.tz.l{left:0;width:32%}.tz.r{right:0;width:68%}
-.hint2{position:absolute;right:14px;bottom:12px;z-index:5;font-size:11px;color:#c8d3f5aa;font-weight:700}
+.hint2{position:absolute;right:14px;bottom:12px;z-index:5;font-size:12.5px;color:#dfe6ff;font-weight:700;background:#060c1fa6;padding:3px 9px;border-radius:99px}@media (hover:hover) and (pointer:fine){.hint2{display:none}}
 .chips{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#060c1f 70%,#060c1f00);margin:0;padding:12px 0 10px}
 .bnav{display:none}
 @media(max-width:760px){.bnav{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;justify-content:space-around;padding:6px;border-radius:20px;background:#0d1838e6;border:1px solid #2a3a6b;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -12px #000}
- .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:14px;font-size:10.5px;font-weight:700;color:var(--mut);transition:.2s}
+ .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mut);transition:.2s}
  .bnav button svg{width:21px;height:21px}
  .bnav button.on{color:#fff;background:linear-gradient(135deg,#1fa9cc55,#6f7ff055)}
  body{padding-bottom:84px}}
@@ -278,8 +278,8 @@ section[id]{scroll-margin-top:70px}
 .trk .ag{position:absolute;left:0;bottom:3px;height:6px;border-radius:4px;background:#d9822b;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .2s}
 .trk .me{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;color:#0b1430;font:800 11px/28px var(--disp);text-align:center;box-shadow:0 0 0 3px #1fa9cc,0 6px 14px -4px #000;transition:left 1.4s cubic-bezier(.2,.8,.2,1);left:0;z-index:2}
 .trk .gh{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #ffffffb0;z-index:1}
-.trk .gh i{position:absolute;bottom:-20px;left:-50px;width:100px;text-align:center;font-style:normal;font-size:12px;font-weight:800;color:#dfe6ff;letter-spacing:.02em}
-.crr .ft{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-size:12.5px;color:var(--mut)}.crr .ft em{font-style:normal;font-weight:800}
+.trk .gh i{display:none}
+.crr .ft{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}.crr .ft em{font-style:normal;font-weight:800}
 .crr.on .trk{border-color:#1fa9cc}
 .mdl{position:fixed;inset:0;z-index:60;background:#030814e8;backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
 .mdl img{max-height:72vh;max-width:92vw;border-radius:18px;box-shadow:0 30px 70px -20px #000;border:1px solid #ffffff22}
@@ -305,7 +305,14 @@ section[id]{scroll-margin-top:70px}
 .lock .pie{text-align:left;margin-top:40px}
 @media(max-width:720px){#s-hoy .ring{display:none}.toast{bottom:100px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-@media(max-width:520px){.w{padding:12px 12px 50px}.pl{height:48px;padding:0 9px;gap:7px}.pl img{width:32px;height:32px}.pl b{font-size:11.5px;white-space:normal;line-height:1.1}.pl span{font-size:9.5px}.pl{height:56px}.al{font-size:10.5px}.card{padding:16px;border-radius:18px}.det{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.w{padding:12px 12px 50px}.pl{height:48px;padding:0 9px;gap:7px}.pl img{width:32px;height:32px}.pl b{font-size:11.5px;white-space:normal;line-height:1.1}.pl span{font-size:9.5px}.pl{height:56px}.al{font-size:11.5px}.card{padding:16px;border-radius:18px}.det{grid-template-columns:repeat(3,1fr)}}
+.trio div+div{border-left:2px solid #ffffff55;padding-left:clamp(12px,2.6vw,44px)}
+.stt{background:#060c1fb3;padding:4px 10px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stb{display:none}
+.sto:fullscreen .stb{display:flex;position:absolute;left:4%;right:4%;bottom:18px;z-index:6;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(13px,1vw,17px);font-weight:700;color:#eef3ff}
+.stb .m{display:inline-flex;align-items:center;gap:8px;background:#060c1fcc;padding:6px 12px;border-radius:12px}.stb img{height:28px;width:auto}.stb .a{opacity:.85;text-transform:uppercase;letter-spacing:.12em;font-size:.85em}.stb b{font-family:var(--disp);font-weight:800}.stb em{font-style:normal;font-weight:500;color:#00d4ff}.stb .c{flex-basis:100%;font-weight:600;opacity:.9;font-size:.85em}
+.sto:fullscreen .cap{bottom:110px}
+.tt{font:800 clamp(18px,2.4vw,26px)/1.2 var(--disp);margin:14px 0 10px;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -329,12 +336,13 @@ function horaC(iso){return new Date(iso).toLocaleTimeString('es-CO',{timeZone:'A
 var WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
 
 /* llave: #j=, #t=, #k= o guardada */
-function guardar(t,v){try{if(t==='j'){sessionStorage.setItem(LS,v);localStorage.removeItem(LS);}else{localStorage.setItem(LS,JSON.stringify({v:v,x:Date.now()+864e5}));}}catch(e){}}
+function guardar(t,v){try{sessionStorage.setItem(LS,v);localStorage.removeItem(LS);}catch(e){}}
+function persistir(d){try{if(d&&d.lectura===true){if(!localStorage.getItem(LS))localStorage.setItem(LS,JSON.stringify({v:S.llave,x:Date.now()+864e5}));}else localStorage.removeItem(LS);}catch(e){}}
 function olvidar(){try{localStorage.removeItem(LS);sessionStorage.removeItem(LS);}catch(e){}}
 function leerLlave(){var m=location.hash.match(/[#&]([jtkv])=([^&]+)/);if(m){var v=decodeURIComponent(m[2]);guardar(m[1],v);history.replaceState(null,'',location.pathname);return v;}
   try{var s1=sessionStorage.getItem(LS);if(s1)return s1;var l=localStorage.getItem(LS);if(!l)return null;var o=JSON.parse(l);if(!o||!o.v||o.x<Date.now()){localStorage.removeItem(LS);return null;}return o.v;}catch(e){try{localStorage.removeItem(LS);}catch(x){}return null;}}
 function rpc(){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},12000);return fetch(URL_B+'/rest/v1/rpc/pil_avance',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_clave:S.llave}),signal:ac?ac.signal:undefined}).finally(function(){clearTimeout(tm);})
-  .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j&&j.message||'error');e.clave=(j&&j.message)==='clave_invalida';throw e;}return j;});});}
+  .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j&&j.message||'error');e.clave=(j&&j.message)==='clave_invalida';throw e;}if(j&&j.error){var e2=new Error(j.error);e2.clave=true;e2.lim=j.error==='demasiados_intentos';throw e2;}return j;});});}
 
 /* modelo filtrado por ciudad */
 function M(){var D=S.D,c=S.ciu;
@@ -347,7 +355,7 @@ function frase(m){var c=S.ciu?(' en '+S.ciu):'',falt=Math.max(m.meta-m.reg,0),s;
   if(!m.reg)return 'Todavía no hay empresas registradas'+c+'. La meta es <em>'+fm(m.meta)+'</em>.';
   var sin=m.con-m.ag,n=nec(m);
   s='Vamos en <em>'+fm(m.reg)+' de '+fm(m.meta)+'</em>'+c;
-  if(falt>0&&dq()>0)s+='; para llegar al 20 de diciembre hacen falta <strong>'+fm(n.r)+' empresas nuevas por día</strong>';
+  if(falt>0&&dq()>0){var rb=ritmoBase(m);s+='; entran en promedio '+fm(rb.r)+' por día y para llegar al 20 de diciembre hacen falta <strong>'+fm(n.r)+' empresas nuevas por día</strong>';}
   if(sin>0)s+=', y lo urgente hoy es <strong>agendar la primera cita de '+fm(sin)+'</strong> ('+fm(m.ag)+' de '+fm(m.con)+' con consultor ya la tienen)';
   s+='.';if(m.reg-m.apr>0)s+=' '+fm(m.reg-m.apr)+' de '+fm(m.reg)+' están en revisión de la coordinación.';
   return s;}
@@ -367,27 +375,28 @@ function vEmbudo(m){var o='<div class="fun">';
     var col=sig?'var(--c3)':'linear-gradient(90deg,#1fa9cc,#6f7ff0)';
     o+='<button class="st'+(sig?' sig':'')+(S.paso===i?' on':'')+'" data-paso="'+i+'"><div class="h"><span class="num" data-cnt="'+v+'">'+fm(v)+'</span><span class="nm">'+p[1]+(sig?'<span class="tag">Lo que sigue</span>':'')+'</span><span class="pc">'+pf(vm)+'</span></div>'+
       '<div class="bar"><i data-w="'+Math.max(vb,v?1.2:0)+'" style="background:'+col+';'+W0(Math.max(vb,v?1.2:0))+'"></i></div>'+
-      '<div class="ft"><span>'+p[2]+'</span><span>'+(prev!=null?'<b>'+pf(pc(v,prev))+'</b> del paso anterior':'<b>'+fm(Math.max(m.meta-v,0))+'</b> para la meta')+'</span></div>';
-    if(S.paso===i&&!S.ciu){o+='<div class="det">'+(S.D.ciudades||[]).map(function(c){var x=c[KC[p[0]]]||0;return '<div><b>'+fm(x)+'</b>'+h(c.ciudad)+' · '+pf(pc(x,c.meta))+'</div>';}).join('')+'</div>';}
+      '<div class="ft"><span>'+(i===0&&S.D.lectura?'Inscritas en el programa':i===2?p[2]+'. Hoy coincide con «aprobadas»: la coordinación aprueba asignando el consultor':p[2])+'</span><span>'+(prev!=null?'<b>'+pf(pc(v,prev))+'</b> del paso anterior':'<b>'+fm(Math.max(m.meta-v,0))+'</b> para la meta')+'</span></div>';
+    if(S.paso===i&&!S.ciu){o+='<div class="det">'+(S.D.ciudades||[]).map(function(c){var x=c[KC[p[0]]]||0,dn=i?c[KC[PASOS[i-1][0]]]||0:c.meta;return '<div><b>'+fm(x)+' de '+fm(dn)+'</b>'+h(c.ciudad)+'</div>';}).join('')+'</div>';}
     o+='</button>';});
   return o+'</div>';}
 
 function vCiudades(){return '<div class="cty">'+(S.D.ciudades||[]).map(function(c,i){var v=pc(c.registradas,c.meta),on=S.ciu===c.ciudad;
   var per=function(p,cls){if(!p)return '';var w=wa(p.celular);return '<div class="pp"><span class="av'+(cls||'')+'">'+h(ini(p.nombre))+'</span><span class="t"><b>'+h(p.nombre)+'</b><span>'+(cls?'Apoyo':'Coordinador')+(p.celular?' · '+h(p.celular):'')+'</span></span>'+(w?'<a class="wa" href="'+w+'" target="_blank" rel="noopener" aria-label="Escribirle por WhatsApp" onclick="event.stopPropagation()">'+WA+'</a>':'')+'</div>';};
-  return '<section class="card ct rv'+(on?' on':'')+'" data-ciu="'+h(c.ciudad)+'"><div class="ovf"><div class="phc" style="background-image:url(img/'+h(c.ciudad.toLowerCase())+'.webp)"><h3>'+h(c.ciudad)+'</h3><span class="mt">Meta '+fm(c.meta)+'</span></div></div><div class="bd"><div class="tp"><div class="rg">'+ring(v,86,9,'#1fa9cc','c'+i)+'<b>'+pf(v)+'</b></div><div><div class="m"><b>'+fm(c.registradas)+'</b> de '+fm(c.meta)+' empresas</div><div class="m">'+fm(c.consultores)+' consultores · '+fm(c.cons_activos)+' con empresa</div></div></div>'+
-   '<div class="mf"><div><b>'+fm(c.registradas)+'</b><span>Registradas</span></div><div><b>'+fm(c.aprobadas)+'</b><span>Aprobadas</span></div><div><b>'+fm(c.con_consultor)+'</b><span>Con consultor</span></div><div><b style="color:#ffb46b">'+fm(c.agendadas)+'</b><span>Agendadas</span></div></div>'+
+  return '<section class="card ct rv'+(on?' on':'')+'" data-ciu="'+h(c.ciudad)+'"><div class="ovf"><div class="phc" style="background-image:url(img/'+h(c.ciudad.toLowerCase())+'.webp)"><h3>'+h(c.ciudad)+'</h3><span class="mt">Meta '+fm(c.meta)+'</span></div></div><div class="bd"><div class="tp"><div class="rg">'+ring(v,86,9,'#1fa9cc','c'+i)+'<b>'+pf(v)+'</b></div><div><div class="m"><b>'+fm(c.registradas)+'</b> de '+fm(c.meta)+' empresas</div><div class="m">'+fm(c.cons_activos)+' de '+fm(c.consultores)+' consultores con empresa</div></div></div>'+
+   '<div class="mf"><div><b>'+fm(c.registradas)+'</b><span>Registradas</span></div><div><b>'+fm(c.aprobadas)+'</b><span>Aprobadas de '+fm(c.registradas)+'</span></div><div><b>'+fm(c.con_consultor)+'</b><span>Con consultor de '+fm(c.aprobadas)+'</span></div><div><b style="color:#ffb46b">'+fm(c.agendadas)+'</b><span>Con cita de '+fm(c.con_consultor)+'</span></div></div>'+
    per(c.coordinador)+per(c.apoyo,' b')+'</div></section>';}).join('')+'</div>';}
 
 function vConsultores(m){var t=m.ct||0,a=m.ca||0,lec=S.D.lectura,cx=m.cx,cn=m.cn,full=!S.ciu&&!lec&&cx!=null;
   var fila=function(ic,bg,nm,ds,v,sub){return '<div class="cr"><span class="ic" style="background:'+bg+'">'+ic+'</span><span><span class="nm">'+nm+'</span><span class="ds" style="display:block">'+ds+'</span></span><span class="v">'+v+'<small>'+sub+'</small></span></div>';};
-  var o='<div class="cons">'+fila('Σ','#1fa9cc33','Consultores totales','Cargados con su acceso al panel',fm(t),'100 %');
+  var o='<div class="cons">'+fila('Σ','#1fa9cc33','Consultores totales','Cargados con su acceso al panel',fm(t),'');
   o+=fila('●','#d9822b33','Con empresa real','Acompañan al menos una empresa del programa',fm(a)+' de '+fm(t),pf(pc(a,t)));
+  if(m.cr!=null&&!S.ciu)o+=fila('↗','#1fa9cc22','Registrados: usaron su panel','Hicieron al menos una acción en su panel (con o sin empresa)',fm(m.cr)+' de '+fm(t),pf(pc(m.cr,t)));
   if(full){o+=fila('✓','#9a72f033','Usaron su panel, sin empresa','Hicieron al menos una acción en su panel',fm(cx)+' de '+fm(t),pf(pc(cx,t)));
     o+=fila('○','#2a3a6b66','Sin empresa ni uso del panel','Todavía no hay acción registrada',fm(cn)+' de '+fm(t),pf(pc(cn,t)));}
   var w1=pc(a,t),w2=full?pc(cx,t):0,w3=Math.max(100-w1-w2,0);
   o+='<div><div class="stk"><i data-w="'+w1+'" style="background:var(--c3);'+W0(w1)+'"></i>'+(full?'<i data-w="'+w2+'" style="background:var(--c2);'+W0(w2)+'"></i>':'')+'<i data-w="'+w3+'" style="background:#2a3a6b;'+W0(w3)+'"></i></div>'+
     '<div class="lg"><span><i style="background:var(--c3)"></i>Con empresa '+fm(a)+' de '+fm(t)+'</span>'+(full?'<span><i style="background:var(--c2)"></i>Usaron su panel, sin empresa '+fm(cx)+' de '+fm(t)+'</span><span><i style="background:#2a3a6b"></i>Sin empresa ni uso '+fm(cn)+' de '+fm(t)+'</span>':'<span><i style="background:#2a3a6b"></i>Sin empresa '+fm(Math.max(t-a,0))+' de '+fm(t)+'</span>')+'</div></div>';
-  if(full&&m.cr!=null)o+='<p class="ds" style="font-size:12.5px;color:var(--mut)">En total '+fm(m.cr)+' de '+fm(t)+' consultores ya usaron su panel ('+fm(Math.max(m.cr-cx,0))+' de ellos tienen empresa). «Usar el panel» es haber hecho al menos una acción; la base no guarda la fecha de ingreso.</p>';
+  if(m.cr!=null)o+='<p class="ds" style="font-size:12.5px;color:var(--mut)">«Registrado» es el consultor que ya hizo al menos una acción en su panel; la base no guarda la fecha de ingreso. Un consultor puede tener empresa asignada sin haber entrado todavía.</p>';
   var emp=m.con?Math.round(m.con/Math.max(a,1)*10)/10:0;
   o+='<p class="ds" style="font-size:12.5px;color:var(--mut)">Capacidad: con '+fm(t)+' consultores, la meta de '+fm(m.meta)+' empresas pide en promedio <b style="color:var(--tx)">'+(t?(Math.round(m.meta/t*10)/10).toLocaleString('es-CO'):'–')+' empresas por consultor</b>. Hoy cada consultor con empresa lleva en promedio '+emp.toLocaleString('es-CO')+' ('+fm(m.con)+' empresas entre '+fm(a)+' consultores).</p>';
   return o+'</div>';}
@@ -399,21 +408,21 @@ var SLD=7000;
 function vStories(){var D=S.D,e=D.empresas,meta=D.meta,hoy=new Date().toLocaleDateString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long'});
   var sin=e.con_consultor-e.agendadas,sc=S.ciu;S.ciu='';var b=ritmoBase({reg:e.registradas});S.ciu=sc;
   var L=[],cs=D.consultores,cc=D.ciudades||[],nn=nec({meta:meta,reg:e.registradas,ag:e.agendadas}),sm=semaf(b.r,nn.r),P=function(v){return pf(v).replace(/ %/,' por ciento');},N=function(x){return String(x).replace('.',',');};
-  L.push({bg:'emprendedora',k:'Hoy, '+hoy+' · faltan '+dq()+' días contando hoy',big:fm(e.registradas)+'<small> / '+fm(meta)+'</small>',tx:'empresas ya están dentro del programa. Vamos en el <em>'+pf(pc(e.registradas,meta))+'</em> de la meta.',pb:pc(e.registradas,meta),
-    v:'Hoy, '+hoy+'. Ya hay '+e.registradas+' empresas dentro del programa, de una meta de '+meta+'. Vamos en el '+P(pc(e.registradas,meta))+'.'});
+  L.push({bg:'emprendedora',k:'Hoy, '+hoy+' · faltan '+dq()+' días contando hoy',big:fm(e.registradas)+'<small> / '+fm(meta)+'</small>',tx:'empresas ya están dentro del programa. Vamos en el <em>'+pf(pc(e.registradas,meta))+'</em> de la meta; entran '+fm(b.r)+' por día y hacen falta '+fm(nn.r)+'.',pb:pc(e.registradas,meta),
+    v:'Hoy, '+hoy+'. Ya hay '+e.registradas+' empresas dentro del programa, de una meta de '+meta+'. Vamos en el '+P(pc(e.registradas,meta))+'. Entran en promedio '+N(b.r)+' por día y hacen falta '+nn.r+' por día para llegar.'});
   L.push({bg:'tienda',k:'Lo que sigue',big:fm(Math.max(sin,0)),tx:sin>0?'empresas con consultor esperan su <em>primera cita</em>. '+fm(e.agendadas)+' de '+fm(e.con_consultor)+' ya tienen fecha.':'Todas las empresas con consultor ya tienen su primera cita.',pb:pc(e.agendadas,Math.max(e.con_consultor,1)),ft:['<b>'+fm(e.agendadas)+' de '+fm(e.con_consultor)+'</b> con cita'],
     v:sin>0?'Lo que sigue: '+sin+' empresas ya tienen consultor y esperan su primera cita. '+e.agendadas+' de '+e.con_consultor+' ya tienen fecha.':'Todas las empresas con consultor ya tienen su primera cita.'});
-  cc.forEach(function(c){var ci=h(c.ciudad),est=c.agendadas?fm(c.agendadas)+' de '+fm(c.con_consultor)+' con consultor ya '+(c.agendadas===1?'tiene':'tienen')+' su primera cita.':c.con_consultor?fm(c.con_consultor)+' ya tienen consultor y están listas para su primera cita.':'Las empresas están en revisión de la coordinación.';
+  cc.forEach(function(c){var ci=h(c.ciudad),est=c.con_consultor?fm(c.agendadas)+' de '+fm(c.con_consultor)+' con consultor '+(c.agendadas===1?'tiene':'tienen')+' su primera cita'+(c.agendadas<c.con_consultor?'; '+fm(c.con_consultor-c.agendadas)+' la esperan.':'.'):'Las empresas están en revisión de la coordinación.';
     L.push({bg:ci.toLowerCase(),k:ci,big:fm(c.registradas)+'<small> / '+fm(c.meta)+'</small>',tx:'empresas en '+ci+'. '+est,pb:pc(c.registradas,c.meta),ft:[c.coordinador?'Coordina <b>'+h(nom(c.coordinador))+'</b>'+(c.coordinador.celular&&!D.lectura?' · '+h(c.coordinador.celular):''):'','<b>'+fm(c.consultores)+'</b> consultores'],ciu:c.ciudad,
       v:(c.coordinador?'En '+c.ciudad+' coordina '+nom(c.coordinador)+'. ':'')+'Llevamos '+c.registradas+' de '+c.meta+' empresas. '+est.replace(/<[^>]+>/g,'')});});
   var full=!D.lectura&&cs.con_accion_sin_empresa!=null;
-  L.push({bg:'cafetal',k:'Consultores · '+fm(cs.total)+' en total',trio:full?[[cs.activos,'con empresa'],[cs.con_accion_sin_empresa,'usaron su panel, sin empresa'],[cs.sin_nada,'sin empresa ni uso']]:[[cs.total,'en total'],[cs.activos,'con empresa']],tx:'acompañan a las empresas, una a una, en sus seis sesiones.',
-    v:'Tenemos '+cs.total+' consultores. '+cs.activos+' ya acompañan una empresa'+(full?'; '+cs.con_accion_sin_empresa+' ya usaron su panel y esperan empresa, y '+cs.sin_nada+' todavía no tienen empresa ni uso del panel.':'.')});
-  L.push({bg:'atardecer',dk:1,k:'Cierre: domingo 20 de diciembre',big:dq()+'<small> días, contando hoy</small>',tx:'Para llegar a las '+fm(meta)+' hacen falta <em>'+fm(nn.r)+' empresas nuevas</em> y <em>'+fm(nn.a)+' primeras citas</em> por día. Promedio desde el 10 dic: '+fm(b.r)+' empresas y '+fm(b.a)+' citas por día ('+ritTxt(b)+').',ft:['<b style="color:'+sm[0]+'">●</b> '+sm[1],'Cuenta regresiva <b>'+cuentaReg()+'</b>'],go:1,
+  L.push({bg:'cafetal',k:'Consultores · '+fm(cs.total)+' en total',trio:full?[[cs.activos,'de '+fm(cs.total)+' con empresa'],[cs.con_accion_sin_empresa,'de '+fm(cs.total)+' usaron su panel y esperan empresa'],[cs.sin_nada,'de '+fm(cs.total)+' aún sin empresa asignada']]:[[cs.activos,'de '+fm(cs.total)+' con empresa']].concat(cs.registrados!=null?[[cs.registrados,'de '+fm(cs.total)+' ya usaron su panel']]:[]),tx:'Cada consultor acompaña a sus empresas, una a una, en seis sesiones.',
+    v:'Tenemos '+cs.total+' consultores. '+cs.activos+' ya acompañan una empresa'+(full?'; '+cs.con_accion_sin_empresa+' ya usaron su panel y esperan empresa, y '+cs.sin_nada+' aún no tienen empresa asignada.':'.')});
+  L.push({bg:'atardecer',dk:1,k:'Cierre: domingo 20 de diciembre',big:dq()+'<small> días, contando hoy</small>',tx:'Para llegar a las '+fm(meta)+' hacen falta <em>'+fm(nn.r)+' empresas nuevas</em> y <em>'+fm(nn.a)+' primeras citas</em> por día. Hoy entran '+fm(b.r)+' empresas y '+fm(b.a)+' citas por día ('+ritTxt(b)+').',ft:['<b style="color:'+sm[0]+'">●</b> '+sm[1]+': '+fm(b.r)+' de '+fm(nn.r)+' por día'],go:1,dur:15000,
     v:'El programa cierra el domingo 20 de diciembre. '+(dq()===1?'Queda un día, el de hoy.':'Quedan '+dq()+' días, contando hoy.')+' Para llegar a las '+meta+' hacen falta '+nn.r+' empresas nuevas y '+nn.a+' primeras citas cada día. El promedio desde el 10 de diciembre va en '+N(b.r)+' empresas y '+N(b.a)+' citas por día. '+sm[1]+'.'});
-  S.sn=L.length;S.voces=L.map(function(x){return x.v||'';});if(S.si==null||S.si>=L.length)S.si=0;
+  S.sn=L.length;S.durs=L.map(function(x){return x.dur||SLD;});S.voces=L.map(function(x){return x.v||'';});if(S.si==null||S.si>=L.length)S.si=0;
   var o='<section class="sto" id="sto"><div class="segs">'+L.map(function(x,i){return '<i><b style="width:'+(i<S.si?100:0)+'%"></b></i>';}).join('')+'</div>'+
-   (document.fullscreenEnabled||document.webkitFullscreenEnabled?'<button class="fsb" data-a="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>':'')+'<button class="voz'+(S.vz?' on':'')+'" data-a="voz" aria-label="Escuchar el avance"><span class="eq"><i></i><i></i><i></i></span><b>'+(S.vz?'Pausar':'Escuchar')+'</b></button><div class="stop"><span class="vivo'+(S.ok?'':' off')+'"><i></i>'+(S.ok?'EN VIVO':'SIN CONEXIÓN')+'</span><span>MinTIC 500 Empresas con IA</span></div>';
+   (document.fullscreenEnabled||document.webkitFullscreenEnabled?'<button class="fsb" data-a="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>':'')+'<button class="voz'+(S.vz?' on':'')+'" data-a="voz" aria-label="Escuchar el avance"><span class="eq"><i></i><i></i><i></i></span><b>'+(S.vz?'Pausar':'Escuchar · 1 min')+'</b></button><div class="stop"><span class="vivo'+(S.ok?'':' off')+'"><i></i>'+(S.ok?'EN VIVO':'SIN CONEXIÓN · dato de las '+h(horaC(new Date(D.corte))))+'</span><span class="stt">MinTIC 500 Empresas con IA</span></div><div class="stb"><span class="m"><img src="img/imk.png" alt="">Ingenieros de Marketing S.A.S.</span><span class="a">en alianza con</span><span class="m"><img src="img/icone.png" alt=""><b>ICONE<em>ialabs</em></b></span><span class="c">© 2026 Ingenieros de Marketing S.A.S. en alianza con ICONEialabs · Ing. Jorge Hugo Pérez Gaona. Todos los derechos reservados.</span></div>';
   L.forEach(function(x,i){o+='<div class="sl1'+(i===S.si?' on':'')+(x.dk?' dk':'')+'"><div class="bg" style="background-image:url(img/'+h(x.bg)+'.webp)"></div><div class="ct2"><div class="kk">'+x.k+'</div>'+
     (x.trio?'<div class="trio">'+x.trio.map(function(t){return '<div><b>'+fm(t[0])+'</b><span>'+t[1]+'</span></div>';}).join('')+'</div>':'<div class="big">'+x.big+'</div>')+
     '<div class="tx">'+x.tx+'</div>'+(x.pb!=null?'<div class="pb"><i data-pw="'+Math.max(x.pb,1.5)+'"></i></div>':'')+
@@ -425,17 +434,19 @@ function vozElegir(){var vs=speechSynthesis.getVoices().filter(function(v){retur
   return vs.sort(function(a,b){return sc(b)-sc(a);})[0];}
 function vozDecir(i){if(!S.vz)return;if(i>=S.sn){vozParar();return;}stIr(i);var tk=S.vt=(S.vt||0)+1;var t=S.voces[i]||'',u=new SpeechSynthesisUtterance(t),v=vozElegir();if(v){u.voice=v;u.lang=v.lang;}else u.lang='es-CO';u.rate=1.02;u.pitch=1.02;
   var cp=document.getElementById('cap');if(cp){cp.textContent=t;cp.classList.add('on');}
-  u.onend=function(){if(S.vz&&tk===S.vt)setTimeout(function(){if(tk===S.vt)vozDecir(i+1);},350);};u.onerror=function(ev){if(tk===S.vt&&ev.error!=='interrupted'&&ev.error!=='canceled')vozParar();};speechSynthesis.speak(u);}
-function vozParar(){S.vz=0;S.vt=(S.vt||0)+1;S.t0=Date.now();try{speechSynthesis.cancel();}catch(e){}var b=document.querySelector('.voz');if(b){b.classList.remove('on');b.querySelector('b').textContent='Escuchar';}var cp=document.getElementById('cap');if(cp)cp.classList.remove('on');}
-function vozTog(){if(!('speechSynthesis' in window)){alertaVoz();return;}if(S.vz){vozParar();return;}S.vz=1;var b=document.querySelector('.voz');if(b){b.classList.add('on');b.querySelector('b').textContent='Pausar';}speechSynthesis.cancel();vozDecir(S.si||0);}
-function alertaVoz(){var cp=document.getElementById('cap');if(cp){cp.textContent='Este navegador no tiene voz. Prueba en Chrome o Safari.';cp.classList.add('on');}}
+  u.onend=function(){if(S.vz&&tk===S.vt)setTimeout(function(){if(tk===S.vt)vozDecir(i+1);},350);};u.onerror=function(ev){if(tk===S.vt&&ev.error!=='interrupted'&&ev.error!=='canceled'){vozParar();alertaVoz('Este equipo no tiene voz; sigue con los subtítulos y las láminas.');}};speechSynthesis.speak(u);}
+function vozParar(){S.vz=0;S.vt=(S.vt||0)+1;S.t0=Date.now();try{speechSynthesis.cancel();}catch(e){}var b=document.querySelector('.voz');if(b){b.classList.remove('on');b.querySelector('b').textContent='Escuchar · 1 min';}var cp=document.getElementById('cap');if(cp)cp.classList.remove('on');}
+function vozTog(){if(!('speechSynthesis' in window)){alertaVoz();return;}if(S.vz){vozParar();return;}S.vz=1;var b=document.querySelector('.voz');if(b){b.classList.add('on');b.querySelector('b').textContent='Pausar';}speechSynthesis.cancel();S.kb=0;vozDecir(0);sinFoco();}
+function alertaVoz(t){var cp=document.getElementById('cap');if(cp){cp.textContent=t||'Este navegador no tiene voz. Prueba en Chrome o Safari.';cp.classList.add('on');setTimeout(function(){if(!S.vz)cp.classList.remove('on');},6000);}}
+function marcaVivo(){var x=document.querySelector('.sto .vivo');if(x){x.classList.toggle('off',!S.ok);x.innerHTML='<i></i>'+(S.ok?'EN VIVO':'SIN CONEXIÓN · dato de las '+h(horaC(new Date(S.D.corte))));}}
+function sinFoco(){var a=document.activeElement;if(a&&a.blur&&a!==document.body)a.blur();}
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){};}
 window.stIrX=function(n){stIr(n);};
 function stIr(n){var sl=document.querySelectorAll('.sl1'),sg=document.querySelectorAll('.segs i b');if(!sl.length)return;
   S.si=(n+S.sn)%S.sn;S.t0=Date.now();S.pz=0;
   Array.prototype.forEach.call(sl,function(x,i){x.classList.toggle('on',i===S.si);var pw=x.querySelector('[data-pw]');if(pw)pw.style.width=(i===S.si?pw.getAttribute('data-pw'):0)+'%';});
   Array.prototype.forEach.call(sg,function(x,i){x.style.width=(i<S.si?100:0)+'%';});}
-setInterval(function(){if(!S.sn||S.hold||S.vz||document.hidden)return;var sg=document.querySelectorAll('.segs i b');if(!sg.length)return;var k=(Date.now()-(S.t0||Date.now()))/SLD;
+setInterval(function(){if(!S.sn||S.hold||S.vz||document.hidden)return;var sg=document.querySelectorAll('.segs i b');if(!sg.length)return;if(S.kb)return;var k=(Date.now()-(S.t0||Date.now()))/((S.durs&&S.durs[S.si])||SLD);
   if(k>=1){stIr(S.si+1);return;}var b=sg[S.si];if(b)b.style.width=(k*100)+'%';},80);
 var EST=[['s1','Registrada','#1fa9cc'],['s2','Aprobada','#6f7ff0'],['s3','Con consultor','#9a72f0'],['s4','Con cita','#d9822b']];
 function v500(m){var o='<div class="lg5">'+EST.map(function(e,i){return '<button data-st="'+(i+1)+'" class="'+(S.st===i+1?'on':'')+'"><i style="background:'+e[2]+'"></i>'+e[1]+'</button>';}).join('')+'<button data-st="0" class="'+(!S.st?'on':'')+'"><i style="background:#ffffff22"></i>Todas</button></div><div class="g5'+(S.st?' fx':'')+'">';
@@ -452,7 +463,7 @@ var CIERRE='2026-12-20';
 function hoyB(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Bogota'});}
 function dq(){var a=new Date(hoyB()+'T12:00:00'),b=new Date(CIERRE+'T12:00:00');return Math.max(Math.round((b-a)/864e5)+1,0);}
 function nec(m){var d=Math.max(dq(),1);return {r:Math.ceil(Math.max(m.meta-m.reg,0)/d),a:Math.ceil(Math.max(m.meta-m.ag,0)/d)};}
-function semaf(act,need){if(!need)return ['#2fbf71','Meta cumplida'];var k=act/need;return k>=1?['#2fbf71','Al ritmo necesario']:k>=.6?['#e0a526','Por debajo del ritmo necesario']:['#e5484d','Muy por debajo del ritmo necesario'];}
+function semaf(act,need){if(!need)return ['#2fbf71','Meta cumplida'];var k=act/need;return k>=1?['#2fbf71','Al ritmo necesario']:k>=.6?['#e0a526','Cerca del ritmo necesario']:['#ff7a7d','Lejos del ritmo necesario'];}
 function cuentaReg(){var fin=new Date(CIERRE+'T23:59:59-05:00'),ms=Math.max(fin-new Date(),0),d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);return d+' d '+hh+' h '+mm+' min';}
 setInterval(function(){var x=document.getElementById('cdown');if(x)x.textContent=cuentaReg();},20000);
 function fecha(dias){var d=new Date();d.setDate(d.getDate()+Math.ceil(dias));return d.toLocaleDateString('es-CO',{timeZone:'America/Bogota',weekday:'short',day:'numeric',month:'long'});}
@@ -476,18 +487,19 @@ function vRitmo(){var d=(S.D.dias||[]).filter(function(x){return x.d>=INI;});
   S.rd=d;return o+'</svg>';}
 
 function vHoyAcc(){var D=S.D,s=D.sesiones||{};var o='<div class="hoyac">'+(D.ciudades||[]).map(function(c){var pa=Math.max(c.registradas-c.aprobadas,0),pg=Math.max(c.con_consultor-c.agendadas,0),k=c.coordinador,w=k&&wa(k.celular);
-    return '<div class="hc"><div class="t"><b>'+h(c.ciudad)+'</b><span class="q">'+fm(c.registradas)+' de '+fm(c.meta)+'</span></div><div class="n"><span><em>'+fm(pa)+'</em> por aprobar</span><span><em>'+fm(pg)+'</em> por agendar su primera cita</span><span><em>'+fm(nec({meta:c.meta,reg:c.registradas}).r)+'</em> nuevas por día hacen falta</span></div>'+
+    return '<div class="hc"><div class="t"><b>'+h(c.ciudad)+'</b><span class="q">'+fm(c.registradas)+' de '+fm(c.meta)+'</span></div><div class="n"><span><em>'+fm(pa)+' de '+fm(c.registradas)+'</em> por aprobar</span><span><em>'+fm(pg)+' de '+fm(c.con_consultor)+'</em> con consultor, por agendar su primera cita</span><span><em>'+fm(nec({meta:c.meta,reg:c.registradas}).r)+'</em> empresas nuevas por día hacen falta en la ciudad</span></div>'+
       (k?'<div class="q">Coordina <b style="color:var(--tx)">'+h(k.nombre)+'</b>'+(k.celular?' · '+h(k.celular)+(w?' · <a href="'+w+'" target="_blank" rel="noopener">WhatsApp</a>':''):'')+'</div>':'')+'</div>';}).join('')+'</div>';
   if(s.proxima)o+='<div class="prox">Próxima sesión del programa: <b>'+h(hora(s.proxima))+'</b> (hora de Colombia).</div>';
-  return o+'<div class="prox" style="border-color:#7fe3ff55;background:linear-gradient(90deg,#1fa9cc1f,transparent)">Cierre del programa: <b>domingo 20 de diciembre de 2026</b> · '+(dq()===1?'queda solo hoy':'quedan '+dq()+' días, contando hoy')+'.</div>';}
+  return o+'<div class="prox" style="border-color:#7fe3ff55;background:linear-gradient(90deg,#1fa9cc1f,transparent)">Cierre del programa: <b>domingo 20 de diciembre de 2026</b> · '+(dq()===1?'queda solo hoy':'quedan '+dq()+' días, contando hoy')+'.</div><p class="nota">Cada ciudad redondea hacia arriba, por eso la suma por ciudad puede pasar en uno el total del programa.</p>';}
 
+var HDR='<header class="top"><div class="duo"><div class="pl"><img src="img/imk.png" alt="Ingenieros de Marketing S.A.S."><div><b>Ingenieros de Marketing S.A.S.</b></div></div><span class="al">en<br>alianza<br>con</span><div class="pl ic"><img src="img/icone.png" alt="ICONEialabs"><div><b aria-label="ICONEialabs">ICONE<em>ialabs</em></b></div></div></div></header>';
 var PIE='<footer class="pie"><span>Programa MinTIC 500 Empresas con IA · para la Cámara Colombiana de Comercio Electrónico</span><span class="sg">© 2026 Ingenieros de Marketing S.A.S. en alianza con ICONEialabs · Ing. Jorge Hugo Pérez Gaona. Todos los derechos reservados.</span><span class="sg">ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados · Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com</span></footer>';
 var INI='2026-12-10';
 function plan(){var a=new Date(INI+'T12:00:00'),b=new Date(CIERRE+'T12:00:00'),t=new Date(hoyB()+'T12:00:00'),N=Math.round((b-a)/864e5)+1,e=Math.min(Math.max(Math.round((t-a)/864e5)+1,0),N);return e/N;}
 function vCarrera(){var k=plan();return '<div class="car">'+(S.D.ciudades||[]).map(function(c){var v=Math.min(pc(c.registradas,c.meta),100),va=Math.min(pc(c.agendadas,c.meta),100),id=Math.round(c.meta*k),df=c.registradas-id;
-  return '<div class="crr'+(S.ciu===c.ciudad?' on':'')+'"><div class="hd"><b>'+h(c.ciudad)+'</b><span>'+fm(c.registradas)+' de '+fm(c.meta)+' · '+pf(v)+'</span></div><div class="trk"><div class="run" data-w="'+Math.max(v,1.5)+'"></div><div class="ag" data-w="'+va+'"></div><div class="gh" style="left:'+(k*100)+'%"><i>Meta de hoy: '+fm(id)+'</i></div><div class="me" data-l="'+Math.max(v,2)+'">'+h(c.ciudad.slice(0,3).toUpperCase())+'</div></div>'+
-  (c.coordinador?'<div class="co">Coordina <b style="color:var(--tx)">'+h(nom(c.coordinador))+'</b>'+(c.coordinador.celular?' · '+h(c.coordinador.celular):'')+'</div>':'')+'<div class="ft"><span>'+(df>=0?'<em style="color:#7fe0a8">Adelante por '+fm(df)+'</em>':'<em style="color:#ff9a9d">Faltan '+fm(-df)+'</em> para ir al día')+'</span><span><i style="display:inline-block;width:10px;height:4px;border-radius:2px;background:#d9822b;vertical-align:middle;margin-right:4px"></i>'+fm(c.agendadas)+' con cita</span></div></div>';}).join('')+
-  '<p class="nota">La línea punteada es la meta de cada ciudad al terminar el día de hoy, si avanzara parejo del 10 al 20 de diciembre (11 días).</p></div>';}
+  return '<div class="crr'+(S.ciu===c.ciudad?' on':'')+'"><div class="hd"><b>'+h(c.ciudad)+'</b><span>'+fm(c.registradas)+' de '+fm(c.meta)+' · '+pf(v)+'</span></div><div class="trk"><div class="run" data-w="'+Math.max(v,1.5)+'"></div><div class="ag" data-w="'+va+'"></div><div class="gh" style="left:'+(k*100)+'%"></div><div class="me" data-l="'+Math.max(v,2)+'">'+h(c.ciudad.slice(0,3).toUpperCase())+'</div></div>'+
+  '<div class="ft"><span><em>'+fm(c.registradas)+' de '+fm(id)+'</em> previstas a hoy con avance parejo</span><span><i style="display:inline-block;width:10px;height:4px;border-radius:2px;background:#d9822b;vertical-align:middle;margin-right:4px"></i>'+fm(c.agendadas)+' de '+fm(c.con_consultor)+' con consultor '+(c.agendadas===1?'tiene':'tienen')+' cita</span></div>'+(c.coordinador&&!S.D.lectura?'<div class="co">Contacto: coordina <b style="color:var(--tx)">'+h(nom(c.coordinador))+'</b>'+(c.coordinador.celular?' · '+h(c.coordinador.celular):'')+'</div>':'')+'</div>';}).join('')+
+  '<p class="nota">La línea punteada marca cuántas empresas tendría cada ciudad al terminar hoy si el avance fuera parejo del 10 al 20 de diciembre (11 días). Es una referencia, no una meta diaria acordada.</p></div>';}
 /* frescura en vivo */
 function frescura(){var el=$('frt'),pg=$('frp');if(!el||!S.tf)return;var sg=Math.max(Math.floor((Date.now()-S.tf)/1000),0);el.textContent=sg<5?'Actualizado ahora':'Actualizado hace '+(sg<60?sg+' s':Math.floor(sg/60)+' min');if(pg)pg.style.strokeDashoffset=(50.27*(1-Math.min(sg,30)/30)).toFixed(2);var cd=$('cdown');if(cd)cd.textContent=cuentaReg();}
 setInterval(frescura,1000);
@@ -495,7 +507,7 @@ function flash(){var f=$('fr');if(f){f.classList.remove('fl');void f.offsetWidth
 /* confeti */
 function confeti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var C=['#1fa9cc','#9a72f0','#d9822b','#2fbf71','#ffd166','#fff'];for(var i=0;i<46;i++){var d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'vw';d.style.background=C[i%C.length];d.style.setProperty('--x',(Math.random()*160-80)+'px');d.style.setProperty('--r',(Math.random()*900-450)+'deg');d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(function(x){return function(){x.remove();};}(d),3400);}}
 /* pantalla completa */
-function pantalla(){var st=$('sto');if(!st)return;var fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}var rq=st.requestFullscreen||st.webkitRequestFullscreen;if(rq){try{var r=rq.call(st);if(r&&r.catch)r.catch(function(){});}catch(e){}}if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}}
+function pantalla(){var st=$('sto');if(!st)return;var fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}var rq=st.requestFullscreen||st.webkitRequestFullscreen;if(rq){try{var r=rq.call(st);if(r&&r.catch)r.catch(function(){});}catch(e){}}if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}sinFoco();}
 /* imagen para compartir */
 function img(src){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src=src;});}
 function rr(x,a,b,w,hh,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+hh,r);x.arcTo(a+w,b+hh,a,b+hh,r);x.arcTo(a,b+hh,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
@@ -517,7 +529,7 @@ function tarjeta(){var D=S.D,e=D.empresas,W=1080,H=1920,cv=document.createElemen
   var v=pc(e.registradas,D.meta),cx=540,cy=700,R0=250;x.lineWidth=40;x.lineCap='round';x.strokeStyle='#1d2b57';x.beginPath();x.arc(cx,cy,R0,0,Math.PI*2);x.stroke();
   var gr=x.createLinearGradient(cx-R0,cy-R0,cx+R0,cy+R0);gr.addColorStop(0,'#7fe3ff');gr.addColorStop(1,'#1fa9cc');x.strokeStyle=gr;x.beginPath();x.arc(cx,cy,R0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(v,1)/100);x.stroke();
   x.fillStyle='#fff';x.font=F('800',190);x.fillText(fm(e.registradas),cx,cy+40);x.fillStyle='#b8c3e6';x.font=F('700',44);x.fillText('de '+fm(D.meta)+' empresas',cx,cy+110);
-  x.fillStyle='#7fe3ff';x.font=F('800',52);x.fillText(pf(v).replace(' ',' ')+' de la meta',cx,cy-135);
+  x.fillStyle='#7fe3ff';x.font=F('800',44);x.fillText(pf(v).replace(' ',' ')+' de la meta',cx,cy-120);
   /* tres cifras, cada una con su denominador */
   var T=[[fm(e.con_consultor)+' de '+fm(e.registradas),'con consultor'],[fm(e.agendadas)+' de '+fm(e.con_consultor),'con primera cita'],[fm(Math.max(D.meta-e.registradas,0)),'faltan para la meta']],cw=300;
   T.forEach(function(t,i){var px=90+i*(cw+15);x.fillStyle='#0d1838';rr(x,px,1040,cw,170,26);x.fill();x.strokeStyle='#1d2b57';x.lineWidth=2;x.stroke();x.fillStyle=i===1?'#ffb46b':'#fff';var fz=64;x.font=F('800',fz);while(x.measureText(t[0]).width>cw-30&&fz>36){fz-=4;x.font=F('800',fz);}x.fillText(t[0],px+cw/2,1124);x.fillStyle='#b8c3e6';x.font=F('600',26,J);x.fillText(t[1],px+cw/2,1176);});
@@ -532,7 +544,7 @@ function tarjeta(){var D=S.D,e=D.empresas,W=1080,H=1920,cv=document.createElemen
   x.fillStyle='#ffb46b';var ct='Cierre: domingo 20 de diciembre · '+(dq()===1?'queda solo hoy':dq()+' días, contando hoy'),fz=38;x.font=F('800',fz);while(x.measureText(ct).width>830&&fz>24){fz-=2;x.font=F('800',fz);}x.fillText(ct,130,1668);
   x.fillStyle=sm[0];x.beginPath();x.arc(144,1716,11,0,Math.PI*2);x.fill();x.fillStyle='#eef3ff';x.font=F('600',28,J);x.fillText('Hacen falta '+fm(n.r)+' empresas por día; promedio actual '+fm(b.r)+' por día',166,1726);
   x.fillStyle='#b8c3e6';x.font=F('600',22,J);x.fillText('Promedio desde el 10 dic, '+ritTxt(b)+'.',166,1762);
-  x.textAlign='center';x.fillStyle='#b8c3e6';x.font=F('600',22,J);x.fillText('Programa MinTIC 500 Empresas con IA · Informe de avance',540,1836);
+  x.textAlign='center';x.fillStyle='#b8c3e6';x.font=F('600',21,J);x.fillText('Programa MinTIC 500 Empresas con IA · Informe de avance',540,1822);x.fillText('ICONEialabs · Método ICONE · Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com',540,1848);
   x.font=F('600',20,J);x.fillText('© 2026 Ingenieros de Marketing S.A.S. en alianza con ICONEialabs',540,1872);x.fillText('Ing. Jorge Hugo Pérez Gaona. Todos los derechos reservados.',540,1898);
   return cv;});}
 function compartir(){toast2('Armando la imagen…');tarjeta().then(function(cv){var url=cv.toDataURL('image/png'),md=document.createElement('div');md.className='mdl';
@@ -545,7 +557,7 @@ function compartir(){toast2('Armando la imagen…');tarjeta().then(function(cv){
 function toast2(t){var el=document.getElementById('tst');if(!el){el=document.createElement('div');el.id='tst';el.className='toast';document.body.appendChild(el);}el.innerHTML='<i>📸</i><span>'+t+'</span>';el.classList.add('on');}
 function pintar(){var D=S.D,m=M(),v=pc(m.reg,m.meta),cort=new Date(D.corte);
   var chips='<div class="chips"><button class="chip'+(!S.ciu?' on':'')+'" data-c="">Todo el programa<b>'+fm(D.empresas.registradas)+'</b></button>'+(D.ciudades||[]).map(function(c){return '<button class="chip'+(S.ciu===c.ciudad?' on':'')+'" data-c="'+h(c.ciudad)+'">'+h(c.ciudad)+'<b>'+fm(c.registradas)+'</b></button>';}).join('')+'</div>';
-  var o='<header class="top"><div class="duo"><div class="pl"><img src="img/imk.png" alt="Ingenieros de Marketing S.A.S."><div><b>Ingenieros de Marketing S.A.S.</b></div></div><span class="al">en<br>alianza<br>con</span><div class="pl ic"><img src="img/icone.png" alt="ICONEialabs"><div><b aria-label="ICONEialabs">ICONE<em>ialabs</em></b></div></div></div></header>'+
+  var o=HDR+'<h1 class="tt">Avance en vivo contra la meta · MinTIC 500 Empresas con IA</h1>'+
   vStories()+'<div class="sub" style="margin-top:12px">'+(D.lectura?'<span class="rf" style="cursor:default">Vista de consulta</span>':'')+'<span class="rf" style="cursor:default;color:#ffb46b;border-color:#d9822b88">Cierre 20 dic · <span id="cdown">'+cuentaReg()+'</span></span><span class="fr" id="fr" title="Se actualiza solo cada 30 segundos"><svg viewBox="0 0 20 20"><circle class="bk" cx="10" cy="10" r="8" fill="none" stroke-width="3"/><circle class="pg" id="frp" cx="10" cy="10" r="8" fill="none" stroke-width="3" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span id="frt">Actualizado ahora</span></span><span>Corte <span id="corte">'+h(horaC(cort))+'</span> · se renueva solo cada 30 s</span><button class="rf" data-a="rf">Actualizar</button><button class="sal" data-a="out">Salir de este aparato</button><button class="shb" data-a="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Compartir imagen</button></div>'+chips+
   '<section id="s-hoy" class="card rv" style="margin-top:4px"><div class="hero"><div class="ring">'+ring(v,260,18,'#1fa9cc','h')+'<div class="c"><div class="n"><span data-cnt="'+m.reg+'">'+fm(m.reg)+'</span><small> / '+fm(m.meta)+'</small></div><div class="p">'+pf(v)+' de la meta</div><div class="l">empresas registradas'+(S.ciu?' en '+h(S.ciu):'')+'</div></div></div>'+
   '<div><div class="k">Cómo vamos</div><p class="frase" style="margin-top:8px">'+frase(m)+'</p><div class="minis"><div class="mini"><b>'+dq()+'</b><span>días para el cierre (20 dic), contando hoy</span></div><div class="mini"><b>'+fm(Math.max(m.meta-m.reg,0))+'</b><span>empresas faltan para la meta</span></div><div class="mini"><b style="color:'+semaf(ritmoBase(m).r,nec(m).r)[0]+'">'+fm(nec(m).r)+'</b><span>empresas por día hacen falta</span></div><div class="mini"><b style="color:#ffb46b">'+pf(pc(m.ag,m.meta))+'</b><span>de la meta ya tiene cita</span></div></div></div></div></section>'+
@@ -555,7 +567,7 @@ function pintar(){var D=S.D,m=M(),v=pc(m.reg,m.meta),cort=new Date(D.corte);
   '<section class="card rv"><div class="k">Ritmo diario</div><h2>Lo que entra, se aprueba y se agenda cada día</h2><div class="lg" style="margin:0 0 4px"><span><i style="background:var(--c1)"></i>Registradas</span><span><i style="background:var(--c2)"></i>Aprobadas</span><span><i style="background:var(--c3)"></i>Agendadas (sesión 1)</span></div><div class="chart">'+vRitmo()+'</div><p class="nota" style="margin-top:4px">Todo el programa. Toca una barra para ver el día.</p></section></div></div>'+
   '<section id="s-sim" class="card rv" style="margin-top:14px"><div class="k">Simulador · cierre 20 de diciembre</div><h2>¿Llegamos a las 500? Mueve el ritmo</h2>'+vSim(m)+'</section>'+
   '<section id="s-ciu" style="margin-top:22px"><div class="k">Territorios</div><h2>Cada ciudad contra su meta, con su coordinador</h2>'+vCiudades()+'</section>'+
-  '<section id="s-acc" class="card rv" style="margin-top:14px"><div class="k">Para cerrar el día</div><h2>Qué tiene que pasar hoy en cada ciudad</h2>'+vHoyAcc()+'</section>'+
+  (D.lectura?'':'<section id="s-acc" class="card rv" style="margin-top:14px"><div class="k">Para cerrar el día</div><h2>Qué tiene que pasar hoy en cada ciudad</h2>'+vHoyAcc()+'</section>')+
   '<p class="nota">Cifras tomadas en vivo de la base del programa. No cuentan las empresas de práctica de los consultores ni los datos de ensayo. «Aprobada» es la empresa que la coordinación de su ciudad revisó y entregó a un consultor. «Agendamiento listo» es la empresa con su primera sesión en el calendario. Metas: Cali 250, Pereira 125, Manizales 125.</p>'+
   PIE+vNav();
   var fe=document.fullscreenElement||document.webkitFullscreenElement,old=$('sto');
@@ -609,20 +621,21 @@ function deltas(a,b){var o=[];(b.ciudades||[]).forEach(function(c){var p=(a.ciud
 document.addEventListener('input',function(ev){var t=ev.target;if(t.id==='sr'||t.id==='sa'){S[t.id]=+t.value;$(t.id+'v').textContent=t.value;$('simr').innerHTML=simRes(M());}});
 document.addEventListener('mousemove',tipShow);document.addEventListener('touchstart',tipShow,{passive:true});
 
-function entrada(msg){$('app').innerHTML='<form class="lock" id="flv" autocomplete="off"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:30px">Avance <span>contra la meta</span></h1><p class="sub" style="justify-content:center">Abre el enlace personal que te enviaron. Si lo tienes copiado, pégalo aquí.</p><input id="llv" type="password" autocomplete="off" placeholder="Enlace o ficha de acceso" autofocus><button class="go" type="submit">Entrar</button><div class="err">'+h(msg||'')+'</div>'+PIE+'</form>';var f=$('llv');if(f)f.focus();}
-function sinRed(){$('app').innerHTML='<div class="lock"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:28px">Sin conexión</h1><p class="sub" style="justify-content:center">Reintentando cada 30 segundos…</p><button class="go" data-a="rf">Reintentar ahora</button>'+PIE+'</div>';}
-function cargando(){$('app').innerHTML='<div class="lock"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:28px">Cargando el avance…</h1>'+PIE+'</div>';}
+function entrada(msg){$('app').innerHTML=HDR+'<form class="lock" id="flv" autocomplete="off"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:30px">Avance <span>contra la meta</span></h1><p class="sub" style="justify-content:center">Abre el enlace personal que te enviaron. Si lo tienes copiado, pégalo aquí.</p><input id="llv" type="password" autocomplete="off" placeholder="Enlace o ficha de acceso" autofocus><button class="go" type="submit">Entrar</button><div class="err">'+h(msg||'')+'</div>'+PIE+'</form>';var f=$('llv');if(f)f.focus();}
+function sinRed(){$('app').innerHTML=HDR+'<div class="lock"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:28px">Sin conexión</h1><p class="sub" style="justify-content:center">Reintentando cada 30 segundos…</p><button class="go" data-a="rf">Reintentar ahora</button>'+PIE+'</div>';}
+function cargando(){$('app').innerHTML=HDR+'<div class="lock"><div class="k">MinTIC 500 Empresas con IA</div><h1 style="font-size:28px">Cargando el avance…</h1>'+PIE+'</div>';}
 
 function traer(){if(!S.llave){entrada();return;}if(S.cargando)return;S.cargando=1;if(!S.D&&!$('llv'))cargando();
-  return rpc().then(function(d){S.cargando=0;S.tf=Date.now();flash();var k=JSON.stringify(Object.assign({},d,{corte:0}));if(S.D&&k===S.kd&&S.ok){S.D=d;var ce=document.getElementById('corte');if(ce)ce.textContent=horaC(new Date(d.corte));return;}var dl=S.D?deltas(S.D,d):[];S.kd=k;S.D=d;S.ok=true;pintar();frescura();if(dl.length&&!document.fullscreenElement){toast(dl.join(' · '));confeti();}},function(e){S.cargando=0;if(e.clave){olvidar();S.llave=null;entrada('Ese acceso no es válido o ya no está activo.');return;}
-    var was=S.ok;S.ok=false;if(S.D){if(was&&!document.fullscreenElement)pintar();}else if(!$('llv'))sinRed();});}
+  return rpc().then(function(d){S.cargando=0;S.tf=Date.now();flash();var k=JSON.stringify(Object.assign({},d,{corte:0}));if(S.D&&k===S.kd&&S.ok){S.D=d;var ce=document.getElementById('corte');if(ce)ce.textContent=horaC(new Date(d.corte));return;}var dl=S.D?deltas(S.D,d):[];S.kd=k;S.D=d;S.ok=true;persistir(d);pintar();frescura();if(dl.length&&!document.fullscreenElement){toast(dl.join(' · '));confeti();}},function(e){S.cargando=0;if(e.clave){olvidar();S.llave=null;entrada(e.lim?'Demasiados intentos. Espera 10 minutos y abre tu enlace personal.':'Ese acceso no es válido o ya no está activo.');return;}
+    var was=S.ok;S.ok=false;if(S.D){if(was&&!document.fullscreenElement)pintar();else if(was)marcaVivo();}else if(!$('llv'))sinRed();});}
 document.addEventListener('submit',function(ev){if(ev.target.id!=='flv')return;ev.preventDefault();var v=($('llv').value||'').trim(),m=v.match(/[#&]([jtkv])=([^&\s]+)/),t='k';if(m){t=m[1];v=decodeURIComponent(m[2]);}if(!v)return;S.llave=v;guardar(t,v);traer();});
 document.addEventListener('fullscreenchange',function(){var b=document.querySelector('.fsb span');if(b)b.textContent=document.fullscreenElement?'Salir':'Pantalla completa';if(!document.fullscreenElement&&S.pend&&S.D){S.pend=0;pintar();}});
-document.addEventListener('keydown',function(ev){var ae=document.activeElement,tg=ae&&ae.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+document.addEventListener('keydown',function(ev){var ae=document.activeElement,tg=ae&&ae.tagName;if((tg==='INPUT'&&ae.type!=='range')||tg==='TEXTAREA'||tg==='SELECT'||ev.altKey||ev.ctrlKey||ev.metaKey)return;
   if(ev.key==='Escape'){var md=document.querySelector('.mdl');if(md){md.remove();ev.preventDefault();}return;}
   var st=$('sto');if(!st)return;var fs=document.fullscreenElement===st,rc=st.getBoundingClientRect(),vis=rc.top<innerHeight*.5&&rc.bottom>innerHeight*.5;if(!fs&&!vis)return;
-  var dir=(ev.key==='ArrowRight'||ev.key==='PageDown'||ev.key===' ')?1:(ev.key==='ArrowLeft'||ev.key==='PageUp')?-1:0;if(!dir)return;ev.preventDefault();
-  if(S.vz){speechSynthesis.cancel();var ni=(S.si+dir+S.sn)%S.sn;setTimeout(function(){vozDecir(ni);},60);}else stIr(S.si+dir);});
+  if(tg==='INPUT')ae.blur();var dir=(ev.key==='ArrowRight'||ev.key==='PageDown'||ev.key===' '||(fs&&ev.key==='Enter'))?1:(ev.key==='ArrowLeft'||ev.key==='PageUp')?-1:0;if(!dir)return;ev.preventDefault();S.kb=1;
+  var ni=S.si+dir;if(ni<0||ni>=S.sn){var cp=$('cap');if(cp&&!S.vz){cp.textContent=ni<0?'Es la primera lámina.':'Fin del recorrido. Retrocede con ← o PageUp.';cp.classList.add('on');clearTimeout(S.ct);S.ct=setTimeout(function(){cp.classList.remove('on');},2500);}return;}
+  if(S.vz){speechSynthesis.cancel();setTimeout(function(){vozDecir(ni);},60);}else stIr(ni);});
 
 S.llave=leerLlave();traer();
 setInterval(function(){if(S.llave&&!document.hidden)traer();},30000);
