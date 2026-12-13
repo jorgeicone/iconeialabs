@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-20261213b -->
+<!-- vx:piloto500-20261213c -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2878,7 +2878,7 @@ function tuEntra(c,silencio){var m=mae(),cc=String(c).trim().toUpperCase();retur
     if(m)try{sessionStorage.setItem('pil_mae_cod',cc);}catch(e){}
     if(m&&u.llave){S.clave0=S.token;S.token=u.llave;S.tu={rol:u.rol,nombre:u.nombre};try{localStorage.setItem('pil_tu_'+u.ciudad,cc);}catch(e){}tuCierra();S.v.tab=null;S.v.cid=null;S.terrs=null;return cargar().then(function(d){S.D=d;pintar(true);});}
     S.tu=u;try{localStorage.setItem(tuLl(),cc);}catch(e){}tuCierra();pintar(false);},function(e){S.tu=null;if(/código/.test(e.message)){try{if(m)sessionStorage.removeItem('pil_mae_cod');else localStorage.removeItem(tuLl());}catch(x){}}tuPinta(silencio&&!/código/.test(e.message)?'':e.message);});}
-function tuInicia(){if(!tuA()){tuCierra();return;}if(S.vista){var vu='';try{vu=sessionStorage.getItem('pil_vista_u')||'';}catch(e){}var vp=vu.split('|');S.tu=vu&&terr()?{rol:vp[0]==='asistente'?'asistente':'coordinador',nombre:vp.slice(1).join('|')||'Jorge (acceso total)'}:{rol:'coordinador',nombre:'Jorge (acceso total)'};tuCierra();return;}if(S.tu)return;var c=tuCod();if(mae()){c='';try{c=sessionStorage.getItem('pil_mae_cod')||'';}catch(e){}}if(c)tuEntra(c,true);else tuPinta('');}
+function tuInicia(){if(!tuA()){tuCierra();return;}if(S.vista){var vu='';try{vu=sessionStorage.getItem('pil_vista_u')||'';}catch(e){}var vp=vu.split('|');S.tu=vu&&terr()?{rol:vp[0]==='asistente'?'asistente':'coordinador',nombre:vp.slice(1).join('|')||'Jorge (acceso total)'}:{rol:'coordinador',nombre:'Jorge (acceso total)'};tuCierra();if(!S.tuV){S.tuV=1;setTimeout(function(){pintar(false);},0);}return;}if(S.tu)return;var c=tuCod();if(mae()){c='';try{c=sessionStorage.getItem('pil_mae_cod')||'';}catch(e){}}if(c)tuEntra(c,true);else tuPinta('');}
 function tuLog(a,d){if(!tuA()||!S.tu||S.vista)return;tuRpc('accion',{p_codigo:tuCod(),p_accion:a,p_detalle:d||''}).catch(function(){});}
 var TUA={ctab:'Abrió la pestaña',evf:'Filtró las evidencias',evVer:'Abrió una evidencia',evcon:'Vio las evidencias de un consultor',csvS:'Exportó el seguimiento',csvC:'Exportó consultores',csvE:'Exportó empresas',imprimir:'Imprimió',agWa:'Envió sus alertas a WhatsApp',agPre:'Preguntó al agente',cons:'Abrió un consultor',segx:'Abrió una empresa',copiar:'Copió un dato',terrG:'Guardó un coordinador de territorio',reasignar:'Reasignó una empresa',enlaces:'Copió los enlaces',ccceC:'Cambió el estado ante la Cámara',ccceD:'Cambió el estado ante la Cámara',sgEnvia:'Envió una sugerencia'};
 document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.id==='tuC'){ev.preventDefault();document.querySelector('[data-a=tuEntra]').click();}if(ev.key==='Escape'){var s=document.getElementById('sg');if(s&&s.classList.contains('on'))s.classList.remove('on');}});
