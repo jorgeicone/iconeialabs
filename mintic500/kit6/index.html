@@ -281,7 +281,7 @@ body:not(.dentro) #pbtn{display:none}
 const BLOQUES = {
   espera: {t:'Ya estás dentro', kick:'Sesión 6 · Seguimiento 2 y cierre', intro:'Deja esta ventana abierta: se mueve sola con la presentación de tu consultor. Hoy sales con tu manual, tu rutina semanal y la medida de cuánto avanzaste.', campos:[]},
   mira: {t:'Hoy quedas listo para seguir solo, con tu manual y tu rutina.', kick:'Lo que haremos hoy', intro:'Lo que construiste se vuelve rutina cuando lo haces tú, sin tu consultor. Hoy lo recorres, mides cuánto avanzaste y sabes a quién pedir ayuda. Cuando toque escribir, el ejercicio aparece solo aquí.', campos:[]},
-  act1: {t:'Mis accesos', kick:'Paso 1 de 4 · actividad 1 de 4', intro:'Recorres tu manual haciendo, no leyendo: cambias un precio, cobras y anotas la venta; tu manual queda en tu kit y en tu panel; anotas con qué cuenta entras a cada herramienta (sin escribir claves). Con qué cuenta entras a cada herramienta. No escribas claves. Lo que escribes lo ve tu consultor y queda guardado en «Mis respuestas».', modo:'vitrina', campos:[{k:'c1', l:'Mi canal de venta: cuenta o número', ph:'Ej.: El enlace de mi tienda en línea', rows:2},{k:'c2', l:'Mi marketplace y mi cobro: correo o usuario', ph:'', rows:2},{k:'c3', l:'Quién más tiene acceso', ph:'', rows:2}]},
+  act1: {t:'Mis accesos', kick:'Paso 1 de 4 · actividad 1 de 4', intro:'Recorres tu manual haciendo, no leyendo: cambias un precio, cobras y anotas la venta; tu manual queda en tu kit y en tu panel; anotas con qué cuenta entras a cada herramienta (sin escribir claves). Con qué cuenta entras a cada herramienta. No escribas claves. Lo que escribes lo ve tu consultor y queda guardado en «Mis respuestas».', modo:'vitrina', campos:[{k:'c1', l:'Mi canal de venta: cuenta o número', ph:'Ej.: El enlace de mi landing en Zapia', rows:2},{k:'c2', l:'Mi marketplace y mi pasarela de pago: correo o usuario', ph:'', rows:2},{k:'c3', l:'Quién más tiene acceso', ph:'', rows:2}]},
   act2: {t:'Mi rutina', kick:'Paso 2 de 4 · actividad 2 de 4', intro:'Tu rutina queda con día y responsable: qué haces cada día y cada semana; quién lo hace, con día y hora. Con día y responsable. Lo que escribes lo ve tu consultor y queda guardado en «Mis respuestas».', modo:'vitrina', campos:[{k:'c1', l:'Todos los días', ph:'Ej.: Responder mensajes y anotar las ventas', rows:2},{k:'c2', l:'Una vez por semana', ph:'Ej.: Revisar cuentas y publicar dos veces', rows:2},{k:'c3', l:'Quién lo hace', ph:'', rows:2}]},
   act3: {t:'Mi avance', kick:'Paso 3 de 4 · actividad 3 de 4', intro:'Medimos cuánto avanzaste desde el primer día: respondes de nuevo el diagnóstico; ves tu radar de entrada contra el de hoy; anotas lo que más cambió. Después del diagnóstico de salida. Lo que escribes lo ve tu consultor y queda guardado en «Mis respuestas».', modo:'vitrina', campos:[{k:'c1', l:'Mi nivel al empezar', ph:'', rows:2},{k:'c2', l:'Mi nivel hoy', ph:'', rows:2},{k:'c3', l:'Lo que más cambió en mi negocio', ph:'', rows:2}]},
   act4: {t:'Lo que sigue', kick:'Paso 4 de 4 · actividad 4 de 4', intro:'Sabes a quién pedir ayuda cuando la necesites: cómo y a quién pedir soporte; confirmas y calificas la sesión en tu panel. Para seguir sin tu consultor. Lo que escribes lo ve tu consultor y queda guardado en «Mis respuestas».', modo:'vitrina', campos:[{k:'c1', l:'Mi próxima meta de ventas', ph:'$', rows:2},{k:'c2', l:'Lo siguiente que quiero aprender', ph:'', rows:2}]},
@@ -302,12 +302,12 @@ const PROMPTS = [
  {
   "t": "Para seguir aprendiendo",
   "d": "Cambia lo que va entre [corchetes] y pégalo en Zapia (en tu WhatsApp o en zapia.com).",
-  "p": "Soy dueño de [tipo de negocio] y ya uso catálogo en WhatsApp, cobro digital, un perfil en un marketplace y llevo mis cuentas. Dime tres cosas sencillas que puedo hacer el próximo mes para vender más por internet."
+  "p": "Soy dueño de [tipo de negocio] y ya tengo mi landing con catálogo, un botón de pago, un perfil en un marketplace y llevo mis cuentas. Dime tres cosas sencillas que puedo hacer el próximo mes para vender más por internet."
  },
  {
   "t": "Tu manual · Cambiar un precio o agregar un producto",
   "d": "Parte de tu manual de uso. También está en tu panel.",
-  "p": "Entra a tu tienda o catálogo en línea, busca el producto y edita el precio. Para uno nuevo, agrégalo con foto, descripción y precio. Cambia también el precio en tu marketplace."
+  "p": "Pídele a Zapia que cambie el precio en tu landing o que agregue el producto nuevo con foto, descripción y precio. Cambia también el precio en tu marketplace."
  },
  {
   "t": "Tu manual · Atender un pedido del marketplace",
@@ -317,7 +317,7 @@ const PROMPTS = [
  {
   "t": "Tu manual · Cobrar una venta",
   "d": "Parte de tu manual de uso. También está en tu panel.",
-  "p": "Abre tu banco o billetera, crea el enlace de pago o muestra tu código QR, envíalo por WhatsApp y confirma que llegó antes de entregar."
+  "p": "Envía al cliente el enlace de tu botón de pago (o tu código QR), espera la confirmación de la pasarela y entrega."
  },
  {
   "t": "Tu manual · Anotar una venta",

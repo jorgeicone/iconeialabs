@@ -679,7 +679,7 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <div class="kick">Paso 1 de 4 · 15 minutos · en tu celular: Mis accesos</div>
     <h2>Recorres tu manual haciendo, no leyendo</h2>
     <ul class="pts"><li>Cambias un precio, cobras y anotas la venta</li><li>Tu manual queda en tu kit y en tu panel</li><li>Anotas con qué cuenta entras a cada herramienta (sin escribir claves)</li></ul>
-    <div class="note"><b>En tu kit escribes</b>Mi canal de venta: cuenta o número · Mi marketplace y mi cobro: correo o usuario · Quién más tiene acceso</div>
+    <div class="note"><b>En tu kit escribes</b>Mi canal de venta: cuenta o número · Mi marketplace y mi pasarela de pago: correo o usuario · Quién más tiene acceso</div>
     <div class="live-mount" data-live="act1" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
@@ -3312,7 +3312,7 @@ let VCOD=null, VCLA=null, VSES=null, VDATA=null, VTIMER=null, VVISTOS=new Set();
 /* VORDEN · VCAMPOS · VTIT · VSEM · VMETA los genera inyectar.py a partir de bloques.js.
    VMETA[bloque] = {clase:'evaluacion'|'prueba'|'', tipos:{campo:'diez'|'op'}, modo, proyecta:[…]} */
 const VORDEN=["act1", "act2", "act3", "act4", "tarea", "cierre"];
-const VCAMPOS={"act1": [["c1", "Mi canal de venta: cuenta o número"], ["c2", "Mi marketplace y mi cobro: correo o usuario"], ["c3", "Quién más tiene acceso"]], "act2": [["c1", "Todos los días"], ["c2", "Una vez por semana"], ["c3", "Quién lo hace"]], "act3": [["c1", "Mi nivel al empezar"], ["c2", "Mi nivel hoy"], ["c3", "Lo que más cambió en mi negocio"]], "act4": [["c1", "Mi próxima meta de ventas"], ["c2", "Lo siguiente que quiero aprender"]], "tarea": [["compromiso", "¿Qué vas a hacer cada semana para mantenerlo?"]], "cierre": [["llevo", "¿Qué va a ser distinto en tu negocio dentro de tres meses?"]]};
+const VCAMPOS={"act1": [["c1", "Mi canal de venta: cuenta o número"], ["c2", "Mi marketplace y mi pasarela de pago: correo o usuario"], ["c3", "Quién más tiene acceso"]], "act2": [["c1", "Todos los días"], ["c2", "Una vez por semana"], ["c3", "Quién lo hace"]], "act3": [["c1", "Mi nivel al empezar"], ["c2", "Mi nivel hoy"], ["c3", "Lo que más cambió en mi negocio"]], "act4": [["c1", "Mi próxima meta de ventas"], ["c2", "Lo siguiente que quiero aprender"]], "tarea": [["compromiso", "¿Qué vas a hacer cada semana para mantenerlo?"]], "cierre": [["llevo", "¿Qué va a ser distinto en tu negocio dentro de tres meses?"]]};
 const VTIT={"espera": "Ya estás dentro", "mira": "Hoy quedas listo para seguir solo, con tu manual y tu rutina.", "act1": "Mis accesos", "act2": "Mi rutina", "act3": "Mi avance", "act4": "Lo que sigue", "tarea": "Lo que sigue", "cierre": "Gracias por hoy"};
 const VSEM={};
 const VMETA={"act1": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act2": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act3": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "act4": {"clase": "", "tipos": {}, "modo": "vitrina", "proyecta": []}, "tarea": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}, "cierre": {"clase": "", "tipos": {}, "modo": "progreso", "proyecta": []}};
