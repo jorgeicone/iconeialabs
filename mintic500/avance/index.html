@@ -255,7 +255,7 @@ h2{font:700 19px/1.2 var(--disp);margin:4px 0 14px}
 .chips{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#060c1f 70%,#060c1f00);margin:0;padding:12px 0 10px}
 .bnav{display:none}
 @media(max-width:760px){.bnav{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;justify-content:space-around;padding:6px;border-radius:20px;background:#0d1838e6;border:1px solid #2a3a6b;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -12px #000}
- .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mut);transition:.2s}
+ .bnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 1px;border-radius:14px;font-size:11px;font-weight:700;color:var(--mut);transition:.2s}
  .bnav button svg{width:21px;height:21px}
  .bnav button.on{color:#fff;background:linear-gradient(135deg,#1fa9cc55,#6f7ff055)}
  body{padding-bottom:84px}}
@@ -324,6 +324,33 @@ section[id]{scroll-margin-top:70px}
 .stb .m{display:inline-flex;align-items:center;gap:8px;background:#060c1fcc;padding:6px 12px;border-radius:12px}.stb img{height:28px;width:auto}.stb .a{opacity:.85;text-transform:uppercase;letter-spacing:.12em;font-size:.85em}.stb b{font-family:var(--disp);font-weight:800}.stb em{font-style:normal;font-weight:500;color:#00d4ff}.stb .c{flex-basis:100%;font-weight:600;opacity:.9;font-size:.85em}
 .sto:fullscreen .cap{bottom:110px}
 .tt{font:800 clamp(18px,2.4vw,26px)/1.2 var(--disp);margin:14px 0 10px;letter-spacing:-.01em}
+
+/*cal*/
+.cal .knx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid #d9822b66;background:linear-gradient(90deg,#d9822b24,transparent);margin:2px 0 14px}
+.cal .knx .kic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#d9822b33;font-size:19px;flex:none}
+.cal .knx b{font:800 16px/1.25 var(--disp)}.cal .knx span{display:block;font-size:13px;color:var(--mut)}.cal .knx em{font-style:normal;color:#ffb46b;font-weight:800}
+.cal .kst{display:grid;grid-template-columns:repeat(12,minmax(74px,1fr));gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.cal .kdd{scroll-snap-align:center;position:relative;text-align:left;padding:10px 9px 9px;border-radius:15px;border:1px solid var(--ln);background:#0b1430;color:var(--tx);display:flex;flex-direction:column;gap:3px;min-height:118px;transition:.2s;cursor:pointer;font:inherit}
+.cal .kdd:hover{border-color:#3a4d8a}
+.cal .kdd .kwd{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cal .kdd .knm{font:800 26px/1 var(--disp)}.cal .kdd .kdn{font-size:11.5px;color:var(--mut);font-weight:700}
+.cal .kdd .kics{display:flex;gap:3px;flex-wrap:wrap;margin-top:auto}.cal .kdd .kics i{width:9px;height:9px;border-radius:3px;display:block}
+.cal .kdd .krl{font-size:11.5px;color:#7fe3ff;font-weight:800}
+.cal .kdd.pas{opacity:.78}.cal .kdd.pas .knm::after{content:' ✓';font-size:13px;color:var(--ok)}
+.cal .kdd.hoy{border-color:#7fe3ff;background:linear-gradient(180deg,#1fa9cc33,#0b1430);box-shadow:0 0 0 2px #1fa9cc55,0 14px 30px -14px #1fa9cc}
+.cal .kdd.hoy .kdn{color:#7fe3ff}.cal .kdd.hoy .kdn::after{content:' · HOY';font-weight:800}
+.cal .kdd.cie{border-color:#d9822b88;background:linear-gradient(180deg,#d9822b2e,#0b1430)}
+.cal .kdd.on{outline:2px solid #fff;outline-offset:1px;opacity:1}
+.cal .kley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut);margin:6px 0 12px}.cal .kley span{display:inline-flex;align-items:center;gap:6px}.cal .kley i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cal .kdet{border:1px solid var(--ln);border-radius:18px;padding:16px;background:#091128;display:grid;gap:12px}
+.cal .kdet h3{font:800 18px/1.2 var(--disp);margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.cal .kdet h3 small{font:700 12.5px var(--txt);color:var(--mut)}
+.cal .kits{display:grid;gap:8px}.cal .kit{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4}
+.cal .kit .ktg{flex:none;font:800 11px var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;color:#04101f;margin-top:1px;min-width:86px;text-align:center}
+.cal .kre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cal .kre div{border:1px solid var(--ln);border-radius:12px;padding:9px 10px}.cal .kre b{display:block;font:800 22px var(--disp)}.cal .kre span{font-size:12px;color:var(--mut)}
+.cal .kcmp{font-size:13.5px;color:var(--mut);line-height:1.45}.cal .kcmp b{color:var(--tx)}
+.cal .knv{display:flex;gap:8px}.cal .knv button{flex:1;padding:9px;border-radius:12px;border:1px solid var(--ln);background:#0d1838;color:var(--tx);font:700 13px var(--txt);cursor:pointer}.cal .knv button:disabled{opacity:.35;cursor:default}
+@media(max-width:760px){.cal .kst{grid-template-columns:repeat(12,78px)}.cal .kre b{font-size:19px}.cal .kit{font-size:14px}}
+/*cal-fin*/
 </style>
 </head>
 <body>
@@ -412,8 +439,8 @@ function vConsultores(m){var t=m.ct||0,a=m.ca||0,lec=S.D.lectura,cx=m.cx,cn=m.cn
   o+='<p class="ds" style="font-size:12.5px;color:var(--mut)">Capacidad: con '+fm(t)+' consultores, la meta de '+fm(m.meta)+' empresas pide en promedio <b style="color:var(--tx)">'+(t?(Math.round(m.meta/t*10)/10).toLocaleString('es-CO'):'–')+' empresas por consultor</b>. Hoy cada consultor con empresa lleva en promedio '+emp.toLocaleString('es-CO')+' ('+fm(m.con)+' empresas entre '+fm(a)+' consultores).</p>';
   return o+'</div>';}
 
-var IC={hoy:'<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="2"/>',q:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',emb:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',ciu:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',sim:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-function vNav(){var it=[['s-hoy','hoy','Hoy'],['s-500','q','Las 500'],['s-emb','emb','Embudo'],['s-sim','sim','Simular'],['s-ciu','ciu','Ciudades']];
+var IC={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',hoy:'<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="2"/>',q:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',emb:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',ciu:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',sim:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+function vNav(){var it=[['s-hoy','hoy','Hoy'],['s-cal','cal','Calendario'],['s-500','q','Las 500'],['s-emb','emb','Embudo'],['s-sim','sim','Simular'],['s-ciu','ciu','Ciudades']];
   return '<nav class="bnav">'+it.map(function(x){return '<button data-go="'+x[0]+'" class="'+(S.nav===x[0]?'on':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[x[1]]+'</svg>'+x[2]+'</button>';}).join('')+'</nav>';}
 var SLD=7000;
 function vStories(){var D=S.D,e=D.empresas,meta=D.meta,hoy=new Date().toLocaleDateString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long'});
@@ -511,6 +538,45 @@ function vCarrera(){var k=plan();return '<div class="car">'+(S.D.ciudades||[]).m
   return '<div class="crr'+(S.ciu===c.ciudad?' on':'')+'"><div class="hd"><b>'+h(c.ciudad)+'</b><span>'+fm(c.registradas)+' de '+fm(c.meta)+' · '+pf(v)+'</span></div><div class="trk"><div class="run" data-w="'+Math.max(v,1.5)+'"></div><div class="ag" data-w="'+va+'"></div><div class="gh" style="left:'+(k*100)+'%"></div><div class="me" data-l="'+Math.max(v,2)+'">'+h(c.ciudad.slice(0,3).toUpperCase())+'</div></div>'+
   '<div class="ft"><span><em>'+fm(c.registradas)+' de '+fm(id)+'</em> previstas a hoy con avance parejo</span><span><i style="display:inline-block;width:10px;height:4px;border-radius:2px;background:#d9822b;vertical-align:middle;margin-right:4px"></i>'+fm(c.agendadas)+' de '+fm(c.con_consultor)+' con consultor '+(c.agendadas===1?'tiene':'tienen')+' cita</span></div>'+(c.coordinador&&!S.D.lectura?'<div class="co">Contacto: coordina <b style="color:var(--tx)">'+h(nom(c.coordinador))+'</b>'+(c.coordinador.celular?' · '+h(c.coordinador.celular):'')+'</div>':'')+'</div>';}).join('')+
   '<p class="nota">La línea punteada marca cuántas empresas tendría cada ciudad al terminar hoy si el avance fuera parejo del 10 al 20 de diciembre (11 días). Es una referencia, no una meta diaria acordada.</p></div>';}
+
+/* calendario de hitos (plan operativo aprobado el 9 dic) */
+var HT={ses:['Sesiones 1 y 2','#1fa9cc'],act:['Activación','#9a72f0'],seg:['Seguimiento','#2fbf71'],com:['Comité','#ffd166'],ent:['Entrega','#d9822b'],cie:['Cierre','#ff7a7d']};
+var CAL=[
+ ['2026-12-09','Antes',[['ent','Acta de inicio. Inducción de consultores. Base de empresas cargada y asignada; formatos y plataforma listos.']]],
+ ['2026-12-10','Día 1',[['ses','Ola 1: sesiones 1 y 2.'],['ent','Radicación del plan operativo y productos de alistamiento (P1, P3, P5).']]],
+ ['2026-12-11','Día 2',[['act','Ola 1 se activa (sesiones 3 y 4).'],['ses','Ola 2: sesiones 1 y 2.'],['com','Comité 10:30 a. m. · ajustes al plan · evidencias del día 1.']]],
+ ['2026-12-12','Día 3',[['act','Ola 2 se activa.'],['ses','Ola 3: sesiones 1 y 2.'],['ent','Selección principal consolidada (P6).']]],
+ ['2026-12-13','Día 4',[['act','Ola 3 se activa.'],['ses','Ola 4: sesiones 1 y 2.'],['seg','Ola 1: seguimiento 1.'],['ent','Reemplazos y vinculación (P7).']]],
+ ['2026-12-14','Día 5',[['act','Ola 4 se activa.'],['ses','Ola 5: sesiones 1 y 2.'],['seg','Ola 2: seguimiento 1.'],['com','Comité 10:30 a. m. · entrega parcial 1.']]],
+ ['2026-12-15','Día 6',[['act','Ola 5 se activa.'],['ses','Ola 6: sesiones 1 y 2.'],['seg','Ola 1: seguimiento 2. Ola 3: seguimiento 1.'],['ent','Diagnósticos (P8) de las olas 1 a 5.']]],
+ ['2026-12-16','Día 7',[['act','Ola 6 se activa.'],['ses','Ola 7 (y rezagadas): sesiones 1 y 2. Última entrada.'],['seg','Ola 2: seguimiento 2. Ola 4: seguimiento 1.'],['com','Comité 10:30 a. m. · entrega parcial 2 · corte del informe 1.']]],
+ ['2026-12-17','Día 8',[['act','Ola 7 se activa: el 100 % de las empresas pasa por activación.'],['seg','Ola 3: seguimiento 2. Ola 5: seguimiento 1.'],['ent','Informe de corte 1 · actas de activación (P10).']]],
+ ['2026-12-18','Día 9',[['seg','Ola 4: seguimiento 2. Olas 6 y 7: seguimiento 1.'],['com','Comité 10:30 a. m. · entrega parcial 3 · preconsolidación.']]],
+ ['2026-12-19','Día 10',[['seg','Olas 5, 6 y 7: seguimiento 2. Último día de sesiones.'],['ent','Transferencia institucional · matriz de continuidad (P11) · paquete metodológico (P12).']]],
+ ['2026-12-20','Día 11',[['cie','Sin sesiones (solo contingencia en la mañana). Cierre técnico, administrativo y documental.'],['ent','Informe final, expedientes, comunicaciones y cierre (P13 a P15).']]]];
+function calHoy(){var t=hoyB(),i=-1;CAL.forEach(function(c,k){if(c[0]===t)i=k;});return i;}
+function calSel(){if(S.dia!=null)return S.dia;var t=hoyB(),i=calHoy();if(i>=0)return i;return t<CAL[0][0]?0:CAL.length-1;}
+function calF(d,o){return new Date(d+'T12:00:00').toLocaleDateString('es-CO',o);}
+function calReal(d){var x=(S.D.dias||[]).filter(function(z){return z.d===d;})[0],ac={registradas:0,aprobadas:0,agendadas:0};(S.D.dias||[]).forEach(function(z){if(z.d<=d){ac.registradas+=z.registradas||0;ac.aprobadas+=z.aprobadas||0;ac.agendadas+=z.agendadas||0;}});return {x:x,ac:ac};}
+function calProx(){var t=hoyB(),now=new Date(),hh=+now.toLocaleString('en-US',{timeZone:'America/Bogota',hour:'numeric',hour12:false});
+  for(var k=0;k<CAL.length;k++){var c=CAL[k];if(c[0]<t)continue;for(var j=0;j<c[2].length;j++){var it=c[2][j];if(it[0]==='ses'||it[0]==='act'||it[0]==='seg')continue;if(c[0]===t&&it[0]==='com'&&hh>=11)continue;return {k:k,it:it};}}return null;}
+function vCal(){var t=hoyB(),sel=calSel(),o='<div class="cal">',px=calProx();
+  if(px){var c=CAL[px.k],dd=Math.round((new Date(c[0]+'T12:00:00')-new Date(t+'T12:00:00'))/864e5),cu=dd===0?'hoy':dd===1?'mañana':'en '+dd+' días';
+    o+='<div class="knx"><span class="kic">'+(px.it[0]==='com'?'👥':px.it[0]==='cie'?'🏁':'📌')+'</span><div style="flex:1;min-width:200px"><span>Próximo hito · <em>'+cu+'</em>, '+h(calF(c[0],{weekday:'long',day:'numeric',month:'long'}))+'</span><b>'+h(px.it[1])+'</b></div><button class="go2" data-dia="'+px.k+'" style="margin:0">Ver el día →</button></div>';}
+  o+='<div class="kst" id="calst">'+CAL.map(function(c,k){var cl=c[0]<t?' pas':c[0]===t?' hoy':'';if(c[0]==='2026-12-20')cl+=' cie';if(k===sel)cl+=' on';
+    var r=calReal(c[0]),tipos=[];c[2].forEach(function(it){if(tipos.indexOf(it[0])<0)tipos.push(it[0]);});
+    return '<button class="kdd'+cl+'" data-dia="'+k+'"><span class="kwd">'+h(calF(c[0],{weekday:'short'}).replace('.',''))+'</span><span class="knm">'+new Date(c[0]+'T12:00:00').getDate()+'</span><span class="kdn">'+h(c[1])+'</span>'+
+      (c[0]<=t&&r.x&&r.x.registradas?'<span class="krl">+'+fm(r.x.registradas)+' empresas</span>':'')+'<span class="kics">'+tipos.map(function(q){return '<i title="'+HT[q][0]+'" style="background:'+HT[q][1]+'"></i>';}).join('')+'</span></button>';}).join('')+'</div>';
+  o+='<div class="kley">'+Object.keys(HT).map(function(q){return '<span><i style="background:'+HT[q][1]+'"></i>'+HT[q][0]+'</span>';}).join('')+'</div>';
+  var c=CAL[sel],r=calReal(c[0]),est=c[0]<t?'Ya pasó':c[0]===t?'Hoy':'Por venir',ola=Math.min(Math.max(sel,0),7),plan=ola*72>500?500:(sel>=7?500:ola*72);
+  o+='<div class="kdet"><h3>'+h(calF(c[0],{weekday:'long',day:'numeric',month:'long'}))+'<small>'+h(c[1])+' · '+est+'</small></h3><div class="kits">'+c[2].map(function(it){return '<div class="kit"><span class="ktg" style="background:'+HT[it[0]][1]+'">'+HT[it[0]][0]+'</span><span>'+h(it[1])+'</span></div>';}).join('')+'</div>';
+  if(c[0]<=t&&c[0]>=INI){var x=r.x||{registradas:0,aprobadas:0,agendadas:0};
+    o+='<div><div class="k" style="margin-bottom:8px">Lo que pasó en la base '+(c[0]===t?'hoy, hasta ahora':'ese día')+'</div><div class="kre"><div><b style="color:var(--c1)">'+fm(x.registradas)+'</b><span>registradas</span></div><div><b style="color:var(--c2)">'+fm(x.aprobadas)+'</b><span>aprobadas</span></div><div><b style="color:#ffb46b">'+fm(x.agendadas)+'</b><span>agendadas (sesión 1)</span></div></div></div>'+
+      '<p class="kcmp">Plan al cerrar este día: <b>'+fm(plan)+' empresas</b> en sesiones (olas de unas 72). Real acumulado: <b>'+fm(r.ac.registradas)+' registradas</b> y <b>'+fm(r.ac.agendadas)+' con primera cita</b>.</p>';}
+  else if(c[0]>t)o+='<p class="kcmp">Según el plan, al cerrar este día deberían haber entrado <b>'+fm(plan)+' empresas</b> a sus sesiones. Faltan '+Math.round((new Date(c[0]+'T12:00:00')-new Date(t+'T12:00:00'))/864e5)+' días.</p>';
+  o+='<div class="knv"><button data-dia="'+(sel-1)+'"'+(sel<=0?' disabled':'')+'>← Anterior</button><button data-dia="'+calHoy()+'"'+(calHoy()<0?' disabled':'')+'>Hoy</button><button data-dia="'+(sel+1)+'"'+(sel>=CAL.length-1?' disabled':'')+'>Siguiente →</button></div></div>';
+  return o+'<p class="nota" style="margin-top:10px">Calendario del plan operativo aprobado el 9 de diciembre (arranque jueves 10, cierre domingo 20). Las cifras de cada día salen en vivo de la base, para comparar lo planeado con lo real.</p></div>';}
+function calScroll(){var st=$('calst');if(!st)return;var b=st.querySelector('.kdd.on')||st.querySelector('.kdd.hoy');if(b)st.scrollLeft=Math.max(b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,0);}
 /* frescura en vivo */
 function frescura(){var el=$('frt'),pg=$('frp');if(!el||!S.tf)return;var sg=Math.max(Math.floor((Date.now()-S.tf)/1000),0);el.textContent=sg<5?'Actualizado ahora':'Actualizado hace '+(sg<60?sg+' s':Math.floor(sg/60)+' min');if(pg)pg.style.strokeDashoffset=(50.27*(1-Math.min(sg,30)/30)).toFixed(2);var cd=$('cdown');if(cd)cd.textContent=cuentaReg();}
 setInterval(frescura,1000);
@@ -572,7 +638,7 @@ function pintar(){var D=S.D,m=M(),v=pc(m.reg,m.meta),cort=new Date(D.corte);
   vStories()+'<div class="sub" style="margin-top:12px">'+(D.lectura?'<span class="rf" style="cursor:default">Vista de consulta</span>':'')+'<span class="rf" style="cursor:default;color:#ffb46b;border-color:#d9822b88">Cierre 20 dic · <span id="cdown">'+cuentaReg()+'</span></span><span class="fr" id="fr" title="Se actualiza solo cada 30 segundos"><svg viewBox="0 0 20 20"><circle class="bk" cx="10" cy="10" r="8" fill="none" stroke-width="3"/><circle class="pg" id="frp" cx="10" cy="10" r="8" fill="none" stroke-width="3" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span id="frt">Actualizado ahora</span></span><span>Corte <span id="corte">'+h(horaC(cort))+'</span> · se renueva solo cada 30 s</span><button class="rf" data-a="rf">Actualizar</button><button class="sal" data-a="out">Salir de este aparato</button><button class="shb" data-a="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Compartir imagen</button></div>'+chips+
   '<section id="s-hoy" class="card rv" style="margin-top:4px"><div class="hero"><div class="ring">'+ring(v,260,18,'#1fa9cc','h')+'<div class="c"><div class="n"><span data-cnt="'+m.reg+'">'+fm(m.reg)+'</span><small> / '+fm(m.meta)+'</small></div><div class="p">'+pf(v)+' de la meta</div><div class="l">empresas registradas'+(S.ciu?' en '+h(S.ciu):'')+'</div></div></div>'+
   '<div><div class="k">Cómo vamos</div><p class="frase" style="margin-top:8px">'+frase(m)+'</p><div class="minis"><div class="mini"><b>'+dq()+'</b><span>días para el cierre (20 dic), contando hoy</span></div><div class="mini"><b>'+fm(Math.max(m.meta-m.reg,0))+'</b><span>empresas faltan para la meta</span></div><div class="mini"><b style="color:'+semaf(ritmoBase(m).r,nec(m).r)[0]+'">'+fm(nec(m).r)+'</b><span>empresas por día hacen falta</span></div><div class="mini"><b style="color:#ffb46b">'+pf(pc(m.ag,m.meta))+'</b><span>de la meta ya tiene cita</span></div></div></div></div></section>'+
-  '<section id="s-car" class="card rv" style="margin-top:14px"><div class="k">Carrera al 20 de diciembre</div><h2>Dónde va cada ciudad y dónde debería ir hoy</h2>'+vCarrera()+'</section>'+'<section id="s-500" class="card rv" style="margin-top:14px"><div class="k">Las '+fm(m.meta)+', una por una</div><h2>Cada cuadro es una empresa de la meta</h2>'+v500(m)+'</section>'+
+  '<section id="s-car" class="card rv" style="margin-top:14px"><div class="k">Carrera al 20 de diciembre</div><h2>Dónde va cada ciudad y dónde debería ir hoy</h2>'+vCarrera()+'</section>'+'<section id="s-cal" class="card rv" style="margin-top:14px"><div class="k">Calendario y hitos</div><h2>Qué pasa cada día del programa</h2>'+vCal()+'</section>'+'<section id="s-500" class="card rv" style="margin-top:14px"><div class="k">Las '+fm(m.meta)+', una por una</div><h2>Cada cuadro es una empresa de la meta</h2>'+v500(m)+'</section>'+
   '<div class="g g2"><section id="s-emb" class="card rv"><div class="k">Embudo de empresas</div><h2>De la inscripción a la primera cita</h2>'+vEmbudo(m)+'</section>'+
   '<div style="display:grid;gap:14px"><section class="card rv"><div class="k">Consultores</div><h2>Totales, los que usaron su panel y los activos</h2>'+vConsultores(m)+(S.ciu?'<p class="nota" style="margin-top:8px">«Usaron su panel» se ve solo en el total del programa.</p>':'')+'</section>'+
   '<section class="card rv"><div class="k">Ritmo diario</div><h2>Lo que entra, se aprueba y se agenda cada día</h2><div class="lg" style="margin:0 0 4px"><span><i style="background:var(--c1)"></i>Registradas</span><span><i style="background:var(--c2)"></i>Aprobadas</span><span><i style="background:var(--c3)"></i>Agendadas (sesión 1)</span></div><div class="chart">'+vRitmo()+'</div><p class="nota" style="margin-top:4px">Todo el programa. Toca una barra para ver el día.</p></section></div></div>'+
@@ -583,7 +649,7 @@ function pintar(){var D=S.D,m=M(),v=pc(m.reg,m.meta),cort=new Date(D.corte);
   PIE+vNav();
   var fe=document.fullscreenElement||document.webkitFullscreenElement,old=$('sto');
   if(fe&&old&&fe===old){var tmp=document.createElement('div');tmp.innerHTML=o;var nw=tmp.querySelector('#sto');old.innerHTML=nw.innerHTML;S.pend=1;setTimeout(function(){stIr(S.si||0);var cp=$('cap');if(cp&&S.vz){cp.textContent=S.voces[S.si]||'';cp.classList.add('on');}},30);return;}
-  $('app').innerHTML=o;S.pend=0;S.t0=S.t0||Date.now();setTimeout(function(){stIr(S.si||0);navObs();},30);if(!S.first)Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(x){x.classList.add('in');});animar();}
+  $('app').innerHTML=o;S.pend=0;S.t0=S.t0||Date.now();setTimeout(function(){stIr(S.si||0);navObs();calScroll();},30);if(!S.first)Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(x){x.classList.add('in');});animar();}
 
 function animar(){var first=S.first;S.first=false;
   requestAnimationFrame(function(){requestAnimationFrame(function(){
@@ -598,7 +664,8 @@ function animar(){var first=S.first;S.first=false;
   });});}
 
 /* interacción */
-document.addEventListener('click',function(ev){var t=ev.target.closest('[data-go],[data-sd],[data-st],[data-b],[data-c],[data-paso],[data-ciu],[data-a]');if(!t)return;
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-dia],[data-go],[data-sd],[data-st],[data-b],[data-c],[data-paso],[data-ciu],[data-a]');if(!t)return;
+  if(t.hasAttribute('data-dia')){var di=+t.getAttribute('data-dia');if(di<0||di>=CAL.length)return;S.dia=di;pintar();if(navigator.vibrate)navigator.vibrate(6);return;}
   if(t.hasAttribute('data-go')){var g=document.getElementById(t.getAttribute('data-go'));if(g)g.scrollIntoView({behavior:'smooth',block:'start'});if(navigator.vibrate)navigator.vibrate(8);return;}
   if(t.hasAttribute('data-sd')){if(S.moved)return;if(S.vz){speechSynthesis.cancel();var ni=(S.si+(+t.getAttribute('data-sd'))+S.sn)%S.sn;setTimeout(function(){vozDecir(ni);},60);return;}stIr(S.si+(+t.getAttribute('data-sd')));if(navigator.vibrate)navigator.vibrate(6);return;}
   if(t.hasAttribute('data-st')){var q=+t.getAttribute('data-st');S.st=(S.st===q||!q)?0:q;pintar();return;}
@@ -622,7 +689,7 @@ function tipShow(ev){var tp=$('tip'),dd0=ev.target.closest&&ev.target.closest('[
   document.addEventListener('pointerup',function(e){clearTimeout(ht);if(S.hold){S.hold=0;S.t0=Date.now()-((parseFloat((document.querySelectorAll('.segs i b')[S.si]||{style:{}}).style.width)||0)/100*SLD);S.moved=true;setTimeout(function(){S.moved=false;},50);return;}
     if(!e.target.closest('#sto'))return;var dx=e.clientX-x0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-y0)){S.moved=true;stIr(S.si+(dx<0?1:-1));setTimeout(function(){S.moved=false;},50);}});})();
 function navObs(){if(!window.IntersectionObserver)return;if(S.no)S.no.disconnect();S.no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){S.nav=e.target.id==='s-car'?'s-hoy':e.target.id;Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===S.nav);});}});},{rootMargin:'-40% 0px -55% 0px'});
-  ['s-hoy','s-car','s-500','s-emb','s-ciu','s-sim'].forEach(function(id){var x=document.getElementById(id);if(x)S.no.observe(x);});}
+  ['s-hoy','s-car','s-cal','s-500','s-emb','s-ciu','s-sim'].forEach(function(id){var x=document.getElementById(id);if(x)S.no.observe(x);});}
 function toast(t){var el=document.getElementById('tst');if(!el){el=document.createElement('div');el.id='tst';el.className='toast';document.body.appendChild(el);}el.innerHTML='<i>🎉</i><span>'+t+'</span>';el.classList.add('on');if(navigator.vibrate)navigator.vibrate([20,40,20]);clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},5200);}
 function deltas(a,b){var o=[];(b.ciudades||[]).forEach(function(c){var p=(a.ciudades||[]).filter(function(x){return x.ciudad===c.ciudad;})[0];if(!p)return;
   var d1=c.registradas-p.registradas,d2=c.agendadas-p.agendadas,d3=c.aprobadas-p.aprobadas;
