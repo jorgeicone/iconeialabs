@@ -3181,9 +3181,9 @@ var qrcode = function() {
       else try{ sessionStorage.removeItem('pil_vale_'+N); }catch(_){}
     } else cod=sessionStorage.getItem('pil_aula_'+N)||'';
   }catch(e){}
-  /* Sin vale ni sala de esta pestaña (enlace público): se conecta sola a la sala de demostración de la sesión. */
+  /* Sin vale ni sala de esta pestaña: queda SIN SALA y pide abrirla desde el panel (14 dic). La sala de demostración solo con ?demo=1. */
   var demo=false;
-  if(!previa&&!cod&&!falla) try{ var xd=new XMLHttpRequest(); xd.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_demo',false);
+  if(!previa&&!cod&&!falla&&/[?&]demo=1(&|$)/.test(location.search)) try{ var xd=new XMLHttpRequest(); xd.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_demo',false);
     xd.setRequestHeader('apikey',LLAVE); xd.setRequestHeader('Content-Type','application/json'); xd.send(JSON.stringify({p_n:N}));
     var jd=JSON.parse(xd.responseText||'null');
     if(xd.status===200&&jd&&jd.codigo){ cod=jd.codigo; demo=true; if(jd.clave) history.replaceState(null,'',location.pathname+location.search+'#k='+jd.clave); }
