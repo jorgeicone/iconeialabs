@@ -383,7 +383,7 @@ body.live #vivochip:hover,body.live #crono:hover,body.live #timer:hover{opacity:
 #vivochip.err,#vivochip.ajena{opacity:1!important}
 /* la píldora de navegación es para el dedo: con ratón solo aparece al acercarlo */
 @media(hover:hover){
-  #vnav{opacity:.12;transition:opacity .2s}
+  #vnav{opacity:.92;transition:opacity .2s}
   #vnav:hover{opacity:1}
   /* MANDOS-FUERA-DE-LA-PROYECCION v1 · en la puesta en común (P) y en el Cierre (C) los botones
      del operador no se ven en la pantalla proyectada: aparecen al llevar el ratón al encabezado.
@@ -4215,7 +4215,7 @@ function vivoNavPintar(){
 (function(){
   const barra = document.getElementById('vnav');
   const tactil = matchMedia('(hover: none)').matches || 'ontouchstart' in window;
-  if(tactil || (!V_WEBINAR && innerWidth < 1100)) barra.classList.add('on');
+  barra.classList.add('on'); /* 15 dic (Jorge): flechas siempre visibles para pasar láminas */ void tactil;
   vivoNavPintar();
 
   /* deslizar sobre la lamina, nunca dentro del panel ni sobre un campo */
