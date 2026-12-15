@@ -1,0 +1,16 @@
+{
+  "id": "/piloto500/m",
+  "name": "Maestro 500 · MinTIC 500 Empresas con IA",
+  "short_name": "Maestro 500",
+  "lang": "es",
+  "start_url": "/piloto500/",
+  "scope": "/piloto500/",
+  "display": "standalone",
+  "background_color": "#071634",
+  "theme_color": "#071634",
+  "icons": [
+    {"src": "/piloto500/marca/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/piloto500/marca/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/piloto500/marca/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
