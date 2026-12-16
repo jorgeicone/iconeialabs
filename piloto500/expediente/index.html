@@ -134,14 +134,23 @@ function arrancar(){var p=hashP();S.eid=p.emp||null;
   if(!ll&&(p.coordinacion||!Object.keys(p).length)){ll=sessionStorage.getItem('pil_coord');if(!ll)return vClave();}
   if(!ll)return vClave();
   if(p.c||p.e||p.t||p.s)history.replaceState(null,'',base()+(S.eid?'#emp='+S.eid:'#'));
+  if(p.t)return vTerr(p.t);   /* auditoría 15 dic: el enlace de ciudad se canjea con el código por un pase */
   S.llave=ll;cargar();}
+function vTerr(t){document.getElementById('tabs').innerHTML='';document.getElementById('main').innerHTML='<div class="tarj" style="max-width:460px;margin:30px auto"><h2>Formatos y expediente</h2><p class="mut">Escribe tu código de usuario de la coordinación de tu ciudad.</p><div class="campo"><label for="tc">Código de usuario</label><input id="tc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: ABC-C-0000"></div><div id="tcm"></div><div class="btns"><button class="btn cta" id="tcb">Entrar</button></div></div>';
+  var f=function(){var c=document.getElementById('tc').value.trim().toUpperCase(),m=document.getElementById('tcm');if(!c)return;
+    rpc('pil_territorio_entrar',{p_token:t,p_codigo:c}).then(function(r){if(r&&r.error){m.innerHTML='<p class="mut">'+h(r.error==='bloqueado'?'Demasiados intentos fallidos. Espera hasta 15 minutos y vuelve a intentar.':r.error==='codigo_invalido'?'Ese código de usuario no es de esta ciudad.':'Este enlace no es válido.')+'</p>';return;}S.llave=r.pase;cargar();},function(e){m.innerHTML='<p class="mut">'+h(e.message)+'</p>';});};
+  document.getElementById('tcb').onclick=f;document.getElementById('tc').onkeydown=function(e){if(e.key==='Enter')f();};document.getElementById('tc').focus();}
 function cargar(){return rpc('pil_exp_inicio',{p_llave:S.llave}).then(function(d){S.D=d;
   if(rol()==='coordinacion'||rol()==='territorio')sessionStorage.setItem('pil_coord',S.llave);
   if(rol()==='empresa')S.eid=d.empresas[0]&&d.empresas[0].id;
   if(!S.tab)S.tab=rol()==='consultor'?'empresas':rol()==='empresa'?'empresas':'resumen';
   if(S.eid)return abrir(S.eid);pintar();},function(e){if(sessionStorage.getItem('pil_coord')===S.llave)sessionStorage.removeItem('pil_coord');document.getElementById('main').innerHTML='<div class="tarj"><h2>No se pudo abrir</h2><p>'+h(e.message)+'</p><button class="btn" onclick="vClave()">Entrar con la clave de coordinación</button></div>';});}
-function vClave(){document.getElementById('tabs').innerHTML='';document.getElementById('main').innerHTML='<div class="tarj" style="max-width:460px;margin:30px auto"><h2>Formatos y expediente</h2><p class="mut">Consultores, empresas, territorios y supervisión entran con su enlace personal. Coordinación entra con su clave.</p><div class="campo"><label for="cl">Clave de coordinación</label><input id="cl" type="password" autocomplete="current-password"></div><div class="btns"><button class="btn cta" id="clb">Entrar</button></div></div>';
-  var f=function(){S.llave=document.getElementById('cl').value.trim();if(S.llave)cargar();};document.getElementById('clb').onclick=f;document.getElementById('cl').onkeydown=function(e){if(e.key==='Enter')f();};}
+function vClave(){document.getElementById('tabs').innerHTML='';document.getElementById('main').innerHTML='<div class="tarj" style="max-width:460px;margin:30px auto"><h2>Formatos y expediente</h2><p class="mut">Consultores, empresas, territorios y supervisión entran con su enlace personal. Coordinación entra con su clave y su código de usuario.</p><div class="campo"><label for="cl">Clave de coordinación</label><input id="cl" type="password" autocomplete="current-password"></div><div class="campo"><label for="clc">Tu código de usuario</label><input id="clc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div id="clm"></div><div class="btns"><button class="btn cta" id="clb">Entrar</button></div></div>';
+  /* auditoría 15 dic: clave y código se validan juntos en la base, con límite de intentos; se usa el pase que devuelve */
+  var f=function(){var cl=document.getElementById('cl').value.trim(),cc=document.getElementById('clc').value.trim().toUpperCase(),m=document.getElementById('clm');if(!cl||!cc){m.innerHTML='<p class="mut">Escribe la clave y tu código de usuario.</p>';return;}
+    rpc('pil_maestro_entrar',{p_clave:cl,p_codigo:cc}).then(function(r){if(r&&r.error){m.innerHTML='<p class="mut">'+h(r.error==='bloqueado'?'Demasiados intentos fallidos. Espera hasta 15 minutos y vuelve a intentar.':'La clave o el código de usuario no son correctos.')+'</p>';return;}
+      S.llave=r.llave||r.pase;if(!r.llave)try{sessionStorage.setItem('pil_coord',r.pase);}catch(e){}cargar();},function(e){m.innerHTML='<p class="mut">'+h(e.message)+'</p>';});};
+  document.getElementById('clb').onclick=f;document.getElementById('cl').onkeydown=document.getElementById('clc').onkeydown=function(e){if(e.key==='Enter')f();};}
 function tabsDe(){var r=rol(),T=[];
   if(r==='empresa')return [['empresas','Mis documentos']];
   if(r!=='consultor')T.push(['resumen','Resumen']);
