@@ -665,7 +665,7 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <div class="note nosala"><b>Sin sala conectada</b>Esta es la vista sin sala. Para proyectarla con la consola, el código y el QR de la empresa, ábrela desde tu panel, en la sesión de esa empresa.</div>
     <div class="note avisofalla"><b>No se pudo abrir la sala</b>Revisa la conexión y recarga esta página (F5). Si sigue igual, vuelve a abrirla desde tu panel. Mientras tanto, la empresa puede entrar a su kit con el código que aparece en tu panel.</div>
     <div class="alz" role="group" aria-label="Aliados del programa"><span class="alg"><small>Entidad ejecutora</small><img class="alc" src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" width="640" height="119"></span><span class="alg"><small>Implementan</small><span class="ali"><img src="/piloto500/marca/imk.png" alt="" width="240" height="207"><b>Ingenieros de<br>Marketing S.A.S.</b></span><i>en alianza con</i><span class="ali"><img src="/piloto500/marca/icone.png" alt="" width="240" height="240"><b>ICONE<em>ialabs</em></b></span></span></div>
-    <p class="sig">Solo se graba si la empresa lo autorizó en su panel · Datos según la Política de Privacidad de la CCCE · Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S</b> e <span class="ico">ICONEialabs</span> · Foto: Shixart1985, CC BY 2.0</p>
+    <p class="sig">Solo se graba si la empresa lo autorizó en su panel · Datos según la Política de Privacidad de la CCCE · Convoca <b>MinTIC</b> · Entidad ejecutora: <b>Cámara Colombiana de Comercio Electrónico</b> · Implementan <b>Ingenieros de Marketing S.A.S.</b> en alianza con <span class="ico">ICONEialabs</span> · Foto: Shixart1985, CC BY 2.0</p>
   </div></section>
   <!-- 2 · Lo que haremos hoy -->
   <section class="slide franja foto" data-block="mira" data-min="2" data-titulo="Lo que haremos hoy" data-bloque="mira"><div class="inner">
@@ -727,9 +727,9 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <p class="preg">¿A qué tres clientes les vas a enviar el enlace de tu landing esta semana?</p>
     <div class="note"><b>Antes de irte</b>Guarda tu PDF en «Mis respuestas». Abre tu panel, confirma que la sesión se hizo y califícala. Ahí está también la fecha de la sesión 3 (2 horas).</div>
     <div class="live-mount" data-live="cierre" data-modo="progreso"></div>
-    <p class="sig">Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S</b> e <span class="ico">ICONEialabs</span> · www.iconeialabs.com</p>
+    <p class="sig">Convoca <b>MinTIC</b> · Entidad ejecutora: <b>Cámara Colombiana de Comercio Electrónico</b> · Implementan <b>Ingenieros de Marketing S.A.S.</b> en alianza con <span class="ico">ICONEialabs</span> · www.iconeialabs.com</p>
     <div class="alz" role="group" aria-label="Aliados del programa"><span class="alg"><small>Entidad ejecutora</small><img class="alc" src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" width="640" height="119"></span><span class="alg"><small>Implementan</small><span class="ali"><img src="/piloto500/marca/imk.png" alt="" width="240" height="207"><b>Ingenieros de<br>Marketing S.A.S.</b></span><i>en alianza con</i><span class="ali"><img src="/piloto500/marca/icone.png" alt="" width="240" height="240"><b>ICONE<em>ialabs</em></b></span></span></div>
-    <p class="sig der">ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186.</p>
+    <p class="sig der">ICONE Viva es una plataforma de ICONEialabs, de uso licenciado. © 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados. Registro ante la DNDA: radicado 1-2026-175186 · <span class="firma">ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados · Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com</span></p>
   </div></section>
 
 </div>
@@ -3179,7 +3179,7 @@ var qrcode = function() {
         x.setRequestHeader('apikey',LLAVE); x.setRequestHeader('Content-Type','application/json');
         x.send(JSON.stringify({p_token:tk.t,p_empresa:tk.e,p_n:N})); st=x.status; j=JSON.parse(x.responseText||'null'); }catch(_){ st=0; }
       if(st===200&&j&&j.codigo){ cod=j.codigo; sessionStorage.setItem('pil_aula_'+N,cod);
-        if(j.clave) history.replaceState(null,'',location.pathname+location.search+'#k='+j.clave); }
+        if(j.clave) window.__pilK=j.clave; /*16 dic: la clave ya no pasa por la barra de direcciones*/ }
       else if(st===0||st>=500) falla=true;
       else try{ sessionStorage.removeItem('pil_vale_'+N); }catch(_){}
     } else cod=sessionStorage.getItem('pil_aula_'+N)||'';
@@ -3189,7 +3189,7 @@ var qrcode = function() {
   if(!previa&&!cod&&!falla&&/[?&]demo=1(&|$)/.test(location.search)) try{ var xd=new XMLHttpRequest(); xd.open('POST',URL_BD+'/rest/v1/rpc/pil_aula_demo',false);
     xd.setRequestHeader('apikey',LLAVE); xd.setRequestHeader('Content-Type','application/json'); xd.send(JSON.stringify({p_n:N}));
     var jd=JSON.parse(xd.responseText||'null');
-    if(xd.status===200&&jd&&jd.codigo){ cod=jd.codigo; demo=true; if(jd.clave) history.replaceState(null,'',location.pathname+location.search+'#k='+jd.clave); }
+    if(xd.status===200&&jd&&jd.codigo){ cod=jd.codigo; demo=true; if(jd.clave) window.__pilK=jd.clave; }
     else if(xd.status===0||xd.status>=500) falla=true; }catch(_){ falla=true; }
   if(demo) document.body.classList.add('salademo');
   if(falla) document.body.classList.add('salafalla');
@@ -3217,6 +3217,12 @@ var qrcode = function() {
 #qrover{position:fixed;inset:0;z-index:2147483000;background:rgba(5,12,30,.95);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:22px;text-align:center;cursor:pointer}
 #qrover.on{display:flex}#qrover h3{font-family:var(--display);font-weight:900;font-size:clamp(28px,3.6vw,46px);color:#fff}#qrover h3 em{font-style:normal;color:var(--cyan)}
 #qrover .kitwrap{justify-content:center}#qrover .pil-qr{width:min(46vh,42vw);height:min(46vh,42vw);max-width:none;max-height:none}
+
+/*auditoria 16 dic: el contenido no se corta arriba, la barra no tapa los créditos y la portada cabe en 846x730*/
+.slide{justify-content:safe center;padding-bottom:max(clamp(26px,5vh,54px),64px)}
+@media (max-height:800px){.slide{padding-bottom:60px}.sig{margin-top:8px;font-size:11px}}
+.firma{opacity:.85}
+#vnav{left:auto;right:14px;transform:none}
 </style>
 
 
@@ -4283,6 +4289,7 @@ function vivoOlvidar(){
    El fragmento (#…) no viaja al servidor. Hasta el 19 nov 2026 nadie leía ese enlace. ---------- */
 function vivoClaveDeEnlace(){
   let k=null;
+  if(window.__pilK){ k=window.__pilK; window.__pilK=null; return k; }
   try{
     const m=/[#&]k=([^&]*)/.exec(location.hash||''); if(!m) return null;
     k=m[1]; try{ k=decodeURIComponent(k); }catch(_){}

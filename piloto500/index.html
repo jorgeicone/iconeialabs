@@ -1498,7 +1498,7 @@ body.acab{overflow:hidden}
     <button class="ayuda avbtn" data-a="faq" type="button" hidden>Tips y preguntas</button><button class="ayuda avbtn" data-a="avisos" type="button" hidden>Novedades</button><button class="ayuda" data-a="ayuda" type="button">Cómo funciona</button>
     <a class="yeor" href="https://yaestoyonline.co/" target="_blank" rel="noopener"><img src="/piloto500/marca/yeo.png" alt="" width="420" height="197"><span><b>Ruta gratis YEO</b><small>14 módulos · 49 videos · 6 insignias</small></span></a>
     <div class="ccr"><img src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" width="640" height="119"></div>
-    <p class="al">Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S</b> e <b>ICONEialabs</b>.</p>
+    <p class="al">Convoca <b>MinTIC</b> · Entidad ejecutora: <b>Cámara Colombiana de Comercio Electrónico</b> · Implementan <b>Ingenieros de Marketing S.A.S.</b> en alianza con <b>ICONEialabs</b>.</p>
   </div>
 </aside>
 <header class="top"><div class="top-in">
@@ -2456,7 +2456,7 @@ var AVISO_XLS='© 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los de
 function libro(activa){var M=cm(),R=ruta(),D=S.D,amb=terr()?'Territorio '+terr():sup()?'Supervisión MinTIC · Programa completo':'Programa completo',qs=S.qs,fs=S.fs;S.qs='';S.fs='';var L=segLista();S.qs=qs;S.fs=fs;
   function fr(n,t){return t?n/t:0;}function z(i,a,b){return i%2?b:a;}
   var corte='Corte: '+cuando(new Date().toISOString()),EST={mal:['Acción hoy','mal'],med:['Con pendientes','med'],ok:['Al día','ok']};
-  function cabeza(tit,n){var a=[{v:'Mintic 500 empresas IA',e:'titulo'}],b=[{v:tit+' · '+amb,e:'marca'}],c=[{v:corte+' · Convoca MinTIC · Opera la Cámara Colombiana de Comercio Electrónico · Ejecutan Ingenieros de Marketing S.A.S e ICONEialabs',e:'sub'}];for(var i=1;i<n;i++){a.push({v:'',e:'titulo'});b.push({v:'',e:'marca'});c.push({v:'',e:'sub'});}return[a,b,c,[]];}
+  function cabeza(tit,n){var a=[{v:'Mintic 500 empresas IA',e:'titulo'}],b=[{v:tit+' · '+amb,e:'marca'}],c=[{v:corte+' · Convoca MinTIC · Entidad ejecutora: Cámara Colombiana de Comercio Electrónico · Implementan Ingenieros de Marketing S.A.S. en alianza con ICONEialabs',e:'sub'}];for(var i=1;i<n;i++){a.push({v:'',e:'titulo'});b.push({v:'',e:'marca'});c.push({v:'',e:'sub'});}return[a,b,c,[]];}
   function une(n){var u=String.fromCharCode(64+n);return['A1:'+u+'1','A2:'+u+'2','A3:'+u+'3'];}
   function tabla(nombre,color,tit,cab,anchos,filas){var n=cab.length,u=n>26?'A'+String.fromCharCode(64+n-26):String.fromCharCode(64+n),F=cabeza(tit,Math.min(n,26));F.push(cab.map(function(c){return{v:c,e:'cab'};}));
     return{nombre:nombre,color:color,anchos:anchos,filas:F.concat(filas),altos:{1:34,2:22,3:20,5:34},une:une(Math.min(n,26)),fija:5,filtro:'A5:'+u+(5+Math.max(filas.length,1))};}
@@ -3433,7 +3433,7 @@ function actaHtml(A){var s=A.sesion,e=A.empresa,pr=s.pasos_ruta||[],ex=s.extra_r
     return '<div class="afir">'+(g&&g.trazo?'<img src="'+h(g.trazo)+'" alt="Firma">':g?'<div class="avac acep">Firmado electrónicamente por aceptación</div>':'<div class="avac"></div>')+'<div class="alin"><b>'+tt+'</b><br>'+(g?h(g.nombre)+' · Doc. '+h(g.documento)+'<br><small>'+h(fch(g.fecha))+', '+h(hm(g.fecha))+' · firma '+(g.modo==='presencial'?'presencial':'remota')+' en la plataforma</small>':'<small>Sin firmar</small>')+'</div></div>';}
   var dur=s.inicio&&s.fin?Math.round((new Date(s.fin)-new Date(s.inicio))/60000):null;
   return '<article class="actad"><div class="acab2"><div class="amk"><img src="expediente/imk.png" alt="" onerror="this.remove()"><span><b>Ingenieros de Marketing S.A.S.</b><small>Lidera el programa</small></span></div><i>en alianza con</i><div class="amk"><img src="expediente/icone.png" alt="" onerror="this.remove()"><span><b>ICONEialabs</b><small>Tecnología y datos</small></span></div></div>'+
-   '<p class="asub">Mintic 500 empresas IA · Convoca MinTIC · Opera la Cámara Colombiana de Comercio Electrónico</p><h1>Acta de la sesión '+s.n+' · '+h(s.titulo)+'</h1>'+
+   '<p class="asub">Mintic 500 empresas IA · Convoca MinTIC · Entidad ejecutora: Cámara Colombiana de Comercio Electrónico</p><h1>Acta de la sesión '+s.n+' · '+h(s.titulo)+'</h1>'+
    '<table><tr><th>Unidad productiva</th><td>'+h(e.nombre)+'</td><th>Ciudad</th><td>'+h(e.ciudad||'')+'</td></tr><tr><th>Razón social o titular</th><td>'+h(e.razon_social||e.contacto||'')+'</td><th>NIT o documento</th><td>'+h(e.nit||'')+'</td></tr>'+
    '<tr><th>Consultor</th><td>'+h(A.consultor||'')+'</td><th>Fase</th><td>'+h(s.fase||'')+'</td></tr><tr><th>Fecha</th><td>'+h(fch(s.inicio||s.cita||s.registrada_en))+'</td><th>Modalidad</th><td>'+(s.modalidad==='presencial'?'Presencial':s.modalidad==='virtual'?'Virtual':'')+'</td></tr>'+
    '<tr><th>Hora real</th><td>'+(s.inicio?h(hm(s.inicio))+' a '+h(hm(s.fin)):'')+(dur!==null?' ('+durTxt(dur)+')':'')+'</td><th>Horas del programa</th><td>'+h(String(s.horas||''))+'</td></tr></table>'+
