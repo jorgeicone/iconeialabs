@@ -853,6 +853,12 @@ tr[data-a]:hover td{background:#f8faff}
 #wsp span{display:flex;flex-direction:column;line-height:1.2}#wsp b{font-size:15px}#wsp small{font-size:12px;opacity:.9}
 @media (max-width:640px){#wsp{right:12px;bottom:12px;padding:9px 16px 9px 12px}#wsp.sube{bottom:76px}#wsp b{font-size:14px}}
 @media print{#wsp{display:none}}
+/*dos-botones 16 dic*/#wco{position:fixed;right:18px;bottom:80px;z-index:59;display:flex;align-items:center;gap:10px;background:#0b57d0;color:#fff;text-decoration:none;border-radius:99px;padding:10px 20px 10px 14px;font-family:var(--body);box-shadow:0 18px 34px -14px rgba(4,38,95,.7);transition:transform .15s,background .15s}
+#wco:hover{background:#0848b0;transform:translateY(-1px)}#wco:active{transform:scale(.98)}#wco.sube{bottom:144px}
+#wco svg{width:26px;height:26px;flex:none}#wco span{display:flex;flex-direction:column;line-height:1.2}#wco b{font-size:15px}#wco small{font-size:12px;opacity:.9}
+body.conwco #wsp,body.conwco #wco{min-width:290px}@media (max-width:640px){body.conwco #wsp,body.conwco #wco{min-width:0;padding:7px 14px 7px 10px;gap:8px}body.conwco #wsp svg,body.conwco #wco svg{width:22px;height:22px}body.conwco #wsp b,body.conwco #wco b{font-size:13px}body.conwco #wsp small,body.conwco #wco small{font-size:11px}#wco{right:12px;bottom:60px}#wco.sube{bottom:124px}}
+@media print{#wco{display:none}}
+body.concierre #wco{bottom:calc(var(--cz,0px) + 140px);padding:11px}body.concierre.conwco #wsp,body.concierre.conwco #wco{min-width:0;padding:11px}body.concierre #wco span{display:none}body.svvon #wco{display:none!important}
 /* panel del ecosistema */
 .pans{display:grid;gap:8px}
 .pan{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--rc)}
@@ -1999,7 +2005,7 @@ function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e
 document.addEventListener('change',function(ev){var i=ev.target;if(!i||S.modo!=='consultor'||!S.v||S.v.c!=='sesion')return;if(i.id==='rIni'){var pr=realGuarda({ri:i.value});if(!document.getElementById('rFin')&&i.value)(pr||Promise.resolve()).then(function(){pintar(false);});}else if(i.id==='rFin')realGuarda({rf:i.value});});
 function listo(){var L=document.getElementById('listo');if(!L)return;var ps=app.querySelectorAll('[data-c=paso]'),n=0;Array.prototype.forEach.call(ps,function(x){if(x.checked)n++;});
   var rq=S.v&&S.v.eid?realDe(S.v.eid,S.v.n):{};
-  var ok={real:!!(rq.mo&&rq.ri&&rq.rf&&!rq.err),guia:ps.length>0&&n===ps.length,grab:rq.mo==='presencial'||/^https:\/\/\S+/.test(((app.querySelector('[data-c=grab]')||{}).value||'').trim()),extra:Array.prototype.every.call(app.querySelectorAll('[data-c=extra]'),function(x){return x.value.trim();}),evid:!!app.querySelector('#evid .ev')};var cx=cierreOk();Object.keys(cx).forEach(function(q){ok[q]=cx[q];});
+  var ok={real:!!(rq.mo&&rq.ri&&rq.rf&&!rq.err),guia:(ps.length>0&&n===ps.length)||novExime(),grab:rq.mo==='presencial'||/^https:\/\/\S+/.test(((app.querySelector('[data-c=grab]')||{}).value||'').trim()),extra:Array.prototype.every.call(app.querySelectorAll('[data-c=extra]'),function(x){return x.value.trim();}),evid:!!app.querySelector('#evid .ev')};var cx=cierreOk();Object.keys(cx).forEach(function(q){ok[q]=cx[q];});
   Array.prototype.forEach.call(L.children,function(c){c.classList.toggle('si',!!ok[c.dataset.l]);});
   var p=document.getElementById('avP'),t=document.getElementById('avT');if(p)p.style.width=(ps.length?Math.round(n*100/ps.length):0)+'%';if(t)t.textContent=n+' de '+ps.length+' pasos';}
 /* guardado de la guía: se guarda solo, un momento después de escribir */
@@ -2435,11 +2441,22 @@ function wspTexto(){var D=S.D||{},q='la página de ingreso',y='';
   if(S.modo==='consultor'){q='el panel del consultor';if(D.consultor&&D.consultor.nombre)y='Soy '+D.consultor.nombre+(D.consultor.ciudad?', de '+D.consultor.ciudad:'')+'. ';}
   else if(S.modo==='empresa'){q='el panel de la empresa';if(D.empresa&&D.empresa.nombre)y='Somos '+D.empresa.nombre+(D.empresa.ciudad?', de '+D.empresa.ciudad:'')+'. ';}
   else if(S.modo==='coord'&&S.D){q=D.supervision?'el panel de supervisión':terr()?'el panel de territorio de '+terr():eco()?'el panel del ecosistema':'el panel maestro';if(S.tu&&S.tu.nombre)y='Soy '+S.tu.nombre+'. ';}
-  return 'Hola, escribo al soporte de ICONEialabs desde '+q+' del programa Mintic 500 empresas IA. '+y+'Necesito ayuda con: ';}
+  return 'Hola, escribo al soporte técnico de ICONEialabs desde '+q+' del programa Mintic 500 empresas IA. '+y+'Necesito ayuda con: ';}
 function flotaAjusta(){var c=document.querySelector('.cierre');document.body.classList.toggle('concierre',!!c);document.body.style.setProperty('--cz',(c?c.offsetHeight:0)+'px');}
 window.addEventListener('resize',flotaAjusta);
-function wspPinta(){var el=document.getElementById('wsp');if(!el){el=document.createElement('a');el.id='wsp';el.target='_blank';el.rel='noopener';el.setAttribute('aria-label','Escribir al soporte de ICONEialabs por WhatsApp');el.innerHTML=ic('brand_whatsapp')+'<span><b>Soporte por WhatsApp</b><small>ICONEialabs · 312 444 3740</small></span>';document.body.appendChild(el);}
-  el.href='https://wa.me/'+WSP+'?text='+encodeURIComponent(wspTexto());el.classList.toggle('sube',!!(document.getElementById('agt')&&document.getElementById('agt').innerHTML));}
+function wspPinta(){var el=document.getElementById('wsp'),con=S.modo==='consultor'&&S.D&&S.D.consultor;if(!el){el=document.createElement('a');el.id='wsp';el.target='_blank';el.rel='noopener';document.body.appendChild(el);}
+  var sub=con?'Dudas del panel, Meet o evidencias':'Dudas de la plataforma · 312 444 3740';
+  el.innerHTML=ic('brand_whatsapp')+'<span><b>Soporte técnico</b><small>'+sub+'</small></span>';el.title='Soporte técnico de ICONEialabs: cómo usar el panel, las sesiones, Meet y las evidencias';el.setAttribute('aria-label','Soporte técnico por WhatsApp: '+sub);
+  el.href='https://wa.me/'+WSP+'?text='+encodeURIComponent(wspTexto());var sube=!!(document.getElementById('agt')&&document.getElementById('agt').innerHTML);el.classList.toggle('sube',sube);
+  /* dos-botones 16 dic: consulta al coordinador de la ciudad (gestión), aparte del soporte técnico */
+  var co=con?wcoDe():null,b=document.getElementById('wco');document.body.classList.toggle('conwco',!!co);if(!co){if(b)b.remove();return;}
+  if(!b){b=document.createElement('a');b.id='wco';b.target='_blank';b.rel='noopener';document.body.appendChild(b);}
+  var pn=String(co.nombre||'').split(' ')[0];b.innerHTML=ic('users')+'<span><b>Consulta a mi coordinador</b><small>Empresas, reagendas y plazos'+(pn?' · '+h(pn):'')+'</small></span>';
+  b.title='Tu coordinador'+(co.nombre?' '+co.nombre:'')+': empresas, retiros, horarios, reagendas, entregables y plazos';b.setAttribute('aria-label','Consulta a mi coordinador por WhatsApp: empresas, reagendas y plazos');
+  b.href=wa(co.celular,wcoTexto(co));b.classList.toggle('sube',sube);}
+function wcoDe(){var q=(S.D&&S.D.equipo)||[],c=q.filter(function(p){return p.rol==='coordinador'&&String(p.celular||'').replace(/\D/g,'').length===10;})[0];return c||null;}
+function wcoTexto(co){var D=S.D||{},c=D.consultor||{},e=S.v&&S.v.eid&&(D.empresas||[]).filter(function(x){return x.id===S.v.eid;})[0],pn=String(co.nombre||'').split(' ')[0];
+  return 'Hola'+(pn?' '+pn:'')+', soy '+(c.nombre||'consultor')+(c.ciudad?', consultor de '+c.ciudad:'')+' en el programa Mintic 500 empresas IA. Te consulto por '+(e&&e.nombre?'la empresa '+e.nombre:'la empresa (nombre)')+': ';}
 function agPinta(){var el=document.getElementById('agt');if(!el){el=document.createElement('div');el.id='agt';document.body.appendChild(el);}
   if(!S.D||!S.modo||sup()){el.innerHTML='';return;}var A=S.agt||(S.agt={ab:false,h:[],va:false}),P=agMias(),o='',prev=document.getElementById('agIn'),pv=prev?prev.value:'',foco=prev&&document.activeElement===prev;
   if(!A.ab){el.innerHTML='<button class="agb" data-a="agAbre" aria-label="Abrir el agente">'+ic('sparkles')+'<span>Pregúntale al agente</span></button>';return;}
@@ -3347,7 +3364,7 @@ var FAQ=[
  ['c','Citas','Ya no puedo atender una empresa','Pídele a tu coordinador que la reasigne. No acuerdes citas por fuera del panel: toda cita se agenda en la ficha de la empresa.','no puedo atender pasar empresa reasignar otro consultor retiro'],
  ['c','Citas','¿Puedo agendar todas las sesiones de una vez?','Sí. En la ficha de la empresa, «Las sesiones que siguen»: agenda todas las pendientes, virtuales o presenciales. Cada virtual crea su propio Meet.','agendar todas varias sesiones fechas'],
  ['c','Citas','¿Qué enlace le mando a la empresa?','El de su propio panel, desde la tarjeta «Panel del empresario» de su ficha (WhatsApp o correo). No mandes el enlace general del programa.','enlace panel empresa mandar link ingresar no puede entrar'],
- ['c','Cierre','¿Por qué no me deja cerrar la sesión?','El panel te dice qué falta. Para firmar el acta necesitas: modalidad, horas, todos los pasos de la guía, uso de la presentación y del kit, campos de la sesión, al menos una imagen, qué quedó funcionando, novedades (Sí o No) y recomendaciones.','cerrar cierre firmar acta no deja falta casillas'],
+ ['c','Cierre','¿Por qué no me deja cerrar la sesión?','El panel te dice qué falta. Para firmar el acta necesitas: modalidad, horas, todos los pasos de la guía (si alguno no se pudo hacer, marca «Sí» en novedades y explica qué faltó), uso de la presentación y del kit, campos de la sesión, al menos una imagen, qué quedó funcionando, novedades (Sí o No) y recomendaciones.','cerrar cierre firmar acta no deja falta casillas'],
  ['c','Cierre','¿Cuántas imágenes puedo subir?','Hasta 12 por sesión, de máximo 5 MB cada una (imagen o PDF). Si te pasas, el panel te muestra las que sí subieron.','imagenes fotos evidencias subir capturas tope archivos'],
  ['c','Cierre','¿Cuándo llega la grabación?','Llega sola. Si hubo muchas sesiones queda en cola y tarda unas horas. No tienes que hacer nada y no hace falta para cerrar ni para firmar el acta.','grabacion llega cola enlace tarda transcripcion'],
  ['c','Cierre','Me equivoqué en un acta ya firmada','Escribe al soporte con el nombre de la empresa, la sesión y el dato correcto. Se corrige con el aval de tu coordinador y queda registrado.','acta firmada error corregir equivoque hora'],
@@ -3377,8 +3394,10 @@ function novHay(e,k){var m=e.novhay||{},v=m[k+1];if(v===true||v===false)return v
 function matUso(s,dis){var m=s.material||{};return '<div class="matuso"><p class="mut"><b>Uso del material (obligatorio)</b></p><label class="chk"><input type="checkbox" data-c="mUso" data-k="pres"'+(m.pres?' checked':'')+dis+'><span>Usé la presentación de la sesión</span></label><label class="chk"><input type="checkbox" data-c="mUso" data-k="kit"'+(m.kit?' checked':'')+dis+'><span>Compartí el kit del emprendedor</span></label></div>';}
 function cierreOk(){var e=emp(),k=S.v.n,s=e&&e.sesiones[k];if(!s)return {};var m=s.material||{},nh=novHay(e,k),nv=((document.getElementById('nove')||{}).value||'').trim();
   return {mat:!!(m.pres&&m.kit),img:Array.prototype.some.call(app.querySelectorAll('#evid .ev'),function(x){return !x.querySelector('.lnk');}),nota:!!((document.getElementById('nota')||{}).value||'').trim(),nove:nh===false||(nh===true&&!!nv),reco:!!((document.getElementById('reco')||{}).value||'').trim()};}
+/*nov-pasos 16 dic (Jorge): con novedad Sí escrita (15+ letras), la guía no exige todos los pasos*/
+function novExime(){var e=emp(),nv=((document.getElementById('nove')||{}).value||'').trim();return !!e&&novHay(e,S.v.n)===true&&nv.length>=15;}
 function cierreFalta(){var v=S.v,rq=realDe(v.eid,v.n),ps=app.querySelectorAll('[data-c=paso]'),n=0,f=[],c=cierreOk(),nh=novHay(emp(),v.n);Array.prototype.forEach.call(ps,function(x){if(x.checked)n++;});
-  if(!rq.mo)f.push('Marca si la sesión fue virtual o presencial');if(!(rq.ri&&rq.rf))f.push('La hora real de inicio y de fin');else if(rq.err)f.push('La hora real no se guardó: revisa a. m. y p. m. (las 12 del mediodía son 12:00 p. m.) y vuelve a ponerla');if(!(ps.length&&n===ps.length))f.push('Marca todos los pasos de la guía');
+  if(!rq.mo)f.push('Marca si la sesión fue virtual o presencial');if(!(rq.ri&&rq.rf))f.push('La hora real de inicio y de fin');else if(rq.err)f.push('La hora real no se guardó: revisa a. m. y p. m. (las 12 del mediodía son 12:00 p. m.) y vuelve a ponerla');if(!(ps.length&&n===ps.length)&&!novExime())f.push('Marca todos los pasos de la guía o, si no se pudieron hacer, marca «Sí» en novedades y explica qué faltó');
   if(!c.mat)f.push('Marca el uso de la presentación y del kit');if(!Array.prototype.every.call(app.querySelectorAll('[data-c=extra]'),function(x){return x.value.trim();}))f.push('Completa los datos de activación');
   if(!c.img)f.push('Sube al menos una imagen de soporte de la sesión');if(!c.nota)f.push('Escribe qué quedó funcionando o en proceso');
   if(nh===null)f.push('Di si hubo novedades (Sí o No)');else if(nh&&!c.nove)f.push('Escribe las novedades');if(!c.reco)f.push('Escribe las recomendaciones para la empresa');return f;}
