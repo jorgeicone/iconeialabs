@@ -3486,7 +3486,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   if(b.dataset.ac==='firmar')actaFirma({eid:eid,n:n,rol:b.dataset.r});else if(b.dataset.ac==='ver')actaVer(eid,n);});
 
 /*temas-consultores (pedido de Jorge, 16 dic): avisos de los consultores para su coordinador, con botón «Leída»; borradores solo para Jorge*/
-var TTIPO={reagenda:['Reagenda','calendar_event'],fuera_plazo:['Fuera de plazo','alert_triangle'],no_llego:['La empresa no llegó','user'],vencida:['Sesión sin cerrar','clock'],preguntas:['Preguntas repetidas','alert_triangle'],soporte:['Soporte','alert_triangle'],otro:['Tema','alert_triangle'],critico:['Crítico','alert_triangle'],retiro:['Posible retiro','alert_triangle']};
+var TTIPO={reagenda:['Reagenda','calendar_event'],fuera_plazo:['Fuera de plazo','alert_triangle'],no_llego:['La empresa no llegó','user'],vencida:['Sesión sin cerrar','clock'],preguntas:['Preguntas repetidas','alert_triangle'],soporte:['Soporte','alert_triangle'],otro:['Tema','alert_triangle'],critico:['Crítico','alert_triangle'],retiro:['Posible retiro','alert_triangle'],sin_agendar:['Sin agendar','clock'],cruce:['Citas cruzadas','calendar_event'],sin_evidencia:['Sin evidencia','alert_triangle'],corta:['Sesión corta','clock'],calificacion:['Calificación baja','alert_triangle']};
 function tmCarga(f){if(S.tmVa||sup()||S.modo!=='coord')return;if(!f&&S.tm&&Date.now()-S.tmT<120000)return;S.tmVa=true;
   rpc('pil_avisos_coord',{p_clave:S.token}).then(function(d){S.tm=d||{avisos:[]};},function(){S.tm=S.tm||{avisos:[],mal:1};}).then(function(){S.tmVa=false;S.tmT=Date.now();tmPinta();});}
 function tmPinta(){var x=document.getElementById('tmc');if(x&&S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'&&!S.v.cid)x.outerHTML=cTemas();}
