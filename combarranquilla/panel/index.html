@@ -52,7 +52,7 @@ details.pr summary{cursor:pointer;font-weight:700}details.pr pre{white-space:pre
 <div class="card"><h3>Mi instrucción para Zapia</h3><textarea data-n="instruccion_final"></textarea><span class="guard" data-g="instruccion_final"></span></div>
 <div class="card"><h3>Mi prototipo y mi plan de 7 días (jornada 2)</h3><textarea data-n="prototipo_plan" placeholder="Enlace de Lovable, qué vas a medir y cómo."></textarea><span class="guard" data-g="prototipo_plan"></span></div>
 
-<div id="subir"><h2>Tus archivos</h2><p class="muted">Capturas de tus pruebas en Zapia, tu prototipo, lo que quieras guardar. Hasta 10 MB por archivo. Usa datos ficticios: no subas datos de clientes reales.</p>
+<div id="subir" class="oculto"><h2>Tus archivos</h2><p class="muted">Capturas de tus pruebas en Zapia, tu prototipo, lo que quieras guardar. Hasta 10 MB por archivo. Usa datos ficticios: no subas datos de clientes reales.</p>
 <div class="card"><input type="file" id="fi"><button id="sube" class="btn" style="margin-top:10px">Subir</button><span id="sest" class="guard"></span><div id="larch" style="margin-top:10px"></div></div></div>
 
 <div id="recursos"><h2>Recursos</h2>
@@ -153,6 +153,7 @@ $('sube').onclick=async()=>{
 $('lprompts').innerHTML=D.prompts.map((p,i)=>'<details class="pr"><summary>'+esc(p.t)+'</summary><p class="muted">'+esc(p.d)+'</p><pre id="pp'+i+'">'+esc(p.p)+'</pre><button class="btn sec" data-c="'+i+'">Copiar</button></details>').join('');
 $('lprompts').addEventListener('click',e=>{ const b=e.target.closest('[data-c]'); if(!b) return; const t=$('pp'+b.dataset.c).textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500);}).catch(()=>{ const r=document.createRange(); r.selectNodeContents($('pp'+b.dataset.c)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }); });
+fetch(URL0+'/storage/v1/object/public/'+BUCKET+'/sonda.txt').then(r=>r.text()).then(t=>{ if(!/bucket not found/i.test(t)) $('subir').classList.remove('oculto'); }).catch(()=>{});
 $('entrar').onclick=()=>entrar($('cod').value);
 $('cod').addEventListener('keydown',e=>{ if(e.key==='Enter') entrar($('cod').value); });
 $('salir').onclick=()=>{ try{ localStorage.removeItem('comba_cod'); }catch(_){} location.reload(); };
