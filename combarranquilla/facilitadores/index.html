@@ -332,7 +332,20 @@ function modelo(o){
     (T.respuestas||[]).forEach(r=>{ const key=byPart[r.participante_id]; if(!key) return; if(String(r.campo).charAt(0)==='_'&&r.campo!=='_sug') return; if(r.valor==null||r.valor==='') return;
       P[key].r[d][r.bloque+'.'+r.campo]=r.valor; });
   });
-  const L=Object.values(P).map(p=>{
+  /* Una persona = un nombre. Quien se conectó dos o tres veces sacó un código por conexión:
+     se unen en una sola ficha. Gana la conexión con más respuestas; las otras llenan lo que falte. */
+  const nn=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim();
+  const cuenta_=p=>Object.keys(p.r['1']).length+Object.keys(p.r['2']).length+Object.keys(p.notas).length;
+  const G={}; Object.values(P).forEach(p=>{ const k=nn(p.nombre); if(!k||k==='sin nombre'){ G['~'+p.id]=[p]; return; } (G[k]=G[k]||[]).push(p); });
+  const U=Object.values(G).map(g=>{ g.sort((a,b)=>cuenta_(b)-cuenta_(a)); const m=g[0];
+    m.codigos=g.map(x=>x.codigo).filter(Boolean); m.conexiones=g.reduce((a,x)=>a+x.nPart['1']+x.nPart['2'],0);
+    g.slice(1).forEach(x=>{ ['1','2'].forEach(d=>{ m.nPart[d]+=x.nPart[d]; Object.keys(x.r[d]).forEach(k=>{ if(m.r[d][k]==null) m.r[d][k]=x.r[d][k]; }); });
+      Object.keys(x.notas).forEach(k=>{ if(k==='archivos'){ try{ const a=JSON.parse(m.notas.archivos||'[]').concat(JSON.parse(x.notas.archivos||'[]')); m.notas.archivos=JSON.stringify(a); }catch(_){} } else if(!String(m.notas[k]||'').trim()) m.notas[k]=x.notas[k]; });
+      if(!m.org&&x.org) m.org=x.org; if(m.sincod&&!x.sincod){ m.sincod=false; m.codigo=x.codigo; } });
+    return m; })
+   /* fuera los códigos que nunca se conectaron ni dejaron nada */
+   .filter(p=>p.nPart['1']||p.nPart['2']||cuenta_(p));
+  const L=U.map(p=>{
     const r1=p.r['1'], r2=p.r['2'];
     p.empresa=r1['entrada.empresa']||p.org||''; p.sector=String(r1['entrada.sector']||'').replace(/^[A-Z] · /,'');
     p.A=mide(r1,'entrada',D.nops1); p.Z=mide(r2,'salida',D.nops2);
@@ -492,7 +505,7 @@ function radar3D(host,mA,mZ){
 function vResumen(){ const L=M.L, S=stats(L), hayZ=S.dZ>0, J2=!!M.dias['2']&&S.j2>0;
   const k=(n,t,x,col,wide,suf,d2)=>'<div class="kpi rv'+(wide?' wide':'')+'"><i class="spark" style="background:'+(col||'#6cb6ff')+'"></i>'+((d2&&!J2)||n==null?'<b class="pend">18 dic</b>':cuenta(n,suf))+'<span>'+t+'</span>'+(x?'<small>'+x+'</small>':'')+'</div>';
   return (M.errs.length?'<p class="aviso">'+M.errs.map(esc).join('<br>')+'</p>':'')+
-   '<div class="eyebrow">Programa '+esc(PROG)+' · '+S.total+' con código'+(S.sincod?' · '+S.sincod+' sin código':'')+'</div><h1 class="big">El grupo, <em>en vivo</em></h1>'+
+   '<div class="eyebrow">Programa '+esc(PROG)+' · '+(S.total+S.sincod)+' personas'+'</div><h1 class="big">El grupo, <em>en vivo</em></h1>'+
    '<div class="hero"><div class="stage" id="st-const"><div class="cap"><div class="seg" id="etapa"><button data-e="A" class="'+(ETAPA==='A'?'on':'')+'">Entrada</button><button data-e="Z" class="'+(ETAPA==='Z'?'on':'')+'" '+(hayZ?'':'disabled title="Se activa con el diagnóstico de salida"')+'>Salida</button></div><div class="sp"></div><div class="muted" style="font-size:.84rem;max-width:300px;text-align:right">Cada luz es un empresario. Más cerca del centro, más maduro. Más grande, más pasos hechos. Arrastra para girar; toca una luz para abrir su ficha.</div></div>'+
    '<div class="ley3"><span><i style="color:#2ee6a8;background:#2ee6a8"></i>Afino</span><span><i style="color:#6cb6ff;background:#6cb6ff"></i>Ajusto</span><span><i style="color:#ffb35c;background:#ffb35c"></i>Arranco</span><span><i style="color:#51607e;background:#51607e"></i>Sin diagnóstico</span></div>'+
    '<div class="print-only" style="padding:20px">'+radarSVG(S.mA,S.mZ,380)+'</div></div>'+
@@ -538,7 +551,7 @@ function vPart(){ const L=filtrados();
 function listaH(L){ return L.length? (MODO==='tabla'?tablaH(L):'<div class="cards">'+L.map(pcard).join('')+'</div>') : '<p class="muted">Nadie coincide con la búsqueda.</p>'; }
 function vEval(){ const L=M.L;
   const bloque=d=>{ const E=evalStats(L,d), n=Math.max(0,...E.map(e=>e.n)); if(!n) return '<div class="glass rv"><h3>'+esc(D.dias[d])+'</h3><p class="muted">Aún sin respuestas.</p></div>';
-    return '<div class="glass rv"><h3>'+esc(D.dias[d])+' · '+n+' respuestas</h3><div class="rings">'+E.filter(e=>e.num).map(e=>{ const col=e.prom>=8.5?'#2ee6a8':(e.prom>=7?'#6cb6ff':'#ffb35c'); return '<div class="rg">'+anillo(e.prom*10,col,92,'<span class="v">'+e.prom+'</span>')+'<p>'+esc(e.l)+'</p></div>'; }).join('')+'</div>'+
+    return '<div class="glass rv"><h3>'+esc(D.dias[d])+'</h3><div class="rings">'+E.filter(e=>e.num).map(e=>{ const col=e.prom>=8.5?'#2ee6a8':(e.prom>=7?'#6cb6ff':'#ffb35c'); return '<div class="rg">'+anillo(e.prom*10,col,92,'<span class="v">'+e.prom+'</span>')+'<p>'+esc(e.l)+'</p></div>'; }).join('')+'</div>'+
      E.filter(e=>!e.num&&e.n).map(e=>'<h3 style="margin-top:16px">'+esc(e.l)+'</h3>'+e.txt.map(t=>'<div class="cita">'+esc(t)+'</div>').join('')).join('')+'</div>'; };
   const lista=(campo)=>{ const o=[]; ['1','2'].forEach(d=>L.forEach(p=>{ const t=p.r[d][campo]; if(t) o.push([d,p.nombre,t]); })); return o; };
   const dudas=lista('dudas.duda'), comp=lista('cierre.compromiso');
@@ -565,7 +578,7 @@ function ficha(id){ const p=M.L.find(x=>x.id===id); if(!p) return; tip(null);
   const H=p.Z||p.A, tit=p.A&&p.Z?'Antes y después':(p.Z?'Diagnóstico de salida':'Diagnóstico de entrada');
   let h='<div class="fband bg-'+FSEC(p.sector)+'"><div class="acts noprint"><button class="btn sec" onclick="print()">PDF</button><button class="btn" id="cerrar">Cerrar</button></div>'+
    '<div class="fx">'+anillo(p.actual,CSSC[niv(p.actual)],76,p.actual==null?'·':p.actual)+'<h1>'+esc(p.nombre)+'</h1></div></div><div class="fin">'+
-   '<p style="margin:0 0 6px"><span class="chip">Código <b>'+esc(p.codigo||'sin código')+'</b></span>'+(p.empresa?'<span class="chip">'+esc(p.empresa)+'</span>':'')+(p.sector?'<span class="chip">'+esc(p.sector)+'</span>':'')+
+   '<p style="margin:0 0 6px"><span class="chip">'+((p.codigos||[]).length>1?'Códigos <b>'+esc(p.codigos.join(' · '))+'</b> (se conectó '+p.codigos.length+' veces)':'Código <b>'+esc(p.codigo||'sin código')+'</b>')+'</span>'+(p.empresa?'<span class="chip">'+esc(p.empresa)+'</span>':'')+(p.sector?'<span class="chip">'+esc(p.sector)+'</span>':'')+
    '<span class="chip">Jornada 1 <b>'+(p.nPart['1']?'sí':'no')+'</b></span><span class="chip">Jornada 2 <b>'+(p.nPart['2']?'sí':'no')+'</b></span>'+(p.codigo&&!p.sincod?'<a class="chip noprint" target="_blank" rel="noopener" href="../panel/'+(ENSAYO?'?p=COMBAT':'')+'#c='+esc(p.codigo)+'">Abrir su tablero ↗</a>':'')+'</p>';
   if(H){ h+='<h2>'+tit+'</h2><div class="glass"><div class="dxg"><div style="text-align:center">'+radarSVG(p.A?p.A.dims:null,p.Z?p.Z.dims:null,330)+'</div><div>'+
     '<div class="score">'+(p.A&&p.Z?p.A.tot+' <small>→</small> '+p.Z.tot+' '+dl(p.Z.tot-p.A.tot):H.tot+'<small>de 100</small>')+' '+nb(H.tot)+'</div>'+
