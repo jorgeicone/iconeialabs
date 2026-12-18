@@ -427,7 +427,7 @@ var WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-
 
 /* llave: #j=, #t=, #k= o guardada */
 function guardar(t,v){try{sessionStorage.setItem(LS,v);localStorage.removeItem(LS);}catch(e){}}
-function persistir(d){try{if(d&&d.lectura===true){if(!localStorage.getItem(LS))localStorage.setItem(LS,JSON.stringify({v:S.llave,x:Date.now()+864e5}));}else localStorage.removeItem(LS);}catch(e){}}
+function persistir(d){try{if(d&&S.llave)localStorage.setItem(LS,JSON.stringify({v:S.llave,x:Date.now()+30*864e5}));}catch(e){}}
 function olvidar(){try{localStorage.removeItem(LS);sessionStorage.removeItem(LS);}catch(e){}}
 function leerLlave(){var m=location.hash.match(/[#&]([jtkv])=([^&]+)/);if(m){var v=decodeURIComponent(m[2]);guardar(m[1],v);history.replaceState(null,'',location.pathname);return v;}
   try{var s1=sessionStorage.getItem(LS);if(s1)return s1;var l=localStorage.getItem(LS);if(!l)return null;var o=JSON.parse(l);if(!o||!o.v||o.x<Date.now()){localStorage.removeItem(LS);return null;}return o.v;}catch(e){try{localStorage.removeItem(LS);}catch(x){}return null;}}
@@ -755,7 +755,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-di
   else if(t.getAttribute('data-a')==='voz'){vozTog();}
   else if(t.getAttribute('data-a')==='sh'){compartir();}
   else if(t.getAttribute('data-a')==='fs'){pantalla();}
-  else if(t.getAttribute('data-a')==='go'){var v=($('llv').value||'').trim();if(!v)return;S.llave=v;try{localStorage.setItem(LS,v);}catch(e){}traer();}});
+  else if(t.getAttribute('data-a')==='go'){var v=($('llv').value||'').trim();if(!v)return;S.llave=v;guardar('k',v);traer();}});
 function tipShow(ev){var tp=$('tip'),dd0=ev.target.closest&&ev.target.closest('[data-d]');
   if(dd0){var q=dd0.getAttribute('data-d').split('|'),st=+q[3];tp.innerHTML='<b>'+h(q[0])+' · cupo '+q[1]+' de '+q[2]+'</b><div><i style="background:'+(st?EST[st-1][2]:'#33467f')+'"></i>'+(st?EST[st-1][1]:'Por llegar')+'</div>';var p0=ev.touches?ev.touches[0]:ev;tp.style.opacity=1;tp.style.left=Math.min(p0.clientX+14,innerWidth-tp.offsetWidth-8)+'px';tp.style.top=(p0.clientY+window.scrollY-tp.offsetHeight-12)+'px';return;}
   var r=ev.target.closest('.hit');if(!r||!S.rd){tp.style.opacity=0;return;}
