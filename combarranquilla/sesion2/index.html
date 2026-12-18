@@ -4909,7 +4909,7 @@ function vMapaDx(pers,idx){
   pers.forEach(function(pa){
     let s=0,n=0; const pd=DXDIM_D.map(function(d){ let a=0,b=0; d.dx.forEach(function(k){ const v=String(idx[pa.id+'|entrada|'+k]||''); const x='ABCDEFG'.indexOf(v.charAt(0)); if(v&&x>=0){ a+=x/((DXOPS[k]||4)-1); b++; } }); s+=a; n+=b; return b? a/b : null; });
     if(n) emp++;
-    if(n<30) return;
+    if(n<15) return;
     comp++; const p=Math.round(100*s/n); col[p<40?'A':(p<70?'J':'F')].push(p);
     pd.forEach(function(v,j){ if(v!=null){ sum[j][0]+=v; sum[j][1]++; } });
   });
@@ -4922,7 +4922,7 @@ function vMapaDx(pers,idx){
   const ord=prom.slice().sort(function(a,b){return b.p-a.p;});
   return '<div class="mdx"><div class="mcols">'+['A','J','F'].map(function(k){ return '<div class="mcol n'+k+'"><b>'+col[k].length+'<small style="font-size:.35em;opacity:.8"> de '+comp+'</small></b><em>'+NOMS[k]+'</em><p>'+TX[k]+'</p><div class="dots">'+col[k].map(function(_,q){return '<i style="animation-delay:'+(q*40)+'ms"></i>';}).join('')+'</div></div>'; }).join('')+'</div>'+
     '<div><svg viewBox="0 0 340 300" width="100%" style="max-width:420px">'+g+'</svg></div></div>'+
-    '<div class="mnota"><b>'+comp+' de '+pers.length+'</b> terminaron el diagnóstico'+(emp>comp?' · '+(emp-comp)+' van en camino':'')+
+    '<div class="mnota"><b>'+comp+' de '+pers.length+'</b> ya tienen su resultado'+(emp>comp?' · '+(emp-comp)+' van en camino':'')+
     (comp>=3? ' · Fuerte del grupo: <b>'+vesc(ord[0].t)+'</b> · Por trabajar hoy: <b>'+vesc(ord[ord.length-1].t)+'</b>' : '')+'</div>';
 }
 /* antes y después del grupo: salida (hoy) contra salida|ini (la foto de entrada que guarda el kit con el código) */
@@ -4933,7 +4933,7 @@ function vAntesDx(pers,idx){
   pers.forEach(function(pa){
     let s=0,n=0; const pd=DXDIM_D.map(function(d){ let a=0,b=0; d.dx.forEach(function(k){ const v=String(idx[pa.id+'|salida|'+k]||''); const x='ABCDEFG'.indexOf(v.charAt(0)); if(v&&x>=0){ a+=x/((DXOPS[k]||4)-1); b++; } }); s+=a; n+=b; return b? a/b : null; });
     if(n) emp++;
-    if(n<30) return;
+    if(n<15) return;
     comp++; const p=Math.round(100*s/n); desp[niv(p)]++;
     pd.forEach(function(v,j){ if(v!=null){ sd[j][0]+=v*100; sd[j][1]++; } });
     let ini=null; try{ ini=JSON.parse(idx[pa.id+'|salida|ini']||'null'); }catch(_){}
@@ -4951,7 +4951,7 @@ function vAntesDx(pers,idx){
   const ord=pa_.filter(function(v){return v.a!=null;}).map(function(v){return {t:v.t,df:v.d-v.a};}).sort(function(a,b){return b.df-a.df;});
   return '<div class="mdx"><div class="mcols">'+['A','J','F'].map(col).join('')+'</div>'+
     '<div><svg viewBox="0 0 340 300" width="100%" style="max-width:440px">'+g+'</svg><div style="display:flex;gap:16px;justify-content:center;font-size:14px;color:#c9d6ee"><span><i style="display:inline-block;width:18px;border-top:3px dashed #ffb35c;vertical-align:middle;margin-right:6px"></i>Ayer</span><span><i style="display:inline-block;width:18px;border-top:3px solid #2ee6a8;vertical-align:middle;margin-right:6px"></i>Hoy</span></div></div></div>'+
-    '<div class="mnota"><b>'+comp+' de '+pers.length+'</b> terminaron el diagnóstico de salida'+(emp>comp?' · '+(emp-comp)+' van en camino':'')+
+    '<div class="mnota"><b>'+comp+' de '+pers.length+'</b> ya tienen su resultado de salida'+(emp>comp?' · '+(emp-comp)+' van en camino':'')+
     (par>=3? ' · Promedio: <b>'+(dtot>=0?'+':'')+Math.round(dtot/par)+' puntos</b> · <b>'+sube+'</b> subieron de nivel · Donde más avanzó el grupo: <b>'+vesc(ord[0].t)+'</b>' : (comp? ' · Con 3 que tengan su diagnóstico de ayer sale la comparación del grupo.' : ''))+'</div>';
 }
 /* cajas que salen de a una: «siguiente» revela la próxima caja antes de pasar de lámina */
