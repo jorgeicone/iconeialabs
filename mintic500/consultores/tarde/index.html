@@ -3666,6 +3666,11 @@ function vivoCodigoOk(cod, auto){
   return V_AJENA;
 }
 
+/* SOLO-DE-HOY v1 (19 dic 2026) · la sala CONS11P se reusa: cuenta solo a quienes entraron desde el día de aula-inicio (hora de Colombia). */
+function vSoloHoy(d){ try{ const m=document.querySelector('meta[name="aula-inicio"]'); if(!m||!d) return;
+  const t0=Date.parse((m.getAttribute('content')||'').slice(0,10)+'T00:00:00-05:00'); if(!t0) return;
+  const ps=(d.participantes||[]).filter(p=>Date.parse(p.creado)>=t0), ids=new Set(ps.map(p=>p.id));
+  d.participantes=ps; d.respuestas=(d.respuestas||[]).filter(r=>!r.participante_id||ids.has(r.participante_id)); }catch(_){} }
 async function vivoEntrar(auto){
   const cod=document.getElementById('vcod').value.trim().toUpperCase();
   const cla=document.getElementById('vcla').value.trim();
@@ -3691,6 +3696,7 @@ async function vivoEntrar(auto){
     err.textContent = /clave/.test(m)?'Clave incorrecta.':
       (/sesion/.test(m)?'No existe ese código.':'Sin conexión con la base. Revisa la red y vuelve a intentar; la presentación sigue andando con el teclado.');
     return; }
+  vSoloHoy(data);
   VCOD=cod; VCLA=cla; VDATA=data; VSES=data.sesion; vivoBotonCerrar();
   try{ localStorage.setItem('aula_consola',JSON.stringify({c:cod,k:cla})); }catch(_){}
   document.getElementById('vivogate').style.display='none';
@@ -3728,6 +3734,7 @@ async function vivoRefrescar(){
   let data,error; try{ ({data,error}=await vConTiempo(vsb.rpc('aula_tablero',{p_codigo:VCOD,p_clave:VCLA}))); }
   catch(e){ error=e; } finally{ VREF=false; }
   if(error){ vchip('err','sin conexión'); document.getElementById('vsync').textContent='reintentando…'; return; }
+  vSoloHoy(data);
   VDATA=data; VSES=data.sesion; vivoBotonCerrar();
   vchip('on',vEntraron(data.participantes.length||0)+' en vivo');
   document.getElementById('vsync').textContent='actualizado';
