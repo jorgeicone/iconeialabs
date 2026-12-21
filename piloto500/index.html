@@ -4138,17 +4138,23 @@ var Y={d:null,k:'',va:false,cap:{},tx:{},ab:{},ok:{}};
 function llave(){return S.modo+'|'+S.token+'|'+(S.sup?1:0);}
 function fn(){if(S.solo||!S.token)return null;if(S.modo==='empresa')return 'pil_yeo_empresa';if(S.modo==='consultor')return 'pil_yeo_consultor';if(S.modo==='coord'&&S.D)return S.sup?'pil_yeo_ccce':'pil_yeo_coord';return null;}
 function lee(){var f=fn();if(!f||Y.va)return Promise.resolve();Y.va=true;var k=llave();var a=f==='pil_yeo_coord'?{p_clave:S.token}:{p_token:S.token};
-  return rpc(f,a).then(function(d){Y.va=false;if(k!==llave())return;Y.d=d;Y.k=k;pinta();try{heroe();}catch(e){}},function(){Y.va=false;});}
+  return rpc(f,a).then(function(d){Y.va=false;if(k!==llave())return;Y.d=d;Y.k=k;pinta();try{heroe();pasos();}catch(e){}},function(){Y.va=false;});}
 function hay(){var a=document.activeElement,w=document.getElementById('yeoW');return a&&w&&w.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);}
 setInterval(function(){if(!document.hidden&&!hay())lee();},60000);
-var P0=pintar;pintar=function(a){P0(a);try{if(Y.k!==llave()){Y.d=null;Y.k=llave();Y.cap={};}pinta();if(!Y.d)lee();}catch(e){}};
+var P0=pintar;pintar=function(a){Y.cur=null;P0(a);try{if(Y.k!==llave()){Y.d=null;Y.k=llave();Y.cap={};}pinta();if(!Y.d)lee();}catch(e){}try{pasos();}catch(e){}};
+function pasos(){var c=Y.cur;if(!c||!c.b.length)return;var yb=function(b){return c.b.indexOf(b)>=0;},pre=function(n){return c.pre.indexOf(n)>=0;};
+  document.querySelectorAll('#app .paso').forEach(function(p){var m=p.querySelector('.num'),f=p.querySelector('.fase');if(!m||!f||f.dataset.y)return;var n=+m.textContent,fa=f.textContent.split(' · ')[0],t=null;
+    if((n===2&&yb(1)&&!pre(2))||(n===3&&yb(2)&&!pre(3)))t=fa+' · 1 hora con consultor + 1 h en YEO';
+    else if(n===5&&yb(3)&&!pre(5))t=fa+' · 1 hora con consultor + 1 h en YEO · seguimiento y cierre';
+    else if(n===6&&yb(3))t=pre(5)?fa+' · 1 h en YEO':fa+' · ya no aplica: el cierre va en la sesión 5';
+    if(t){f.textContent=t;f.dataset.y='1';}});}
 function q(t){return h(t);}
 function yCupo(x){var d=Y.d;if(!d||!x.ses)return null;var e=null;if(S.modo==='empresa')e=d;else if(S.modo==='consultor'&&x.eid)e=(d.empresas||[]).filter(function(z){return z.id===x.eid;})[0];if(!e)return null;
   return {b:e.bloques||[],pre:e.pre||[],h:S.modo==='empresa'?(d.horas||[]):(d.horas||[]).filter(function(z){return z.empresa_id===x.eid;})};}
 function yPill(y){if(!y)return '<em class="yh y0">YEO 1 h</em>';if(y.estado==='aceptada'||y.estado==='verificada')return '<em class="yh y1">✓ YEO 1 h</em>';if(y.estado==='enviada'||y.estado==='escalada')return '<em class="yh yr">YEO · revisión</em>';return '<em class="yh y0">YEO · sube otra</em>';}
 function yOk(y){return y&&(y.estado==='aceptada'||y.estado==='verificada');}
 var LEY='<div class="yley"><span><em class="yh c1">✓</em>consultor</span><span><em class="yh y1">✓</em>YEO aceptada</span><span><em class="yh yr">&nbsp;</em>en revisión</span><span><em class="yh c0">&nbsp;</em>falta</span></div>';
-window.yeoRuta=function(Rr,x,rt,k){Rr.classList.remove('yeoR2');var c=yCupo(x);if(!c)return;var ol=Rr.querySelector('ol');if(!c.b.length){if(ol)ol.insertAdjacentHTML('afterend','<div class="yley"><span><em class="yh c1">✓</em>con consultor, hecha</span><span><em class="yh c0">&nbsp;</em>con consultor, falta</span></div>');return;}
+window.yeoRuta=function(Rr,x,rt,k){Rr.classList.remove('yeoR2');var c=yCupo(x);Y.cur=c;if(!c)return;var ol=Rr.querySelector('ol');if(!c.b.length){if(ol)ol.insertAdjacentHTML('afterend','<div class="yley"><span><em class="yh c1">✓</em>con consultor, hecha</span><span><em class="yh c0">&nbsp;</em>con consultor, falta</span></div>');return;}
   var H={};c.h.forEach(function(z){H[z.bloque]=z;});var ses=x.ses,he=function(i){return !!(ses[i]&&ses[i].estado!=='pendiente');},yb=function(b){return c.b.indexOf(b)>=0;},R=[];
   R.push({t:rt[0].titulo,f:rt[0].fase,hc:1,ok:he(0)});
   [1,2].forEach(function(i){if(yb(i))R.push({t:rt[i].titulo,f:rt[i].fase,hc:1,ok:he(i),y:i});else R.push({t:rt[i].titulo,f:rt[i].fase,hc:2,ok:he(i)});});
