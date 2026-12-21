@@ -77,8 +77,10 @@ function pc(a,b){return b?Math.round(a*100/b):0;}
 var TIPO={sin_empezar:['Empresas sin empezar después de 3 días','La empresa tiene consultor hace más de 3 días y la sesión 1 no tiene cita.'],
   sin_leer:['Alertas de la coordinación sin leer más de 48 h','La coordinación de la ciudad no ha abierto alertas que le llegaron hace más de 2 días.'],
   sin_cerrar:['Sesiones que pasaron hace más de 48 h sin cerrar','La cita ya pasó y el consultor no ha cerrado la sesión ni ha marcado que la empresa no llegó.'],
-  no_se_hizo:['Empresas que dicen que la sesión no se hizo','El consultor cerró la sesión y la empresa respondió que no se realizó.']};
-var ORD=['no_se_hizo','sin_leer','sin_empezar','sin_cerrar'];
+  no_se_hizo:['Empresas que dicen que la sesión no se hizo','El consultor cerró la sesión y la empresa respondió que no se realizó.'],
+  sin_firma:['Actas sin la firma de la empresa después de 72 h','La sesión se cerró y la empresa no ha firmado el acta en 3 días.']};
+var ORD=['no_se_hizo','sin_leer','sin_empezar','sin_cerrar','sin_firma'];
+function ordT(){var o=ORD.slice();(S.D&&S.D.escalados||[]).forEach(function(x){if(o.indexOf(x.tipo)<0){o.push(x.tipo);TIPO[x.tipo]=TIPO[x.tipo]||[x.tipo.replace(/_/g,' '),''];}});return o;}
 function coordDe(c){var x=(S.D.ciudades||[]).find(function(z){return z.ciudad===c;});return x&&x.coord?x.coord.nombre:'';}
 function wa(n){n=String(n||'').replace(/\D/g,'');return n?'https://wa.me/57'+n.slice(-10):'';}
 function semC(c){var n=c.esc||0;return n>5||c.al_48>10?'r':n>0?'a':'v';}
@@ -90,7 +92,7 @@ function pinta(){
   var o='<section class="tarj"><h2>Lo que necesita tu atención</h2><p class="mut">Solo llega aquí lo que pone en riesgo el cierre del programa ('+dq+' '+(dq===1?'día':'días')+' para el '+h(D.cierre.slice(8,10))+' de diciembre). Toca un color para ver el detalle.</p>'
    +'<div class="sem">'+[['r','Sin leer',rojo.length],['a','Leídos, siguen abiertos',am.length],['v','Resueltos (3 días)',ve.length]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(S.filtro===x[0]?'on':'')+'"><span class="dot '+x[0]+'"></span><b>'+x[2]+'</b><small class="mut">'+x[1]+'</small></button>';}).join('')+'</div>';
   if(S.filtro){var L=S.filtro==='r'?rojo:S.filtro==='a'?am:ve;
-    o+=ORD.map(function(t){var X=L.filter(function(x){return x.tipo===t;});if(!X.length)return '';var k='t'+S.filtro+t;
+    o+=ordT().map(function(t){var X=L.filter(function(x){return x.tipo===t;});if(!X.length)return '';var k='t'+S.filtro+t;
       return '<details data-k="'+k+'"'+(S.ab[k]?' open':'')+'><summary><span class="dot '+S.filtro+'"></span>'+h(TIPO[t][0])+'<span class="cnt">'+X.length+'</span></summary><div class="dc"><p class="mut">'+h(TIPO[t][1])+'</p>'
        +X.map(function(x){return '<div class="it"><div class="tx"><b>'+h(x.titulo)+'</b><small>'+h(x.ciudad)+' · coordina '+h(coordDe(x.ciudad))+'</small><br><small>'+h(x.detalle)+'</small><br><small>Escalado '+fch(x.creado)+(x.resuelto?' · resuelto '+fch(x.resuelto):'')+'</small></div>'
         +(x.leida?'<button class="lei ok" disabled>Leída</button>':'<button class="lei" data-l="'+x.id+'">Marcar leída</button>')+'</div>';}).join('')+'</div></details>';}).join('')||'<p class="vacio">Nada en este color.</p>';}
@@ -102,7 +104,7 @@ function pinta(){
      +'<div class="bar"><i style="width:'+pl+'%;background:'+(pl>=80?'var(--ve)':pl>=50?'var(--am)':'var(--ro)')+'"></i></div>'
      +'<div class="kp"><div><b>'+c.empresas+'</b><small>empresas</small></div><div><b>'+c.iniciadas+'</b><small>iniciadas</small></div><div><b>'+c.activadas+'</b><small>activadas (sesión 4)</small></div><div><b>'+c.completas+'</b><small>ruta completa</small></div>'
      +'<div><b>'+c.sin_cita+'</b><small>sin cita de la sesión 1</small></div><div><b>'+c.sin_cerrar+'</b><small>sesiones sin cerrar +48 h</small></div><div><b>'+c.sin_consultor+'</b><small>sin consultor</small></div><div><b>'+c.esc+'</b><small>escalados abiertos</small></div></div></div></details>';}).join('')+'</section>';
-  o+='<details data-k="como"'+(S.ab.como?' open':'')+'><summary>Cómo funciona este panel</summary><div class="dc"><p>Este panel es solo tuyo. Cada vez que algo de tus coordinadores pasa uno de estos cuatro umbrales, te llega aquí y a tu correo:</p><ol>'
+  o+='<details data-k="como"'+(S.ab.como?' open':'')+'><summary>Cómo funciona este panel</summary><div class="dc"><p>Este panel es solo tuyo. Cada vez que algo de tus coordinadores pasa uno de estos estos umbrales, te llega aquí y a tu correo:</p><ol>'
    +ORD.map(function(t){return '<li><b>'+h(TIPO[t][0])+'.</b> '+h(TIPO[t][1])+'</li>';}).join('')+'</ol><p>Rojo: todavía no lo has leído. Amarillo: ya lo leíste y sigue abierto. Verde: se resolvió solo, porque el consultor o el coordinador hizo lo que faltaba. El soporte técnico, las reagendas y las dudas del día a día los atiende cada coordinador y no llegan aquí. En «Vista MinTIC» ves lo mismo que ve la supervisión.</p></div></details>';
   el.innerHTML=o;}
 function carga(){if(window.__JEFE){S.D=window.__JEFE;fin();return;}
