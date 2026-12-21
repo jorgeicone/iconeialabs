@@ -1046,5 +1046,49 @@ function descargarPDF(){
   bar.insertAdjacentElement('afterend',a);
 })();
 </script>
+<!-- AUTORIZACION-EN-EL-KIT v1 (21 dic 2026, Jorge): la empresa que no ha respondido «Autorización de tus datos» en su panel lo hace aquí, con la misma prueba. -->
+<style>
+#kaut{position:fixed;inset:0;z-index:9999;background:rgba(3,10,25,.82);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+#kaut .kc{background:var(--card,#0f1b33);color:#fff;border:1px solid rgba(0,212,255,.35);border-radius:16px;max-width:560px;width:100%;padding:20px;margin:auto;font-size:.95rem;line-height:1.45}
+#kaut h2{margin:0 0 8px;font-size:1.2rem}#kaut p{margin:0 0 10px}#kaut small{opacity:.75;display:block;margin:0 0 10px}
+#kaut label{display:block;font-weight:600;margin:10px 0 4px}#kaut .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#kaut .row .btn{flex:1;min-width:200px}
+#kaut .kerr{color:#ff8a8a;min-height:1.2em;margin-top:8px}
+</style>
+<script>
+(function(){
+  var hecho=false, mostrando=false;
+  function codigo(){try{return (typeof SES!=='undefined'&&SES&&SES.codigo)||'';}catch(e){return '';}}
+  function nombre(){try{return (typeof PAR!=='undefined'&&PAR&&PAR.nombre)||'';}catch(e){return '';}}
+  function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function visto(c){try{return sessionStorage.getItem('kaut_'+c)==='1';}catch(e){return false;}}
+  async function revisar(){
+    if(hecho||mostrando||!document.body.classList.contains('dentro')||document.body.classList.contains('cerrada'))return;
+    var c=codigo();if(!c||visto(c))return;hecho=true;
+    try{var r=await sb.rpc('pil_kit_aut_estado',{p_codigo:c});if(r.error||!r.data||r.data.respondio)return;mostrar(c,r.data.empresa);}catch(e){}
+  }
+  function mostrar(c,emp){mostrando=true;var d=document.createElement('div');d.id='kaut';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+    d.innerHTML='<div class="kc"><h2>Autorización de tus datos</h2><small>Empresa: '+esc(emp)+'</small>'+
+    '<p>Tu empresa todavía no ha respondido esta autorización. Debe responderla <b>la persona dueña o representante de la empresa</b>.</p>'+
+    '<p>La <b>Cámara Colombiana de Comercio Electrónico</b> es la responsable de tus datos en este programa (Convenio de Asociación 1663-2026 con el Fondo Único de TIC). Se usan <b>solo</b> para inscribirte, hacer el diagnóstico, acompañarte y activar tus canales de venta, hacer seguimiento y dejar los informes y evidencias del programa. Se entregan al <b>Ministerio TIC</b>, que los recibe como responsable para supervisar y cerrar el programa. No se venden ni se usan para otra cosa.</p>'+
+    '<small>Puedes conocer, actualizar, corregir o pedir que se borren tus datos, y retirar esta autorización, escribiendo a natalia.martinez@cce.org.co o a minticresponde@mintic.gov.co. Aplica la Política de Privacidad de la CCCE (versión 5, diciembre de 2026) y la Ley 1581 de 2012.</small>'+
+    '<label for="kaNom">Tu nombre completo</label><input class="txt" id="kaNom" autocomplete="name" value="'+esc(nombre())+'">'+
+    '<label for="kaDoc">Tu cédula o el NIT de la empresa</label><input class="txt" id="kaDoc" inputmode="numeric" autocomplete="off">'+
+    '<p style="margin-top:12px"><b>¿Autorizas que tus sesiones se graben?</b> Es opcional y solo sirve como evidencia del acompañamiento. Si dices que no, el programa sigue igual.</p>'+
+    '<div class="row"><button class="btn" data-g="1">Autorizo mis datos y la grabación</button><button class="btn ghost" data-g="0">Autorizo mis datos, sin grabación</button></div>'+
+    '<div class="kerr" id="kaErr"></div><div class="row"><button class="btn ghost" data-g="x">No soy el dueño · lo responde la empresa después</button></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',async function(ev){var b=ev.target.closest&&ev.target.closest('[data-g]');if(!b)return;
+      if(b.dataset.g==='x'){try{sessionStorage.setItem('kaut_'+c,'1');}catch(e){}d.remove();mostrando=false;return;}
+      var nom=document.getElementById('kaNom').value.trim(),doc=document.getElementById('kaDoc').value.trim(),er=document.getElementById('kaErr');
+      if(nom.length<5){er.textContent='Escribe tu nombre completo.';return;}if(doc.replace(/\D/g,'').length<5){er.textContent='Escribe tu cédula o el NIT de la empresa.';return;}
+      b.disabled=true;er.textContent='';
+      try{var r=await sb.rpc('pil_kit_autorizar',{p_codigo:c,p_grab:b.dataset.g==='1',p_nombre:nom,p_doc:doc});if(r.error)throw r.error;
+        try{sessionStorage.setItem('kaut_'+c,'1');}catch(e){}
+        d.querySelector('.kc').innerHTML='<h2>¡Listo, gracias!</h2><p>'+(b.dataset.g==='1'?'Quedó registrada tu autorización de datos y de grabación.':'Quedó registrada tu autorización de datos. Tus sesiones no se graban.')+' Puedes cambiarla cuando quieras en el panel de tu empresa.</p><div class="row"><button class="btn" data-g="x">Seguir con la sesión</button></div>';
+      }catch(e){b.disabled=false;er.textContent=(e&&e.message)||'No se pudo guardar. Intenta de nuevo.';}});
+  }
+  setInterval(revisar,2500);
+})();
+</script>
 </body>
 </html>
