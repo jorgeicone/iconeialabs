@@ -2631,9 +2631,10 @@ function cLista(M){var T=[['resumen','Resumen','chart_bar',''],['vivo','En vivo'
   if(lec())return T;T=T.concat([['sesiones','Sesiones','presentation',''],['material','Material','file_text','']],HOJAS.filter(function(x){return eco()||x[0]!=='costeo';}).map(function(x){return x.concat(['']);}));
   if(mae())T.push(['novedades','Novedades','alert_triangle',S.novs?S.novs.length||'':'']);
   if(window.avMae&&avMae())T.push(['avisos','Avisos en vivo','alert_triangle',S.avL?S.avL.filter(function(a){return a.estado==='activo'||a.estado==='programado';}).length||'':'']);
-  return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),[['sugerencias','Sugerencias','bulb',S.sgs?S.sgs.filter(function(s){return s.e==='recibida';}).length||'':''],['tecnico','Técnico','flag','']]):T;}
+  return eco()?[T[0],['arranque','Arranque','checklist',(S.D.pasos||[]).filter(function(x){return !x.hecho;}).length||''],['paneles','Paneles','route','']].concat(T.slice(1),(ecoInv()?[]:[['sugerencias','Sugerencias','bulb',S.sgs?S.sgs.filter(function(s){return s.e==='recibida';}).length||'':'']]),[['tecnico','Técnico','flag','']]):T;}
 function eco(){return !!(S.eco&&S.D&&S.D.tec);}
 function dir(){return S.eco&&S.D&&S.D.dir||null;}
+function ecoInv(){var y=S.D&&S.D.tec&&S.D.tec.yo;return !!(y&&y.invitado);}
 function ecoQuien(){var y=S.D&&S.D.tec&&S.D.tec.yo;return y&&y.invitado&&y.nombre?'Acceso de '+y.nombre:'Solo Jorge Hugo';}
 function cTabs(M){var T=cLista(M);
   return '<div class="cbar"><div class="ctabs" role="tablist">'+T.map(function(t){var on=S.v.tab===t[0];return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="ctab" data-t="'+t[0]+'">'+ic(t[2])+t[1]+(t[3]!==''?'<span class="n'+(t[0]==='vivo'&&t[3]?' viv':t[0]==='seguimiento'&&t[3]?' rie':'')+'">'+t[3]+'</span>':'')+'</button>';}).join('')+'</div><span class="vivo'+(S.vivoMal?' mal':'')+'" id="vivoP" aria-live="polite"><i></i><span>'+(S.vivoMal?'Sin conexión · muestra el último corte':'En vivo · '+horaC(S.vivoT||Date.now()))+'</span></span></div>';}
@@ -2894,7 +2895,7 @@ function scAtras(L,M){var r=[0,0,0];L.forEach(function(x){if(M.now-x.t>864e5)r[0
 function vCoordResumen(M){var R=ruta(),tot=M.tot,o='';
   function kp(i,n,t,txt){return k(i,pc(n,t)+'%','<em>'+n+' de '+t+'</em> '+txt,t?n*100/t:0);}
   function k(i,b,t,pct){return '<div class="kpi"><span class="ic">'+ic(i)+'</span><b>'+b+'</b><span>'+t+'</span>'+(pct==null?'':'<div class="prog"><i style="width:'+Math.min(100,Math.round(pct))+'%"></i></div>')+'</div>';}
-  o+=cTemas()+'<div id="gest">'+cGestion(M)+'</div>'+cDupA()+cAsig(M);
+  o+=cMias()+cTemas()+'<div id="gest">'+cGestion(M)+'</div>'+cDupA()+cAsig(M);
   o+='<div class="kpis seis">'+kp('building_store',M.ini,tot,'empresas iniciaron')+kp('checklist',M.ses,tot*6,'sesiones realizadas')+kp('clock',M.hrs,tot*8,'horas de acompañamiento')+kp('clipboard_check',M.conf,M.ses,'sesiones confirmadas por la empresa')+kp('rocket',M.act,tot,'empresas activadas'+(M.comp?' · '+M.comp+' con ruta completa ('+pc(M.comp,tot)+'%)':''))+k('sparkles',M.nota===null?'·':Math.round(M.nota*10)+'%',M.nota===null?'calificación de las empresas, aún sin respuestas':'<em>'+M.nota.toFixed(1)+' de 10</em> calificación de las empresas',M.nota===null?null:M.nota*10)+'</div>';
   o+='<div class="g2"><div class="pila"><section class="tarj"><div class="cab"><h2>Ahora mismo</h2><button class="sec corta" data-a="ctab" data-t="vivo">'+ic('video')+'Ver todo en vivo</button></div>';
   if(M.vivo.length)o+='<div class="vivos">'+M.vivo.slice(0,4).map(function(x){return cVivo(x,M);}).join('')+'</div>'+(M.vivo.length>4?'<p class="mut">y '+(M.vivo.length-4)+' más en la pestaña En vivo.</p>':'');
@@ -2961,7 +2962,7 @@ function vCoordDoc(k){var d=S.docs&&S.docs[k],tit=k==='kit'?'Estudio del kit dig
   if(!d){if(!S.docs&&!S.docsMal)docs();return '<section class="tarj hojat"><div class="cab"><h2>'+tit+'</h2></div>'+(S.docsMal?'<p class="aviso">'+h(S.docsMal)+'</p><button class="sec corta" data-a="docsOtra">Volver a intentar</button>':S.docs?'<p class="mut">Este documento todavía no está cargado.</p>':'<div class="docesq"><i></i><i></i><i></i><i></i></div>')+'</section>';}
   return '<section class="tarj hojat"><div class="cab"><h2>'+h(d.titulo)+'</h2><span class="mat-b"><span class="mas">Actualizado el '+h(cuando(d.actualizado).split(' · ')[0])+'</span><button class="sec corta" data-a="imprimir">'+ic('file_text')+'Imprimir o guardar en PDF</button></span></div><div class="docu docu-'+k+'">'+d.html+'</div></section>';}
 function vCoord(){if(S.v.cid)return vCoordCons();var M=cm(),t=S.v.tab||(S.v.tab='resumen');if(lec()&&!cLista(null).some(function(x){return x[0]===t;}))t=S.v.tab='resumen';
-  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='recursos'&&!sup()?vRecursos():t==='zapia'&&!sup()?vMundo():t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='evidencias'&&!sup()?vCoordEv(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()?vEcoSug():t==='novedades'&&mae()?vNov():t==='avisos'&&window.avMae&&avMae()?vAvisos():t==='anexo'?vCoordAnexo():t==='kit'||(t==='costeo'&&eco())?vCoordDoc(t):vCoordResumen(M));}
+  return cTabs(M)+aviso()+(sup()?cRv(t):'')+(t==='recursos'&&!sup()?vRecursos():t==='zapia'&&!sup()?vMundo():t==='vivo'?vCoordVivo(M):t==='consultores'?vCoordConsultores():t==='empresas'?vCoordEmpresas(M):t==='material'?vCoordMaterial():t==='sesiones'?vCoordSesiones(M):t==='seguimiento'?vCoordSeg(M):t==='evidencias'&&!sup()?vCoordEv(M):t==='paneles'&&eco()?vEcoPaneles(M):t==='tecnico'&&eco()?vEcoTecnico(M):t==='arranque'&&eco()?vEcoArranque():t==='sugerencias'&&eco()&&!ecoInv()?vEcoSug():t==='novedades'&&mae()?vNov():t==='avisos'&&window.avMae&&avMae()?vAvisos():t==='anexo'?vCoordAnexo():t==='kit'||(t==='costeo'&&eco())?vCoordDoc(t):vCoordResumen(M));}
 /* ── Consultores a fondo: métricas por consultor, cómo lo califican, qué evaluó él, puntualidad y alertas ── */
 var KCT=6; /* horas para contar un registro como «a tiempo» después del cierre agendado */
 function kcUno(c,now){var R=ruta(),es=S.D.empresas.filter(function(e){return e.consultor_id===c.id;}),
@@ -3236,15 +3237,28 @@ function sgPinta(err,ok){var el=sgEl(),M=S.sgM,v=(document.getElementById('sgX')
   if(M&&M.length)o+='<div class="sgm"><b>Tus sugerencias</b>'+M.map(function(s){var e=SGE[s.e]||SGE.recibida;return '<div class="sgi"><div><span class="chip '+e[1]+'">'+e[0]+'</span><small>'+cuando(s.f)+'</small></div><p>'+h(s.t)+'</p>'+(s.r?'<p class="sgr"><b>Respuesta:</b> '+h(s.r)+'</p>':'')+'</div>';}).join('')+'</div>';
   el.innerHTML=o+'</div>';el.classList.add('on');}
 function sgCarga(){return rpc('pil_sugerencias_mias',{p_llave:S.token}).then(function(m){S.sgM=m||[];},function(){S.sgM=S.sgM||[];});}
-function sgs(){if(S.sgs||S.sgsVa)return;S.sgsVa=true;rpc('pil_sugerencias_lista',{p_clave:S.token}).then(function(d){S.sgs=d||[];},function(){S.sgs=[];}).then(function(){S.sgsVa=false;if(S.modo==='coord'&&S.v.tab==='sugerencias')pintar(false);});}
+function sgs(){if(S.sgs||S.sgsVa)return;S.sgsVa=true;rpc('pil_sugerencias_lista',{p_clave:S.token}).then(function(d){S.sgs=d||[];},function(){S.sgs=[];}).then(function(){S.sgsVa=false;if(S.modo==='coord'&&(S.v.tab==='sugerencias'||S.v.tab==='resumen'))pintar(false);});}
+/* Sugerencias de mejora (21 dic, Jorge): solo en su panel (#j=), nunca en el de Julián ni otros; acordeón con semáforo y fecha exacta. */
+var SGPN={empresa:'Empresa',consultor:'Consultor',territorio:'Coordinación',supervision:'Supervisión',maestro:'Panel maestro',ecosistema:'Ecosistema'};
+function sgHrs(s){return Math.floor((Date.now()-new Date(s.f))/36e5);}
+function sgGrupos(){var L=S.sgs||[],v=[],p=[],r=[];L.forEach(function(s){if(s.e!=='recibida')r.push(s);else if(sgHrs(s)>=48)v.push(s);else p.push(s);});return{v:v,p:p,r:r};}
+function sgHace(s){var hr=sgHrs(s);return hr<24?'hace '+hr+' h':'hace '+Math.floor(hr/24)+(Math.floor(hr/24)===1?' día':' días');}
+function sgItem(s,resp){var e=SGE[s.e]||SGE.recibida,hrs=sgHrs(s);
+  return '<div class="sgi sgj"><div><span class="chip '+(s.e==='recibida'?(hrs>=48?'mal':'amar'):e[1])+'">'+(s.e==='recibida'?(hrs>=48?'Vencida: pasaron 48 horas':'Por responder · faltan '+Math.max(0,48-hrs)+' h'):e[0])+'</span><small><b>'+cuando(s.f)+'</b> · '+sgHace(s)+'</small></div><small class="mut">'+(SGPN[s.panel]||h(s.panel))+(s.ciudad?' · '+h(s.ciudad):'')+(s.quien?' · '+h(s.quien):'')+'</small><p>'+h(s.t)+'</p>'+
+    (s.e==='recibida'?(resp?'<label class="mut" for="sr'+s.id+'">Respuesta</label><textarea id="sr'+s.id+'" rows="2" maxlength="1500" placeholder="Qué ya lo resuelve, o cómo y cuándo se haría"></textarea><div class="btns"><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="ya_existe">Ya se puede hacer</button><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="se_hara">Se va a hacer</button><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="no_por_ahora">No por ahora</button></div>':''):(s.r?'<p class="sgr"><b>Respuesta'+(s.rf?' ('+cuando(s.rf)+')':'')+':</b> '+h(s.r)+'</p>':''))+'</div>';}
 function vEcoSug(){if(!S.sgs){sgs();return '<section class="tarj"><h2>Sugerencias de mejora</h2><div class="esq" style="height:160px"></div></section>';}
-  var L=S.sgs,pen=L.filter(function(s){return s.e==='recibida';}),PN={empresa:'Empresa',consultor:'Consultor',territorio:'Territorio',supervision:'Supervisión',maestro:'Panel maestro',ecosistema:'Ecosistema'};
-  var o='<section class="tarj"><div class="cab"><h2>Sugerencias de mejora</h2><span class="mas">'+pen.length+' por responder · '+L.length+' en total</span></div><p class="mut">Llegan desde el botón «Sugerencias de mejora» de todos los paneles. La política que ve cada persona: se revisa si ya existe algo que lo resuelve o cómo se haría, respuesta en máximo 48 horas, y sugerir no implica que se haga.</p>';
-  if(!L.length)o+='<div class="nota">'+ic('bulb')+'<div>Todavía no ha llegado ninguna sugerencia.</div></div>';
-  o+=L.map(function(s){var e=SGE[s.e]||SGE.recibida,hrs=Math.floor((Date.now()-new Date(s.f))/36e5),tarde=s.e==='recibida'&&hrs>=36;
-    return '<div class="sgi sgj"><div><span class="chip '+(tarde?'mal':e[1])+'">'+(s.e==='recibida'?(hrs>=48?'Vencida: pasaron 48 horas':'Por responder · faltan '+Math.max(0,48-hrs)+' h'):e[0])+'</span><small>'+(PN[s.panel]||s.panel)+(s.ciudad?' · '+h(s.ciudad):'')+(s.quien?' · '+h(s.quien):'')+' · '+cuando(s.f)+'</small></div><p>'+h(s.t)+'</p>'+
-      (s.e==='recibida'?'<label class="mut" for="sr'+s.id+'">Respuesta</label><textarea id="sr'+s.id+'" rows="2" maxlength="1500" placeholder="Qué ya lo resuelve, o cómo y cuándo se haría"></textarea><div class="btns"><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="ya_existe">Ya se puede hacer</button><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="se_hara">Se va a hacer</button><button class="sec corta" data-a="sgResp" data-id="'+s.id+'" data-e="no_por_ahora">No por ahora</button></div>':(s.r?'<p class="sgr"><b>Respuesta:</b> '+h(s.r)+'</p>':''))+'</div>';}).join('');
+  var L=S.sgs,G=sgGrupos();
+  var o='<section class="tarj"><div class="cab"><h2>Sugerencias de mejora</h2><span class="mas">'+(G.v.length+G.p.length)+' por responder · '+L.length+' en total</span></div><p class="mut">'+ic('user')+' Solo las ves tú. No aparecen en el panel de Julián ni en ningún otro. Llegan desde el botón «Sugerencias de mejora» de todos los paneles; quien sugiere ve que la respuesta llega en máximo 48 horas y que sugerir no implica que se haga.</p>';
+  if(!L.length)return o+'<div class="nota">'+ic('bulb')+'<div>Todavía no ha llegado ninguna sugerencia.</div></div></section>';
+  o+=accD('sgV','Vencidas · más de 48 horas sin respuesta',[G.v.length,0,0],G.v.length?G.v.map(function(s){return sgItem(s,true);}).join(''):'<p class="mut">Ninguna.</p>',G.v.length>0);
+  o+=accD('sgP','Por responder · dentro de las 48 horas',[0,G.p.length,0],G.p.length?G.p.map(function(s){return sgItem(s,true);}).join(''):'<p class="mut">Ninguna.</p>');
+  o+=accD('sgR','Respondidas',[0,0,G.r.length],G.r.length?G.r.map(function(s){return sgItem(s,false);}).join(''):'<p class="mut">Todavía no has respondido ninguna.</p>');
   return o+'</section>';}
+/* Tus alertas · solo tú (21 dic): arriba del Resumen, solo en el panel de Jorge. */
+function cMias(){if(!eco()||ecoInv())return '';if(!S.sgs){sgs();return '';}
+  var G=sgGrupos(),pen=G.v.concat(G.p);
+  var inner='<p class="mut">'+ic('user')+' Esto solo lo ves tú. Julián y los demás paneles no lo ven.</p><h3>Sugerencias de mejora sin responder</h3>'+(pen.length?pen.map(function(s){return '<div class="sgi sgj"><div><span class="chip '+(sgHrs(s)>=48?'mal':'amar')+'">'+(sgHrs(s)>=48?'Vencida':'Por responder')+'</span><small><b>'+cuando(s.f)+'</b> · '+sgHace(s)+' · '+(SGPN[s.panel]||h(s.panel))+(s.ciudad?' · '+h(s.ciudad):'')+(s.quien?' · '+h(s.quien):'')+'</small></div><p>'+h(s.t.length>220?s.t.slice(0,220)+'…':s.t)+'</p></div>';}).join(''):'<p class="mut">No hay sugerencias por responder.</p>')+'<div class="btns"><button class="sec corta" data-a="ctab" data-t="sugerencias">'+ic('bulb')+'Abrir sugerencias y responder</button></div>';
+  return accD('mias','Tus alertas · solo tú',[G.v.length,G.p.length,pen.length?0:1],inner);}
 /* ── revisión del panel de supervisión, sección por sección: aprobar, pedir ajuste, comentario y nota de voz ── */
 var RVN={resumen:'Resumen',vivo:'En vivo',seguimiento:'Seguimiento',consultores:'Consultores',empresas:'Empresas'},RVE={aprueba:['Aprobada','ok'],ajusta:['Con ajuste pedido','amar']},RVREC=null,RVAUD={},RVPL=null;
 function rvCarga(){if(S.rvVa)return;S.rvVa=true;rpc('pil_supervision_rev_leer',{p_token:S.token}).then(function(d){var R={};(d.rev||[]).forEach(function(r){R[r.s]=r;});S.rv={rev:R,voz:d.voz||[]};},function(){S.rv={rev:{},voz:[]};}).then(function(){S.rvVa=false;pintar(false);});}
@@ -3759,7 +3773,9 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 function rol(){return S.modo==='consultor'?'consultor':S.modo==='empresa'?'empresa':S.modo==='coord'?'coord':'';}
 function vistoLoc(id){try{return localStorage.getItem('pil_avv_'+id)==='1';}catch(e){return false;}}
 function vivosLee(){if(!S.D||!S.token||!rol()||S.solo||document.hidden||S.avvVa)return;S.avvVa=1;
-  rpc('pil_avisos_vivos',{p_rol:rol(),p_llave:S.token}).then(function(L){S.avvVa=0;pinta((L||[]).filter(function(a){return !a.visto&&!vistoLoc(a.id);}));},function(){S.avvVa=0;});}
+  /* 21 dic (Jorge): la respuesta a una sugerencia le llega a su autor como aviso con «Entendido». */
+  var sgR=rpc('pil_sugerencias_resp_nuevas',{p_llave:S.token}).then(function(R){return (R||[]).map(function(x){var E=SGE[x.e]||['Respondida'];return {id:'sg'+x.id,nivel:x.e==='no_por_ahora'?'info':'importante',desde:x.rf,titulo:'Respuesta a tu sugerencia del '+cuando(x.f)+': '+E[0],texto:(x.r||'')+'\n\nTu sugerencia: «'+(x.t.length>200?x.t.slice(0,200)+'…':x.t)+'»',de:'Equipo del programa · Sugerencias de mejora'};});},function(){return [];});
+  Promise.all([rpc('pil_avisos_vivos',{p_rol:rol(),p_llave:S.token}),sgR]).then(function(X){S.avvVa=0;pinta((X[0]||[]).concat(X[1]).filter(function(a){return !a.visto&&!vistoLoc(a.id);}));},function(){S.avvVa=0;});}
 window.vivosLee=vivosLee;
 function bloq(){var c=document.getElementById('avv');document.documentElement.classList.toggle('tmbloq',!!document.getElementById('tmgate')||!!(c&&c.classList.contains('avbloq')));}
 function pinta(L){var c=document.getElementById('avv');if(!L.length){if(c)c.remove();bloq();return;}
@@ -3773,7 +3789,7 @@ function pinta(L){var c=document.getElementById('avv');if(!L.length){if(c)c.remo
   if(nuevo&&L.some(function(a){return a.nivel==='urgente';})&&navigator.vibrate){try{navigator.vibrate([180,80,180]);}catch(e){}}}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-avok]');if(!b)return;var id=b.dataset.avok;try{localStorage.setItem('pil_avv_'+id,'1');}catch(e){}
   var card=b.closest('.avv');if(card)card.remove();var c=document.getElementById('avv');if(c&&!c.querySelector('.avv'))c.remove();bloq();
-  if(!S.vista)rpc('pil_aviso_vivo_visto',{p_rol:rol(),p_llave:S.token,p_id:id}).catch(function(){});});
+  if(!S.vista){if(/^sg\d+$/.test(id))rpc('pil_sugerencia_resp_vista',{p_llave:S.token,p_id:+id.slice(2)}).catch(function(){});else rpc('pil_aviso_vivo_visto',{p_rol:rol(),p_llave:S.token,p_id:id}).catch(function(){});}});
 setInterval(vivosLee,30000);setTimeout(vivosLee,4000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(vivosLee,800);});
 window.addEventListener('hashchange',function(){var c=document.getElementById('avv');if(c)c.remove();setTimeout(vivosLee,3000);});
 })();
