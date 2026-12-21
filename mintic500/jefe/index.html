@@ -78,8 +78,9 @@ var TIPO={sin_empezar:['Empresas sin empezar después de 3 días','La empresa ti
   sin_leer:['Alertas de la coordinación sin leer más de 48 h','La coordinación de la ciudad no ha abierto alertas que le llegaron hace más de 2 días.'],
   sin_cerrar:['Sesiones que pasaron hace más de 48 h sin cerrar','La cita ya pasó y el consultor no ha cerrado la sesión ni ha marcado que la empresa no llegó.'],
   no_se_hizo:['Empresas que dicen que la sesión no se hizo','El consultor cerró la sesión y la empresa respondió que no se realizó.'],
-  sin_firma:['Actas sin la firma de la empresa después de 72 h','La sesión se cerró y la empresa no ha firmado el acta en 3 días.']};
-var ORD=['no_se_hizo','sin_leer','sin_empezar','sin_cerrar','sin_firma'];
+  sin_firma:['Actas sin la firma de la empresa después de 72 h','La sesión se cerró y la empresa no ha firmado el acta en 3 días.'],
+  corrigio:['La empresa cambió «no se hizo» por «sí»','La empresa había dicho que la sesión no se hizo y luego lo cambió desde su panel. Conviene confirmarlo con ella; no se cierra solo.']};
+var ORD=['no_se_hizo','corrigio','sin_leer','sin_empezar','sin_cerrar','sin_firma'];
 function ordT(){var o=ORD.slice();(S.D&&S.D.escalados||[]).forEach(function(x){if(o.indexOf(x.tipo)<0){o.push(x.tipo);TIPO[x.tipo]=TIPO[x.tipo]||[x.tipo.replace(/_/g,' '),''];}});return o;}
 function coordDe(c){var x=(S.D.ciudades||[]).find(function(z){return z.ciudad===c;});return x&&x.coord?x.coord.nombre:'';}
 function wa(n){n=String(n||'').replace(/\D/g,'');return n?'https://wa.me/57'+n.slice(-10):'';}
