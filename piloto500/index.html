@@ -369,6 +369,33 @@ input:disabled,textarea:disabled{background:#f5f7fa;color:var(--ink2)}
 body.sinscroll{overflow:hidden}
 #evlb{position:fixed;inset:0;z-index:90;background:rgba(4,12,30,.94);display:grid;grid-template-columns:minmax(0,1fr) 340px;animation:aparece .2s both;font-family:var(--body)}
 #evlb .evlbc{display:grid;place-items:center;padding:28px;min-height:0;min-width:0}
+#evcd{position:fixed;inset:0;z-index:85;background:rgba(4,12,30,.72);display:flex;justify-content:flex-end;animation:aparece .2s both;font-family:var(--body)}
+#evcd .cdc{width:min(640px,100%);height:100%;background:var(--bg,#f4f6fb);display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px #000}
+#evcd header{display:flex;justify-content:space-between;gap:12px;padding:20px 22px 16px;background:var(--card,#fff);border-bottom:1px solid var(--line)}
+#evcd header h3{margin:2px 0 2px;font:700 22px/1.2 var(--display);color:var(--navy)}
+#evcd header small{color:var(--muted);font-size:13px}
+#evcd .cdcu{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font:600 13px var(--body);color:var(--ink2)}
+#evcd .cdcu span{display:inline-flex;align-items:center;gap:4px}#evcd .cdcu svg{width:15px;height:15px;color:var(--muted)}
+#evcd .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+#evcd .x svg{width:18px;height:18px}
+#evcd .cdb{flex:1;overflow-y:auto;padding:16px 18px 28px}
+#evcd .cdsem{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#evcd .cds{list-style:none;margin:0;padding:6px 12px 12px;display:flex;flex-direction:column;gap:10px}
+#evcd .cds li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+#evcd .cds li:first-child{border-top:0}
+#evcd .cds .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--body);background:#eef1f6;color:var(--muted)}
+#evcd .cds li.ok .n{background:#e3f6ea;color:#137a3a}#evcd .cds li.med .n{background:#fff4d6;color:#8a6100}#evcd .cds li.mal .n{background:#fde4e1;color:#b3261e}
+#evcd .cdt b{display:block;font-size:14px;color:var(--ink)}#evcd .cdt small{color:var(--muted);font-size:12.5px}
+#evcd .cdps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#evcd .cdp{width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#eef1f6;padding:0;cursor:pointer;display:grid;place-items:center}
+#evcd .cdp img,#evcd .cdp .img{width:100%;height:100%;object-fit:cover;display:block}
+#evcd .cdp .pdf{display:flex;flex-direction:column;align-items:center;gap:2px;color:#c5221f;font:600 11px var(--body)}#evcd .cdp .pdf svg{width:26px;height:26px}
+#evcd .cdp:hover{border-color:var(--brand)}
+#evcd .cdl{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--brand);font:600 13px var(--body);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
+#evcd .cdl svg{width:15px;height:15px;flex:none}
+#evcd .cdac{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}#evcd .cdac .chip svg{width:14px;height:14px}
+#evcd .cdnota{margin:14px 2px 0;color:var(--muted);font-size:12.5px}
+@media (max-width:640px){#evcd .cdc{width:100%}#evcd header{padding:16px}}
 #evlb .evlbc img{max-width:100%;max-height:calc(100dvh - 56px);border-radius:12px;box-shadow:0 30px 60px -20px #000;object-fit:contain}
 #evlb .carg{width:min(520px,80%);aspect-ratio:4/3;opacity:.25}#evlb .nd{color:#fff}
 #evlb .doc{display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;text-align:center;max-width:420px}#evlb .doc>svg{width:72px;height:72px;color:#ff8a80}#evlb .doc b{font:600 18px var(--display);word-break:break-word}
@@ -2346,7 +2373,7 @@ function evAnillo(p,tam,g,cls){var r=(tam-g)/2,C=2*Math.PI*r;return '<span class
 function evCu(n,suf){return '<b class="cu0" data-cu="'+n+'">'+n+'</b>'+(suf||'');}
 function evConsultores(M){var f=S.evf,K=M.K.filter(function(k){return !f.ciu||k.c.ciudad===f.ciu||!k.c.ciudad;}),tope=f.todos?K.length:8,sin=K.filter(function(k){return !(k.img+k.pdf+k.en+k.gr);}).length;
   return '<div class="cab"><div><p class="evey">Quién va recogiendo</p><h2>Avance por consultor</h2></div><span class="mas">'+(K.length?'<b>'+pc(K.length-sin,K.length)+'%</b> · '+(K.length-sin)+' de '+K.length+' ya recogieron algo':'')+'</span></div><div class="evks">'+K.slice(0,tope).map(function(k,i){var p=pc(k.con,k.real),nada=!(k.img+k.pdf+k.en+k.gr);
-    return '<button class="evk'+(f.c&&f.c===k.c.id?' on':'')+(nada?' nada':'')+'" style="--i:'+Math.min(i,10)+'" data-a="evcon" data-id="'+h(k.c.id)+'"'+(k.c.id?'':' disabled')+'>'+(k.real?evAnillo(p,62,7,p>=90?'ok':p>=60?'':'baja'):'<span class="evan vacia" style="width:62px;height:62px"><b>—</b></span>')
+    return '<button class="evk'+(f.c&&f.c===k.c.id?' on':'')+(nada?' nada':'')+'" style="--i:'+Math.min(i,10)+'" data-a="evabre" data-id="'+h(k.c.id)+'"'+(k.c.id?'':' disabled')+' title="Ver las evidencias de '+h(evCorto(k.c.nombre))+'">'+(k.real?evAnillo(p,62,7,p>=90?'ok':p>=60?'':'baja'):'<span class="evan vacia" style="width:62px;height:62px"><b>—</b></span>')
       +'<span class="tx"><b>'+h(evCorto(k.c.nombre))+'</b><small>'+(k.c.ciudad?h(k.c.ciudad)+' · ':'')+k.emp+' empresas</small><small class="de">'+(k.real?k.con+' de '+k.real+' sesiones con evidencia':'Aún sin sesiones realizadas')+'</small></span>'
       +'<span class="ab">'+(nada?'<span class="chip amar">Sin nada recogido</span>':'<span class="cu">'+ic('photo')+k.img+'</span><span class="cu">'+ic('file_text')+k.pdf+'</span><span class="cu">'+ic('link')+k.en+'</span><span class="cu">'+ic('video')+k.gr+'</span>')
       +(k.mini.length?'<span class="evpl">'+k.mini.slice(0,2).map(function(r){var u=S.miniaturas[r];return u?'<img src="'+h(u)+'" alt="">':'<span class="img esq" data-mini="'+h(r)+'" data-losa="1"></span>';}).join('')+'</span>':'')+'</span></button>';}).join('')+'</div>'
@@ -2399,7 +2426,8 @@ function vCoordEv(M0){if(!S.evd||Date.now()-(S.evT||0)>6e4)evCarga();if(S.evMal&
     +'<div class="filtros"><div class="busca">'+ic('search')+'<input id="buscaV" type="search" placeholder="Buscar por empresa o consultor" aria-label="Buscar evidencias" value="'+h(f.q||'')+'"></div>'
     +'<div class="segs evv"><button class="'+(f.vista!=='emp'?'on':'')+'" data-a="evvista" data-c="gal">'+ic('photo')+'Galería</button><button class="'+(f.vista==='emp'?'on':'')+'" data-a="evvista" data-c="emp">'+ic('building_store')+'Por empresa</button></div></div>'
     +'<div id="evZona">'+evZona(M)+'</div></section>';
-  if(D.fmt&&D.fmt.length){var En={};S.D.empresas.forEach(function(e){En[e.id]=e;});
+  var En={};S.D.empresas.forEach(function(e){En[e.id]=e;});D.fmt=(D.fmt||[]).filter(function(x){return En[x.e];});
+  if(D.fmt.length){
     o+='<section class="tarj te"><div class="cab"><h2>Actas y formatos del expediente</h2><span class="mas">'+D.fmt.length+' documentos</span></div><div class="tabla"><table><thead><tr><th>Empresa</th><th>Documento</th><th>Código</th><th>Firmas vigentes</th><th>Actualizado</th></tr></thead><tbody>'+D.fmt.map(function(x){var e=En[x.e];return e?'<tr><td><b>'+h(e.nombre)+'</b><small>'+h(e.ciudad)+'</small></td><td>'+h(String(x.t||'').replace(/_/g,' '))+'</td><td>'+h(x.c||'')+'</td><td>'+(x.fi?'<span class="chip ok">'+x.fi+'</span>':'<span class="chip amar">Sin firmar</span>')+'</td><td>'+(x.f?cuando(x.f):'')+'</td></tr>':'';}).join('')+'</tbody></table></div></section>';}
   return o+'</div>';}
 /* Vista previa: una pieza a pantalla completa, con sus datos y flechas para pasar a la siguiente. */
@@ -2413,8 +2441,31 @@ function evLbPinta(){var L=S.evLb,el=document.getElementById('evlb');if(!L){if(e
     +'<aside><button class="x" data-lb="x" aria-label="Cerrar">'+ic('x')+'</button><p class="k">Sesión '+p.n+(s.titulo?' · '+h(s.titulo):'')+'</p><h3>'+h(p.o.e.nombre)+'</h3><dl><dt>Consultor</dt><dd>'+h(evCorto(p.o.k.c.nombre))+'</dd><dt>Ciudad</dt><dd>'+h(p.o.e.ciudad)+'</dd><dt>Archivo</dt><dd>'+h(p.nom)+'</dd><dt>Lo subió</dt><dd>'+(p.q==='empresa'?'La empresa':'El consultor')+'</dd>'+(p.f?'<dt>Cuándo</dt><dd>'+h(cuando(p.f))+'</dd>':'')+'</dl>'
     +(u?'<a class="sec" href="'+h(u)+'" target="_blank" rel="noopener">'+ic('external_link')+'Abrir en otra pestaña</a>':'')+'<div class="nav"><button data-lb="ant" aria-label="Anterior"'+(L.i?'':' disabled')+'>'+ic('arrow_left')+'</button><span>'+(L.i+1)+' de '+L.V.length+'</span><button data-lb="sig" aria-label="Siguiente"'+(L.i<L.V.length-1?'':' disabled')+'>'+ic('arrow_right')+'</button></div></aside>';
   var x=el.querySelector('.x');if(x)x.focus();}
+/* Evidencias de un consultor (21 dic, Jorge: «le doy clic y nada»): ventana con sus empresas en acordeón y cada sesión con lo recogido. */
+function evCdAbre(id){if(!S.evd)return;S.evCd=id;evCdPinta();}
+function evCdCierra(){S.evCd=null;var el=document.getElementById('evcd');if(el)el.remove();if(!S.evLb)document.body.classList.remove('sinscroll');}
+function evCdPinta(){var id=S.evCd,el=document.getElementById('evcd');if(!id){if(el)el.remove();return;}
+  var M=evModelo(),k=M.K.filter(function(x){return x.c.id===id;})[0];if(!k){evCdCierra();return;}
+  var L=M.L.filter(function(o){return o.k===k;}),V=[],rojo=0,amar=0,verde=0,Ac={};(S.evd.act||[]).forEach(function(a){Ac[a.e+'/'+a.n]=a;});
+  var A=L.map(function(o){var malS=0,medS=0;o.ses.forEach(function(s){if(!s.hecho)return;var ar=s.piezas.some(function(q){return q.t==='img'||q.t==='pdf';});if(!ar&&!s.g&&!s.piezas.length)malS++;else if(!ar||!s.g)medS++;});
+    var sem=!o.real?'gris':malS?'mal':medS?'amar':'ok';if(sem==='mal')rojo++;else if(sem==='amar')amar++;else if(sem==='ok')verde++;
+    var filas=o.ses.map(function(s){var ar=s.piezas.some(function(q){return q.t==='img'||q.t==='pdf';}),cls=!s.hecho?'pend':ar&&s.g?'ok':s.piezas.length||s.g?'med':'mal',tt=(S.D.ruta[s.n-1]||{}).titulo||'';
+      var pz=s.piezas.map(function(q){if(q.t==='img'||q.t==='pdf'){V.push(q);var i=V.length-1,u=q.t==='img'?S.miniaturas[q.r]:'';return '<button class="cdp" data-cd="ver" data-i="'+i+'" title="'+h(q.nom)+'">'+(q.t==='pdf'?'<span class="pdf">'+ic('file_text')+'<em>PDF</em></span>':u?'<img src="'+h(u)+'" alt="" loading="lazy">':'<span class="img esq" data-mini="'+h(q.r)+'" data-losa="1"></span>')+'</button>';}
+        return '<a class="cdl" href="'+h(q.r)+'" target="_blank" rel="noopener" title="'+h(q.nom)+'">'+ic(q.t==='gr'?'video':'external_link')+(q.t==='gr'?'Grabación':h(host(q.r)))+'</a>';}).join('');
+      var ac=Ac[o.e.id+'/'+s.n],af=ac?(ac.c?1:0)+(ac.m?1:0):0,acH=s.hecho?'<div class="cdac">'+(af===2?'<span class="chip ok">'+ic('circle_check')+'Acta firmada por los dos</span>':'<span class="chip '+(af?'amar':'gris')+'">Acta: '+af+' de 2 firmas</span>')+'<button class="sec corta" data-cd="acta" data-e="'+h(o.e.id)+'" data-n="'+s.n+'">'+ic('file_text')+'Ver el acta</button></div>':'';
+      return '<li class="'+cls+'"><span class="n">'+s.n+'</span><div class="cdt"><b>Sesión '+s.n+(tt?' · '+h(tt):'')+'</b><small>'+(!s.hecho?'Aún no se ha realizado':cls==='ok'?'Soporte completo':cls==='mal'?'Realizada sin nada recogido':[ar?'':'falta foto, captura o PDF',s.g?'':'falta la grabación'].filter(Boolean).join(' y '))+'</small>'+(pz?'<div class="cdps">'+pz+'</div>':'')+acH+'</div></li>';}).join('');
+    return {sem:sem,html:'<details class="accd cde"'+(L.length===1?' open':'')+'><summary><b>'+h(evCorto(o.e.nombre))+'</b><span class="accs"><span class="accb '+(sem==='gris'?'':sem)+'">'+({mal:'🔴',amar:'🟡',ok:'🟢',gris:'⚪'})[sem]+' '+(o.real?o.con+' de '+o.real+' con evidencia':'Sin sesiones realizadas')+'</span></span></summary><ol class="cds">'+filas+'</ol></details>'};});
+  var ord={mal:0,amar:1,ok:2,gris:3};A.sort(function(a,b){return ord[a.sem]-ord[b.sem];});S.evCdV=V;
+  if(!el){el=document.createElement('div');el.id='evcd';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
+    el.addEventListener('click',function(ev){var b=ev.target.closest('[data-cd]');if(!b){if(ev.target===el)evCdCierra();return;}if(b.dataset.cd==='x')evCdCierra();else if(b.dataset.cd==='acta')actaVer(b.dataset.e,+b.dataset.n,true);else if(b.dataset.cd==='ver'){var W=S.evCdV||[],q=W[+b.dataset.i];if(q){S.evLb={V:W,i:+b.dataset.i};evLbPinta();}}});}
+  document.body.classList.add('sinscroll');el.setAttribute('aria-label','Evidencias de '+evCorto(k.c.nombre));
+  el.innerHTML='<div class="cdc"><header><div><p class="evey">'+ic('photo')+'Evidencias del consultor</p><h3>'+h(evCorto(k.c.nombre))+'</h3><small>'+(k.c.ciudad?h(k.c.ciudad)+' · ':'')+k.emp+' empresas · '+(k.real?k.con+' de '+k.real+' sesiones con evidencia':'aún sin sesiones realizadas')+'</small><span class="cdcu"><span>'+ic('photo')+k.img+' fotos</span><span>'+ic('file_text')+k.pdf+' PDF</span><span>'+ic('link')+k.en+' enlaces</span><span>'+ic('video')+k.gr+' grabaciones</span></span></div><button class="x" data-cd="x" aria-label="Cerrar">'+ic('x')+'</button></header>'
+    +'<div class="cdb">'+(A.length?'<p class="cdsem">'+(rojo?'<span class="accb mal">🔴 '+rojo+' con sesiones sin nada</span>':'')+(amar?'<span class="accb amar">🟡 '+amar+' con faltantes</span>':'')+(verde?'<span class="accb ok">🟢 '+verde+' completas</span>':'')+'</p>'+A.map(function(x){return x.html;}).join(''):'<div class="vacio2">Este consultor todavía no tiene empresas asignadas.</div>')
+    +'<p class="cdnota">Toca una foto o PDF para verlo en grande. Cada archivo se abre con un enlace privado que vence en una hora.</p></div></div>';
+  miniaturas();var x=el.querySelector('.x');if(x)x.focus();}
+document.addEventListener('keydown',function(ev){if(S.evCd&&!S.evLb&&ev.key==='Escape')evCdCierra();});
 function evLbPasa(d){var L=S.evLb;if(!L)return;var n=L.i+d;if(n<0||n>=L.V.length)return;L.i=n;evLbPinta();}
-function evLbCierra(){S.evLb=null;evLbPinta();}
+function evLbCierra(){S.evLb=null;evLbPinta();if(S.evCd&&document.getElementById('evcd'))document.body.classList.add('sinscroll');}
 document.addEventListener('keydown',function(ev){if(!S.evLb)return;if(ev.key==='Escape')evLbCierra();else if(ev.key==='ArrowRight')evLbPasa(1);else if(ev.key==='ArrowLeft')evLbPasa(-1);});
 /* Coordinadores de territorio (solo el panel maestro): a quién pertenece cada enlace y su celular para las alertas. */
 function terrs(){if(S.terrs||S.terrsVa)return;S.terrsVa=true;rpc('pil_coordinacion_territorios',{p_clave:S.token}).then(function(d){S.terrs=d||[];return rpc('pil_coordinacion_territorio_usuarios',{p_clave:S.token}).then(function(u){S.terrU=u;},function(){S.terrU=null;}).then(function(){if(eco())return rpc('pil_ecosistema_maestro_usuarios',{p_clave:S.token}).then(function(u){S.maeU=u;},function(){S.maeU=null;});});},function(){S.terrs=[];}).then(function(){S.terrsVa=false;if(S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'){var x=document.getElementById('terrs');if(x)x.outerHTML=cTerrs();}if(S.v.tab==='paneles'&&eco()){var y=document.getElementById('tbP');if(y)y.innerHTML=ecoFilas(null,null,null);}});}
@@ -3418,6 +3469,7 @@ document.addEventListener('click',function(ev){
   else if(a==='evfal'){S.evf.falta=!!t.dataset.c;S.evf.max=36;evRepinta();}
   else if(a==='evvista'){S.evf.vista=t.dataset.c;S.evf.max=36;evRepinta();}
   else if(a==='evcon'){S.evf.c=S.evf.c===t.dataset.id?'':t.dataset.id;S.evf.max=36;evRepinta();}
+  else if(a==='evabre'){S.evf.c=t.dataset.id;S.evf.max=36;evRepinta();evCdAbre(t.dataset.id);}
   else if(a==='evtodos'){S.evf.todos=!S.evf.todos;evRepinta();}
   else if(a==='evVer'){evVer(+t.dataset.i);}
   else if(a==='evfk'){S.evf.fk=t.dataset.c;pintar();}
@@ -3649,10 +3701,10 @@ function actaHtml(A){var s=A.sesion,e=A.empresa,pr=s.pasos_ruta||[],ex=s.extra_r
    '<h2>Qué quedó funcionando</h2><p>'+(s.nota?h(s.nota):'<span class="mut">Sin nota.</span>')+'</p><p class="mut">Evidencias registradas: '+s.evidencias+' · Grabación: '+(s.grabacion?'sí':'no')+' · Cerrada por el consultor: '+h(fch(s.registrada_en))+(s.confirmada_en?' · Respuesta de la empresa: '+(s.conf_ok===false?'dice que no se hizo':'confirmada')+', '+h(fch(s.confirmada_en)):'')+'</p>'+
    '<div class="afirs">'+fi('consultor','Consultor')+fi('empresa','Emprendedor')+'</div>'+
    '<p class="ahash">Firma electrónica simple dentro de la plataforma (Ley 527 de 1999 y Decreto 2364 de 2012). Huella SHA-256 del contenido: '+h(A.hash)+(A.codigo?' · Código del acta: <b>'+h(A.codigo)+'</b>':'')+'. Si el contenido cambia, la firma deja de valer.</p></article>';}
-function actaVer(eid,n){var m=document.createElement('div');m.className='acmod acver';m.innerHTML='<div class="caja ancha"><div class="actab acbar"><button class="cta corta" data-acx="pdf">'+ic('file_text')+'Descargar en PDF</button><button class="sec corta" data-acx="no">Cerrar</button></div><div id="acDoc"><p class="mut">Cargando el acta…</p></div></div>';
+function actaVer(eid,n,coord){var m=document.createElement('div');m.className='acmod acver';m.innerHTML='<div class="caja ancha"><div class="actab acbar"><button class="cta corta" data-acx="pdf">'+ic('file_text')+'Descargar en PDF</button><button class="sec corta" data-acx="no">Cerrar</button></div><div id="acDoc"><p class="mut">Cargando el acta…</p></div></div>';
   document.body.appendChild(m);document.body.classList.add('acab');function fin(){m.remove();if(!document.querySelector('.acmod'))document.body.classList.remove('acab');}
   m.addEventListener('click',function(ev){var b=ev.target.closest('[data-acx]');if(!b){if(ev.target===m)fin();return;}if(b.dataset.acx==='no')fin();else if(b.dataset.acx==='pdf'){var t=document.title,A=ACDOC[eid+'/'+n];if(A)document.title='Acta sesion '+n+' - '+A.empresa.nombre.replace(/[^\wÁÉÍÓÚáéíóúÑñ ]/g,'');document.body.classList.add('acimp');window.print();setTimeout(function(){document.body.classList.remove('acimp');document.title=t;},400);}});
-  rpc('pil_acta_ver',{p_token:S.token,p_empresa:eid,p_n:n}).then(function(A){ACDOC[eid+'/'+n]=A;var d=m.querySelector('#acDoc');if(d)d.innerHTML=actaHtml(A);},function(e){var d=m.querySelector('#acDoc');if(d)d.innerHTML='<div class="nota mal">'+h(e.message)+'</div>';});}
+  (coord?rpc('pil_coordinacion_acta_ver',{p_clave:S.token,p_empresa:eid,p_n:+n}):rpc('pil_acta_ver',{p_token:S.token,p_empresa:eid,p_n:n})).then(function(A){ACDOC[eid+'/'+n]=A;var d=m.querySelector('#acDoc');if(d)d.innerHTML=actaHtml(A);},function(e){var d=m.querySelector('#acDoc');if(d)d.innerHTML='<div class="nota mal">'+h(e.message)+'</div>';});}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ac]');if(!b)return;var eid=b.dataset.e,n=+b.dataset.n;
   if(b.dataset.ac==='firmar')actaFirma({eid:eid,n:n,rol:b.dataset.r});else if(b.dataset.ac==='ver')actaVer(eid,n);});
 
