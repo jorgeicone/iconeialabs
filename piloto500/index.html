@@ -1802,7 +1802,8 @@ function agxValida(e,lista){var X=S.agx,prev=null,k=sigIdx(e.sesiones);if(e.sesi
     if(usa){var r=ruta()[i];if(!/^\d{4}-\d{2}-\d{2}$/.test(g.f)||!/^\d{2}:\d{2}$/.test(g.h))return 'Sesión '+r.n+': elige la fecha y la hora.';
       if(g.mo!=='virtual'&&g.mo!=='presencial')return 'Sesión '+r.n+': elige si será virtual o presencial.';
       if(g.mo==='presencial'&&!(g.l||'').trim())return 'Sesión '+r.n+': escribe el lugar o la dirección.';
-      d=new Date(g.f+'T'+g.h+':00');if(d<new Date())return 'Sesión '+r.n+': la fecha ya pasó.';}
+      d=new Date(g.f+'T'+g.h+':00');if(d<new Date())return 'Sesión '+r.n+': la fecha ya pasó.';
+      if(+String(g.h).slice(0,2)<6)return 'Sesión '+r.n+': la hora quedó de madrugada ('+g.h+'). Revisa si es a. m. o p. m.';}
     else if(s.cita_inicio)d=new Date(s.cita_inicio);
     if(d){if(prev&&d<=prev)return 'Sesión '+ruta()[i].n+': debe quedar después de la sesión anterior.';prev=d;}}
   return '';}
@@ -2230,7 +2231,7 @@ function seg(e,now){var R=ruta(),mal=[],med=[],k=e._k,n=e._n,x={ev:0,gr:0,conf:0
   var dfa=fa?Math.floor((now-new Date(fa))/864e5):0;
   if(fa&&e.ses[4].e==='pendiente'&&dfa>2)mal.push('Seguimiento 1 atrasado: iba a los 2 días de la activación');
   if(fa&&e.ses[5].e==='pendiente'&&dfa>4)mal.push('Seguimiento 2 atrasado: iba a los 4 días de la activación');
-  if(pend&&now>CIERRE)mal.push('Pasó el sábado 19 de diciembre con sesiones pendientes');
+  if(pend&&now>CIERRE)mal.push('Pasó el 27 de diciembre con sesiones pendientes');
   if(x.nota!==null&&x.nota<6)mal.push('Calificación menor a 6 de 10');
   if(!n)med.push('No ha empezado');
   if(k>=0&&!e.ses[k].c)med.push('Sin agendar la sesión '+(k+1));
@@ -2577,7 +2578,7 @@ function cm(){var now=Date.now(),R=ruta(),E=S.D.empresas,nomC={};S.D.consultores
   ['entrada','salida'].forEach(function(m){if(M.dimN[m])DIM.forEach(function(d){M.dim[m][d.k]=Math.round(M.dim[m][d.k]/M.dimN[m]);});else M.dim[m]=null;});
   function ot(a,b){return a.t-b.t;}M.vivo.sort(ot);M.hoy.sort(ot);M.man.sort(ot);M.atras.sort(ot);M.voz.sort(function(a,b){return a.f<b.f?1:-1;});
   M.nota=M.calN?(M.cal[0]+M.cal[1]+M.cal[2])/(3*M.calN):null;M.riesgo=0;E.forEach(function(e){e._s=seg(e,now);if(e._s.sem==='mal')M.riesgo++;});return M;}
-var CIERRE=+new Date('2026-12-20T00:00:00-05:00'); /* última sesión: sábado 19 de diciembre; el domingo 20 es solo cierre (calendario aprobado el 9 dic) */
+var CIERRE=+new Date('2026-12-28T00:00:00-05:00'); /* cierre del programa: domingo 27 de diciembre (Jorge, 19 dic) */
 /* 16 dic: grabación con el correo del usuario de territorio */
 function gUrl(u){var c=terr()&&S.D&&S.D.yo&&S.D.yo.correo;if(!c||!/^https:\/\/drive\.google\.com\//.test(u||''))return u;return u+(u.indexOf('?')<0?'?':'&')+'authuser='+encodeURIComponent(c);}
 function terr(){return S.D&&S.D.territorio||'';}
@@ -3216,6 +3217,7 @@ document.addEventListener('click',function(ev){
   else if(a==='agxUno'){agxCorre([+t.dataset.i]);}
   else if(a==='agxTodas'){var ex=emp(),lx=[];for(var ix=sigIdx(ex.sesiones)+1;ix<6;ix++){var sx=ex.sesiones[ix];if(sx.estado==='pendiente'&&!sx.cita_inicio&&agxDe(ex,ix).sel)lx.push(ix);}agxCorre(lx);}
   else if(a==='agendar'){var g=S.ag;if(g.mo!=='virtual'&&g.mo!=='presencial'){S.msg='Elige si la sesión será virtual o presencial.';return pintar(false);}if(!/^\d{4}-\d{2}-\d{2}$/.test(g.f)||!/^\d{2}:\d{2}$/.test(g.h)){S.msg='Elige la fecha y la hora.';return pintar(false);}
+    if(+g.h.slice(0,2)<6){S.msg='La hora quedó de madrugada ('+g.h+'). Revisa si es a. m. o p. m.: las sesiones van entre 6:00 a. m. y 11:59 p. m.';return pintar(false);}
     if(g.mo==='presencial'){if(!(g.l||'').trim()){S.msg='Escribe el lugar o la dirección de la reunión.';return pintar(false);}
       var dp=new Date(g.f+'T'+g.h+':00'),ne=sigIdx(emp().sesiones),ee=v.eid;v.reag=false;accion(rpc('pil_sesion_agendar_presencial',{p_token:S.token,p_empresa:ee,p_n:ne+1,p_inicio:dp.toISOString(),p_lugar:g.l.trim()}),false).then(function(){var R=S.D.real||(S.D.real={}),L=R[ee]||(R[ee]=[]),x=L[ne]||(L[ne]={});x.mo='presencial';if(!S.msg)toast('Sesión presencial agendada. El lugar ya está en los dos paneles'+(esEnlace((emp().sesiones[ne]||{}).cita_meet)?' y el Meet queda de respaldo.':'.'));});return;}
     if(g.m.trim()&&!/^https:\/\/\S+$/.test(g.m.trim())){S.msg=ERR.enlace_no_valido;return pintar(false);}
