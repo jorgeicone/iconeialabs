@@ -1807,6 +1807,13 @@ function material(r,cons,e){var a=[['presentacion',cons?'Proyectar presentación
 function hechas(ses){return ses.filter(function(s){return s.estado!=='pendiente';}).length;}
 function horas(ses){var t=0;ses.forEach(function(s,i){if(s.estado!=='pendiente')t+=ruta()[i].horas;});return t;}
 function sigIdx(ses){return ses.findIndex(function(s){return s.estado==='pendiente';});}
+/* Bloqueo (Jorge, 21 dic): el consultor no agenda otra sesión mientras tenga una que pasó hace más de 24 h sin cerrar.
+   Se puede reagendar esa misma sesión; no cuenta si ya marcó que la empresa no llegó. En «Entrar como» no bloquea. */
+function atrasoCons(eid,n){if(S.vista)return null;var lim=Date.now()-864e5,r=null;
+  (S.D.empresas||[]).forEach(function(e){if(r||prac(e))return;(e.sesiones||[]).forEach(function(s,i){if(r||s.estado!=='pendiente'||!s.cita_inicio)return;
+    if(e.id===eid&&i+1===n)return;if(+new Date(s.cita_inicio)>lim)return;if(/no asisti/i.test((e.novedades||{})[i+1]||''))return;r={e:e,n:i+1,c:s.cita_inicio};});});
+  return r;}
+function atrasoMsg(r){return 'Antes de agendar otra sesión, cierra la sesión '+r.n+' de '+r.e.nombre+' (la cita era el '+cuando(r.c).replace(' · ',' a las ')+'): ábrela y ciérrala con horas, evidencia y acta, o marca que la empresa no llegó. Si no se hizo por otra razón, coméntalo con tu coordinador.';}
 /* 14 dic (Jorge): agendar de una vez las sesiones que siguen a la próxima. La base ya lo permitía; cerrar sigue en orden. */
 function agxDe(e,i){var X=S.agx||(S.agx={}),K=e.id+'/'+i;if(X[K])return X[K];var s=e.sesiones[i],g;
   if(s.cita_inicio){var l=local(s.cita_inicio);g={f:l.f,h:l.h,mo:s.modalidad==='presencial'?'presencial':'virtual',l:s.lugar||'',ed:false};}
@@ -1841,7 +1848,7 @@ function agxValida(e,lista){var X=S.agx,prev=null,k=sigIdx(e.sesiones);if(e.sesi
   return '';}
 function agxUna(e,i){var g=S.agx[e.id+'/'+i],d=new Date(g.f+'T'+g.h+':00').toISOString();
   return g.mo==='presencial'?rpc('pil_sesion_agendar_presencial',{p_token:S.token,p_empresa:e.id,p_n:i+1,p_inicio:d,p_lugar:g.l.trim()}):agendar({p_token:S.token,p_empresa:e.id,p_n:i+1,p_inicio:d,p_meet:null});}
-function agxCorre(lista){S.msgAgx=true;var e=emp(),err=agxValida(e,lista);if(err){S.msg=err;return pintar(false);}if(!lista.length){S.msg='Marca al menos una sesión para agendar.';return pintar(false);}
+function agxCorre(lista){S.msgAgx=true;var e=emp(),at0=atrasoCons(e.id,-1);if(at0){S.msg=atrasoMsg(at0);return pintar(false);}var err=agxValida(e,lista);if(err){S.msg=err;return pintar(false);}if(!lista.length){S.msg='Marca al menos una sesión para agendar.';return pintar(false);}
   S.agxAb=e.id;var hechas=0,p=lista.reduce(function(pr,i){return pr.then(function(){return agxUna(e,i);}).then(function(){hechas++;delete S.agx[e.id+'/'+i];});},Promise.resolve());
   accion(p.catch(function(x){throw new Error((hechas?hechas+' '+(hechas===1?'sesión quedó agendada':'sesiones quedaron agendadas')+'. ':'')+'No se pudo agendar la sesión '+(lista[hechas]+1)+': '+(x&&x.message||'error'));}),false).then(function(){if(!S.msg)toast(hechas===1?'Sesión agendada. Ya está en los dos paneles.':hechas+' sesiones agendadas. Cada una tiene su enlace y ya están en los dos paneles.');});}
 function activada(ses){return ses[3].estado!=='pendiente';}
@@ -2260,11 +2267,13 @@ function seg(e,now){var R=ruta(),mal=[],med=[],k=e._k,n=e._n,x={ev:0,gr:0,conf:0
     if(s.e==='pendiente'&&s.c&&now>+new Date(s.c)+R[i].horas*36e5)mal.push('La sesión '+(i+1)+' ya pasó y sigue sin registro');});
   x.nota=nn?su/nn:null;x.dias=e.ses[0].r?Math.floor((now-new Date(e.ses[0].r))/864e5):null;
   if(!e.consultor_id)mal.push('Sin consultor asignado');
-  if(e.ses[0].r&&e.ses[3].e==='pendiente'&&x.dias>1)mal.push('Debía quedar activada al día siguiente del arranque y sigue sin terminar las sesiones 1 a 4');
+  /* Atrasos de ruta: si la siguiente sesión ya tiene cita futura, la empresa se está moviendo y pasa a amarillo (Jorge, 21 dic). */
+  var sk=k>=0?e.ses[k]:null,yaAg=!!(sk&&sk.c&&+new Date(sk.c)>now),atr=function(t){if(yaAg)med.push(t+' (la sesión '+(k+1)+' ya está agendada)');else mal.push(t);};
+  if(e.ses[0].r&&e.ses[3].e==='pendiente'&&x.dias>1)atr('Debía quedar activada al día siguiente del arranque y sigue sin terminar las sesiones 1 a 4');
   var fa=e.ses[3].r,pend=e.ses.some(function(s){return s.e==='pendiente';});
   var dfa=fa?Math.floor((now-new Date(fa))/864e5):0;
-  if(fa&&e.ses[4].e==='pendiente'&&dfa>2)mal.push('Seguimiento 1 atrasado: iba a los 2 días de la activación');
-  if(fa&&e.ses[5].e==='pendiente'&&dfa>4)mal.push('Seguimiento 2 atrasado: iba a los 4 días de la activación');
+  if(fa&&e.ses[4].e==='pendiente'&&dfa>2)atr('Seguimiento 1 atrasado: iba a los 2 días de la activación');
+  if(fa&&e.ses[5].e==='pendiente'&&dfa>4)atr('Seguimiento 2 atrasado: iba a los 4 días de la activación');
   if(pend&&now>CIERRE)mal.push('Pasó el 27 de diciembre con sesiones pendientes');
   if(x.nota!==null&&x.nota<6)mal.push('Calificación menor a 6 de 10');
   if(!n)med.push('No ha empezado');
@@ -3330,7 +3339,7 @@ document.addEventListener('click',function(ev){
   else if(a==='agxNo'){delete S.agx[v.eid+'/'+t.dataset.i];S.agxAb=v.eid;pintar(false);}
   else if(a==='agxUno'){agxCorre([+t.dataset.i]);}
   else if(a==='agxTodas'){var ex=emp(),lx=[];for(var ix=sigIdx(ex.sesiones)+1;ix<6;ix++){var sx=ex.sesiones[ix];if(sx.estado==='pendiente'&&!sx.cita_inicio&&agxDe(ex,ix).sel)lx.push(ix);}agxCorre(lx);}
-  else if(a==='agendar'){var g=S.ag;if(g.mo!=='virtual'&&g.mo!=='presencial'){S.msg='Elige si la sesión será virtual o presencial.';return pintar(false);}if(!/^\d{4}-\d{2}-\d{2}$/.test(g.f)||!/^\d{2}:\d{2}$/.test(g.h)){S.msg='Elige la fecha y la hora.';return pintar(false);}
+  else if(a==='agendar'){var g=S.ag,at0=atrasoCons(v.eid,sigIdx(emp().sesiones)+1);if(at0){S.msg=atrasoMsg(at0);return pintar(false);}if(g.mo!=='virtual'&&g.mo!=='presencial'){S.msg='Elige si la sesión será virtual o presencial.';return pintar(false);}if(!/^\d{4}-\d{2}-\d{2}$/.test(g.f)||!/^\d{2}:\d{2}$/.test(g.h)){S.msg='Elige la fecha y la hora.';return pintar(false);}
     if(+g.h.slice(0,2)<6){S.msg='La hora quedó de madrugada ('+g.h+'). Revisa si es a. m. o p. m.: las sesiones van entre 6:00 a. m. y 11:59 p. m.';return pintar(false);}
     if(g.mo==='presencial'){if(!(g.l||'').trim()){S.msg='Escribe el lugar o la dirección de la reunión.';return pintar(false);}
       var dp=new Date(g.f+'T'+g.h+':00'),ne=sigIdx(emp().sesiones),ee=v.eid;v.reag=false;accion(rpc('pil_sesion_agendar_presencial',{p_token:S.token,p_empresa:ee,p_n:ne+1,p_inicio:dp.toISOString(),p_lugar:g.l.trim()}),false).then(function(){var R=S.D.real||(S.D.real={}),L=R[ee]||(R[ee]=[]),x=L[ne]||(L[ne]={});x.mo='presencial';if(!S.msg)toast('Sesión presencial agendada. El lugar ya está en los dos paneles'+(esEnlace((emp().sesiones[ne]||{}).cita_meet)?' y el Meet queda de respaldo.':'.'));});return;}
