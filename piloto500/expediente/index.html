@@ -95,7 +95,7 @@ canvas.pad{width:100%;height:150px;border:1px solid var(--line2);border-radius:1
 <script>
 var C={url:'https://ohddrglqzlglmffnrckj.supabase.co',llave:'sb_publishable_5Id64elzerDxvP-msXHvIw_36W4Rer_'};
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))C.url=location.origin;
-var CIERRE='2026-12-20',S={tab:null,eid:null,E:null,msg:'',q:'',ciu:''};
+var CIERRE='2026-12-27',S={tab:null,eid:null,E:null,msg:'',q:'',ciu:''};
 var ERR={enlace_invalido:'Este enlace no es válido o ya no está activo.',clave_invalida:'La clave no es correcta.',sin_permiso:'No tienes permiso para esta acción.',formato_incompleto:'Al formato le faltan datos. Revisa la lista de lo que falta.',firma_incompleta:'Escribe el nombre completo y el número de documento.',falta_aceptar:'Marca la casilla de aceptación para firmar.',enlace_no_valido:'El enlace debe empezar por https://',datos_no_validos:'Revisa los datos.'};
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function rpc(fn,a){return fetch(C.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify(a)}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}if(!r.ok){var m=j&&j.message||'';throw new Error(ERR[m]||'No se pudo completar. Revisa tu conexión y vuelve a intentar.');}return j;});},function(){throw new Error('Sin conexión. Vuelve a intentar.');});}
@@ -171,14 +171,14 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-ta
 function cuenta(E){var r={n:E.length,h:0,m:{}};for(var i=1;i<=9;i++)r.m[i]=0;r.todas=0;r.aloj=0;E.forEach(function(e){r.h+=e.m.horas;var all=true;for(var i=1;i<=9;i++){if(e.m['m'+i])r.m[i]++;else all=false;}if(all)r.todas++;if(e.rnt)r.aloj++;});return r;}
 function vResumen(){var E=S.D.empresas,R=cuenta(E),ciu=['Cali','Pereira','Manizales'];
   function k(t,n,d,txt){return '<div class="kpi"><span>'+h(t)+'</span><b>'+pc(n,d)+' %</b><small>'+n+' de '+d+' '+h(txt)+'</small></div>';}
-  var o='<section class="tarj"><div class="cab"><h2>'+(rol()==='supervision'?'Tablero de consulta':'Resumen del programa')+'</h2><span class="mut">Faltan '+dias()+' días para el cierre del 20 de diciembre</span></div>'+
+  var o='<section class="tarj"><div class="cab"><h2>'+(rol()==='supervision'?'Tablero de consulta':'Resumen del programa')+'</h2><span class="mut">Faltan '+dias()+' días para el cierre del 27 de diciembre</span></div>'+
   '<div class="kpis">'+k('Diagnosticadas (M2)',R.m[2],R.n,'empresas')+k('Horas realizadas (M3)',R.h,R.n*8,'horas')+k('Activadas (M4 a M6)',R.m[4],R.n,'empresas')+k('Seguimiento completo (M7)',R.m[7],R.n,'empresas')+k('Entrega firmada (M8)',R.m[8],R.n,'empresas')+k('M1 a M9 completos',R.todas,R.n,'empresas')+'</div>'+
   '<div class="btns"><button class="btn" data-x="estado">Exportar estado M1 a M9 (CSV)</button><button class="btn" data-x="matriz">Exportar matriz de continuidad (CSV)</button><button class="btn" data-x="sesiones">Exportar sesiones y horas (CSV)</button></div></section>';
   o+='<section class="tarj"><div class="cab"><h2>Por ciudad</h2><span class="mut">Cada criterio en porcentaje y, debajo, la cuenta</span></div><div class="tabla"><table><thead><tr><th>Ciudad</th><th>Empresas</th>';for(var i=1;i<=9;i++)o+='<th>M'+i+'</th>';o+='<th>Horas</th><th>Alojamiento y turismo</th></tr></thead><tbody>';
   ciu.forEach(function(c){var X=E.filter(function(e){return e.ciudad===c;});if(!X.length&&rol()==='territorio')return;var r=cuenta(X);o+='<tr><td><b>'+c+'</b></td><td>'+r.n+'</td>';for(var i=1;i<=9;i++)o+='<td>'+pc(r.m[i],r.n)+' %<br><small class="mut">'+r.m[i]+' de '+r.n+'</small></td>';o+='<td>'+pc(r.h,r.n*8)+' %<br><small class="mut">'+r.h+' de '+r.n*8+'</small></td><td>'+r.aloj+'</td></tr>';});
   o+='</tbody></table></div><p class="mut peq">M1 inscripción · M2 diagnóstico y ruta · M3 8 horas · M4 canal con pedido de prueba · M5 marketplace con oferta habilitada · M6 herramienta financiera · M7 seguimiento · M8 accesos, manual y constancia de 24 meses · M9 autonomía y expediente. M4 a M6 cuentan cuando las actas de prueba funcional y de activación están firmadas por consultor y empresa.</p></section>';
   var fuera=E.filter(function(e){return e.m.hasta&&!e.m.m7&&hoy()>e.m.hasta;});
-  if(fuera.length)o+='<div class="nota amar"><div><b>'+fuera.length+' empresas pasaron su ventana de seguimiento sin completarlo.</b> El seguimiento va dentro de los 6 días siguientes a la activación y todo antes del 20 de diciembre.</div></div>';
+  if(fuera.length)o+='<div class="nota amar"><div><b>'+fuera.length+' empresas pasaron su ventana de seguimiento sin completarlo.</b> El seguimiento va dentro de los 6 días siguientes a la activación y todo a más tardar el 27 de diciembre.</div></div>';
   return o;}
 
 /* ── Lista de empresas ──────────────────────────────────────── */
@@ -200,7 +200,7 @@ function vEmpresa(){var E=S.E,e=E.empresa,m=E.m,F=E.formatos,ed=E.puede_editar,o
   if(rol()!=='empresa')o+='<button class="volver" data-a="volver">← Volver a la lista</button>';
   o+='<section class="tarj"><div class="cab"><div><h2>'+h(e.nombre)+'</h2><span class="mut">'+h([e.ciudad,e.municipio&&e.municipio!==e.ciudad?e.municipio:'',e.actividad,e.enfoque].filter(Boolean).join(' · '))+'</span></div><span class="mut">Consultor: '+h(e.consultor||'sin asignar')+'</span></div>'+
    '<div class="ventana">'+ms(m)+'<span><b>'+m.horas+' de 8</b> horas</span><span>Seguimiento: '+ventana(m)+'</span></div>';
-  if(m.desde&&!m.m7)o+='<div class="nota"><div>Las sesiones 5 y 6 de seguimiento van entre el <b>'+fecha(m.desde)+'</b> y el <b>'+fecha(m.hasta)+'</b>: hasta 6 días después de la activación y nunca después del 20 de diciembre.</div></div>';
+  if(m.desde&&!m.m7)o+='<div class="nota"><div>Las sesiones 5 y 6 de seguimiento van entre el <b>'+fecha(m.desde)+'</b> y el <b>'+fecha(m.hasta)+'</b>: hasta 6 días después de la activación y nunca después del 27 de diciembre.</div></div>';
   if(rol()==='empresa')o+='<div class="nota"><div>Aquí están los documentos de tu proceso. Cuando tu consultor los complete, revisa y firma cada uno. La firma es electrónica, dentro de la plataforma, sin papel.</div></div>';
   o+='</section>';
   o+=bloque(1,'prueba','Comprueba que el canal, el marketplace y la herramienta financiera funcionan, con seguridad básica.',vChecks(PRUEBA,'prueba',ed));
