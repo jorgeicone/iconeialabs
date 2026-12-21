@@ -4132,7 +4132,7 @@ var LEY='<div class="yley"><span><em class="yh c1">✓</em>con consultor, hecha<
 window.yeoRuta=function(Rr,x,rt,k){var c=yCupo(x);if(!c)return;var ol=Rr.querySelector('ol');if(!c.b.length){if(ol)ol.insertAdjacentHTML('afterend','<div class="yley"><span><em class="yh c1">✓</em>con consultor, hecha</span><span><em class="yh c0">&nbsp;</em>con consultor, falta</span></div>');return;}
   var H={};c.h.forEach(function(z){H[z.bloque]=z;});var ses=x.ses,he=function(i){return !!(ses[i]&&ses[i].estado!=='pendiente');},yb=function(b){return c.b.indexOf(b)>=0;},R=[];
   R.push({t:rt[0].titulo,f:rt[0].fase,hc:1,ok:he(0)});
-  [1,2].forEach(function(i){if(yb(i))R.push({t:rt[i].titulo,f:rt[i].fase,hc:1,ok:he(i),y:i});else R.push({t:rt[i].titulo,f:rt[i].fase,hc:rt[i].horas,ok:he(i)});});
+  [1,2].forEach(function(i){if(yb(i))R.push({t:rt[i].titulo,f:rt[i].fase,hc:1,ok:he(i),y:i});else R.push({t:rt[i].titulo,f:rt[i].fase,hc:2,ok:he(i)});});
   R.push({t:rt[3].titulo,f:rt[3].fase,hc:1,ok:he(3)});
   if(yb(3)){if(c.pre.indexOf(5)<0)R.push({t:'Apropiación y seguimiento',f:'Seguimiento y cierre',hc:1,ok:he(4)||he(5),y:3});else{R.push({t:rt[4].titulo,f:rt[4].fase,hc:1,ok:he(4)});R.push({t:'Seguimiento en YEO',f:'Seguimiento',hc:0,ok:true,y:3});}}
   else{R.push({t:rt[4].titulo,f:rt[4].fase,hc:1,ok:he(4)});R.push({t:rt[5].titulo,f:rt[5].fase,hc:1,ok:he(5)});}
