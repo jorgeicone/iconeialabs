@@ -51,7 +51,7 @@ h1 span{background:linear-gradient(90deg,#5ea2ff,#34d399);-webkit-background-cli
 .seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{border:0;background:none;color:var(--mut);font:700 14px inherit;padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;transition:background .2s,color .2s}.seg button:hover{color:#fff}.seg button.on{background:#fff;color:#050d22}
 .bar .hr{font-size:13px;color:var(--mut);padding-right:8px}
 /* kpis */
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 28px;perspective:1000px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px;perspective:1000px}
 .k{position:relative;padding:22px;border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 24px 44px -26px rgba(0,0,0,.9);transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s}
 .k:hover{border-color:rgba(255,255,255,.3)}
 .k .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);transform:translateZ(30px)}.k .ico svg{width:22px;height:22px}
@@ -78,7 +78,15 @@ h2{font:800 26px/1.15 var(--disp);margin:0 0 4px}.h2s{color:var(--mut);margin:0 
 .ring .f{stroke:rgba(255,255,255,.1)}.ring .v{stroke:var(--b);stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(52,211,153,.7));transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 22px var(--disp)}
 .ra p{margin:0;font-size:15px}.ra p b{font:800 26px var(--disp)}.ra small{display:block;color:var(--mut);font-size:13px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 16px}
+.g4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
+.g2 div{text-align:center;padding:10px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.g2 b{display:block;font:800 26px/1.1 var(--disp)}
+.g2 small{display:block;font-size:12px;font-weight:700}
+.g2 i{display:block;font-style:normal;color:var(--mut);font-size:11px}
+.g2 .p b{color:#c4b5fd}.g2 .c b{color:var(--c)}
+.k.p b,.k.p svg{color:#c4b5fd}.k.p .ico{background:rgba(196,181,253,.15)}
+.k.f b,.k.f svg{color:var(--c)}.k.f .ico{background:rgba(251,191,36,.15)}
 .g4 div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card2)}.g4 b{display:block;font:800 24px/1.1 var(--disp)}.g4 small{color:var(--mut);font-size:12px}
 .g4 .a b{color:var(--a)}.g4 .b b{color:var(--b)}.g4 .c b{color:var(--c)}
 .bx{padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);margin-bottom:30px;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
@@ -147,11 +155,12 @@ function pinta(){const C=D.ciudades||{},T=(D.term||[]).filter(t=>!fc||t.c===fc),
  cuenta($('sT'),S.ter);$('sM').textContent=S.m;cuenta($('sE'),S.emp);$('sP').textContent=pc(S.ter,S.m)+' % de la meta'+(fc?' de '+fc:' del programa');
  requestAnimationFrame(()=>{$('tA').style.width=Math.min(100,S.emp*100/S.m)+'%';$('tB').style.width=Math.min(100,S.ter*100/S.m)+'%';});
  $('seg').innerHTML=['','Cali','Pereira','Manizales'].map(c=>'<button class="'+(fc===c?'on':'')+'" data-c="'+c+'">'+(c||'Todo el programa')+'</button>').join('');
- $('kp').innerHTML=[['','t',S.m,'Meta','Empresas que deben terminar la ruta','km'],['a','r',S.emp,'Empezaron','Tuvieron su primera sesión · '+pc(S.emp,S.tot)+' % de las '+S.tot+' inscritas','ke'],['b','c',S.ter,'Terminaron','Cerraron la ruta · '+pc(S.ter,S.m)+' % de la meta','kt'],['c','k',dq,dq===1?'Día para el cierre':'Días para el cierre','Cierre: domingo 27 dic · faltan '+Math.max(0,S.m-S.ter)+' para la meta','kd']].map(x=>'<div class="k tilt '+x[0]+'"><span class="ico">'+IC[x[1]]+'</span><b id="'+x[5]+'">'+(prev[x[5]]||0)+'</b><span>'+x[3]+'</span><small>'+x[4]+'</small></div>').join('');
- cuenta($('km'),S.m);cuenta($('ke'),S.emp);cuenta($('kt'),S.ter);cuenta($('kd'),dq);
+ const pend=Math.max(0,S.tot-S.ter),fm=Math.max(0,S.m-S.ter);
+ $('kp').innerHTML=[['','t',S.m,'Meta','Empresas que deben terminar la ruta','km'],['a','r',S.emp,'Empezaron','Tuvieron su primera sesión · '+pc(S.emp,S.tot)+' % de las '+S.tot+' inscritas','ke'],['b','c',S.ter,'Terminaron','Cerraron la ruta · '+pc(S.ter,S.m)+' % de la meta','kt'],['p','r',pend,'Pendientes por terminar','Inscritas ('+S.tot+') menos terminaron ('+S.ter+')','kq'],['f','t',fm,'Faltan para la meta','Meta ('+S.m+') menos terminaron ('+S.ter+')','kf'],['c','k',dq,dq===1?'Día para el cierre':'Días para el cierre','Cierre: domingo 27 dic','kd']].map(x=>'<div class="k tilt '+x[0]+'"><span class="ico">'+IC[x[1]]+'</span><b id="'+x[5]+'">'+(prev[x[5]]||0)+'</b><span>'+x[3]+'</span><small>'+x[4]+'</small></div>').join('');
+ cuenta($('km'),S.m);cuenta($('ke'),S.emp);cuenta($('kt'),S.ter);cuenta($('kq'),pend);cuenta($('kf'),fm);cuenta($('kd'),dq);
  const F=[['Meta',S.m,'#fbbf24','rgba(251,191,36,.5)'],['Inscritas',S.tot,'#94a3b8','rgba(148,163,184,.4)'],['Empezaron',S.emp,'#5ea2ff','rgba(94,162,255,.6)'],['Terminaron',S.ter,'#34d399','rgba(52,211,153,.7)']];
  $('fun').innerHTML=F.map(f=>'<div class="fr"><span>'+f[0]+'</span><div class="fb"><i style="background:linear-gradient(90deg,'+f[2]+'cc,'+f[2]+');--g:'+f[3]+'" data-w="'+Math.min(100,f[1]*100/S.m)+'"></i></div><em>'+f[1]+'<small>'+pc(f[1],S.m)+' % de la meta</small></em></div>').join('');
- $('ter').innerHTML=Object.keys(META).map(c=>{const x=C[c]||{tot:0,emp:0,ter:0},m=META[c];return '<article class="ct tilt'+(fc&&fc!==c?' off':'')+(fc===c?' sel':'')+'" data-c="'+c+'" tabindex="0" role="button" aria-label="Ver solo '+c+'"><div class="ft"><div class="im" style="background-image:url(../avance/img/'+c.toLowerCase()+'.webp)"></div><b>'+c+'</b><span>Meta '+m+'</span></div><div class="ra">'+ring(pc(x.ter,m))+'<p><b>'+x.ter+'</b> de '+m+' terminaron<small>faltan '+Math.max(0,m-x.ter)+' para la meta</small></p></div><div class="g4"><div><b>'+x.tot+'</b><small>Inscritas</small></div><div class="a"><b>'+x.emp+'</b><small>Empezaron</small></div><div class="b"><b>'+x.ter+'</b><small>Terminaron</small></div><div class="c"><b>'+Math.max(0,m-x.ter)+'</b><small>Faltan</small></div></div></article>';}).join('');
+ $('ter').innerHTML=Object.keys(META).map(c=>{const x=C[c]||{tot:0,emp:0,ter:0},m=META[c];return '<article class="ct tilt'+(fc&&fc!==c?' off':'')+(fc===c?' sel':'')+'" data-c="'+c+'" tabindex="0" role="button" aria-label="Ver solo '+c+'"><div class="ft"><div class="im" style="background-image:url(../avance/img/'+c.toLowerCase()+'.webp)"></div><b>'+c+'</b><span>Meta '+m+'</span></div><div class="ra">'+ring(pc(x.ter,m))+'<p><b>'+x.ter+'</b> de '+m+' terminaron<small>faltan '+Math.max(0,m-x.ter)+' para la meta</small></p></div><div class="g4"><div><b>'+x.tot+'</b><small>Inscritas</small></div><div class="a"><b>'+x.emp+'</b><small>Empezaron</small></div><div class="b"><b>'+x.ter+'</b><small>Terminaron</small></div></div><div class="g2"><div class="p"><b>'+Math.max(0,x.tot-x.ter)+'</b><small>Pendientes por terminar</small><i>Inscritas − terminaron</i></div><div class="c"><b>'+Math.max(0,m-x.ter)+'</b><small>Faltan para la meta</small><i>Meta '+m+' − terminaron</i></div></div></article>';}).join('');
  const nv=[0,0,0];let nn=0;T.forEach(t=>{if(t.v!=null){nv[ni(t.v)]++;nn++;}});
  $('nvs').textContent=nn+' de '+T.length+' empresas que terminaron'+(fc?' en '+fc:'')+' tienen diagnóstico';
  const col=['#f59e0b','#5ea2ff','#34d399'];$('dist').innerHTML=nn?nv.map((v,i)=>v?'<i style="width:'+(v*100/nn)+'%;background:'+col[i]+'"></i>':'').join(''):'';
