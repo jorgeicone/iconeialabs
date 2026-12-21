@@ -4046,7 +4046,7 @@ function pinta(){var w=document.getElementById('yeoW');if(hay())return;var html=
   if(!html){if(w)w.remove();return;}
   if(!w){w=document.createElement('section');w.id='yeoW';}w.innerHTML=html;
   if(w.parentNode!==app||w.dataset.pos!=='1'){var ref=null;Array.prototype.some.call(app.children,function(c){if(!c.classList.contains('ensayo')){ref=c;return true;}});
-    if(S.modo==='coord'){var t=app.querySelector('.ctabs');ref=t?t.nextSibling:ref;}app.insertBefore(w,ref);w.dataset.pos='1';}}
+    if(S.modo==='coord'){var t=app.querySelector('.ctabs');while(t&&t.parentNode!==app)t=t.parentNode;if(t)ref=t.nextSibling;}if(ref&&ref.parentNode!==app)ref=null;app.insertBefore(w,ref);w.dataset.pos='1';}}
 function sha(buf){return crypto.subtle.digest('SHA-256',buf).then(function(x){return Array.prototype.map.call(new Uint8Array(x),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');});}
 function achica(file){return new Promise(function(ok,mal){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1400,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
   var qy=0.8,d=c.toDataURL('image/jpeg',qy);while(d.length>650000&&qy>0.35){qy-=0.15;d=c.toDataURL('image/jpeg',qy);}ok(d);};im.onerror=function(){mal(new Error(ERR.yeo_captura));};im.src=u;});}
