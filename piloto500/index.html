@@ -2873,7 +2873,7 @@ function cActividad(M,n){var nomE={};S.D.empresas.forEach(function(e){nomE[e.id]
 /* Gestión por coordinador y por consultor (21 dic, Jorge: «¿dónde está la gestión de los coordinadores y de los consultores?»).
    Semáforo: rojo = revisar, amarillo = cosas por resolver, verde = al día. */
 function cGestion(M){if(sup())return '';var A=(S.tm&&S.tm.avisos||[]).filter(function(a){return a.estado!=='borrador'&&!a.leida&&!a.resuelto;}),now=M.now;
-  if(eco()&&!S.terrU&&!S.gestEsp){S.gestEsp=1;terrs();setTimeout(function(){S.gestEsp=0;gestPinta();},4000);}
+  if(eco()&&!S.terrU&&!S.gestTry){S.gestTry=1;terrs();setTimeout(gestPinta,4000);}
   function sinAg(e){return e.consultor_id&&e.ses[0].e==='pendiente'&&!e.ses[0].c;}
   var o='';
   if(!terr()){var U=S.terrU&&S.terrU.usuarios||[];
