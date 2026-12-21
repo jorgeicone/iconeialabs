@@ -1441,6 +1441,7 @@ button.hoy1:hover .hpie i svg{transform:translateX(3px)}
 .avit{margin:0;font-size:14.5px;overflow-wrap:anywhere}.avim{margin:0;font-size:13px}
 .avib{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.avib details{font-size:13.5px}.avib summary{cursor:pointer;font-weight:600;color:var(--brand)}.avib ul{margin:6px 0 0;padding-left:18px}
 .chip.avc-importante{background:var(--warn-soft);color:var(--warn)}.chip.avc-urgente{background:var(--bad-soft);color:var(--bad)}
+.tmsem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 12px}.tmsc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px;border:2px solid var(--line);background:#fff;cursor:pointer;text-align:center;font:inherit}.tmsc.on{border-color:var(--ink)}.tmsb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff}.tms0 .tmsb{background:#d92d20}.tms1 .tmsb{background:#f5b301;color:#1d1d1d}.tms2 .tmsb{background:#12a150}.tmsc b{font-size:14px}.tmsc small{font-size:11.5px;color:var(--muted);line-height:1.25}@media(max-width:520px){.tmsc small{display:none}}
 #tmgate{position:fixed;inset:0;z-index:200;background:rgba(7,22,52,.62);overflow:auto;padding:24px 12px}.tmgc{max-width:760px;margin:0 auto;background:var(--bg,#f6f7fb);border-radius:20px;padding:20px 18px;box-shadow:0 24px 60px -16px rgba(0,0,0,.5)}.tmgc h2{margin:0 0 6px}.tmgb{margin:4px 0 10px}html.tmbloq,html.tmbloq body{overflow:hidden}.tmtr{display:flex;flex-wrap:wrap;gap:6px}.tmg small{font-weight:400;font-size:12.5px}
 #avv.avbloq{inset:0;width:auto;max-height:none;justify-content:center;background:rgba(7,22,52,.62);padding:24px 12px;align-items:center;z-index:210}#avv.avbloq .avv{width:min(480px,100%)}.avvt{margin:0;color:#fff;font-weight:700;text-align:center;max-width:480px}
 #avv{position:fixed;right:16px;top:16px;z-index:96;display:flex;flex-direction:column;gap:10px;width:min(400px,calc(100vw - 32px));max-height:70dvh;overflow:auto}
@@ -3619,11 +3620,13 @@ function tmGate(){var g=document.getElementById('tmgate');
   var y=g.scrollTop;g.innerHTML=o;g.scrollTop=y;document.documentElement.classList.add('tmbloq');}
 setInterval(function(){if(S.modo==='coord'&&S.D&&terr()&&!S.vista&&!document.hidden)tmCarga();},60000);
 setTimeout(function t0(){if(S.modo==='coord'&&S.D&&terr()&&!S.vista){tmCarga();}else setTimeout(t0,3000);},2500);
-function tmTri(N){var G=[[],[],[]];N.forEach(function(a){G[tri(a)].push(a);});
-  var o='<p class="tmtr">'+TRN.map(function(t,i){return '<span class="chip '+t[2]+'">'+t[0]+' '+t[1]+' · '+G[i].length+'</span>';}).join(' ')+'</p>';
-  return o+G.map(function(g,i){if(!g.length)return '';var t=TRN[i],c='<div class="tml">'+g.map(function(a){return tmItem(a,false);}).join('')+'</div>';
-    return i===2?'<details class="tmy tmg"><summary>'+t[0]+' '+t[1]+' · '+g.length+' <small class="mut">'+t[3]+'</small></summary>'+c+'</details>'
-      :'<h3 class="sub tmg">'+t[0]+' '+t[1]+' · '+g.length+' <small class="mut">'+t[3]+'</small></h3>'+c;}).join('');}
+/* Semáforo (21 dic, Jorge): tres círculos con su conteo; al tocar uno se abre solo esa lista (acordeón). */
+function tmTri(N){var G=[[],[],[]];N.forEach(function(a){G[tri(a)].push(a);});var ab=S.tmAb;
+  var o='<div class="tmsem">'+TRN.map(function(t,i){return '<button type="button" class="tmsc tms'+i+(ab===i?' on':'')+'" data-a="tmSem" data-n="'+i+'" aria-expanded="'+(ab===i)+'"><span class="tmsb">'+G[i].length+'</span><b>'+t[0]+' '+t[1]+'</b><small>'+t[3]+'</small></button>';}).join('')+'</div>';
+  if(ab!=null&&G[ab]){var t=TRN[ab];o+=G[ab].length?'<h3 class="sub tmg">'+t[0]+' '+t[1]+' · '+G[ab].length+'</h3><div class="tml">'+G[ab].map(function(a){return tmItem(a,false);}).join('')+'</div>':'<p class="mut">No hay alertas en este nivel.</p>';}
+  else o+='<p class="mut tmsh">Toca un círculo para ver sus alertas.</p>';
+  return o;}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-a=tmSem]');if(!b)return;var n=+b.dataset.n;S.tmAb=S.tmAb===n?null:n;var x=document.getElementById('tmc');if(x)x.outerHTML=cTemas();});
 function cTemas(){if(sup()||S.modo!=='coord')return '';tmCarga();var T=S.tm;
   if(!T)return '<section class="tarj tmc" id="tmc"><h2>‼️ Temas de tus consultores</h2><div class="esq" style="height:70px"></div></section>';
   var A=T.avisos||[],B=A.filter(function(a){return a.estado==='borrador';}),N=A.filter(function(a){return a.estado!=='borrador'&&!a.leida&&!a.resuelto;}),Y=A.filter(function(a){return a.estado!=='borrador'&&(a.leida||a.resuelto);});
