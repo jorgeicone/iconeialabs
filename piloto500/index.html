@@ -4046,7 +4046,7 @@ var AVN={info:'Informativo',importante:'Importante',urgente:'Urgente'};
 var AVND={info:'Para enterar',importante:'Hay que tenerlo en cuenta',urgente:'Hay que actuar ya'};
 var AVD=[[1,'1 hora'],[4,'4 horas'],[12,'12 horas'],[24,'24 horas'],[72,'3 días'],[0,'Hasta el cierre (27 dic)']];
 var AVR={consultor:'Consultores',territorio:'Coordinación',empresa:'Empresas',supervision:'Supervisión',maestro:'Maestro'};
-window.avMae=function(){return S.modo==='coord'&&!!S.D&&!terr()&&!sup()&&!S.solo;};
+window.avMae=function(){return S.modo==='coord'&&!!S.D&&!terr()&&!sup()&&!S.solo&&eco()&&!ecoInv();};/*21 dic: avisos en vivo solo Jorge*/
 function F(){return S.avF||(S.avF={para:{consultor:true},ciudad:'',nivel:'info',titulo:'',texto:'',cuando:'ya',fecha:'',horas:24});}
 function bog(d){var x=new Date(d.getTime()-5*3600000);return x.toISOString().slice(0,16);}
 function avLista(forzar){if(S.avVa||(!forzar&&S.avL&&Date.now()-S.avT<30000))return;S.avVa=1;
