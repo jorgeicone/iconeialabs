@@ -1889,16 +1889,18 @@ function vConsultor(){
   if(window.PIL_CONTENIDO)o+='<details class="hitos2"><summary>'+ic('calendar_event')+'<b>Calendario del programa</b><small>Cuándo va cada sesión y la fecha de cierre</small>'+ic('chevron_right','fl')+'</summary><p>'+h(PIL_CONTENIDO.hitos)+'</p></details>';
   o+='<div class="g2"><div class="pila"><div class="cab"><h2>Mis empresas</h2><span class="mas">'+(rs.length===es.length?es.length+' en total':rs.length+(rs.length===1?' real':' reales')+' · '+(es.length-rs.length)+' de práctica')+'</span></div>';
   if(!es.length)o+='<section class="tarj">'+vacio('montes','Todavía no tienes empresas','Cuando la coordinación te asigne empresas, aparecen aquí con su avance.')+'</section>';
-  o+='<div class="lista dos-col">';
+  var esc=[0,0,0],eo='';
   es.forEach(function(e){var st=estadoEmp(e.sesiones),sc=e.sesiones.some(function(s){return s.estado==='registrada';}),k=sigIdx(e.sesiones),s=k>=0?e.sesiones[k]:null;
-    o+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b>'+pracChip(e)+'</div>'+pista6(e.sesiones)+
+    eo+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b>'+pracChip(e)+'</div>'+pista6(e.sesiones)+
        '<div class="f2">'+chip(st[0],st[1])+'<span>'+ic('map_pin')+h(e.ciudad)+'</span><span>'+ic('clock')+horas(e.sesiones)+' de 8 h</span></div><div class="f2">'+
-       (sc?'<span class="aviso">Falta la confirmación de la empresa</span>':!s?'<span>Ruta completa</span>':s.cita_inicio?'<span>'+ic('calendar_event')+'Sesión '+(k+1)+' agendada</span>':'<span class="aviso">Sesión '+(k+1)+' sin agendar</span>')+'</div></div>'+ic('chevron_right','ir')+'</button>';});
-  o+='</div></div><div class="pila"><section class="tarj"><div class="cab"><h2>Tu agenda</h2><span class="mas">'+(prox.length?prox.length+' agendada'+(prox.length===1?'':'s'):'')+'</span></div>';
-  if(!prox.length)o+=vacio('agenda','Tu agenda está libre','Abre una empresa y agenda su próxima sesión. Aparecerá aquí con el enlace de la reunión.');
-  prox.slice(0,6).forEach(function(p){o+='<button class="cita" data-a="emp" data-id="'+p.e.id+'">'+hoja(p.c)+'<span><b>'+h(p.e.nombre)+'</b><small>'+(paso(p.c,ruta()[p.k].horas)?'<span class="aviso">Ya pasó: regístrala o vuelve a agendarla · </span>':'')+h(horaDe(p.c))+' · Sesión '+(p.k+1)+', '+h(ruta()[p.k].titulo)+'</small></span>'+ic('chevron_right')+'</button>';});
-  o+='</section>';
-  if(tareas.length){o+='<section class="tarj"><h2>Qué sigue</h2>';tareas.slice(0,5).forEach(function(t){o+='<button class="cita" style="grid-template-columns:36px 1fr auto" data-a="emp" data-id="'+t.e.id+'"><span class="ico" style="width:36px;height:36px;border-radius:11px">'+ic(t.i)+'</span><span><b>'+h(t.t)+'</b><small>'+h(t.e.nombre)+'</small></span>'+ic('chevron_right')+'</button>';});o+='</section>';}
+       (sc?'<span class="aviso">Falta la confirmación de la empresa</span>':!s?'<span>Ruta completa</span>':s.cita_inicio?'<span>'+ic('calendar_event')+'Sesión '+(k+1)+' agendada</span>':'<span class="aviso">Sesión '+(k+1)+' sin agendar</span>')+'</div></div>'+ic('chevron_right','ir')+'</button>';
+    esc[s&&s.cita_inicio&&paso(s.cita_inicio,ruta()[k].horas)?0:(sc||(s&&!s.cita_inicio))?1:2]++;});
+  if(es.length)o+=accD('cEmp','Mis empresas · '+es.length,esc,'<div class="lista dos-col">'+eo+'</div>');
+  o+='</div><div class="pila">';var ag='',agv=prox.filter(function(p){return paso(p.c,ruta()[p.k].horas);}).length;
+  if(!prox.length)o+='<section class="tarj"><h2>Tu agenda</h2>'+vacio('agenda','Tu agenda está libre','Abre una empresa y agenda su próxima sesión. Aparecerá aquí con el enlace de la reunión.')+'</section>';
+  prox.forEach(function(p){ag+='<button class="cita" data-a="emp" data-id="'+p.e.id+'">'+hoja(p.c)+'<span><b>'+h(p.e.nombre)+'</b><small>'+(paso(p.c,ruta()[p.k].horas)?'<span class="aviso">Ya pasó: regístrala o vuelve a agendarla · </span>':'')+h(horaDe(p.c))+' · Sesión '+(p.k+1)+', '+h(ruta()[p.k].titulo)+'</small></span>'+ic('chevron_right')+'</button>';});
+  if(prox.length)o+=accD('cAg','Tu agenda · '+prox.length+(prox.length===1?' agendada':' agendadas'),[agv,0,prox.length-agv],ag);
+  if(tareas.length){var tq='';tareas.forEach(function(t){tq+='<button class="cita" style="grid-template-columns:36px 1fr auto" data-a="emp" data-id="'+t.e.id+'"><span class="ico" style="width:36px;height:36px;border-radius:11px">'+ic(t.i)+'</span><span><b>'+h(t.t)+'</b><small>'+h(t.e.nombre)+'</small></span>'+ic('chevron_right')+'</button>';});o+=accD('cSig','Qué sigue · '+tareas.length,[0,tareas.length,0],tq);}
   o+=retro()+murCard()+equipoTerr();
   return o+'</div></div>';
 }
