@@ -113,9 +113,6 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-
 <section class="rv"><h2>Territorios</h2><p class="h2s">Cada ciudad contra su meta. Toca una ciudad para ver solo sus cifras.</p><div class="ter" id="ter"></div></section>
 <section class="bx rv"><h2>Nivel digital en el que quedaron</h2><p class="h2s" id="nvs"></p><div class="dist" id="dist"></div><div class="nv" id="nv"></div></section>
 <section class="yeo rv"><img src="img/yeo-blanco.png" alt="Ya Estoy Online"><div><h3>Ya Estoy Online: la ruta gratis de la Cámara</h3><p>El ecosistema de formación de la Cámara Colombiana de Comercio Electrónico, con el apoyo de Google: 14 módulos, 49 videos cortos y 6 insignias en siete etapas. Complementa el acompañamiento del programa.</p></div><a href="https://yaestoyonline.co/" target="_blank" rel="noopener">Comenzar mi ruta gratis →</a></section>
-<section class="bx rv"><h2>Empresas que terminaron</h2><p class="h2s" id="ts"></p>
-<div class="fil"><input id="q" type="search" placeholder="Buscar empresa o consultor" aria-label="Buscar empresa o consultor"><button class="dl" id="dl">Descargar para Excel</button></div>
-<div id="lista"></div></section>
 <p class="leg">Empezó: la empresa tuvo su primera sesión con el consultor. Terminó: cerró la ruta con su consultor (sesión 5 del esquema 5 + 3, o la 6 si la hizo). Nivel: diagnóstico de salida; si aún no lo tiene, el de entrada. Cierre de sesiones del programa: domingo 27 de diciembre. Sin datos de contacto.</p>
 <footer><span>Convenio de Asociación 1663-2026 · Convoca MinTIC · Entidad ejecutora: Cámara Colombiana de Comercio Electrónico · Implementan Ingenieros de Marketing S.A.S. en alianza con ICONEialabs</span><span>Plataforma ICONE Viva</span></footer>
 </main>
@@ -152,8 +149,8 @@ function pinta(){const C=D.ciudades||{},T=(D.term||[]).filter(t=>!fc||t.c===fc),
  $('nv').innerHTML=NV.map((x,i)=>'<div class="n'+i+'"><b>'+pc(nv[i],nn)+' %</b><span>'+x[0]+'</span><small>'+nv[i]+' de '+nn+' · '+x[1]+'</small></div>').join('');
  lista();anima();tilts();}
 function anima(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.fb i').forEach(i=>i.style.width=i.dataset.w+'%');document.querySelectorAll('.ring .v').forEach(v=>v.setAttribute('stroke-dasharray',v.dataset.d));}));}
-function filt(){const q=$('q').value.toLowerCase().trim();return (D.term||[]).filter(t=>(!fc||t.c===fc)&&(!q||(t.n+' '+(t.k||'')).toLowerCase().includes(q)));}
-function lista(){const L=filt();$('ts').textContent=L.length+' empresas'+(fc?' en '+fc:'')+' · las más recientes arriba · toca una ciudad para abrirla';
+function filt(){const q=($('q')?$('q').value:'').toLowerCase().trim();return (D.term||[]).filter(t=>(!fc||t.c===fc)&&(!q||(t.n+' '+(t.k||'')).toLowerCase().includes(q)));}
+function lista(){if(!$('lista'))return;const L=filt();$('ts').textContent=L.length+' empresas'+(fc?' en '+fc:'')+' · las más recientes arriba · toca una ciudad para abrirla';
  const cs=fc?[fc]:Object.keys(META);
  $('lista').innerHTML=cs.map(c=>{const M=L.filter(t=>t.c===c);if(!M.length)return '';const o=ab[c]!==undefined?ab[c]:(!!fc||!!$('q').value);return '<details class="ac" data-c="'+c+'"'+(o?' open':'')+'><summary><span>'+c+'</span><em>'+M.length+' terminaron</em></summary><table><thead><tr><th>Empresa</th><th>Consultor</th><th>Empezó</th><th>Terminó</th><th>Nivel</th></tr></thead><tbody>'+M.map(t=>'<tr><td>'+esc(t.n)+'</td><td>'+esc(t.k||'Sin consultor')+'</td><td>'+fd(t.i)+'</td><td>'+fd(t.f)+'</td><td>'+(t.v==null?'<span class="mu">Sin diagnóstico</span>':'<span class="ch n'+ni(t.v)+'">'+NV[ni(t.v)][0].split(' ')[0]+' · '+Math.round(t.v)+'</span>')+'</td></tr>').join('')+'</tbody></table></details>';}).join('')||'<p class="h2s">Ninguna empresa coincide con la búsqueda.</p>';}
 function csv(){const L=filt(),q=v=>{v=String(v==null?'':v);return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
@@ -171,7 +168,7 @@ function ciudad(c){fc=fc===c?'':c;ab={};if(D)pinta();}
 document.addEventListener('click',e=>{const b=e.target.closest('#seg button');if(b){fc=b.dataset.c;ab={};pinta();return;}const t=e.target.closest('.ct');if(t){ciudad(t.dataset.c);return;}if(e.target.closest('#dl'))csv();});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.ct');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ciudad(t.dataset.c);}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.ac'))ab[d.dataset.c]=d.open;},true);
-$('q').addEventListener('input',lista);
+if($('q'))$('q').addEventListener('input',lista);
 function lee(){if(!k){$('msg').textContent='Este tablero se abre con el enlace que te enviaron.';$('sub').textContent='';return;}
  rpc('pil_supervision_dash',{p_clave:k}).then(d=>{D=d;$('msg').textContent='';pinta();},e=>{$('msg').textContent=/clave/.test(e.message)?'El enlace no es válido o fue desactivado.':'Sin conexión: se muestra el último corte.';});}
 lee();setInterval(()=>{if(!document.hidden&&document.activeElement!==$('q'))lee();},60000);
