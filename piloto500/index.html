@@ -2872,7 +2872,7 @@ function cActividad(M,n){var nomE={};S.D.empresas.forEach(function(e){nomE[e.id]
 /* Gestión por coordinador y por consultor (21 dic, Jorge: «¿dónde está la gestión de los coordinadores y de los consultores?»).
    Semáforo: rojo = revisar, amarillo = cosas por resolver, verde = al día. */
 function cGestion(M){if(sup())return '';var A=(S.tm&&S.tm.avisos||[]).filter(function(a){return a.estado!=='borrador'&&!a.leida&&!a.resuelto;}),now=M.now;
-  if(eco()&&!S.terrs)terrs();
+  if(eco()&&!S.terrU&&!S.gestEsp){S.gestEsp=1;terrs();setTimeout(function(){S.gestEsp=0;gestPinta();},4000);}
   function sinAg(e){return e.consultor_id&&e.ses[0].e==='pendiente'&&!e.ses[0].c;}
   var o='';
   if(!terr()){var U=S.terrU&&S.terrU.usuarios||[];
@@ -2894,7 +2894,7 @@ function scAtras(L,M){var r=[0,0,0];L.forEach(function(x){if(M.now-x.t>864e5)r[0
 function vCoordResumen(M){var R=ruta(),tot=M.tot,o='';
   function kp(i,n,t,txt){return k(i,pc(n,t)+'%','<em>'+n+' de '+t+'</em> '+txt,t?n*100/t:0);}
   function k(i,b,t,pct){return '<div class="kpi"><span class="ic">'+ic(i)+'</span><b>'+b+'</b><span>'+t+'</span>'+(pct==null?'':'<div class="prog"><i style="width:'+Math.min(100,Math.round(pct))+'%"></i></div>')+'</div>';}
-  o+=cTemas()+cGestion(M)+cDupA()+cAsig(M);
+  o+=cTemas()+'<div id="gest">'+cGestion(M)+'</div>'+cDupA()+cAsig(M);
   o+='<div class="kpis seis">'+kp('building_store',M.ini,tot,'empresas iniciaron')+kp('checklist',M.ses,tot*6,'sesiones realizadas')+kp('clock',M.hrs,tot*8,'horas de acompañamiento')+kp('clipboard_check',M.conf,M.ses,'sesiones confirmadas por la empresa')+kp('rocket',M.act,tot,'empresas activadas'+(M.comp?' · '+M.comp+' con ruta completa ('+pc(M.comp,tot)+'%)':''))+k('sparkles',M.nota===null?'·':Math.round(M.nota*10)+'%',M.nota===null?'calificación de las empresas, aún sin respuestas':'<em>'+M.nota.toFixed(1)+' de 10</em> calificación de las empresas',M.nota===null?null:M.nota*10)+'</div>';
   o+='<div class="g2"><div class="pila"><section class="tarj"><div class="cab"><h2>Ahora mismo</h2><button class="sec corta" data-a="ctab" data-t="vivo">'+ic('video')+'Ver todo en vivo</button></div>';
   if(M.vivo.length)o+='<div class="vivos">'+M.vivo.slice(0,4).map(function(x){return cVivo(x,M);}).join('')+'</div>'+(M.vivo.length>4?'<p class="mut">y '+(M.vivo.length-4)+' más en la pestaña En vivo.</p>':'');
@@ -3637,7 +3637,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 var TTIPO={reagenda:['Reagenda','calendar_event'],fuera_plazo:['Fuera de plazo','alert_triangle'],no_llego:['La empresa no llegó','user'],vencida:['Sesión sin cerrar','clock'],preguntas:['Preguntas repetidas','alert_triangle'],soporte:['Soporte','alert_triangle'],otro:['Tema','alert_triangle'],critico:['Crítico','alert_triangle'],retiro:['Posible retiro','alert_triangle'],sin_agendar:['Sin agendar','clock'],cruce:['Citas cruzadas','calendar_event'],sin_evidencia:['Sin evidencia','alert_triangle'],corta:['Sesión corta','clock'],calificacion:['Calificación baja','alert_triangle']};
 function tmCarga(f){if(S.tmVa||sup()||S.modo!=='coord')return;if(!f&&S.tm&&Date.now()-S.tmT<120000)return;S.tmVa=true;
   rpc('pil_avisos_coord',{p_clave:S.token}).then(function(d){S.tm=d||{avisos:[]};},function(){S.tm=S.tm||{avisos:[],mal:1};}).then(function(){S.tmVa=false;S.tmT=Date.now();tmPinta();});}
-function tmPinta(){tmGate();var x=document.getElementById('tmc');if(x&&S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'&&!S.v.cid)x.outerHTML=cTemas();}
+function gestPinta(){var g=document.getElementById('gest');if(g&&S.D&&S.modo==='coord')try{g.innerHTML=cGestion(cm());}catch(e){}}
+function tmPinta(){tmGate();gestPinta();var x=document.getElementById('tmc');if(x&&S.modo==='coord'&&(S.v.tab||'resumen')==='resumen'&&!S.v.cid)x.outerHTML=cTemas();}
 /* Triage de alertas (21 dic, Jorge): 3 niveles por riesgo a la meta del cierre (27 dic). */
 var TACC=['Lo hablo hoy con el consultor','Lo sigo de cerca','Ya está resuelto','Lo escalo a la Cámara','No requiere acción'];
 var TRI={sin_agendar:0,no_llego:0,fuera_plazo:0,calificacion:0,retiro:0,critico:0,vencida:1,corta:1,cruce:1,sin_evidencia:1,preguntas:1,soporte:1,otro:1,reagenda:2};
