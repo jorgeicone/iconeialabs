@@ -22,6 +22,18 @@ h2{font:800 30px/1.1 'Sofia Sans Condensed',sans-serif;margin:28px 0 12px}
 .ent div{padding:12px 14px;border-left:6px solid var(--ok);background:light-dark(#f6f6f6,#1c1513)}
 .ent div.a{border-color:var(--warn)}.ent div.r{border-color:var(--acc)}.ent b{display:block}.ent small{color:var(--mut)}
 textarea,input{font:16px inherit;width:100%;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}button{font:600 15px inherit;padding:10px 16px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;min-height:44px}.ent .obs,.ent .f{border:0;padding:0;background:none}.ent .obs:empty{display:none}.rc{margin:8px 0 0;font-size:15px;font-weight:600}.obs{margin-top:8px;font-size:14px}.obs p{margin:4px 0;padding:6px 8px;background:light-dark(#fff,#120d0b)}.obs em{color:var(--mut);font-style:normal;font-size:12px}details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}.f{display:grid;gap:6px;margin-top:6px}#msg{color:var(--acc)}
+.scene{perspective:1400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin:8px 0 10px;padding:20px 6px 30px}
+.scene figure{margin:0;transform-style:preserve-3d;transition:transform .6s}
+.scene figure:nth-child(1){transform:rotateY(14deg) rotateX(5deg)}.scene figure:nth-child(2){transform:rotateY(-14deg) rotateX(5deg)}
+.scene figure:hover{transform:none}
+.scene img{width:100%;display:block;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 10px 20px -10px rgba(255,74,28,.35);border:1px solid var(--line)}
+.scene figcaption{font-size:14px;color:var(--mut);margin-top:12px;transform:translateZ(30px)}
+.big{box-shadow:0 26px 50px -24px rgba(255,74,28,.7);transform:perspective(1200px) rotateX(3deg);transform-origin:bottom}
+.kp div{background:light-dark(#fff,#1c1513);padding:10px 12px;box-shadow:0 14px 28px -18px rgba(0,0,0,.45);transition:transform .3s}.kp div:hover{transform:translateY(-4px)}
+.ent>div{box-shadow:0 14px 30px -22px rgba(0,0,0,.5);transition:transform .3s}.ent>div:hover{transform:translateY(-4px) rotateX(2deg)}
+@keyframes flota{50%{translate:0 -8px}}.scene figure img{animation:flota 6s ease-in-out infinite}.scene figure:nth-child(2) img{animation-delay:-3s}
+@media(prefers-reduced-motion:reduce){.scene figure img{animation:none}}
+@media(max-width:760px){.scene{grid-template-columns:1fr}.scene figure:nth-child(n){transform:rotateX(4deg)}}
 .leg{color:var(--mut);font-size:14px;margin-top:22px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr 5em}.row .b{grid-column:1/-1;order:3}}
 </style></head><body><main>
@@ -34,6 +46,8 @@ textarea,input{font:16px inherit;width:100%;padding:8px;border:1px solid var(--l
 </section>
 <h2>Avance de la ruta por empresa</h2><div id="ruta"></div>
 <h2>Horas de acompañamiento (esquema 5 + 3)</h2><div id="horas"></div>
+<h2>La plataforma por dentro</h2>
+<div class="scene"><figure><img src="panel1.jpg" alt="Mapa de adherencia al anexo técnico en el panel del programa"><figcaption>Mapa de adherencia: cada compromiso del convenio con semáforo, en vivo.</figcaption></figure><figure><img src="panel2.jpg" alt="Lo más urgente en el panel del programa"><figcaption>Lo más urgente: dónde se atrasa la meta y a qué empresa ir.</figcaption></figure></div>
 <h2>Entregables del convenio y observaciones</h2>
 <p class="leg" style="margin-top:0">Cada entregable tiene su campo de observaciones: quedan guardadas con nombre y hora para Ingenieros de Marketing, ICONEialabs y la Cámara.</p>
 <div class="ent" id="ent"></div>
