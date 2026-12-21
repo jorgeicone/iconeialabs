@@ -1621,6 +1621,7 @@ body.acab{overflow:hidden}
 .yeor{display:flex;align-items:center;gap:8px;background:#fff8dc;border:1.5px solid #f2c744;border-radius:12px;padding:6px 8px;text-decoration:none;color:#213676;margin:0 0 8px}
 .yeor img{height:30px;width:auto}.yeor b{display:block;font-size:13px;line-height:1.1}.yeor small{font-size:11px;color:#5f6c84}
 .ccr{background:#fff;border-radius:10px;padding:6px 8px;margin:0 0 8px}.ccr img{width:100%;height:auto;display:block}
+#mktA[hidden],#mktA [hidden]{display:none!important}.yeo.mkt{background:linear-gradient(120deg,#fff1ea,#fff 55%,#eaf0ff);border-color:#ff7a45}.yeo.mkt .mkt2{background:#fff;color:#213676!important;border:2px solid #213676}
 @media (max-width:560px){.yeo{gap:10px;padding:12px}.yeo img{height:46px}.yeob{width:100%}.marcas .mkc img{height:32px}}
 @media print{.marcas,.yeo,.yeor{display:none!important}}
 /*cabecera-celular 16 dic (auditor 3): botones en su propia fila, sin tapar la marca*/@media (max-width:600px){header.top .top-in{flex-wrap:wrap;row-gap:6px;padding:8px 12px}header.top .sello{flex:1 1 100%}header.top .sello small{display:none}header.top .ayuda{font-size:12.5px;padding:6px 10px}.top{position:static}}
@@ -1651,6 +1652,11 @@ body.acab{overflow:hidden}
     <img src="/piloto500/marca/yeo.png" alt="Ya Estoy Online" width="420" height="197">
     <div class="yt"><b>Fortalece las capacidades digitales de tu negocio con Ya Estoy Online (YEO)</b><p>El ecosistema de formación de la Cámara Colombiana de Comercio Electrónico (CCCE), con el apoyo de Google. Ruta gratuita en siete etapas para llevar tu negocio a vender en línea: 14 módulos, 49 videos cortos y 6 insignias. Aprende a tu ritmo y desde el celular.</p></div>
     <a class="yeob" href="https://yaestoyonline.co/" target="_blank" rel="noopener">Comenzar mi ruta gratis →</a>
+  </aside>
+  <aside class="yeo mkt" id="mktA" aria-label="Marketplace Somos América" hidden>
+    <div class="yt"><b id="mktT">Tu negocio ya tiene su vitrina en Somos América Marketplace</b><p id="mktP">El portal de empresas de la región. Actívala con tu cédula, correo o celular y tu nombre: el acceso llega a tu correo. Después sube fotos y productos.</p></div>
+    <a class="yeob" id="mktB" href="https://marketplace.somosamericadigital.com/activar" target="_blank" rel="noopener">Activar o entrar a mi negocio →</a>
+    <a class="yeob mkt2" id="mktD" href="https://marketplace.somosamericadigital.com/empresas" target="_blank" rel="noopener" hidden>Marketplace de todas las empresas →</a>
   </aside>
   <div id="app"></div>
 </main>
@@ -3336,6 +3342,7 @@ function pintar(arriba){
   var pr=S.D&&(S.modo==='empresa'?prac(S.D.empresa):S.modo==='consultor'&&S.v&&(S.v.c==='empresa'||S.v.c==='sesion'||S.v.c==='diag')&&prac(emp()));
   var ens=S.D&&(S.modo==='consultor'?S.D.consultor:S.modo==='empresa'?S.D.empresa:null),esE=S.D&&(ens?/^ENSAYO/.test(ens.nombre||''):(S.D.empresas||[]).some(function(e){return /^ENSAYO/.test(e.nombre||'');}));
   app.innerHTML=(pr?'<p class="ensayo pracb">'+ic('alert_triangle')+'<span><b>Empresa de práctica.</b> '+(S.modo==='empresa'?'Este panel es de ensayo: lo usa un consultor para practicar. No es una empresa real del programa.':'No es una empresa real: es para que ensayes agendar, registrar y cerrar sesiones. No cuenta en tus cifras ni en las del programa.')+'</span></p>':'')+(esE?'<p class="ensayo">'+ic('alert_triangle')+'<span><b>Datos de ensayo.</b> Empresas y consultores inventados para probar los paneles. El programa inicia el jueves 10 de diciembre.</span></p>':'')+(!S.modo?vSinEnlace():(S.modo==='coord'&&!S.D&&S.tPide)?vTerrCod():(S.modo==='coord'&&!S.D)?vClave():!S.D?vCarga():S.modo==='consultor'?vConsultor():S.modo==='empresa'?vEmpresario():vCoord());
+  (function(){var A=document.getElementById('mktA');if(!A)return;var on=!!S.D&&!S.solo&&(S.modo==='empresa'||S.modo==='consultor'),co=S.modo==='consultor';A.hidden=!on;if(!on)return;document.getElementById('mktD').hidden=!co;document.getElementById('mktT').textContent=co?'Somos América Marketplace: la vitrina de las empresas del programa':'Tu negocio ya tiene su vitrina en Somos América Marketplace';document.getElementById('mktP').textContent=co?'Cada empresa ya tiene su ficha. La activa con su cédula, correo o celular y su nombre, y el acceso le llega al correo. Es una opción más de marketplace: el programa acepta cualquiera.':'El portal de empresas de la región. Actívala con tu cédula, correo o celular y tu nombre: el acceso llega a tu correo. Después sube fotos y productos.';document.getElementById('mktB').textContent=co?'Activar o entrar a un negocio →':'Activar o entrar a mi negocio →';})();
   document.body.classList.toggle('m-coord',S.modo==='coord'&&!!S.D);heroe();riel();miniaturas();agPinta();wspPinta();flotaAjusta();evDespues();kcDespues();(function(){var t=document.querySelector('.ctabs .on'),c=t&&t.parentNode;if(c&&c.scrollWidth>c.clientWidth)c.scrollLeft=Math.max(0,t.offsetLeft-c.clientWidth/2+t.offsetWidth/2);})();listo();crearMeet();escalar();asegurarAulas();if(arriba&&S.D)contar();
   if(arriba){window.scrollTo(0,0);app.classList.remove('entra');void app.offsetWidth;app.classList.add('entra');}
   /* entrada: en el celular el formulario queda debajo de la portada; se lleva a la vista y se enfoca el primer campo vacío */
