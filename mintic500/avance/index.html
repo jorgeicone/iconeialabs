@@ -202,7 +202,7 @@ h2{font:700 19px/1.2 var(--disp);margin:4px 0 14px}
 .dots{display:grid;grid-template-columns:repeat(25,1fr);gap:3px}
 .dots i{aspect-ratio:1;border-radius:3px;background:#ffffff0f;transform:scale(.4);opacity:0;transition:transform .5s,opacity .5s,background .3s}
 .dots.in i{transform:none;opacity:1}
-.dots i.s1{background:#1fa9cc}.dots i.s2{background:#6f7ff0}.dots i.s3{background:#9a72f0}.dots i.s4{background:#d9822b;box-shadow:0 0 8px #d9822b99}
+.dots i.s1{background:#ff5a5f}.dots i.s2{background:#d9822b;box-shadow:0 0 8px #d9822b99}.dots i.s3{background:#2fbf71;box-shadow:0 0 8px #2fbf7199}
 .dots i:hover{transform:scale(1.6)!important;z-index:2;position:relative}
 .fx .dots i:not(.fx){opacity:.15!important}
 /* simulador */
@@ -540,13 +540,15 @@ function stIr(n){var sl=document.querySelectorAll('.sl1'),sg=document.querySelec
   Array.prototype.forEach.call(sg,function(x,i){x.style.width=(i<S.si?100:0)+'%';});}
 setInterval(function(){if(!S.sn||S.hold||S.vz||document.hidden)return;var sg=document.querySelectorAll('.segs i b');if(!sg.length)return;if(S.kb)return;var k=(Date.now()-(S.t0||Date.now()))/((S.durs&&S.durs[S.si])||SLD);
   if(k>=1){stIr(S.si+1);return;}var b=sg[S.si];if(b)b.style.width=(k*100)+'%';},80);
-var EST=[['s1','Registrada','#1fa9cc'],['s2','Aprobada','#6f7ff0'],['s3','Con consultor','#9a72f0'],['s4','Con cita','#d9822b']];
-function v500(m){var o='<div class="lg5">'+EST.map(function(e,i){return '<button data-st="'+(i+1)+'" class="'+(S.st===i+1?'on':'')+'"><i style="background:'+e[2]+'"></i>'+e[1]+'</button>';}).join('')+'<button data-st="0" class="'+(!S.st?'on':'')+'"><i style="background:#ffffff22"></i>Todas</button></div><div class="g5'+(S.st?' fx':'')+'">';
+var EST=[['s1','Sin agendar','#ff5a5f'],['s2','Agendadas','#d9822b'],['s3','Terminaron','#2fbf71']];
+function cer5(c){var A=S.D.avance,x=A&&A.ciudades&&A.ciudades[c.ciudad];return Math.min(x&&x.cerradas||0,c.agendadas||0);}
+function v500(m){var tt=[0,0,0];(m.ciudades||[]).forEach(function(c){var ce=cer5(c);tt[2]+=ce;tt[1]+=Math.max((c.agendadas||0)-ce,0);tt[0]+=Math.max((c.registradas||0)-(c.agendadas||0),0);});
+  var o='<div class="lg5">'+EST.map(function(e,i){return '<button data-st="'+(i+1)+'" class="'+(S.st===i+1?'on':'')+'"><i style="background:'+e[2]+'"></i>'+e[1]+' <b>'+fm(tt[i])+'</b></button>';}).join('')+'<button data-st="0" class="'+(!S.st?'on':'')+'"><i style="background:#ffffff22"></i>Todas</button></div><div class="g5'+(S.st?' fx':'')+'">';
   (m.ciudades||[]).forEach(function(c){var n=c.meta||0,cells='';
-    for(var k=0;k<n;k++){var st=k<c.agendadas?4:k<c.con_consultor?3:k<c.aprobadas?2:k<c.registradas?1:0;
+    var ce=cer5(c);for(var k=0;k<n;k++){var st=k<ce?3:k<c.agendadas?2:k<c.registradas?1:0;
       cells+='<i'+(st?' class="s'+st+(S.st&&S.st===st?' fx':'')+'"':'')+' data-d="'+h(c.ciudad)+'|'+(k+1)+'|'+n+'|'+st+'" style="transition-delay:'+(S.first?Math.min(k*4,900):0)+'ms"></i>';}
     o+='<div class="blk"><div class="bh"><b>'+h(c.ciudad)+'</b><span>'+fm(c.registradas)+' de '+fm(n)+'</span></div><div class="dots'+(S.first?'':' in')+'">'+cells+'</div></div>';});
-  return o+'</div><p class="nota" style="margin-top:10px">Toca un color para resaltarlo. Pasa el dedo o el mouse por un cuadro para ver su estado.</p>';}
+  return o+'</div><p class="nota" style="margin-top:10px">Rojo: registrada sin primera cita. Naranja: con cita, haciendo sus sesiones. Verde: terminó el programa (sesión 6 cerrada). Los cuadros vacíos son lo que falta para la meta. Toca un color para resaltarlo.</p>';}
 function ritmoBase(m){var R=S.D.ritmo;if(!R)return {r:0,a:0,n:0};var c=S.ciu?(S.D.ciudades||[]).filter(function(x){return x.ciudad===S.ciu;})[0]:null,n=R.dias_cerrados,r,q;
   if(n>0){r=c?c.ritmo_reg:R.registradas;q=c?c.ritmo_ag:R.agendadas;}else{n=1;r=c?c.registradas:R.registradas_hoy;q=c?c.agendadas:R.agendadas_hoy;}
   var rd=function(x){return Math.round(x*10)/10;};return {r:rd((r||0)/n),a:rd((q||0)/n),n:R.dias_cerrados||0};}
