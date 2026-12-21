@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Empezó, terminó, cierre y metas · MinTIC 500</title>
+<title>Empezó, terminó y cierre · Supervisión MinTIC</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Supervisión MinTIC: cuántas empresas empezaron y terminaron la ruta, contra la meta de 500, por ciudad y en vivo. Cámara Colombiana de Comercio Electrónico.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Cámara Colombiana de Comercio Electrónico · MinTIC 500">
-<meta property="og:title" content="Empezó, terminó, cierre y metas · Supervisión MinTIC">
-<meta property="og:description" content="Las 500 empresas de turismo con IA en Cali, Pereira y Manizales: quién empezó, quién terminó y cuánto falta para la meta, en vivo.">
+<meta name="description" content="Supervisión MinTIC: cuántas empresas empezaron y terminaron la ruta, sobre las empresas inscritas, por ciudad y en vivo. Cámara Colombiana de Comercio Electrónico.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cámara Colombiana de Comercio Electrónico · MinTIC">
+<meta property="og:title" content="Empezó, terminó y cierre · Supervisión MinTIC">
+<meta property="og:description" content="Empresas con IA en Cali, Pereira y Manizales: quién empezó y quién terminó entre las inscritas, en vivo.">
 <meta property="og:url" content="https://iconeialabs.com/mintic500/supervision/">
 <meta property="og:image" content="https://iconeialabs.com/mintic500/supervision/img/og.jpg"><meta property="og:image:secure_url" content="https://iconeialabs.com/mintic500/supervision/img/og.jpg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cámara Colombiana de Comercio Electrónico · Empezó, terminó, cierre y metas">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cámara Colombiana de Comercio Electrónico · Empezó, terminó y cierre">
 <meta property="og:locale" content="es_CO">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Empezó, terminó, cierre y metas · Supervisión MinTIC"><meta name="twitter:description" content="Quién empezó, quién terminó y cuánto falta para la meta de 500, en vivo."><meta name="twitter:image" content="https://iconeialabs.com/mintic500/supervision/img/og.jpg"><meta name="theme-color" content="#050d22">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Empezó, terminó y cierre · Supervisión MinTIC"><meta name="twitter:description" content="Quién empezó, quién terminó y cuánto falta para la meta de 500, en vivo."><meta name="twitter:image" content="https://iconeialabs.com/mintic500/supervision/img/og.jpg"><meta name="theme-color" content="#050d22">
 <link rel="preload" as="image" href="../avance/img/emprendedora.webp">
 <style>
 @font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(../avance/fonts/f0.woff2) format('woff2')}
@@ -51,7 +51,7 @@ h1 span{background:linear-gradient(90deg,#5ea2ff,#34d399);-webkit-background-cli
 .seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{border:0;background:none;color:var(--mut);font:700 14px inherit;padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;transition:background .2s,color .2s}.seg button:hover{color:#fff}.seg button.on{background:#fff;color:#050d22}
 .bar .hr{font-size:13px;color:var(--mut);padding-right:8px}
 /* kpis */
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px;perspective:1000px}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0 0 28px;perspective:1000px}
 .k{position:relative;padding:22px;border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 24px 44px -26px rgba(0,0,0,.9);transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s}
 .k:hover{border-color:rgba(255,255,255,.3)}
 .k .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);transform:translateZ(30px)}.k .ico svg{width:22px;height:22px}
@@ -79,7 +79,7 @@ h2{font:800 26px/1.15 var(--disp);margin:0 0 4px}.h2s{color:var(--mut);margin:0 
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 22px var(--disp)}
 .ra p{margin:0;font-size:15px}.ra p b{font:800 26px var(--disp)}.ra small{display:block;color:var(--mut);font-size:13px}
 .g4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 8px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
+.g2{display:grid;grid-template-columns:1fr;gap:8px;padding:0 16px 16px}
 .g2 div{text-align:center;padding:10px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
 .g2 b{display:block;font:800 26px/1.1 var(--disp)}
 .g2 small{display:block;font-size:12px;font-weight:700}
@@ -115,19 +115,20 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-
 @media(max-width:980px){.hero{grid-template-columns:1fr;padding:28px}.stage{justify-content:flex-start}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ter{grid-template-columns:1fr}.nv{grid-template-columns:1fr}.yeo{grid-template-columns:1fr;text-align:left}}
 @media(max-width:560px){.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap;padding:9px 12px}.bar .hr{display:none}main{padding:12px 12px 30px}.hero{padding:22px;border-radius:22px;min-height:0}.slab{transform:none;animation:none}.slab>b{font-size:68px}.k{padding:16px}.k span{font-size:15px}.fr{grid-template-columns:1fr 90px}.fr .fb{grid-column:1/-1;order:3;height:30px}.ring{width:84px;height:84px}th:nth-child(2),td:nth-child(2){display:none}.brand .ccce{height:44px}.bsep{display:none}.bmain{gap:12px;flex-wrap:wrap}.chip-l img{height:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:980px){.kp .k:last-child{grid-column:1/-1}}
 </style></head><body><main>
 <div class="brand">
  <div class="bmain"><img class="ccce" src="img/ccce-blanco.png" alt="Cámara Colombiana de Comercio Electrónico"><span class="bsep"></span><span class="bx2"><small>Programa convocado por</small><span class="mintic">Min<em>TIC</em></span></span></div>
  <div class="bgrp sec"><small>Implementan</small><img src="../avance/img/imk.png" alt="Ingenieros de Marketing S.A.S." title="Ingenieros de Marketing S.A.S."><small>y</small><img src="../avance/img/icone.png" alt="ICONEialabs" title="ICONEialabs"></div>
 </div>
 <section class="hero" id="hero"><div class="ph" id="ph" style="background-image:url(../avance/img/emprendedora.webp)"></div>
- <div><p class="ey" id="ey">Cámara Colombiana de Comercio Electrónico · Supervisión MinTIC</p><h1>Empezó, terminó,<br><span>cierre y metas</span></h1><p class="sub" id="sub">Cargando cifras en vivo…</p><span class="vivo"><i></i><span id="hora">En vivo</span></span><p id="msg"></p></div>
- <div class="stage"><div class="slab" id="slab"><small>Terminaron la ruta</small><b><span id="sT">0</span><em> / <span id="sM">500</span></em></b><p id="sP">de la meta del programa</p><div class="track"><i class="a" id="tA"></i><i class="b" id="tB"></i></div><div class="tl"><span><i style="color:#5ea2ff;font-style:normal">●</i> Empezaron <b id="sE">0</b></span><span><i style="color:#34d399;font-style:normal">●</i> Terminaron</span></div></div></div>
+ <div><p class="ey" id="ey">Cámara Colombiana de Comercio Electrónico · Supervisión MinTIC</p><h1>Empezó, terminó<br><span>y cierre</span></h1><p class="sub" id="sub">Cargando cifras en vivo…</p><span class="vivo"><i></i><span id="hora">En vivo</span></span><p id="msg"></p></div>
+ <div class="stage"><div class="slab" id="slab"><small>Terminaron la ruta</small><b><span id="sT">0</span><em> / <span id="sM">0</span></em></b><p id="sP">de las inscritas</p><div class="track"><i class="a" id="tA"></i><i class="b" id="tB"></i></div><div class="tl"><span><i style="color:#5ea2ff;font-style:normal">●</i> Empezaron <b id="sE">0</b></span><span><i style="color:#34d399;font-style:normal">●</i> Terminaron</span></div></div></div>
 </section>
 <div class="bar"><div class="seg" id="seg"></div><span class="hr" id="hr2"></span></div>
 <section class="kp rv" id="kp"></section>
-<section class="rv"><h2>Del registro a la meta</h2><p class="h2s" id="funs">Cuántas empresas avanzan en cada paso</p><div class="fun" id="fun"></div></section>
-<section class="rv"><h2>Territorios</h2><p class="h2s">Cada ciudad contra su meta. Toca una ciudad para ver solo sus cifras.</p><div class="ter" id="ter"></div></section>
+<section class="rv"><h2>Del registro al cierre</h2><p class="h2s" id="funs">Cuántas empresas avanzan en cada paso</p><div class="fun" id="fun"></div></section>
+<section class="rv"><h2>Territorios</h2><p class="h2s">Cada ciudad sobre sus inscritas. Toca una ciudad para ver solo sus cifras.</p><div class="ter" id="ter"></div></section>
 <section class="bx rv"><h2>Nivel digital en el que quedaron</h2><p class="h2s" id="nvs"></p><div class="dist" id="dist"></div><div class="nv" id="nv"></div></section>
 <section class="yeo rv"><img src="img/yeo-blanco.png" alt="Ya Estoy Online"><div><h3>Ya Estoy Online: la ruta gratis de la Cámara</h3><p>El ecosistema de formación de la Cámara Colombiana de Comercio Electrónico, con el apoyo de Google: 14 módulos, 49 videos cortos y 6 insignias en siete etapas. Complementa el acompañamiento del programa.</p></div><a href="https://yaestoyonline.co/" target="_blank" rel="noopener">Comenzar mi ruta gratis →</a></section>
 <p class="leg">Empezó: la empresa tuvo su primera sesión con el consultor. Terminó: cerró la ruta con su consultor (sesión 5 del esquema 5 + 3, o la 6 si la hizo). Nivel: diagnóstico de salida; si aún no lo tiene, el de entrada. Cierre de sesiones del programa: domingo 27 de diciembre. Sin datos de contacto.</p>
@@ -150,18 +151,18 @@ function cuenta(el,to){if(!el)return;const from=+(prev[el.id]||0);prev[el.id]=to
 function ring(p){const R=40,C=2*Math.PI*R;return '<span class="ring"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="'+R+'" class="f"/><circle cx="48" cy="48" r="'+R+'" class="v" stroke-dasharray="0 '+C.toFixed(1)+'" data-d="'+(C*Math.min(1,p/100)).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+p+'%</b></span>';}
 function sum(){const C=D.ciudades||{},cs=fc?[fc]:Object.keys(META);let o={tot:0,emp:0,ter:0,m:0};cs.forEach(c=>{const x=C[c]||{};o.tot+=x.tot||0;o.emp+=x.emp||0;o.ter+=x.ter||0;o.m+=META[c];});return o;}
 function pinta(){const C=D.ciudades||{},T=(D.term||[]).filter(t=>!fc||t.c===fc),S=sum(),dq=Math.max(0,Math.ceil((CIERRE-Date.now())/864e5)),donde=fc||'Cali, Pereira y Manizales';
- if(D.hola){const nm=String(D.hola).split(' ')[0];$('ey').textContent='Hola, '+nm+' · Supervisión del programa';document.title='Hola, '+nm+' · Supervisión MinTIC 500';}
+ if(D.hola){const nm=String(D.hola).split(' ')[0];$('ey').textContent='Hola, '+nm+' · Supervisión del programa';document.title='Hola, '+nm+' · Supervisión MinTIC';}
  $('sub').textContent=S.tot+' empresas inscritas en '+donde+'. Corte '+new Date(D.ahora).toLocaleString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
  $('hora').textContent='En vivo · se actualiza cada minuto';$('hr2').textContent=fc?'Viendo '+fc:'Programa completo';
- cuenta($('sT'),S.ter);$('sM').textContent=S.m;cuenta($('sE'),S.emp);$('sP').textContent=pc(S.ter,S.m)+' % de la meta'+(fc?' de '+fc:' del programa');
- requestAnimationFrame(()=>{$('tA').style.width=Math.min(100,S.emp*100/S.m)+'%';$('tB').style.width=Math.min(100,S.ter*100/S.m)+'%';});
+ cuenta($('sT'),S.ter);$('sM').textContent=S.tot;cuenta($('sE'),S.emp);$('sP').textContent=pc(S.ter,S.tot)+' % de las inscritas'+(fc?' de '+fc:'')+' terminaron';
+ requestAnimationFrame(()=>{$('tA').style.width=Math.min(100,S.emp*100/Math.max(1,S.tot))+'%';$('tB').style.width=Math.min(100,S.ter*100/Math.max(1,S.tot))+'%';});
  $('seg').innerHTML=['','Cali','Pereira','Manizales'].map(c=>'<button class="'+(fc===c?'on':'')+'" data-c="'+c+'">'+(c||'Todo el programa')+'</button>').join('');
- const pend=Math.max(0,S.tot-S.ter),fm=Math.max(0,S.m-S.ter);
- $('kp').innerHTML=[['','t',S.m,'Meta','Empresas que deben terminar la ruta','km'],['a','r',S.emp,'Empezaron','Tuvieron su primera sesión · '+pc(S.emp,S.tot)+' % de las '+S.tot+' inscritas','ke'],['b','c',S.ter,'Terminaron','Cerraron la ruta · '+pc(S.ter,S.m)+' % de la meta','kt'],['p','r',pend,'Pendientes por terminar','Inscritas ('+S.tot+') menos terminaron ('+S.ter+')','kq'],['f','t',fm,'Faltan para la meta','Meta ('+S.m+') menos terminaron ('+S.ter+')','kf'],['c','k',dq,dq===1?'Día para el cierre':'Días para el cierre','Cierre: domingo 27 dic','kd']].map(x=>'<div class="k tilt '+x[0]+'"><span class="ico">'+IC[x[1]]+'</span><b id="'+x[5]+'">'+(prev[x[5]]||0)+'</b><span>'+x[3]+'</span><small>'+x[4]+'</small></div>').join('');
- cuenta($('km'),S.m);cuenta($('ke'),S.emp);cuenta($('kt'),S.ter);cuenta($('kq'),pend);cuenta($('kf'),fm);cuenta($('kd'),dq);
- const F=[['Meta',S.m,'#fbbf24','rgba(251,191,36,.5)'],['Inscritas',S.tot,'#94a3b8','rgba(148,163,184,.4)'],['Empezaron',S.emp,'#5ea2ff','rgba(94,162,255,.6)'],['Terminaron',S.ter,'#34d399','rgba(52,211,153,.7)']];
- $('fun').innerHTML=F.map(f=>'<div class="fr"><span>'+f[0]+'</span><div class="fb"><i style="background:linear-gradient(90deg,'+f[2]+'cc,'+f[2]+');--g:'+f[3]+'" data-w="'+Math.min(100,f[1]*100/S.m)+'"></i></div><em>'+f[1]+'<small>'+pc(f[1],S.m)+' % de la meta</small></em></div>').join('');
- $('ter').innerHTML=Object.keys(META).map(c=>{const x=C[c]||{tot:0,emp:0,ter:0},m=META[c];return '<article class="ct tilt'+(fc&&fc!==c?' off':'')+(fc===c?' sel':'')+'" data-c="'+c+'" tabindex="0" role="button" aria-label="Ver solo '+c+'"><div class="ft"><div class="im" style="background-image:url(../avance/img/'+c.toLowerCase()+'.webp)"></div><b>'+c+'</b><span>Meta '+m+'</span></div><div class="ra">'+ring(pc(x.ter,m))+'<p><b>'+x.ter+'</b> de '+m+' terminaron<small>faltan '+Math.max(0,m-x.ter)+' para la meta</small></p></div><div class="g4"><div><b>'+x.tot+'</b><small>Inscritas</small></div><div class="a"><b>'+x.emp+'</b><small>Empezaron</small></div><div class="b"><b>'+x.ter+'</b><small>Terminaron</small></div></div><div class="g2"><div class="p"><b>'+Math.max(0,x.tot-x.ter)+'</b><small>Pendientes por terminar</small><i>Inscritas − terminaron</i></div><div class="c"><b>'+Math.max(0,m-x.ter)+'</b><small>Faltan para la meta</small><i>Meta '+m+' − terminaron</i></div></div></article>';}).join('');
+ const pend=Math.max(0,S.tot-S.ter);
+ $('kp').innerHTML=[['','t',S.tot,'Inscritas','Empresas en la ruta'+(fc?' en '+fc:''),'km'],['a','r',S.emp,'Empezaron','Tuvieron su primera sesión · '+pc(S.emp,S.tot)+' % de las inscritas','ke'],['b','c',S.ter,'Terminaron','Cerraron la ruta · '+pc(S.ter,S.tot)+' % de las inscritas','kt'],['p','r',pend,'Pendientes por terminar','Inscritas ('+S.tot+') menos terminaron ('+S.ter+')','kq'],['c','k',dq,dq===1?'Día para el cierre':'Días para el cierre','Cierre: domingo 27 dic','kd']].map(x=>'<div class="k tilt '+x[0]+'"><span class="ico">'+IC[x[1]]+'</span><b id="'+x[5]+'">'+(prev[x[5]]||0)+'</b><span>'+x[3]+'</span><small>'+x[4]+'</small></div>').join('');
+ cuenta($('km'),S.tot);cuenta($('ke'),S.emp);cuenta($('kt'),S.ter);cuenta($('kq'),pend);cuenta($('kd'),dq);
+ const F=[['Inscritas',S.tot,'#94a3b8','rgba(148,163,184,.4)'],['Empezaron',S.emp,'#5ea2ff','rgba(94,162,255,.6)'],['Terminaron',S.ter,'#34d399','rgba(52,211,153,.7)']];
+ $('fun').innerHTML=F.map(f=>'<div class="fr"><span>'+f[0]+'</span><div class="fb"><i style="background:linear-gradient(90deg,'+f[2]+'cc,'+f[2]+');--g:'+f[3]+'" data-w="'+Math.min(100,f[1]*100/Math.max(1,S.tot))+'"></i></div><em>'+f[1]+'<small>'+pc(f[1],S.tot)+' % de las inscritas</small></em></div>').join('');
+ $('ter').innerHTML=Object.keys(META).map(c=>{const x=C[c]||{tot:0,emp:0,ter:0},m=META[c];return '<article class="ct tilt'+(fc&&fc!==c?' off':'')+(fc===c?' sel':'')+'" data-c="'+c+'" tabindex="0" role="button" aria-label="Ver solo '+c+'"><div class="ft"><div class="im" style="background-image:url(../avance/img/'+c.toLowerCase()+'.webp)"></div><b>'+c+'</b><span>'+x.tot+' inscritas</span></div><div class="ra">'+ring(pc(x.ter,x.tot))+'<p><b>'+x.ter+'</b> de '+x.tot+' inscritas terminaron<small>'+Math.max(0,x.tot-x.ter)+' pendientes por terminar</small></p></div><div class="g4"><div><b>'+x.tot+'</b><small>Inscritas</small></div><div class="a"><b>'+x.emp+'</b><small>Empezaron</small></div><div class="b"><b>'+x.ter+'</b><small>Terminaron</small></div></div><div class="g2"><div class="p"><b>'+Math.max(0,x.tot-x.ter)+'</b><small>Pendientes por terminar</small><i>Inscritas − terminaron</i></div></div></article>';}).join('');
  const nv=[0,0,0];let nn=0;T.forEach(t=>{if(t.v!=null){nv[ni(t.v)]++;nn++;}});
  $('nvs').textContent=nn+' de '+T.length+' empresas que terminaron'+(fc?' en '+fc:'')+' tienen diagnóstico';
  const col=['#f59e0b','#5ea2ff','#34d399'];$('dist').innerHTML=nn?nv.map((v,i)=>v?'<i style="width:'+(v*100/nn)+'%;background:'+col[i]+'"></i>':'').join(''):'';
