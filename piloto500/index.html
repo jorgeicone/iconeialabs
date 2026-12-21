@@ -3308,7 +3308,7 @@ function portada(){var D=S.D,v=S.v,x={p:'Cali, Pereira y Manizales',t:'Seis sesi
     else{x.p='Empresa · '+e.ciudad;x.t=e.nombre;x.s=hechas(e.sesiones)+' de 6 sesiones y '+horas(e.sesiones)+' de 8 horas'+(activada(e.sesiones)?'. Empresa activada.':'.');x.f=fotoCiudad(e.ciudad);x.ses=e.sesiones;x.eid=e.id;}}
   else if(S.modo==='empresa'){var em=D.empresa;x.ses=D.sesiones;x.f=fotoCiudad(em.ciudad);
     if(v.c==='diag'){x.p=em.nombre;x.t='Diagnóstico de '+v.diag;x.s='';x.corto=true;}
-    else{x.p='Panel de la empresa · '+em.ciudad;x.t=em.nombre;x.s='Tu ruta de seis sesiones para vender y cobrar por canales digitales, con inteligencia artificial.';}}
+    else{x.p='Panel de la empresa · '+em.ciudad;x.t=em.nombre;x.s='Tu ruta de 8 horas (5 con tu consultor y 3 en YEO) para vender y cobrar por canales digitales, con inteligencia artificial.';}}
   else{var c=v.cid&&D.consultores.find(function(y){return y.id===v.cid;});
     if(c){var z=resumen(c);x.p=(terr()?'Territorio '+terr()+' · ':'')+'Consultor · '+c.ciudad;x.t=c.nombre;x.s=z.emp+' empresas · '+z.horas+' horas · '+(z.pct===null?'sin sesiones':z.pct+'% confirmado')+(z.nota===null?'':' · calificación de las empresas '+z.nota.toFixed(1).replace('.',',')+' de 10');x.f=fotoCiudad(c.ciudad);x.corto=true;}
     else if(v.tab==='sesiones'){var rs=D.ruta[Math.max(0,Math.min(5,v.sn||0))];x.p='Panel maestro · Las sesiones del programa';x.t='Sesión '+rs.n+' · '+rs.titulo;x.s=rs.objetivo;x.f='s'+rs.n;x.corto=true;}
@@ -4161,7 +4161,10 @@ function yCupo(x){var d=Y.d;if(!d||!x.ses)return null;var e=null;if(S.modo==='em
 function yPill(y){if(!y)return '<em class="yh y0">YEO 1 h</em>';if(y.estado==='aceptada'||y.estado==='verificada')return '<em class="yh y1">✓ YEO 1 h</em>';if(y.estado==='enviada'||y.estado==='escalada')return '<em class="yh yr">YEO · revisión</em>';return '<em class="yh y0">YEO · sube otra</em>';}
 function yOk(y){return y&&(y.estado==='aceptada'||y.estado==='verificada');}
 var LEY='<div class="yley"><span><em class="yh c1">✓</em>consultor</span><span><em class="yh y1">✓</em>YEO aceptada</span><span><em class="yh yr">&nbsp;</em>en revisión</span><span><em class="yh c0">&nbsp;</em>falta</span></div>';
-window.yeoRuta=function(Rr,x,rt,k){Rr.classList.remove('yeoR2');var c=yCupo(x);Y.cur=c;if(!c)return;var ol=Rr.querySelector('ol');if(!c.b.length){if(ol)ol.insertAdjacentHTML('afterend','<div class="yley"><span><em class="yh c1">✓</em>con consultor, hecha</span><span><em class="yh c0">&nbsp;</em>con consultor, falta</span></div>');return;}
+window.yeoRuta=function(Rr,x,rt,k){Rr.classList.remove('yeoR2');
+  if(!x.ses){var G=[[rt[0].titulo,0],['Catálogo y canal · '+rt[1].titulo,1],[rt[2].titulo,1],[rt[3].titulo,0],['Apropiación y seguimiento',1]];Rr.classList.add('yeoR2');
+    Rr.innerHTML='<p><b>La ruta del programa</b><span>8 h · 5 consultor + 3 YEO</span></p><ol>'+G.map(function(g,i){return '<li class="gen"><i>'+(i+1)+'</i><span><b>'+q(g[0])+'</b></span><span class="ypl"><em class="yh c0">1 h</em>'+(g[1]?'<em class="yh y0">YEO 1 h</em>':'')+'</span></li>';}).join('')+'</ol><div class="yley"><span><em class="yh c0">&nbsp;</em>con consultor</span><span><em class="yh y0">&nbsp;</em>autónoma en YEO</span><span>6 h antes de activar · 2 h de seguimiento</span></div>';return;}
+  var c=yCupo(x);Y.cur=c;if(!c)return;var ol=Rr.querySelector('ol');if(!c.b.length){if(ol)ol.insertAdjacentHTML('afterend','<div class="yley"><span><em class="yh c1">✓</em>con consultor, hecha</span><span><em class="yh c0">&nbsp;</em>con consultor, falta</span></div>');return;}
   var H={};c.h.forEach(function(z){H[z.bloque]=z;});var ses=x.ses,he=function(i){return !!(ses[i]&&ses[i].estado!=='pendiente');},yb=function(b){return c.b.indexOf(b)>=0;},R=[];
   R.push({t:rt[0].titulo,f:rt[0].fase,hc:1,ok:he(0)});
   [1,2].forEach(function(i){if(yb(i))R.push({t:rt[i].titulo,f:rt[i].fase,hc:1,ok:he(i),y:i});else R.push({t:rt[i].titulo,f:rt[i].fase,hc:2,ok:he(i)});});
