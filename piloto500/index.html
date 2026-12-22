@@ -1916,6 +1916,8 @@ function h53(e){var L=e.sesiones||e.ses||[],y=yeoE(e),pre=y.pre,ok=true,n=0;func
   L.forEach(function(s,i){if(!he(s))return;n+=pre.indexOf(i+1)>=0?ruta()[i].horas:i===5&&pre.indexOf(5)<0&&he(L[4])?0:1;});
   return {s:n,y:y.h,t:Math.min(8,n+y.h)};}
 function sinS6(e){var y=yeoE(e);return !!y.b&&y.b.indexOf(3)>=0&&y.pre.indexOf(5)<0&&!e.sesiones[5].cita_inicio&&e.sesiones[5].estado==='pendiente';}
+/* cerrada = sin sesiones por hacer ni por confirmar y sin horas de YEO por aceptar (sugerencia de Mónica, 21 dic) */
+function cerradaE(e){var y=yeoE(e),k=sigIdx(e.sesiones);return (k<0||(k===5&&sinS6(e)))&&!e.sesiones.some(function(s){return s.estado==='registrada';})&&!(y.b&&y.b.length>y.h);}
 /* la sesión como queda para esta empresa: 1 h y, si la 5 es el cierre, con su título */
 function rutaE(e,i){var r=ruta()[i],y=yeoE(e),o={};if(!y.b)return r;var c=(i===1||i===2)&&y.b.indexOf(i)>=0&&y.pre.indexOf(i+1)<0,f=i===4&&y.b.indexOf(3)>=0&&y.pre.indexOf(5)<0;if(!c&&!f)return r;
   for(var k in r)o[k]=r[k];o.horas=1;if(f)o.titulo='Seguimiento y cierre';return o;}
@@ -2013,13 +2015,14 @@ function vConsultor(){
   if(window.PIL_CONTENIDO)o+='<details class="hitos2"><summary>'+ic('calendar_event')+'<b>Calendario del programa</b><small>Cuándo va cada sesión y la fecha de cierre</small>'+ic('chevron_right','fl')+'</summary><p>'+h(PIL_CONTENIDO.hitos)+'</p></details>';
   o+='<div class="g2"><div class="pila"><div class="cab"><h2>Mis empresas</h2><span class="mas">'+(rs.length===es.length?es.length+' en total':rs.length+(rs.length===1?' real':' reales')+' · '+(es.length-rs.length)+' de práctica')+'</span></div>';
   if(!es.length)o+='<section class="tarj">'+vacio('montes','Todavía no tienes empresas','Cuando la coordinación te asigne empresas, aparecen aquí con su avance.')+'</section>';
-  var esc=[0,0,0],eo='';
-  es.forEach(function(e){var st=estadoEmp(e.sesiones),sc=e.sesiones.some(function(s){return s.estado==='registrada';}),k=sigIdx(e.sesiones),s=k>=0?e.sesiones[k]:null;
-    eo+='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b>'+pracChip(e)+'</div>'+pista6(e.sesiones)+
+  var esc=[0,0,0],eo='',ec='',nc=0;
+  es.forEach(function(e){var st=estadoEmp(e.sesiones),sc=e.sesiones.some(function(s){return s.estado==='registrada';}),k=sigIdx(e.sesiones),s=k>=0?e.sesiones[k]:null,cer=cerradaE(e),fi='<button class="fila emp" data-a="emp" data-id="'+e.id+'">'+anillo(estados(e.sesiones),60,hechas(e.sesiones)+'<small>de 6</small>')+'<div class="fcont"><div class="f1"><b>'+h(e.nombre)+'</b>'+pracChip(e)+'</div>'+pista6(e.sesiones)+
        '<div class="f2">'+chip(st[0],st[1])+'<span>'+ic('map_pin')+h(e.ciudad)+'</span><span>'+ic('clock')+h53(e).t+' de 8 h</span></div><div class="f2">'+
-       (sc?'<span class="aviso">Falta la confirmación de la empresa</span>':!s?'<span>Ruta completa</span>':s.cita_inicio?'<span>'+ic('calendar_event')+'Sesión '+(k+1)+' agendada</span>':k===5&&sinS6(e)?'<span>Sesiones con consultor completas</span>':'<span class="aviso">Sesión '+(k+1)+' sin agendar</span>')+'</div></div>'+ic('chevron_right','ir')+'</button>';
-    esc[s&&s.cita_inicio&&paso(s.cita_inicio,ruta()[k].horas)?0:(sc||(s&&!s.cita_inicio&&!(k===5&&sinS6(e))))?1:2]++;});
-  if(es.length)o+=accD('cEmp','Mis empresas · '+es.length,esc,'<div class="lista dos-col">'+eo+'</div>',false,'🔴 la sesión agendada ya pasó y no la has registrado · 🟡 falta agendar la próxima sesión o la confirmación de la empresa · 🟢 al día');
+       (sc?'<span class="aviso">Falta la confirmación de la empresa</span>':!s&&cer?'<span>Ruta completa</span>':!s?'<span class="aviso">Falta la hora de YEO</span>':s.cita_inicio?'<span>'+ic('calendar_event')+'Sesión '+(k+1)+' agendada</span>':k===5&&sinS6(e)?(cer?'<span>Ruta completa</span>':'<span class="aviso">Falta la hora de YEO</span>'):'<span class="aviso">Sesión '+(k+1)+' sin agendar</span>')+'</div></div>'+ic('chevron_right','ir')+'</button>';
+    if(cer){ec+=fi;nc++;return;}eo+=fi;
+    esc[s&&s.cita_inicio&&paso(s.cita_inicio,ruta()[k].horas)?0:(sc||!s||!s.cita_inicio)?1:2]++;});
+  if(es.length>nc)o+=accD('cEmp','Activas · '+(es.length-nc),esc,'<div class="lista dos-col">'+eo+'</div>',false,'🔴 la sesión agendada ya pasó y no la has registrado · 🟡 falta agendar la próxima sesión, la confirmación de la empresa o la hora de YEO · 🟢 al día');
+  if(nc)o+=accD('cCer','Cerradas · '+nc,[0,0,nc],'<div class="lista dos-col">'+ec+'</div>',false,'Ya no les falta ninguna sesión, confirmación ni hora de YEO.');
   o+='</div><div class="pila">';var ag='',agv=prox.filter(function(p){return paso(p.c,ruta()[p.k].horas);}).length;
   if(!prox.length)o+='<section class="tarj"><h2>Tu agenda</h2>'+vacio('agenda','Tu agenda está libre','Abre una empresa y agenda su próxima sesión. Aparecerá aquí con el enlace de la reunión.')+'</section>';
   prox.forEach(function(p){ag+='<button class="cita" data-a="emp" data-id="'+p.e.id+'">'+hoja(p.c)+'<span><b>'+h(p.e.nombre)+'</b><small>'+(paso(p.c,ruta()[p.k].horas)?'<span class="aviso">Ya pasó: regístrala o vuelve a agendarla · </span>':'')+h(horaDe(p.c))+' · Sesión '+(p.k+1)+', '+h(ruta()[p.k].titulo)+'</small></span>'+ic('chevron_right')+'</button>';});
