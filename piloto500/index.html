@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t16 -->
+<!-- vx:piloto500-22t17 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -4416,13 +4416,13 @@ function cuerpo(x,ed){if(x.st==='entregado')return '<p class="expP">Ya está en 
   var lib=[];ns.forEach(function(n){var L=x.it.filter(function(i){return i.n===n;});if(!L.length){lib.push(n);return;}o+='<li><b>Sesión '+n+'</b>'+L.map(function(i){return item(i,x,ed);}).join('')+'</li>';});
   var G=x.it.filter(function(i){return !i.n;});if(G.length)o+='<li><b>Toda la ruta</b>'+G.map(function(i){return item(i,x,ed);}).join('')+'</li>';if(lib.length)o+='<li><span class="expI ok">✓ '+(lib.length>1?'Sesiones ':'Sesión ')+lst(lib)+': sin pendientes</span></li>';
   return o?'<ul class="expL">'+o+'</ul>':'<p class="expP">Todavía no hay sesiones hechas.</p>';}
-function item(i,x,ed){var co=S.modo==='coord',id=h(x.id),k=h(i.k||'');
-  if(i.e==='listo')return '<span class="expI ok">✓ Aclarado<small>'+h(i.x||'')+'</small></span>';
+function item(i,x,ed){var co=S.modo==='coord',id=h(x.id),k=h(i.k||''),da=/^dato/.test(i.k||'');
+  if(i.e==='listo')return '<span class="expI ok">✓ '+(da?h(i.t)+' Listo':'Aclarado')+'<small>'+h(i.x||'')+'</small></span>';
   var o='<span class="expI '+i.c+'">'+E[i.c][0]+' <b>'+i.c+'</b> · '+h(i.t);
   if(i.q==='aclarar'){
     if(i.e==='coord')o+='<small>'+(co?'El consultor cuenta: «'+h(i.x)+'». '+(/^hora|^nota/.test(i.k)?'Si hay que cambiar la hora, se guarda en Consultores, en el detalle del consultor, «Corregir un acta firmada»; con eso se completa. ':'')+'Si no hace falta cambiar nada, déjalo aclarado aquí.':'✓ Ya lo contaste: «'+h(i.x)+'». Ahora lo mira tu coordinador.')+'</small>';
-    else o+='<small>'+(i.c==='C'?(co?'Con tu apoyo':'Con apoyo de tu coordinador. Cuéntale aquí cómo va.'):(co?'Lo aclara el consultor en su panel':'Cuéntalo en una línea. Si la hora está bien, con eso queda completo.'))+'</small>';
-    if((ed||co)&&!(!co&&i.e==='coord'))o+='<span class="expF"><input type="text" maxlength="500" data-xd="'+k+'" placeholder="'+(co?'Escribe qué se aclaró':i.c==='C'?'Escribe cómo va':'Ej.: terminamos antes')+'" aria-label="Aclaración"><button type="button" class="cta corta" data-xp="'+(co?'coord':'bien')+'" data-id="'+id+'" data-k="'+k+'">'+(co?'Dejar aclarado':i.c==='C'?'Enviar a mi coordinador':'La hora está bien')+'</button>'+(!co&&i.c==='B'?'<button type="button" class="sec corta" data-xp="otra" data-id="'+id+'" data-k="'+k+'">La hora fue otra</button>':'')+'</span>';
+    else o+='<small>'+(i.c==='C'?(co?'Con tu apoyo':'Con apoyo de tu coordinador. Cuéntale aquí cómo va.'):(co?(da?'Lo completa el consultor en su panel':'Lo aclara el consultor en su panel'):da?'Escríbelo aquí y queda completo.':'Cuéntalo en una línea. Si la hora está bien, con eso queda completo.'))+'</small>';
+    if((ed||co)&&!(!co&&i.e==='coord'))o+='<span class="expF"><input type="text" maxlength="500" data-xd="'+k+'" placeholder="'+(co?'Escribe qué se aclaró':i.c==='C'?'Escribe cómo va':da?'Escríbelo aquí':'Ej.: terminamos antes')+'" aria-label="Aclaración"><button type="button" class="cta corta" data-xp="'+(co?'coord':'bien')+'" data-id="'+id+'" data-k="'+k+'">'+(co?'Dejar aclarado':i.c==='C'?'Enviar a mi coordinador':da?'Enviar':'La hora está bien')+'</button>'+(!co&&i.c==='B'&&!da?'<button type="button" class="sec corta" data-xp="otra" data-id="'+id+'" data-k="'+k+'">La hora fue otra</button>':'')+'</span>';
     return o+'</span>';}
   o+='<small>'+h(Q[i.q]||'')+'</small>';
   if(i.q==='lugar'&&ed)o+='<span class="expF"><input type="text" maxlength="200" data-xd="lugar'+id+i.n+'" placeholder="Ej.: Local, Calle 5 # 10-20" aria-label="Lugar de la sesión '+i.n+'"><button type="button" class="cta corta" data-xp="lugar" data-id="'+id+'" data-n="'+i.n+'">Guardar lugar</button></span>';
