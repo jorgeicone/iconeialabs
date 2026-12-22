@@ -639,6 +639,9 @@ body.live .slide.viva .live-mount{min-height:32vh;display:flex;flex-direction:co
 }
 
 body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .slide,body.sinsala #prog,body.sinsala #proy,body.sinsala #cierre{right:0!important}
+
+/* 22 dic: en pantallas anchas la barra va a la derecha para no tapar «Hoy sales con» ni los derechos */
+@media (min-width:901px){#vnav{left:auto;right:18px;transform:none}body.vivo-on #vnav{right:calc(var(--vivow) + 18px)}body.sinsala #vnav{right:18px!important}.sig.der{padding-right:170px}}
 </style>
 <style id="alz-css">/*aliados 15 dic*/.alz{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:16px;padding:10px 18px;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:max-content;max-width:100%;color:#0b1736;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.alz .alg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.alz small{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#4a5878;font-weight:700}.alz .alc{height:34px;width:auto}.alz .ali{display:flex;align-items:center;gap:8px}.alz .ali img{height:44px;width:auto;border-radius:8px}.alz .ali b{font-size:16px;line-height:1.15;font-weight:800;color:#0b1736}.alz .ali b em{font-style:normal;font-weight:500;color:#0090b8}.alz i{font-style:normal;font-size:16px;color:#4a5878}@media (max-width:700px){.alz{gap:8px 14px;padding:8px 12px}.alz .ali img{height:34px}.alz .alc{height:26px}.alz .ali b{font-size:14px}}.alz.alzc{margin-top:10px;padding:6px 14px;gap:8px 16px}.alz.alzc .ali img{height:34px}.alz.alzc .alc{height:26px}.alz.alzc small,.alz.alzc i{font-size:16px}.alz.alzc .ali b{font-size:14px}@media print{.alz{box-shadow:none;border:1px solid #d5dbe7}}</style>
 </head>
@@ -671,10 +674,10 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
   <section class="slide franja foto" data-block="mira" data-min="2" data-titulo="Lo que haremos hoy" data-bloque="mira"><div class="inner">
     <div class="kick">Sesión 5 · tu ruta: 8 horas, 5 sesiones y 3 horas en YEO</div>
     <h2>Hoy miramos tus números reales y arreglamos lo que no te sirvió.</h2>
-    <p class="lede">Lo que no se usa los primeros días se abandona. Hoy lo ajustamos a como de verdad trabajas.</p>
+    <p class="lede">Lo que no se usa los primeros días se abandona. Hoy lo ajustamos y cierras tu ruta.</p>
     <div class="agenda"><div><b>Sesión 1 · 1 hora</b>Diagnóstico y ruta</div><div><b>Sesión 2 · 1 hora + 1 en YEO</b>Landing y botón de pago</div><div><b>Sesión 3 · 1 hora + 1 en YEO</b>Marketplace, pagos y entrega</div><div><b>Sesión 4 · 1 hora</b>Gestión financiera y activación</div><div class="yo"><b>Sesión 5 · 1 hora + 1 en YEO</b>Seguimiento y cierre</div></div>
-    <div class="steps par"><div class="step"><div class="l">1</div><div><h4>Miramos tus números reales</h4><p>10 minutos</p></div></div><div class="step"><div class="l">2</div><div><h4>Arreglamos lo que te hizo perder una venta</h4><p>20 minutos</p></div></div><div class="step"><div class="l">3</div><div><h4>Hacemos más fácil lo que no estás usando</h4><p>10 minutos</p></div></div><div class="step"><div class="l">4</div><div><h4>Te llevas tres acciones con día</h4><p>5 minutos</p></div></div></div>
-    <div class="note"><b>Hoy sales con</b>Ajustes aplicados y ventas revisadas</div>
+    <div class="steps par"><div class="step"><div class="l">1</div><div><h4>Miramos tus números reales</h4><p>10 minutos</p></div></div><div class="step"><div class="l">2</div><div><h4>Arreglamos lo que te hizo perder una venta</h4><p>10 minutos</p></div></div><div class="step"><div class="l">3</div><div><h4>Hacemos más fácil lo que no estás usando</h4><p>5 minutos</p></div></div><div class="step"><div class="l">4</div><div><h4>Cerramos: tu manual, tu avance y tus tres acciones</h4><p>25 minutos</p></div></div></div>
+    <div class="note"><b>Hoy sales con</b>Ajustes aplicados, manual de uso, rutina con día y diagnóstico de salida</div>
   </div></section>
   <!-- 3 · Paso 1 · Revisar uso y ventas desde la activación -->
   <section class="slide franja foto viva" data-block="act1" data-min="10" data-titulo="Paso 1 · Revisar uso y ventas desde la activación" data-bloque="act1"><div class="inner">
@@ -686,8 +689,8 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
   <!-- 4 · Paso 2 · Corregir lo que falló -->
-  <section class="slide franja foto viva" data-block="act2" data-min="20" data-titulo="Paso 2 · Corregir lo que falló" data-bloque="act2"><div class="inner">
-    <div class="kick">Paso 2 de 4 · 20 minutos · en tu celular: Lo que no funcionó</div>
+  <section class="slide franja foto viva" data-block="act2" data-min="10" data-titulo="Paso 2 · Corregir lo que falló" data-bloque="act2"><div class="inner">
+    <div class="kick">Paso 2 de 4 · 10 minutos · en tu celular: Lo que no funcionó</div>
     <h2>Arreglamos lo que te hizo perder una venta</h2>
     <ul class="pts"><li>Eliges el problema que más ventas te cuesta</li><li>Lo resolvemos ahora: un precio, una foto, el cobro, una respuesta</li></ul>
     <div class="note"><b>En tu kit escribes</b>Qué me costó usar · Qué corregimos hoy</div>
@@ -695,34 +698,35 @@ body.sinsala #vivo,body.sinsala #vivochip{display:none!important}body.sinsala .s
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
   <!-- 5 · Paso 3 · Ajustar lo que la empresa no está usando -->
-  <section class="slide franja foto" data-block="paso3" data-min="10" data-titulo="Paso 3 · Ajustar lo que la empresa no está usando" data-bloque="paso3"><div class="inner">
-    <div class="kick">Paso 3 de 4 · 10 minutos · manos a la obra</div>
+  <section class="slide franja foto" data-block="paso3" data-min="5" data-titulo="Paso 3 · Ajustar lo que la empresa no está usando" data-bloque="paso3"><div class="inner">
+    <div class="kick">Paso 3 de 4 · 5 minutos · manos a la obra</div>
     <h2>Hacemos más fácil lo que no estás usando</h2>
     <ul class="pts"><li>Dices qué dejaste de usar y por qué</li><li>Lo simplificamos o lo cambiamos</li><li>Con Zapia preparas dos publicaciones para esta semana</li></ul>
   </div></section>
-  <!-- 6 · Paso 4 · Acordar el plan de continuidad -->
-  <section class="slide franja foto viva" data-block="act3" data-min="5" data-titulo="Paso 4 · Acordar el plan de continuidad" data-bloque="act3"><div class="inner">
-    <div class="kick">Paso 4 de 4 · 5 minutos · en tu celular: Mis tres acciones</div>
-    <h2>Te llevas tres acciones con día</h2>
-    <ul class="pts"><li>Tres acciones para esta semana, con día</li><li>Si es tu última sesión con tu consultor: repasas tu manual, respondes el diagnóstico de salida y sabes a quién pedir soporte</li></ul>
+  <!-- 6 · Paso 4 · Cierre: manual, diagnóstico de salida y continuidad -->
+  <section class="slide franja foto viva" data-block="act3" data-min="25" data-titulo="Paso 4 · Cierre: manual, diagnóstico de salida y continuidad" data-bloque="act3"><div class="inner">
+    <div class="kick">Paso 4 de 4 · 25 minutos · en tu celular: Mis tres acciones</div>
+    <h2>Cerramos: tu manual, tu avance y tus tres acciones</h2>
+    <ul class="pts"><li><b>10 min · Tu manual:</b> cambias un precio y anotas una venta sin ayuda, y dejas escrito con qué cuenta entras a cada herramienta</li><li><b>10 min · Tu avance:</b> respondes el diagnóstico de salida y lo comparas con el de entrada</li><li><b>5 min · Tu continuidad:</b> tres acciones con día y a quién pedir soporte</li></ul>
     <div class="note"><b>En tu kit escribes</b>Acción 1 y día · Acción 2 y día · Acción 3 y día</div>
     <div class="live-mount" data-live="act3" data-modo="vitrina"></div>
     <p class="planb">Sin consola: pídele a la empresa que escriba en su kit y léanlo juntos.</p>
   </div></section>
   <!-- 7 · Tu tarea -->
   <section class="slide franja foto viva" data-block="tarea" data-min="3" data-titulo="Tu tarea" data-bloque="tarea"><div class="inner">
-    <div class="kick">Antes de la próxima sesión</div>
+    <div class="kick">Para seguir por tu cuenta</div>
     <h2>Hoy sales con tus herramientas ajustadas a como de verdad trabajas.</h2>
-    <div class="steps"><div class="step"><div class="l">1</div><div><h4>Cumple tus tres acciones</h4></div></div><div class="step"><div class="l">2</div><div><h4>Sigue anotando cada venta</h4></div></div><div class="step"><div class="l">3</div><div><h4>Piensa quién más de tu negocio debe aprender a usar las herramientas</h4></div></div></div>
-    <div class="note"><b>Queda en tu panel</b>Ajustes aplicados y ventas revisadas</div>
+    <div class="steps"><div class="step"><div class="l">1</div><div><h4>Cumple tus tres acciones</h4></div></div><div class="step"><div class="l">2</div><div><h4>Sigue anotando cada venta</h4></div></div><div class="step"><div class="l">3</div><div><h4>Tu hora en YEO, si te corresponde: haz las etapas «Finanzas y legal», «Personas y experiencia» y «Crecimiento y ecosistema» y sube la captura de «Mi ruta» en tu panel</h4></div></div></div>
+    <div class="note"><b>Queda en tu panel</b>Tu manual de uso, tu diagnóstico de salida y la memoria de tus sesiones</div>
     <div class="live-mount" data-live="tarea" data-modo="progreso"></div>
   </div></section>
   <!-- 8 · Cierre -->
   <section class="slide hero foto viva" data-block="cierre" data-min="2" data-titulo="Cierre" data-bloque="cierre"><div class="inner">
     <div class="kick">Para cerrar · sesión 5</div>
-    <h2>Tu negocio sigue vendiendo: <em>ahora lo llevas tú</em></h2>
+    <h2>Tu negocio ya tiene cómo vender en digital: <em>ahora lo llevas tú</em></h2>
+    <div class="agenda"><div class="yo"><b>Sesión 1</b>Diagnóstico, meta de ventas y plan</div><div class="yo"><b>Sesión 2</b>Landing y botón de pago</div><div class="yo"><b>Sesión 3</b>Tu oferta en el marketplace</div><div class="yo"><b>Sesión 4</b>Tus cuentas y las tres soluciones probadas</div><div class="yo"><b>Sesión 5</b>Ajustes, manual y diagnóstico de salida</div></div>
     <p class="preg">¿Qué vas a hacer distinto esta semana para que llegue una venta más?</p>
-    <div class="note"><b>Antes de irte</b>Guarda tu PDF en «Mis respuestas». Abre tu panel, confirma que la sesión se hizo y califícala. Si te faltan horas en YEO, ahí mismo subes la captura de «Mi ruta».</div>
+    <div class="note"><b>Antes de irte</b>Guarda tu PDF en «Mis respuestas». Abre tu panel, confirma que la sesión se hizo y califícala. Si te faltan horas en YEO, sube ahí la captura de «Mi ruta» a más tardar el domingo 27 de diciembre.</div>
     <div class="live-mount" data-live="cierre" data-modo="progreso"></div>
     <p class="sig">Convoca <b>MinTIC</b> · Opera la <b>Cámara Colombiana de Comercio Electrónico</b> · Ejecutan <b>Ingenieros de Marketing S.A.S</b> e <span class="ico">ICONEialabs</span> · www.iconeialabs.com</p>
     <div class="alz" role="group" aria-label="Aliados del programa"><span class="alg"><small>Entidad ejecutora</small><img class="alc" src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" width="640" height="119"></span><span class="alg"><small>Implementan</small><span class="ali"><img src="/piloto500/marca/imk.png" alt="" width="240" height="207"><b>Ingenieros de<br>Marketing S.A.S.</b></span><i>en alianza con</i><span class="ali"><img src="/piloto500/marca/icone.png" alt="" width="240" height="240"><b>ICONE<em>ialabs</em></b></span></span></div>
