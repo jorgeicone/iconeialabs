@@ -1878,7 +1878,7 @@ function durMin(x){return x.ri&&x.rf?Math.round((new Date(x.rf)-new Date(x.ri))/
 function durTxt(m){return m===null?'':(m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min');}
 function cargar0(){
   if(S.solo)return rpc('pil_empresa_lectura',{p_token:S.token});
-  if(S.modo==='consultor'||S.modo==='empresa')return Promise.all([rpc(S.modo==='consultor'?'pil_consultor_panel':'pil_empresa_panel',{p_token:S.token}),rpc('pil_autorizaciones',{p_token:S.token}).catch(function(){return null;})]).then(function(x){x[0].aut=x[1];if(S.modo==='consultor'&&!S.vista&&x[0].consultor)eqMarca(x[0].consultor.id);return x[0];});
+  if(S.modo==='consultor'||S.modo==='empresa')return Promise.all([rpc(S.modo==='consultor'?'pil_consultor_panel':'pil_empresa_panel',{p_token:S.token}),rpc('pil_autorizaciones',{p_token:S.token}).catch(function(){return null;})]).then(function(x){x[0].aut=x[1];if(S.modo==='consultor'&&!S.vista)eqMarca((x[0].empresas||[]).map(function(e){return e.id;}));return x[0];});
   if(S.sup)return rpc('pil_supervision_tablero',{p_token:S.token});
   return Promise.all([rpc('pil_coordinacion_tablero',{p_clave:S.token}),rpc('pil_coordinacion_salas',{p_clave:S.token}).catch(function(){return {};}),S.eco?rpc('pil_ecosistema_tecnico',{p_clave:S.token}).catch(function(){return rpc('pil_direccion_yo',{p_clave:S.token}).then(function(y){return {_dir:y};});}):null,S.eco?rpc('pil_ecosistema_pasos',{p_clave:S.token}).catch(function(){return [];}):null,rpc('pil_coordinacion_compromisos',{p_clave:S.token}).catch(function(){return null;})]).then(function(x){(x[0].empresas||[]).forEach(function(e){e.sala=x[1][e.id]||'';if(x[4])e.comp=x[4][e.id]||null;});if(x[2]&&x[2]._dir)x[0].dir=x[2]._dir;else if(x[2])x[0].tec=x[2];if(x[3])x[0].pasos=x[3];return x[0];});}
 function refrescar(arriba){return cargar().then(function(d){S.D=d;pintar(arriba);});}
@@ -4036,9 +4036,10 @@ function actaFirma(op){if(S.modo==='consultor'&&op.rol==='empresa')return;var pr
 function actaOtra(op){var e=emp2(op.eid),k=op.n-1,s=e&&e.sesiones?e.sesiones[k]:null,m=document.createElement('div');m.className='acmod';m.innerHTML='<div class="caja" role="dialog" aria-modal="true"><h2>Sesión cerrada y acta firmada por ti</h2><p>Falta la firma de la empresa. Desde su propio enlace, en su celular, confirma la sesión, la califica y firma. Envíale el mensaje ahora'+(s&&s.modalidad==='presencial'?' y, si están juntos, que lo haga ahí mismo en su celular':'')+'.</p><div class="actab">'+(e&&s?pideFirma(e,k,s,actaDe(s),false):'')+'<button class="sec corta" data-acx="no">Listo</button></div></div>';document.body.appendChild(m);m.addEventListener('click',function(ev){if(ev.target.closest('[data-acx]'))m.remove();});}
 /* equipo desde el que se califica y se firma: si en este navegador se abrió el panel del consultor de la empresa, no deja y le avisa al coordinador (pil_firma_equipo) */
 function eqL(){try{return JSON.parse(localStorage.getItem('pil_eqc')||'{}')||{};}catch(e){return {};}}
-function eqMarca(id){if(!id)return;try{var m=eqL();m[id]=Date.now();localStorage.setItem('pil_eqc',JSON.stringify(m));}catch(e){}}
+/* marca en este navegador las empresas del consultor que abrió aquí su panel */
+function eqMarca(L){if(!L.length)return;try{var m=eqL();L.forEach(function(id){m[id]=Date.now();});localStorage.setItem('pil_eqc',JSON.stringify(m));}catch(e){}}
 function eqDisp(){try{var d=localStorage.getItem('pil_eqd');if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);localStorage.setItem('pil_eqd',d);}return d;}catch(e){return null;}}
-function eqOk(n){var m=eqL(),L=Object.keys(m).filter(function(k){return Date.now()-m[k]<30*864e5;}).slice(-60);
+function eqOk(n){var m=eqL(),L=Object.keys(m).filter(function(k){return Date.now()-m[k]<30*864e5;}).sort(function(a,b){return m[b]-m[a];}).slice(0,200);
   return rpc('pil_firma_equipo',{p_token:S.token,p_n:n,p_disp:eqDisp(),p_marcas:L}).catch(function(){return null;}).then(function(j){if(j&&j.bloqueada)throw new Error('En este equipo se abrió el panel de tu consultor. Para que la firma sea tuya, abre tu enlace en tu propio celular y califica y firma desde allá. Tu avance no se pierde.');return true;});}
 function emp2(id){return (S.D.empresas||[]).find(function(e){return e.id===id;});}
 /* acta para leer, imprimir o guardar en PDF */
