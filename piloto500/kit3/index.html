@@ -692,7 +692,7 @@ function pintarVista(){
   }
   let h='<div class="kick">'+esc(b.kick)+'</div><h1>'+esc(b.t)+'</h1><p class="intro">'+esc(b.intro)+'</p>';
   if(claseBloque(id,b)==='evaluacion')
-    h+='<p class="nota-eval">Los promedios y los comentarios se muestran sin tu nombre; los comentarios, tal como los escribes. Los lee el consultor y quedan, sin tu nombre, en el informe de la sesión que recibe la Universidad Ean; no salen en la pantalla de la sala.</p>';
+    h+='<p class="nota-eval">Los promedios y los comentarios se muestran sin tu nombre; los comentarios, tal como los escribes. Los lee el consultor y quedan, sin tu nombre, en el informe de la sesión; no salen en la pantalla de la sala.</p>';
   if(b.modo==='vitrina'){
     const sale=(b.proyecta&&b.proyecta.length)? b.campos.filter(c=>b.proyecta.indexOf(c.k)>=0) : [];
     const puede=(VALS[id+'|_sale']||'')==='1', conNombre=puede&&(VALS[id+'|_nombre']||'')==='1';
