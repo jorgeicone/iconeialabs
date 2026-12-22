@@ -1,54 +1,142 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Empresas que entraron y terminaron · MinTIC</title>
+<title>Inscritas, empezaron y terminaron · MinTIC</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Cuántas empresas entraron y cuántas terminaron en Cali, Pereira y Manizales, en vivo.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MinTIC · Cámara Colombiana de Comercio Electrónico">
-<meta property="og:title" content="Empresas que entraron y terminaron · MinTIC">
-<meta property="og:description" content="Cali, Pereira y Manizales, en vivo.">
+<meta name="description" content="Cuántas empresas se inscribieron, cuántas empezaron y cuántas terminaron, por ciudad y en vivo.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cámara Colombiana de Comercio Electrónico · MinTIC">
+<meta property="og:title" content="Inscritas, empezaron y terminaron · MinTIC">
+<meta property="og:description" content="Empresas con IA en Cali, Pereira y Manizales: cuántas se inscribieron, empezaron y terminaron, en vivo.">
 <meta property="og:url" content="https://iconeialabs.com/mintic500/mintic/">
-<meta property="og:image" content="https://iconeialabs.com/mintic500/mintic/img/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MinTIC · Empresas que entraron y terminaron">
-<meta property="og:locale" content="es_CO"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="https://iconeialabs.com/mintic500/mintic/img/og.jpg"><meta property="og:image:secure_url" content="https://iconeialabs.com/mintic500/mintic/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MinTIC y Cámara Colombiana de Comercio Electrónico · Inscritas, empezaron y terminaron">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Inscritas, empezaron y terminaron · MinTIC"><meta name="twitter:description" content="Por ciudad y en vivo."><meta name="twitter:image" content="https://iconeialabs.com/mintic500/mintic/img/og.jpg"><meta name="theme-color" content="#050d22">
+<link rel="preload" as="image" href="../avance/img/emprendedora.webp">
 <style>
 @font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(../avance/fonts/f1.woff2) format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-weight:400 800;font-display:swap;src:url(../avance/fonts/f3.woff2) format('woff2')}
-:root{--ink:#0b1a33;--mut:#4d5b75;--line:#dde4ef;--az:#1d4ed8;--ve:#047857;--disp:'Outfit',system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:#f4f7fc;color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line)}
-.in{max-width:1120px;margin:auto;padding:0 20px}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
-.min{display:flex;align-items:center;gap:14px}.min b{display:block;font:800 30px/1 var(--disp)}.min small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:5px;max-width:300px}
-header img{height:58px;width:auto;max-width:46vw;object-fit:contain}header .min img{height:84px;max-width:none}header .min img[hidden]{display:none}
-h1{font:800 clamp(30px,5vw,48px)/1.08 var(--disp);letter-spacing:-.015em;margin:36px 0 8px}
-.sub{margin:0 0 24px;color:var(--mut)}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.g{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:26px 28px;box-shadow:0 18px 40px -30px rgba(11,26,51,.5)}
-.g h2{margin:0;font:700 20px/1.2 var(--disp)}.g b{display:block;font:800 clamp(72px,13vw,132px)/1 var(--disp);color:var(--c);margin:6px 0 4px;font-variant-numeric:tabular-nums}.g p{margin:0;color:var(--mut)}
-h3{font:800 24px/1.2 var(--disp);margin:36px 0 14px}
-.ci{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.c{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.c .f{height:112px;background:#dbe4f3 center/cover}.c h4{font:800 24px/1 var(--disp);margin:16px 18px 10px}
-.c dl{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0 18px 18px;gap:10px}.c dt{color:var(--mut);font-size:14px}.c dd{margin:0;font:800 42px/1.05 var(--disp);font-variant-numeric:tabular-nums}.c div:first-child dd{color:var(--az)}.c div:last-child dd{color:var(--ve)}
-.no{color:var(--mut);font-size:14px;margin:26px 0 0;max-width:760px}
-footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 30px;color:var(--mut);font-size:13px}
-#msg{color:#b42318;font-weight:700;margin:0 0 14px}#msg:empty{display:none}
-@media(max-width:720px){.min b{font-size:25px}.min small{font-size:12px}header img{height:42px}header .min img{height:64px}.min{gap:10px}h1{margin-top:26px}.dos{gap:12px}.g{padding:18px 14px}.g b{font-size:clamp(50px,18.5vw,120px)}.g h2{font-size:18px}.g p{font-size:14px}.ci{grid-template-columns:1fr;gap:12px}.c{display:grid;grid-template-columns:104px 1fr}.c .f{height:auto;grid-row:1/3}.c h4{margin:14px 14px 6px;font-size:21px}.c dl{padding:0 14px 14px}.c dd{font-size:36px}}
-</style></head><body>
-<header><div class="in"><div class="min"><img id="lm" src="https://css.mintic.gov.co/mt/mintic/new/img/logo_mintic_24_dark.svg" alt="" referrerpolicy="no-referrer" hidden><div><b>MinTIC</b><small>Ministerio de Tecnologías de la Información y las Comunicaciones</small></div></div><img src="../../piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico"></div></header>
-<main class="in">
-<h1>Empresas que entraron y terminaron</h1><p class="sub" id="sub">Cargando cifras…</p><p id="msg" role="alert"></p>
-<section class="dos"><div class="g" style="--c:var(--az)"><h2>Entraron</h2><b id="e">·</b><p>Ya tuvieron su primera sesión</p></div><div class="g" style="--c:var(--ve)"><h2>Terminaron</h2><b id="t">·</b><p>Completaron sus sesiones con el consultor</p></div></section>
-<h3>Por ciudad</h3><section class="ci" id="ci"></section>
-<p class="no">Las cifras se actualizan solas con lo que registra el programa.</p>
+:root{--bg:#050d22;--card:#0b1834;--card2:#11214a;--line:rgba(148,163,184,.16);--ink:#eef3ff;--mut:#a3b3cf;--a:#5ea2ff;--b:#34d399;--c:#fbbf24;--disp:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(1000px 600px at 0% 0%,rgba(94,162,255,.14),transparent 60%),radial-gradient(900px 600px at 100% 30%,rgba(52,211,153,.09),transparent 60%),var(--bg);min-height:100vh;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:18px 20px 40px}
+/* marcas */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(10px);margin-bottom:16px}
+.bgrp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bgrp small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.chip-l{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border-radius:12px;background:#fff;color:#0b1a33;font-weight:800;font-size:13px;line-height:1.1}
+.chip-l img{height:34px;width:auto;border-radius:8px}.chip-l.ic{padding:5px}
+.ccce{height:34px;width:auto}.mintic{font:800 15px var(--disp);letter-spacing:.02em}.mintic em{font-style:normal;color:var(--c)}
+.bmain{display:flex;align-items:center;gap:18px}.brand .ccce{height:64px;width:auto}.bsep{width:1px;height:42px;background:var(--line)}.bx2{display:flex;flex-direction:column;line-height:1.1}.bx2 small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.bx2 .mintic{font-size:22px}.bgrp.sec{opacity:.75;gap:6px}.bgrp.sec img{height:22px;width:auto;border-radius:5px;background:#fff;padding:1px}.bgrp.sec small{font-size:10px}.brand{padding:14px 20px}
+.mt{display:grid;place-items:center;background:#fff;color:#0b1a33;border-radius:14px;padding:8px 14px;font:800 20px var(--disp)}.mt img{height:66px;width:auto;display:block}.mt [hidden]{display:none}.bx2 b{font:700 14px/1.25 var(--disp);max-width:215px;margin-top:4px}
+/* hero */
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:360px;display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:40px;margin-bottom:22px;isolation:isolate;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.hero .ph{position:absolute;inset:0;z-index:-2;background:#0b1a33 50% 14%/cover;transform:scale(1.08);transition:transform .3s ease-out}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,13,34,.96) 0%,rgba(5,13,34,.82) 45%,rgba(5,13,34,.35) 100%),linear-gradient(0deg,rgba(5,13,34,.8),transparent 50%)}
+.ey{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#cfe0ff;margin:0 0 10px;opacity:.85}
+h1{font:800 clamp(34px,5.4vw,60px)/1.02 var(--disp);margin:0 0 12px;letter-spacing:-.015em}
+h1 span{background:linear-gradient(90deg,#5ea2ff,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#d5def0;margin:0 0 16px;max-width:560px}
+.vivo{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;font-size:13px;font-weight:700}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:p 1.8s infinite}@keyframes p{50%{opacity:.3}}
+/* filtro de ciudad */
+.bar{position:sticky;top:8px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px;border-radius:16px;background:rgba(11,24,52,.85);border:1px solid var(--line);backdrop-filter:blur(14px);margin-bottom:20px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{border:0;background:none;color:var(--mut);font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;transition:background .2s,color .2s}.seg button:hover{color:#fff}.seg button.on{background:#fff;color:#050d22}
+.bar .hr{font-size:13px;color:var(--mut);padding-right:8px}
+/* kpis */
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px;perspective:1000px}
+.k{position:relative;padding:22px;border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 24px 44px -26px rgba(0,0,0,.9);transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s}
+.k:hover{border-color:rgba(255,255,255,.3)}
+.k .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08)}.k .ico svg{width:22px;height:22px}
+.k b{display:block;font:800 clamp(46px,6vw,66px)/1 var(--disp);margin:12px 0 6px}.k span{display:block;font-weight:800;font-size:17px}.k small{color:var(--mut);font-size:13px;display:block}
+.k.a b,.k.a svg{color:var(--a)}.k.b b,.k.b svg{color:var(--b)}.k.c b,.k.c svg{color:var(--c)}.k svg{color:#fff}
+.k.a .ico{background:rgba(94,162,255,.15)}.k.b .ico{background:rgba(52,211,153,.15)}.k.c .ico{background:rgba(251,191,36,.15)}
+h2{font:800 26px/1.15 var(--disp);margin:0 0 4px}.h2s{color:var(--mut);margin:0 0 16px;font-size:14px}
+/* embudo 3D */
+.fun{display:grid;gap:12px;perspective:900px;margin-bottom:30px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:center}
+.fr>span{font-weight:800}.fr>em{font-style:normal;text-align:right;font:800 26px var(--disp)}.fr>em small{display:block;font:600 12px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--mut)}
+.fb{height:46px;border-radius:14px;background:rgba(255,255,255,.06);transform:rotateX(18deg);transform-origin:bottom;box-shadow:0 18px 24px -18px rgba(0,0,0,.9)}
+.fb i{display:block;height:100%;border-radius:14px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 24px var(--g)}
+/* territorios */
+.ter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:30px;perspective:1100px}
+.ct{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -32px rgba(0,0,0,.9);transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s,opacity .3s;cursor:pointer}
+.ct.off{opacity:.35}.ct.sel{box-shadow:0 0 0 2px var(--b),0 30px 60px -32px rgba(0,0,0,.9)}
+.ft{position:relative;height:150px;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px}
+.ft .im{position:absolute;inset:-10px;background:#0b1a33 center/cover;transition:transform .6s}.ct:hover .ft .im{transform:scale(1.08)}
+.ft:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,13,34,0) 25%,rgba(5,13,34,.94))}
+.ft b,.ft span{position:relative;z-index:2}.ft b{font:800 32px/1 var(--disp);text-shadow:0 4px 18px rgba(0,0,0,.6)}.ft span{padding:4px 11px;border-radius:99px;background:rgba(5,13,34,.85);border:1px solid var(--line);font-size:13px;font-weight:800}
+.ra{display:flex;align-items:center;gap:16px;padding:16px}
+.ring{position:relative;width:100px;height:100px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}
+.ring .f{stroke:rgba(255,255,255,.1)}.ring .v{stroke:var(--b);stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(52,211,153,.7));transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 22px var(--disp)}
+.ra p{margin:0;font-size:15px}.ra p b{font:800 26px var(--disp)}.ra small{display:block;color:var(--mut);font-size:13px}
+.g4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 8px}
+.g4 div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card2)}.g4 b{display:block;font:800 24px/1.1 var(--disp)}.g4 small{color:var(--mut);font-size:12px}
+.g4 .a b{color:var(--a)}.g4 .b b{color:var(--b)}.g4 .c b{color:var(--c)}
+.bx{padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);margin-bottom:30px;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+/* YEO */
+.yeo{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 26px;border-radius:24px;margin-bottom:30px;overflow:hidden;background:linear-gradient(120deg,#1b2a6b,#0b57d0 55%,#0e7490);box-shadow:0 30px 60px -30px rgba(11,87,208,.8)}
+.yeo:before{content:"";position:absolute;width:340px;height:340px;right:-80px;top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(251,191,36,.35),transparent)}
+.yeo img{height:72px;width:auto;position:relative}.yeo h3{margin:0 0 4px;font:800 22px var(--disp);position:relative}.yeo p{margin:0;color:#dbe7ff;font-size:14.5px;position:relative}
+.yeo a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:14px;background:#fbbf24;color:#111;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 #b45309,0 14px 24px -8px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+.yeo a:hover{transform:translateY(-2px)}.yeo a:active{transform:translateY(5px);box-shadow:0 1px 0 #b45309}
+.leg{color:var(--mut);font-size:13px;margin-top:18px}#msg{color:#fca5a5;font-weight:700;margin:0}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding:28px}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ter{grid-template-columns:1fr}.nv{grid-template-columns:1fr}.yeo{grid-template-columns:1fr;text-align:left}}
+@media(max-width:560px){.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap;padding:9px 12px}.bar .hr{display:none}main{padding:12px 12px 30px}.hero{padding:22px;border-radius:22px;min-height:0}.k{padding:16px}.k span{font-size:15px}.fr{grid-template-columns:1fr 140px}.fr .fb{grid-column:1/-1;order:3;height:30px}.ring{width:84px;height:84px}th:nth-child(2),td:nth-child(2){display:none}.brand .ccce{height:44px}.bsep{display:none}.bmain{gap:12px;flex-wrap:wrap}.chip-l img{height:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:980px){.kp .k:last-child{grid-column:1/-1}}
+</style></head><body><main>
+<div class="brand">
+ <div class="bmain"><span class="mt"><img id="lm" src="https://css.mintic.gov.co/mt/mintic/new/img/logo_mintic_24_dark.svg" alt="MinTIC" referrerpolicy="no-referrer" hidden><b id="lt">MinTIC</b></span><span class="bx2"><small>Programa convocado por</small><b>Ministerio de Tecnologías de la Información y las Comunicaciones</b></span><span class="bsep"></span><img class="ccce" src="../supervision/img/ccce-blanco.png" alt="Cámara Colombiana de Comercio Electrónico"></div>
+ <div class="bgrp sec"><small>Implementan</small><img src="../avance/img/imk.png" alt="Ingenieros de Marketing S.A.S." title="Ingenieros de Marketing S.A.S."><small>y</small><img src="../avance/img/icone.png" alt="ICONEialabs" title="ICONEialabs"></div>
+</div>
+<section class="hero" id="hero"><div class="ph" id="ph" style="background-image:url(../avance/img/emprendedora.webp)"></div>
+ <div><p class="ey" id="ey">MinTIC · Cámara Colombiana de Comercio Electrónico</p><h1 id="h1">Inscritas, empezaron<br><span>y terminaron</span></h1><p class="sub" id="sub">Cargando cifras en vivo…</p><span class="vivo"><i></i><span id="hora">En vivo</span></span><p id="msg"></p></div>
+</section>
+<div class="bar"><div class="seg" id="seg"></div><span class="hr" id="hr2"></span></div>
+<section class="kp rv" id="kp"></section>
+<section class="rv"><h2>De la inscripción al final de la ruta</h2><p class="h2s" id="funs">Cuántas empresas avanzan en cada paso</p><div class="fun" id="fun"></div></section>
+<section class="rv"><h2>Territorios</h2><p class="h2s">Cada ciudad sobre sus inscritas. Toca una ciudad para ver solo sus cifras.</p><div class="ter" id="ter"></div></section>
+<section class="yeo rv"><img src="../supervision/img/yeo-blanco.png" alt="Ya Estoy Online"><div><h3>Ya Estoy Online: la ruta gratis de la Cámara</h3><p>El ecosistema de formación de la Cámara Colombiana de Comercio Electrónico, con el apoyo de Google: 14 módulos, 49 videos cortos y 6 insignias en siete etapas. Complementa el acompañamiento del programa.</p></div><a href="https://yaestoyonline.co/" target="_blank" rel="noopener">Conocer la ruta →</a></section>
+<p class="leg">Empezaron: tuvieron su primera sesión con el consultor. Terminaron: completaron sus sesiones con el consultor. Las demás empresas siguen en su ruta y estas cifras se actualizan solas.</p>
+<footer><span>Convenio de Asociación 1663-2026 · Convoca MinTIC · Entidad ejecutora: Cámara Colombiana de Comercio Electrónico · Implementan Ingenieros de Marketing S.A.S. en alianza con ICONEialabs</span></footer>
 </main>
-<footer><div class="in">Convenio de Asociación 1663-2026 · Convoca MinTIC · Entidad ejecutora: Cámara Colombiana de Comercio Electrónico · Implementan Ingenieros de Marketing S.A.S. e ICONEialabs</div></footer>
 <script>{
-const U='https://ohddrglqzlglmffnrckj.supabase.co/rest/v1/rpc/pil_mintic_dash',K='sb_publishable_5Id64elzerDxvP-msXHvIw_36W4Rer_';
-const k=(location.hash.match(/m=([0-9a-f]+)/)||[])[1]||'',$=i=>document.getElementById(i),CI=['Cali','Pereira','Manizales'];let hay=false;
-const lm=$('lm'),lo=()=>{if(lm.naturalWidth)lm.hidden=false;};if(lm.complete)lo();else lm.onload=lo;
-$('ci').innerHTML=CI.map(c=>'<article class="c"><div class="f" style="background-image:url(../avance/img/'+c.toLowerCase()+'.webp)"></div><h4>'+c+'</h4><dl><div><dt>Entraron</dt><dd id="e'+c+'">·</dd></div><div><dt>Terminaron</dt><dd id="t'+c+'">·</dd></div></dl></article>').join('');
-function pinta(d){let e=0,t=0;CI.forEach(c=>{const x=(d.ciudades||{})[c]||{emp:0,ter:0};$('e'+c).textContent=x.emp;$('t'+c).textContent=x.ter;e+=x.emp;t+=x.ter;});$('e').textContent=e;$('t').textContent=t;hay=true;
- $('sub').textContent='Cali, Pereira y Manizales · '+new Date(d.ahora).toLocaleString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});$('msg').textContent='';}
-function lee(){if(!k){$('sub').textContent='';$('msg').textContent='Este tablero se abre con el enlace completo que te enviaron.';return;}
- fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_clave:k})}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.message||'');return j;})).then(pinta).catch(e=>{const m=/clave/.test(e.message);if(!hay)$('sub').textContent='';$('msg').textContent=m?'Este enlace no está activo.':hay?'Sin conexión: se muestra el último corte.':'No pudimos cargar las cifras. Revisa la conexión y vuelve a abrirlo.';});}
-lee();setInterval(()=>{if(!document.hidden)lee();},120000);
+const U='https://ohddrglqzlglmffnrckj.supabase.co/rest/v1/rpc/',K='sb_publishable_5Id64elzerDxvP-msXHvIw_36W4Rer_';
+const k=(location.hash.match(/[m]=([0-9a-f]+)/)||[])[1]||'';
+const META={Cali:1,Pereira:1,Manizales:1};
+const IC={t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l4-4M14 4c3 0 6 3 6 6l-7 7-6-6 7-7zM9 11l-4 1-2 3 4 1M13 15l-1 4-3 2-1-4"/></svg>',c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',k:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>'};
+const $=i=>document.getElementById(i);const pc=(n,m)=>Math.round(n*100/Math.max(m,1));
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.message||'error');return j;}));
+let D=null,fc='',prev={};
+const lm=$('lm'),lo=()=>{if(lm.naturalWidth){lm.hidden=false;$('lt').hidden=true;}};if(lm.complete)lo();else lm.onload=lo;
+function cuenta(el,to){if(!el)return;const from=+(prev[el.id]||0);prev[el.id]=to;if(red||from===to){el.textContent=to;return;}const t0=performance.now(),dur=1100;(function st(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(st);})(t0);}
+function ring(p){const R=40,C=2*Math.PI*R;return '<span class="ring"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="'+R+'" class="f"/><circle cx="48" cy="48" r="'+R+'" class="v" stroke-dasharray="0 '+C.toFixed(1)+'" data-d="'+(C*Math.min(1,p/100)).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+p+'%</b></span>';}
+function sum(){const C=D.ciudades||{},cs=fc?[fc]:Object.keys(META);let o={tot:0,emp:0,ter:0};cs.forEach(c=>{const x=C[c]||{};o.tot+=x.tot||0;o.emp+=x.emp||0;o.ter+=x.ter||0;});return o;}
+function pinta(){const C=D.ciudades||{},S=sum(),donde=fc||'Cali, Pereira y Manizales';
+ $('sub').textContent=S.tot+' empresas inscritas en '+donde+'. Corte '+new Date(D.ahora).toLocaleString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+ $('hora').textContent='En vivo · se actualiza cada minuto';$('hr2').textContent=fc?'Viendo '+fc:'Programa completo';
+ $('seg').innerHTML=['','Cali','Pereira','Manizales'].map(c=>'<button class="'+(fc===c?'on':'')+'" data-c="'+c+'">'+(c||'Todo el programa')+'</button>').join('');
+ $('kp').innerHTML=[['','t',S.tot,'Inscritas','Empresas en la ruta'+(fc?' en '+fc:''),'km'],['a','r',S.emp,'Empezaron','Tuvieron su primera sesión · '+pc(S.emp,S.tot)+' % de las inscritas','ke'],['b','c',S.ter,'Terminaron','Completaron sus sesiones · '+pc(S.ter,S.tot)+' % de las inscritas','kt']].map(x=>'<div class="k tilt '+x[0]+'"><span class="ico">'+IC[x[1]]+'</span><b id="'+x[5]+'">'+(prev[x[5]]||0)+'</b><span>'+x[3]+'</span><small>'+x[4]+'</small></div>').join('');
+ cuenta($('km'),S.tot);cuenta($('ke'),S.emp);cuenta($('kt'),S.ter);
+ const F=[['Inscritas',S.tot,'#94a3b8','rgba(148,163,184,.4)'],['Empezaron',S.emp,'#5ea2ff','rgba(94,162,255,.6)'],['Terminaron',S.ter,'#34d399','rgba(52,211,153,.7)']];
+ $('fun').innerHTML=F.map(f=>'<div class="fr"><span>'+f[0]+'</span><div class="fb"><i style="background:linear-gradient(90deg,'+f[2]+'cc,'+f[2]+');--g:'+f[3]+'" data-w="'+Math.min(100,f[1]*100/Math.max(1,S.tot))+'"></i></div><em>'+f[1]+'<small>'+pc(f[1],S.tot)+' % de las inscritas</small></em></div>').join('');
+ $('ter').innerHTML=Object.keys(META).map(c=>{const x=C[c]||{tot:0,emp:0,ter:0},_=0;return '<article class="ct tilt'+(fc&&fc!==c?' off':'')+(fc===c?' sel':'')+'" data-c="'+c+'" tabindex="0" role="button" aria-label="Ver solo '+c+'"><div class="ft"><div class="im" style="background-image:url(../avance/img/'+c.toLowerCase()+'.webp)"></div><b>'+c+'</b><span>'+x.tot+' inscritas</span></div><div class="ra">'+ring(pc(x.emp,x.tot))+'<p><b>'+x.emp+'</b> de '+x.tot+' inscritas empezaron<small>'+x.ter+' ya terminaron</small></p>'+'</div><div class="g4"><div><b>'+x.tot+'</b><small>Inscritas</small></div><div class="a"><b>'+x.emp+'</b><small>Empezaron</small></div><div class="b"><b>'+x.ter+'</b><small>Terminaron</small></div></div></article>';}).join('');
+ anima();tilts();}
+function anima(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.fb i').forEach(i=>i.style.width=i.dataset.w+'%');document.querySelectorAll('.ring .v').forEach(v=>v.setAttribute('stroke-dasharray',v.dataset.d));}));}
+/* profundidad: inclinación con el mouse, sin librerías */
+function tilt(el,mx){if(red||el._t)return;el._t=1;el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+(x*mx)+'deg) rotateX('+(-y*mx)+'deg) translateZ(6px)';});el.addEventListener('pointerleave',()=>{el.style.transform='';});}
+function tilts(){document.querySelectorAll('.tilt').forEach(e=>tilt(e,10));}
+const hero=$('hero'),ph=$('ph');
+if(!red)hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='scale(1.1) translate('+(-x*14)+'px,'+(-y*10)+'px)';});
+hero.addEventListener('pointerleave',()=>{ph.style.transform='';});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(e=>io?io.observe(e):e.classList.add('in'));
+function ciudad(c){fc=fc===c?'':c;if(D)pinta();}
+document.addEventListener('click',e=>{const b=e.target.closest('#seg button');if(b){fc=b.dataset.c;pinta();return;}const t=e.target.closest('.ct');if(t){ciudad(t.dataset.c);return;}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.ct');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ciudad(t.dataset.c);}});
+function lee(){if(!k){$('msg').textContent='Este tablero se abre con el enlace que te enviaron.';$('sub').textContent='';return;}
+ rpc('pil_mintic_dash',{p_clave:k}).then(d=>{D=d;$('msg').textContent='';pinta();},e=>{$('msg').textContent=/clave/.test(e.message)?'El enlace no es válido o fue desactivado.':D?'Sin conexión: se muestra el último corte.':'No pudimos cargar las cifras. Revisa la conexión y vuelve a abrirlo.';if(!D)$('sub').textContent='';});}
+lee();setInterval(()=>{if(!document.hidden)lee();},60000);
 }</script></body></html>
