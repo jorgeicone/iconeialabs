@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-61OsxRnzoc7zcQfisMou695W0e0pZ2jzU4ng6v4Xv3g='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co; img-src data:; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lWYvXrHUipARXTiBvMQVCrZYtPhgRf6+kLRcHCAizGo='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co; img-src data:; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Tablero del viaje | ICONEialabs</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050d1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050d1f'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%2300d4ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>:root{--navy:#050d1f;--s1:#0b1730;--s2:#11203f;--ln:#22345a;--tx:#fff;--t2:#b9c6e0;--t3:#8fa0c2;--cyan:#00d4ff;--pur:#7b2fff;--or:#ff8c00;--ok:#3ddc97;--bad:#ff8a8a;color-scheme:dark}
@@ -167,6 +167,8 @@ function verPuerta(msj) {
   $('#ptit').textContent = codigo ? 'Crea tu clave' : 'Tablero del viaje';
   $('#ptxt').textContent = codigo ? 'Con esta clave van a abrir el tablero en todos los celulares y computadores. Guárdala bien: nadie más la ve.' : 'Escribe la clave para abrirlo.';
   $('#perr').textContent = msj || '';
+  // Avisa de una vez si no hay conexión, antes de que escriban la clave.
+  if (!msj) rpc('leer', { p_token: '' }).catch(() => { if (!puerta.hidden && !$('#perr').textContent) $('#perr').textContent = MSJ.red; });
 }
 async function enviarPuerta(ev, fn, args, f) {
   const b = $('.cta', f); b.disabled = true; $('#perr').textContent = '';
