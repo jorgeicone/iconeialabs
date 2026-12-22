@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t31 -->
+<!-- vx:piloto500-22t32 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -4495,9 +4495,9 @@ function ranura(t,x){var d=(EC[x.id]||{}).d,id=h(x.id),fi=t==='financiera',pide=
 function casillas(x){if(x.st==='entregado'||x.st==='en_armado'||!x.hechas.length||S.solo)return '';evLee(x.id);var c=EC[x.id]||{},d=c.d;if(!d)return c.mal?'<p class="expP">Las casillas de evidencias no cargaron. Se intenta de nuevo al volver a abrir la empresa.</p>':'';
   var debe=x.it.some(function(i){return i.q==='evid';}),R=['oferta','landing','pago','marketplace','pedido','financiera','yeo','seguimiento'].map(function(t){var L=t==='financiera'?(d.fin&&d.fin.u&&d.fin.e!=='debe'?[{f:d.fin.f,u:d.fin.u,s:4}]:[]):d.ev.filter(function(v){return v.t===t;});
     if(x.hechas.indexOf(EVT[t][2])<0&&!L.length||(t==='yeo'||t==='financiera'&&debe)&&!L.length)return '';var N={};
-    return '<details class="expE" data-xe="'+t+h(x.id)+'"'+((S.expAb||{})[t+x.id]?' open':'')+'><summary>'+(L.length?'🟢':'⚪')+' <b>'+EVT[t][0]+'</b><small>'+(L.length?pl(L.length,'evidencia','evidencias'):t==='financiera'?'Por revisar':'Opcional')+'</small></summary>'+
+    return '<details class="expE" data-xe="'+t+h(x.id)+'"'+((S.expAb||{})[t+x.id]?' open':'')+'><summary>'+(L.length?'🟢':'⚪')+' <b>'+EVT[t][0]+'</b><small>'+(L.length?pl(L.length,'evidencia','evidencias'):t==='financiera'?'Por revisar':'Falta señalar')+'</small></summary>'+
      (L.length?'<ul class="expL">'+L.map(function(v){N[v.f]=(N[v.f]||0)+1;return '<li class="expV"><span>'+h(evtNom(t,v.f))+(L.filter(function(z){return z.f===v.f;}).length>1?' '+N[v.f]:'')+'</span>'+evtAbre(v.u,'Abrir')+'</li>';}).join('')+'</ul>':'')+(t==='yeo'||t==='financiera'&&debe?'':ranura(t,x))+'</details>';}).join('');
-  return R?'<p class="expP expT"><b>Evidencias, cada una en su casilla</b><br>Las que dicen «Opcional» no son un pendiente. Si quieres, señala cuál es cada una. Lo que ya subiste sigue guardado.</p>'+R:'';}
+  return R?'<p class="expP expT"><b>Evidencias, cada una en su casilla</b><br>Lo que dice «Falta señalar» también va en el expediente. Si ya la subiste, elígela de la lista y toca «Es esta»: no hace falta subirla otra vez. Si todavía no está, súbela o pega su enlace.</p>'+R:'';}
 function evFin(id,p,ok,b){if(b)b.disabled=true;p.then(function(){toast(ok);evLee(id,true);X.va=false;lee();},function(e){if(b)b.disabled=false;toast(e&&e.message||'No se pudo guardar.');});}
 function evMar(id,u,t){return rpc('pil_evid_marcar',{p_token:S.token,p_empresa:id,p_ruta:u,p_tipo:t});}
 document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.dataset||!t.dataset.xvf||!t.files.length)return;var k=t.dataset.xvf,id=t.dataset.id,F=[t.files[0]],l=t.parentNode;if(S.vista){toast('En «Entrar como» no se registran acciones.');return;}if(l.dataset.va)return;l.dataset.va='1';var tn=t.previousSibling,ta=tn&&tn.nodeType===3?tn.nodeValue:'';if(ta)tn.nodeValue='Subiendo…';l.setAttribute('aria-busy','true');l.classList.add('sube');toast('Subiendo…');
