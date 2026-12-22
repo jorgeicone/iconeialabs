@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t27 -->
+<!-- vx:piloto500-22t28 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2601,7 +2601,7 @@ function vFin(){if(!eco()||ecoInv())return '';if(!S.finMal||Date.now()-S.finT>6e
     return accD('fin'+t+c,h(c)+' · '+pl(X.length,'empresa','empresas'),sc,X.map(function(o){var x=o.x,N={};
      return '<div class="finf"><span><b>'+['🔴','🟡','🟢'][o.m]+' '+h(x.n)+'</b><small>'+h([x.c||'',x.k||'Sin consultor'].filter(Boolean).join(' · '))+'</small></span>'+
       (o.E.length?'<ul class="finl">'+o.E.map(function(v){N[v.f]=(N[v.f]||0)+1;var mas=o.E.filter(function(z){return z.f===v.f;}).length>1;return '<li><span>'+h(evtNom(t,v.f))+(mas?' '+N[v.f]:'')+'<small>Sesión '+v.s+(v.q==='nombre'?' · identificada por su nombre o enlace':v.q==='leer'?' · falta abrirla y revisarla':'')+'</small></span>'+evtAbre(v.u,'Abrir')+'</li>';}).join('')+'</ul>':
-       '<p class="mut">'+(fi?'Debe subirla. '+h(x.fin&&x.fin.m||'No hay ninguna identificada entre lo de la sesión 4.'):'Sin identificar todavía.')+'</p>')+'</div>';}).join(''));}).join('')+'</section>';}
+       '<p class="mut">'+(fi&&x.fin&&x.fin.e==='leer'?'Hay archivos de la sesión 4 que nadie ha abierto todavía. Se revisan antes de pedirle algo.':fi?'Debe subirla. '+h(x.fin&&x.fin.m||'No hay ninguna identificada entre lo de la sesión 4.'):'Sin identificar todavía.')+'</p>')+'</div>';}).join(''));}).join('')+'</section>';}
 function finVer(r){var w=window.open('','_blank');evFn({a:'firmar',rutas:[r]}).then(function(j){var u=j&&j.ok&&j.urls&&j.urls[r];if(!u)throw 0;if(w)w.location.replace(u);else location.href=u;}).catch(function(){if(w)w.close();toast('No se pudo abrir este archivo. Intenta de nuevo.');});}
 function evVer(i){var V=(S.evVis||[]).filter(function(x){return x.t==='img'||x.t==='pdf';}),p=(S.evVis||[])[i];if(!p)return;S.evLb={V:V,i:Math.max(0,V.indexOf(p))};evLbPinta();}
 function evLbPinta(){var L=S.evLb,el=document.getElementById('evlb');if(!L){if(el)el.remove();document.body.classList.remove('sinscroll');return;}
