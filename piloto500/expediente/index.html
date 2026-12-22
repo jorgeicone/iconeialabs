@@ -200,7 +200,7 @@ function vEmpresa(){var E=S.E,e=E.empresa,m=E.m,F=E.formatos,ed=E.puede_editar,o
   if(rol()!=='empresa')o+='<button class="volver" data-a="volver">← Volver a la lista</button>';
   o+='<section class="tarj"><div class="cab"><div><h2>'+h(e.nombre)+'</h2><span class="mut">'+h([e.ciudad,e.municipio&&e.municipio!==e.ciudad?e.municipio:'',e.actividad,e.enfoque].filter(Boolean).join(' · '))+'</span></div><span class="mut">Consultor: '+h(e.consultor||'sin asignar')+'</span></div>'+
    '<div class="ventana">'+ms(m)+'<span><b>'+m.horas+' de 8</b> horas</span><span>Seguimiento: '+ventana(m)+'</span></div>';
-  if(m.desde&&!m.m7)o+='<div class="nota"><div>Las sesiones 5 y 6 de seguimiento van entre el <b>'+fecha(m.desde)+'</b> y el <b>'+fecha(m.hasta)+'</b>: hasta 6 días después de la activación y nunca después del 27 de diciembre.</div></div>';
+  if(m.desde&&!m.m7)o+='<div class="nota"><div>Las sesiones de seguimiento van entre el <b>'+fecha(m.desde)+'</b> y el <b>'+fecha(m.hasta)+'</b>: hasta 6 días después de la activación y nunca después del 27 de diciembre.</div></div>';
   if(rol()==='empresa')o+='<div class="nota"><div>Aquí están los documentos de tu proceso. Cuando tu consultor los complete, revisa y firma cada uno. La firma es electrónica, dentro de la plataforma, sin papel.</div></div>';
   o+='</section>';
   o+=bloque(1,'prueba','Comprueba que el canal, el marketplace y la herramienta financiera funcionan, con seguridad básica.',vChecks(PRUEBA,'prueba',ed));
