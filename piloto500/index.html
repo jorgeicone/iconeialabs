@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t46 -->
+<!-- vx:piloto500-22t47 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -4535,7 +4535,7 @@ function empresa(){var x=S.v&&X.m[S.v.eid];if(!x)return '';var s=E[est(x)]||E.cu
 function coord(){var L=X.d.filter(function(x){return nom(x.id);});if(!L.length)return '';var nomC={};(S.D.consultores||[]).forEach(function(c){nomC[c.id]=c;});
   var P=L.filter(abre),by={};P.forEach(function(x){var k=nom(x.id).consultor_id||'';(by[k]=by[k]||[]).push(x);});var tot={};L.forEach(function(x){var k=nom(x.id).consultor_id||'';tot[k]=(tot[k]||0)+1;});
   var ks=Object.keys(by).sort(function(a,b){return cta(by[b],'C').length-cta(by[a],'C').length||by[b].length-by[a].length;});
-  var o=ks.map(function(k){var c=nomC[k],B=by[k].sort(function(a,b){return a.st<b.st?1:a.st>b.st?-1:0;}),t=msg(c&&c.nombre,B),w=c&&wa(c.celular,t),hay=B.some(function(x){return pend(x).length;});
+  var o=ks.map(function(k){var c=nomC[k],OR=['C','B','A','listo','curso','en_armado','entregado'],B=by[k].sort(function(a,b){return OR.indexOf(a.st)-OR.indexOf(b.st);}),t=msg(c&&c.nombre,B),w=c&&wa(c.celular,t),hay=B.some(function(x){return pend(x).length;});
     return accD('expK'+k,tit(h(c?c.nombre:'Sin consultor')+(terr()||!c?'':' · '+h(c.ciudad||''))+' · '+B.length+' de '+(tot[k]||B.length)+' por completar',B),null,B.map(function(x){return fila(x);}).join('')+(c&&hay?'<div class="expB">'+(w&&w.length<6000?'<a class="cta corta" href="'+h(w)+'" target="_blank" rel="noopener">WhatsApp con la lista</a>':'')+'<button type="button" class="sec corta" data-a="copiar" data-ok="Lista copiada." data-t="'+h(t)+'">Copiar la lista</button></div>':''),false);}).join('');
   var v=cta(L,'listo'),en=cta(L,'entregado').filter(function(x){return !abre(x);}),z=L.filter(function(x){return (x.st==='curso'||x.st==='en_armado')&&!abre(x);});/* las que tienen puntos ya salen arriba, con su consultor */
   if(v.length)o+=accD('expV','🟢 Listos para revisar · '+v.length,null,v.map(function(x){return fila(x);}).join(''),false);
