@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lWYvXrHUipARXTiBvMQVCrZYtPhgRf6+kLRcHCAizGo='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co; img-src data:; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1S1O4h8Pa+JSeVsl27HeQsV2SpXhPmKgHV9ZLyhBXBU='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co; img-src data:; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Tablero del viaje | ICONEialabs</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050d1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050d1f'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%2300d4ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>:root{--navy:#050d1f;--s1:#0b1730;--s2:#11203f;--ln:#22345a;--tx:#fff;--t2:#b9c6e0;--t3:#8fa0c2;--cyan:#00d4ff;--pur:#7b2fff;--or:#ff8c00;--ok:#3ddc97;--bad:#ff8a8a;color-scheme:dark}
@@ -299,7 +299,7 @@ function cuentas() { const t = D.puntos.length, h = D.puntos.filter(p => p.estad
 function barra(b, n, t) { b.firstElementChild.style.width = (t ? n / t * 100 : 0) + '%'; b.classList.toggle('lleno', t > 0 && n === t); }
 function ir(p) { if (!abiertas.has(p.seccion)) plegar(p.seccion); if (!pasa(p)) { filtro = 'todos'; ls.set('filtro', filtro); filtrar(); } const n = nodos.get(p.id); n.li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); n.mk.focus({ preventScroll: true }); }
 function cuenta() { const h = hoy(), a = dias(h, D.datos.salida), b = dias(h, D.datos.regreso);
-  const r = 'Del 2 al 13 de enero'; const rango = D.datos.salida ? `Del ${fmt(D.datos.salida, { day: 'numeric' })} al ${fmt(D.datos.regreso, { day: 'numeric', month: 'long' })}` : r;
+  const rango = `Del ${fmt(D.datos.salida, { day: 'numeric' })} al ${fmt(D.datos.regreso, { day: 'numeric', month: 'long' })}`;
   return rango + (a > 1 ? `. Faltan ${a} días para salir.` : a === 1 ? '. Salen mañana.' : a === 0 ? '. Hoy salen.' : b >= 0 ? `. Van en el día ${1 - a} del viaje.` : '. Ya están de regreso.'); }
 function agregar(sec, titulo) { const c = { tipo: 'agregar', id: crypto.randomUUID(), seccion: sec, titulo }; aplicar(c); if (filtro === 'hechos') { filtro = 'todos'; ls.set('filtro', filtro); } pintar(); encolar(c); }
 let avt; function quitar(id) { const p = punto(id), i = D.puntos.indexOf(p); if (editando.has(id)) guardaObs(id); const c = { tipo: 'quitar', id, quitado: true }; aplicar(c); pintar(); encolar(c);
