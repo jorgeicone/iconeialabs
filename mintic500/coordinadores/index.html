@@ -956,14 +956,14 @@ function show(n){
   document.getElementById("pg").textContent=(i+1)+" / "+slides.length;
   arrancaCrono();
   if(typeof window.onSlide==="function") window.onSlide(i);
-  escalaSala(); setTimeout(escalaSala,450);   /* otra vez al terminar la animación de entrada */
+  escalaSala(); setTimeout(escalaSala,450); setTimeout(escalaSala,1000);   /* otra vez al terminar la animación de entrada */
 }
 /* ESCALA-SALA v1 (revisión interna) · el texto crece con la pantalla: hasta 1,5 veces sobre la base 1366×768,
    y si la lámina en curso no cabe, baja sola hasta que quepa. En 1366×768 o menos no cambia nada. */
 function escalaSala(){
   const R=document.documentElement, s=slides[i];
   let z=Math.max(1,Math.min(innerWidth/1366,innerHeight/768,1.5));
-  const cabe=()=>{for(const e of s.querySelectorAll("*")){const b=e.getBoundingClientRect();
+  const cabe=()=>{const p=s.querySelector(".inner>*"),q=p&&p.getBoundingClientRect();if(q&&q.height&&s.scrollTop<2&&q.top<s.getBoundingClientRect().top+14)return false; /* AIRE-ARRIBA v1 */ for(const e of s.querySelectorAll("*")){const b=e.getBoundingClientRect();
     if(b.width&&b.height&&(b.bottom>innerHeight-14||b.right>innerWidth+2) /* MARGEN-SALA v1: 14 px de aire abajo */) return false;} return true;};
   R.style.zoom=z;
   /* ESCALA-BAJA v1 (22 nov 2026) · si no cabe, baja también por debajo de 1 (hasta 0,72): con el panel de la consola
