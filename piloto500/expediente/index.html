@@ -148,7 +148,7 @@ function cargar(){return rpc('pil_exp_inicio',{p_llave:S.llave}).then(function(d
   if(rol()==='coordinacion'||rol()==='territorio'){sessionStorage.setItem('pil_coord',S.llave);sessionStorage.removeItem(LLK);}
   if(rol()==='empresa')S.eid=d.empresas[0]&&d.empresas[0].id;
   if(!S.tab)S.tab=rol()==='consultor'?'empresas':rol()==='empresa'?'empresas':'resumen';
-  if(S.eid)return abrir(S.eid);pintar();},function(e){if(sessionStorage.getItem('pil_coord')===S.llave)sessionStorage.removeItem('pil_coord');if(!/conex|red|fetch/i.test(e.message))sessionStorage.removeItem(LLK);document.getElementById('main').innerHTML='<div class="tarj"><h2>No se pudo abrir</h2><p>'+h(e.message)+'</p><button class="btn" onclick="vClave()">Entrar con la clave de coordinación</button></div>';});}
+  if(S.eid)return abrir(S.eid);pintar();},function(e){if(sessionStorage.getItem('pil_coord')===S.llave)sessionStorage.removeItem('pil_coord');if(!/conex|red|fetch/i.test(e.message))sessionStorage.removeItem(LLK);document.getElementById('main').innerHTML='<div class="tarj"><h2>No se pudo abrir</h2><p>'+h(e.message)+'</p><div class="btns">'+(/conex/i.test(e.message)?'<button class="btn cta" onclick="cargar()">Volver a intentar</button>':'')+'<button class="btn" onclick="vClave()">Entrar con la clave de coordinación</button></div></div>';});}
 function vClave(){document.getElementById('tabs').innerHTML='';document.getElementById('main').innerHTML='<div class="tarj" style="max-width:460px;margin:30px auto"><h2>Formatos y expediente</h2><p class="mut">Consultores, empresas, territorios y supervisión entran con su enlace personal. Coordinación entra con su clave y su código de usuario.</p><div class="campo"><label for="cl">Clave de coordinación</label><input id="cl" type="password" autocomplete="current-password"></div><div class="campo"><label for="clc">Tu código de usuario</label><input id="clc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div id="clm"></div><div class="btns"><button class="btn cta" id="clb">Entrar</button></div></div>';
   /* auditoría 15 dic: clave y código se validan juntos en la base, con límite de intentos; se usa el pase que devuelve */
   var f=function(){var cl=document.getElementById('cl').value.trim(),cc=document.getElementById('clc').value.trim().toUpperCase(),m=document.getElementById('clm');if(!cl||!cc){m.innerHTML='<p class="mut">Escribe la clave y tu código de usuario.</p>';return;}
@@ -173,7 +173,7 @@ function pintar(){var T=tabsDe();document.getElementById('tabs').innerHTML=T.map
   var m=document.getElementById('main'),o=S.msg?'<div class="nota mal" role="alert">'+h(S.msg)+'</div>':'';S.msg='';
   if(S.E)o+=vEmpresa();else o+=({resumen:vResumen,empresas:vLista,matriz:vMatriz,fichas:vFichas,programa:vPrograma,induccion:vInduccion,acceso:vAcceso}[S.tab]||vLista)();
   m.innerHTML=o;atar();}
-document.addEventListener('click',function(ev){var t=ev.target.closest('[data-tab]');if(t){if(!deja())return;S.tab=t.dataset.tab;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');pintar();window.scrollTo(0,0);}});
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-tab]');if(t){if(!deja())return;S.cierre=false;S.tab=t.dataset.tab;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');pintar();window.scrollTo(0,0);}});
 
 /* ── Resumen (tablero para coordinación, territorio y supervisión) ── */
 function cuenta(E){var r={n:E.length,h:0,m:{}};for(var i=1;i<=9;i++)r.m[i]=0;r.todas=0;r.aloj=0;E.forEach(function(e){r.h+=e.m.horas;var all=true;for(var i=1;i<=9;i++){if(e.m['m'+i])r.m[i]++;else all=false;}if(all)r.todas++;if(e.rnt)r.aloj++;});return r;}
@@ -201,16 +201,18 @@ function vLista(){var E=S.D.empresas.filter(function(e){return (!S.ciu||e.ciudad
   return o;}
 
 /* ── Expediente de una empresa ──────────────────────────────── */
-function abrir(id){S.eid=id;return rpc('pil_exp_empresa',{p_llave:S.llave,p_empresa:id}).then(function(E){S.E=E;S.borr={};['prueba','activacion','continuidad','entrega'].forEach(function(t){S.borr[t]=JSON.parse(JSON.stringify(E.formatos[t].datos||{}));});
+function abrir(id){if(S.E&&S.E.empresa.id!==id){S.sucio={};S.errG=null;}S.eid=id;return rpc('pil_exp_empresa',{p_llave:S.llave,p_empresa:id}).then(function(E){
+  /* si mientras tanto se tocó otra empresa, esta respuesta ya no se pinta: cada acta trabaja solo con su empresa */
+  if(S.eid!==id)return;S.E=E;S.borr={};['prueba','activacion','continuidad','entrega'].forEach(function(t){S.borr[t]=JSON.parse(JSON.stringify(E.formatos[t].datos||{}));});
   if(S.cierre&&!S.abierto)S.abierto=(E.formatos.continuidad.faltan||[]).length?'continuidad':'entrega';
-  if(rol()!=='empresa')history.replaceState(null,'',base()+'#emp='+id+(S.cierre?'&f=entrega':''));pintar();window.scrollTo(0,0);},function(e){S.msg=e.message;S.E=null;pintar();});}
+  if(rol()!=='empresa')history.replaceState(null,'',base()+'#emp='+id+(S.cierre?'&f=entrega':''));pintar();window.scrollTo(0,0);},function(e){if(S.eid!==id)return;S.msg=e.message;S.E=null;pintar();});}
 function fichasDe(sol){return S.D.herramientas.filter(function(x){return sol.indexOf(x.solucion)>=0;});}
 function vEmpresa(){var E=S.E,e=E.empresa,m=E.m,F=E.formatos,ed=E.puede_editar,o='';
   if(rol()!=='empresa')o+='<button class="volver" data-a="volver">← Volver a la lista</button>';
   o+='<section class="tarj"><div class="cab"><div><h2>'+h(e.nombre)+'</h2><span class="mut">'+h([e.ciudad,e.municipio&&e.municipio!==e.ciudad?e.municipio:'',e.actividad,e.enfoque].filter(Boolean).join(' · '))+'</span></div><span class="mut">Consultor: '+h(e.consultor||'sin asignar')+'</span></div>'+
    (S.cierre?'':'<div class="ventana">'+ms(m)+'<span><b>'+m.horas+' de 8</b> horas</span><span>Seguimiento: '+ventana(m)+'</span></div>');
   if(m.desde&&!m.m7&&!S.cierre)o+='<div class="nota"><div>Las sesiones de seguimiento van entre el <b>'+fecha(m.desde)+'</b> y el <b>'+fecha(segH(m))+'</b>: hasta 6 días después de la activación y nunca después del 27 de diciembre.</div></div>';
-  if(S.cierre)o+='<div class="nota"><div>'+(rol()==='empresa'?(F.entrega.firmado?'<b>El acta ya quedó firmada por las dos partes.</b> Aquí la puedes ver e imprimir.':(F.entrega.faltan||[]).length?'<b>Tu consultor está completando esta acta.</b> Cuando esté lista, vuelve a este enlace y fírmala.':'<b>Revisa el acta y fírmala.</b> Lee lo que recibiste, toca «Revisar y firmar», escribe tu número de documento y toca «Acepto y firmo».'):'<b>Dos pasos para cerrar.</b> 1) Completa la matriz de continuidad y guárdala. 2) Marca en el acta lo que la empresa ya recibió y lo que ya hace sola, guárdala y fírmala. La empresa firma después, desde su propio enlace.')+'</div></div>';
+  if(S.cierre)o+='<div class="nota"><div>'+(rol()==='empresa'?(F.entrega.firmado?'<b>El acta ya quedó firmada por las dos partes.</b> Aquí la puedes ver e imprimir.':(F.entrega.faltan||[]).length?'<b>Tu consultor está completando esta acta.</b> Cuando esté lista, vuelve a este enlace y fírmala.':'<b>Revisa el acta y fírmala.</b> Lee lo que recibiste, toca «Revisar y firmar», escribe tu número de documento y toca «Acepto y firmo».'):F.entrega.firmado?'<b>El acta ya quedó firmada por las dos partes.</b> No falta nada aquí. Si cambias la matriz o el acta, esas firmas dejan de valer y hay que firmar de nuevo.':'<b>Dos pasos para cerrar.</b> 1) Completa la matriz de continuidad y guárdala. 2) Marca en el acta lo que la empresa ya recibió y lo que ya hace sola, guárdala y fírmala. La empresa firma después, desde su propio enlace.')+'</div></div>';
   else if(rol()==='empresa')o+='<div class="nota"><div>Aquí están los documentos de tu proceso. Cuando tu consultor los complete, revisa y firma cada uno. La firma es electrónica, dentro de la plataforma, sin papel.</div></div>';
   o+='</section>';
   if(!S.cierre)o+=bloque(1,'prueba','Comprueba que el canal, el marketplace y la herramienta financiera funcionan, con seguridad básica.',vChecks(PRUEBA,'prueba',ed));
@@ -225,7 +227,7 @@ function bloque(n,t,desc,cuerpo){var f=S.E.formatos[t],fir=f.firmado,falt=f.falt
   if(ed&&S.errG&&S.errG.t===t)o+='<div class="nota mal" role="alert"><div><b>No se guardó.</b> '+h(S.errG.m)+' Lo que escribiste sigue aquí: toca «Guardar» otra vez.</div></div>';
   else if(ed&&S.sucio&&S.sucio[t])o+='<div class="nota amar"><div><b>Tienes cambios sin guardar.</b> Toca «Guardar» y aquí ves si falta algo.</div></div>';
   else if(falt.length)o+='<div class="nota amar" style="display:block"><b>Para '+(t==='continuidad'?'completarla':'firmar')+' falta:</b><ul class="faltan">'+falt.map(function(k){return '<li>'+h(faltaTxt(k))+'</li>';}).join('')+'</ul></div>';
-  o+='<div class="btns">'+(ed?'<button class="btn cta" data-a="guardar" data-t="'+t+'">Guardar</button>':'')+(t!=='continuidad'?'<button class="btn" data-a="ver" data-t="'+t+'">Ver e imprimir el documento</button>':'')+'</div>';
+  o+='<div class="btns">'+(ed?'<button class="btn cta" data-a="guardar" data-t="'+t+'">'+(S.gd?'Guardando…':'Guardar')+'</button>':'')+(t!=='continuidad'?'<button class="btn" data-a="ver" data-t="'+t+'">Ver e imprimir el documento</button>':'')+'</div>';
   if(t!=='continuidad')o+=vFirmas(t);
   return o+'</div></details>';}
 function vFirmas(t){var f=S.E.formatos[t],vig=f.firmas.filter(function(g){return g.vigente;}),r=rol(),falt=(f.faltan||[]).length,cambio=S.sucio&&S.sucio[t];
@@ -257,7 +259,7 @@ function vActivacion(ed,e){var t='activacion',d=S.borr[t],x=!ed,canal=fichasDe([
 var ETQ={herramienta:'Herramienta',proveedor:'Proveedor',plan:'Servicio o plan',costo:'Costo para la empresa',activacion:'Activación',responsable:'Responsable',soporte:'Canal de soporte'};
 function vContinuidad(ed){var d=S.borr.continuidad,F=d.filas||(d.filas=[]),x=!ed,vence=sumar24(S.borr.activacion.fecha);
   var o='<p class="mut peq" style="margin-top:12px">Se entrega a la empresa y se consolida para la CCCE y el MinTIC. Soporte: canales oficiales de cada proveedor y, además, el canal de la CCCE durante 24 meses. '+(vence?'Continuidad mínima hasta el <b>'+fecha(vence)+'</b>.':'')+'</p>';
-  if(ed)o+='<p class="peq" style="margin:8px 0"><b>Cómo se llena:</b> toca «Empezar la matriz» y elige en cada fila la herramienta que usa la empresa. El proveedor, el costo, la vigencia y el soporte se llenan solos cuando está en la lista: revísalos. La fecha de activación sale de la sesión 4 y el responsable es el contacto de la empresa: corrígelos si no es así. En Somos América, el costo y la vigencia los escribes tú: confírmalos con el proveedor. Si cobra con un medio de pago (Wompi, Bold, Nequi u otro), agrega una fila para él. Si usa otra herramienta, escríbela.</p><datalist id="lh">'+S.D.herramientas.concat(SOMOS).map(function(f){return '<option value="'+h(f.nombre)+'">';}).join('')+'</datalist><div class="btns" style="margin-top:0"><button class="btn" data-a="cdesde">Empezar la matriz</button><button class="btn" data-a="cmas">Agregar fila</button></div>';
+  if(ed)o+='<p class="peq" style="margin:8px 0"><b>Cómo se llena:</b> toca «Empezar la matriz» y elige en cada fila la herramienta que usa la empresa. El proveedor, el costo, la vigencia y el soporte se llenan solos cuando está en la lista: revísalos. La fecha de activación sale de la sesión 4 y el responsable es el contacto de la empresa: corrígelos si no es así. En Somos América, el costo y la vigencia los escribes tú: confírmalos con el proveedor. Si cobra con un medio de pago (Wompi, Bold, Nequi u otro), agrega una fila para él. Si usa otra herramienta, escríbela.</p><datalist id="lh">'+opcM().map(function(f){return '<option value="'+h(f.nombre)+'">';}).join('')+'</datalist><div class="btns" style="margin-top:0"><button class="btn" data-a="cdesde">Empezar la matriz</button><button class="btn" data-a="cmas">Agregar fila</button></div>';
   o+='<div class="tabla cont" style="margin-top:10px"><table><thead><tr><th>Solución</th><th>Herramienta</th><th>Proveedor</th><th>Servicio o plan</th><th>Costo para la empresa</th><th>Activación</th><th>Vence</th><th>Responsable</th><th>Canal de soporte</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+
   (F.map(function(r,i){function c(k,tp){return '<td data-l="'+ETQ[k]+'"><input'+(k==='herramienta'?' list="lh" placeholder="Elige o escribe"':'')+' aria-label="'+ETQ[k]+'" data-c="'+i+'" data-k="'+k+'" type="'+(tp||'text')+'" value="'+h(r[k]||'')+'"'+(x?' disabled':'')+'></td>';}
     return '<tr><td data-l="Solución"><select aria-label="Solución" data-c="'+i+'" data-k="solucion"'+(x?' disabled':'')+'>'+Object.keys(SOL).map(function(s){return '<option value="'+s+'"'+(r.solucion===s?' selected':'')+'>'+SOL[s]+'</option>';}).join('')+'</select></td>'+c('herramienta')+c('proveedor')+c('plan')+c('costo')+c('activacion','date')+'<td data-l="Vence"><input aria-label="Vence" data-c="'+i+'" data-k="vence" type="date" value="'+h(r.vence||'')+'"'+(x||r.sin_vence==='si'?' disabled':'')+'><label class="peq" style="display:flex;gap:4px;margin-top:4px;white-space:nowrap"><input type="checkbox" data-c="'+i+'" data-k="sin_vence"'+(r.sin_vence==='si'?' checked':'')+(x?' disabled':'')+'> Sin vencimiento</label></td>'+c('responsable')+c('soporte')+(ed?'<td><button class="lk" data-a="cquita" data-i="'+i+'">Quitar</button></td>':'')+'</tr>';}).join('')||'<tr><td colspan="10" class="mut">Sin filas todavía.'+(ed?' Toca «Empezar la matriz».':'')+'</td></tr>')+'</tbody></table></div>';
@@ -265,13 +267,20 @@ function vContinuidad(ed){var d=S.borr.continuidad,F=d.filas||(d.filas=[]),x=!ed
 function sumar24(f){if(!f)return '';var d=new Date(f+'T12:00:00');d.setMonth(d.getMonth()+24);return d.toISOString().slice(0,10);}
 /* 23 dic: Somos América se llena solo con lo confirmado; costo y vigencia los escribe el consultor */
 var SOMOS=[{nombre:'Somos América',solucion:'marketplace',proveedor:'Somos América Digital',soporte:'https://marketplace.somosamericadigital.com/soporte'}];
-function ficha(nom){return S.D.herramientas.concat(SOMOS).find(function(x){return x.nombre===nom;});}
+/* 23 dic: cada medio de pago lleva su propio proveedor y soporte; la ficha conjunta (Wompi, Bold o Nequi) no se ofrece en la matriz */
+[['Wompi','https://soporte.wompi.co'],['Bold','https://bold.co'],['Nequi','https://ayuda.nequi.com.co'],['Mercado Pago','https://www.mercadopago.com.co/ayuda']].forEach(function(p){SOMOS.push({nombre:p[0],solucion:'pago',proveedor:p[0],costo:'Sin mensualidad. Comisión por transacción según el proveedor.',soporte:p[1],continuidad:'Sin vencimiento mientras la cuenta esté activa.'});});
+function opcM(){return S.D.herramientas.filter(function(x){return x.id!=='enlace-de-pago';}).concat(SOMOS);}
+function ficha(nom){var n=String(nom||'').trim().toLowerCase();return n?opcM().find(function(x){return x.nombre.toLowerCase()===n;}):undefined;}
+/* el acta la lee la empresa: las notas internas de la ficha no pasan al documento */
+function costoM(x){return String(x.costo||'').replace(/\s*El programa no usa[\s\S]*$/,'').replace(/,\s*se verifica en la cuenta/g,'').replace(/\s*\([^)]*(se anota|respuesta de)[^)]*\)/g,'').trim();}
 /* 22 dic: la matriz arranca con las tres soluciones que exige el acta; nada se da por hecho: la herramienta la elige el consultor */
 function diaS4(){var z=S.E.sesiones.filter(function(x){return x.n===4&&x.estado!=='pendiente';})[0],d=z&&(z.cita||z.registrada_en);return d?new Date(new Date(d).getTime()-5*36e5).toISOString().slice(0,10):'';}
-function llenar(r,forzar){var x=ficha(r.herramienta);if(!x)return false;var v={proveedor:x.proveedor||'',plan:x.costo&&/grat(is|uit)/i.test(x.costo)&&!/comisi/i.test(x.costo)?'Gratuito':'',costo:x.costo||'',soporte:x.soporte||''};
+function llenar(r,forzar){var x=ficha(r.herramienta);if(!x)return false;if(r.solucion==='otro'||!r.solucion)r.solucion=x.solucion||'otro';var co=costoM(x),v={proveedor:x.proveedor||'',plan:/grat(is|uit)/i.test(co)&&!/comisi/i.test(co)?'Gratuito':'',costo:co,soporte:x.soporte||''};
   Object.keys(v).forEach(function(k){if(v[k]&&(forzar||!r[k]))r[k]=v[k];});if(!r.vence&&/sin vencimiento/i.test(x.continuidad||''))r.sin_vence='si';return true;}
 /* al cambiar de herramienta se borra lo que llenó la anterior, esté o no en la lista */
-function vaciar(r,ant){var x=ficha(ant)||{},p={};if(x.nombre){p={solucion:r.solucion,herramienta:ant};llenar(p,true);}['proveedor','plan','costo','soporte','sin_vence'].forEach(function(k){if(r[k]&&r[k]===p[k])r[k]='';});}
+function vaciar(r,ant){var x=ficha(ant)||{},p={};if(x.nombre){p={solucion:r.solucion,herramienta:ant};llenar(p,true);}['proveedor','plan','costo','soporte','sin_vence'].forEach(function(k){if(r[k]&&r[k]===p[k])r[k]='';});
+  /* la solución acompaña a la herramienta si venía de la anterior */
+  var y=ficha(r.herramienta);if(y&&x.solucion&&r.solucion===x.solucion)r.solucion=y.solucion||'otro';}
 /* repintar sin perder el toque en curso ni el campo activo */
 var PD=0;document.addEventListener('pointerdown',function(){PD=1;},true);['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){setTimeout(function(){PD=0;if(S.rp)repinta();},150);},true);});
 /* mientras se teclea una fecha no se repinta: se perdería a medio escribir */
@@ -287,8 +296,15 @@ function cDesde(){leer();var a=S.borr.activacion,F=S.borr.continuidad.filas||(S.
   var i=F.findIndex(function(x){return !x.herramienta;}),n=document.querySelector('[data-c="'+Math.max(i,0)+'"][data-k=herramienta]');if(n){n.scrollIntoView({block:'center'});n.focus({preventScroll:true});}}
 function leer(){document.querySelectorAll('[data-f]').forEach(function(el){var t=el.dataset.f,k=el.dataset.k;if(el.type==='checkbox'){if(el.dataset.na){if(el.checked)S.borr[t][k]='na';else if(S.borr[t][k]==='na')S.borr[t][k]=false;}else{if(el.checked)S.borr[t][k]=true;else if(S.borr[t][k]!=='na')S.borr[t][k]=false;}}else S.borr[t][k]=el.value.trim();});
   document.querySelectorAll('[data-c]').forEach(function(el){var r=S.borr.continuidad.filas[+el.dataset.c];if(!r)return;if(el.type==='checkbox')r[el.dataset.k]=el.checked?'si':'';else r[el.dataset.k]=el.value.trim();});}
-function guardar(t){leer();S.errG=null;S.abierto=t;var otros=Object.keys(S.sucio||{}).filter(function(k){return S.sucio[k]&&k!==t;}),env=function(k){return rpc('pil_exp_guardar',{p_llave:S.llave,p_empresa:S.eid,p_tipo:k,p_datos:S.borr[k]}).then(function(r){if(S.sucio)S.sucio[k]=0;return r;});};
-  return otros.reduce(function(p,k){return p.then(function(){return env(k);});},Promise.resolve()).then(function(){return env(t);}).then(function(r){toast(r.faltan.length?'Guardado. Faltan '+r.faltan.length+' puntos.':t==='continuidad'?'Guardado. La matriz quedó completa.':'Guardado. Listo para firmar.');if(S.cierre&&t==='continuidad'&&!r.faltan.length)S.abierto='entrega';return abrir(S.eid);},function(e){S.errG={t:t,m:e.message};pintar();toast('No se guardó. '+e.message);});}
+/* mientras se guarda, la pantalla espera: así nada de lo que se marque queda por fuera */
+function espera(si){S.gd=si;document.getElementById('app').inert=si;document.querySelectorAll('[data-a=guardar]').forEach(function(b){b.textContent=si?'Guardando…':'Guardar';});}
+function firmada(t){return ((S.E.formatos[t]||{}).firmas||[]).some(function(g){return g.vigente;});}
+function guardar(t){if(S.gd)return Promise.resolve();leer();S.errG=null;S.abierto=t;var id=S.E.empresa.id,otros=Object.keys(S.sucio||{}).filter(function(k){return S.sucio[k]&&k!==t;}),env=function(k){return rpc('pil_exp_guardar',{p_llave:S.llave,p_empresa:id,p_tipo:k,p_datos:S.borr[k]}).then(function(r){if(S.sucio)S.sucio[k]=0;return r;});},
+    camb=otros.concat(S.sucio&&S.sucio[t]?[t]:[]);
+  /* un acta firmada deja de valer si cambia, y la matriz va dentro del acta de entrega: se avisa antes */
+  if(camb.some(function(k){return firmada(k)||k==='continuidad'&&firmada('entrega');})&&!confirm('Este documento ya tiene firma. Si guardas los cambios, esa firma deja de valer y hay que firmarlo de nuevo. ¿Guardar los cambios?'))return Promise.resolve();
+  espera(true);
+  return otros.reduce(function(p,k){return p.then(function(){return env(k);});},Promise.resolve()).then(function(){return env(t);}).then(function(r){espera(false);toast(r.faltan.length?'Guardado. Faltan '+r.faltan.length+' puntos.':t==='continuidad'?'Guardado. La matriz quedó completa.':'Guardado. Listo para firmar.');if(S.cierre&&t==='continuidad'&&!r.faltan.length)S.abierto='entrega';if(S.eid===id)return abrir(id);},function(e){espera(false);S.errG={t:t,m:e.message};pintar();toast('No se guardó. '+e.message);});}
 
 /* ── Firma ─────────────────────────────────────────────────── */
 /* 22 dic: la empresa firma desde su propio equipo; la misma comprobación del panel (piloto500: eqOk) */
@@ -309,7 +325,7 @@ function firmar(t,rl){if(rol()==='consultor'&&rl==='empresa')return;var e=S.E.em
   m.querySelector('#pb').onclick=function(){ctx.clearRect(0,0,cv.width,cv.height);hay=false;};
   m.querySelector('#fx').onclick=function(){m.remove();};m.querySelector('#fv').onclick=function(){verDoc(t);};
   m.querySelector('#fo').onclick=function(){var b=this,tr=null;if(hay){var c2=document.createElement('canvas');c2.width=360;c2.height=Math.round(360*cv.height/cv.width);c2.getContext('2d').drawImage(cv,0,0,c2.width,c2.height);tr=c2.toDataURL('image/png');}
-    b.disabled=true;(rl==='empresa'?eqOk(t):Promise.resolve(true)).then(function(){return rpc('pil_exp_firmar',{p_llave:S.llave,p_empresa:S.eid,p_tipo:t,p_rol:rl,p_nombre:m.querySelector('#fn').value,p_documento:m.querySelector('#fd').value,p_trazo:tr,p_acepto:true});}).then(function(r){try{var dv=m.querySelector('#fd').value.trim();if(rl==='consultor')localStorage.setItem('pil_doc_c',dv);else if(!pres)localStorage.setItem('pil_doc_e_'+(S.E&&S.E.empresa&&S.E.empresa.id),dv);}catch(x){}m.remove();toast(r.firmado?'Firmado. El documento quedó firmado por las dos partes.':'Firma registrada. Falta la firma de la otra parte.');S.abierto=t;abrir(S.eid);},function(e){b.disabled=false;m.querySelector('#fe').innerHTML='<div class="nota mal">'+h(e.message)+'</div>';});};}
+    b.disabled=true;(rl==='empresa'?eqOk(t):Promise.resolve(true)).then(function(){return rpc('pil_exp_firmar',{p_llave:S.llave,p_empresa:e.id,p_tipo:t,p_rol:rl,p_nombre:m.querySelector('#fn').value,p_documento:m.querySelector('#fd').value,p_trazo:tr,p_acepto:true});}).then(function(r){try{var dv=m.querySelector('#fd').value.trim();if(rl==='consultor')localStorage.setItem('pil_doc_c',dv);else if(!pres)localStorage.setItem('pil_doc_e_'+e.id,dv);}catch(x){}m.remove();toast(r.firmado?'Firmado. El documento quedó firmado por las dos partes.':'Firma registrada. Falta la firma de la otra parte.');if(S.eid===e.id){S.abierto=t;abrir(e.id);}},function(e){b.disabled=false;m.querySelector('#fe').innerHTML='<div class="nota mal">'+h(e.message)+'</div>';});};}
 
 /* ── Documentos imprimibles ─────────────────────────────────── */
 function cabDoc(tit){return '<div class="doc"><div class="dcab"><img src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" style="height:16mm;width:auto"></div><p style="margin:3mm 0 0;font-size:9.5pt;color:#444">Mintic 500 empresas IA · Convoca MinTIC · Opera la Cámara Colombiana de Comercio Electrónico</p><h1>'+h(tit)+'</h1>';}
@@ -394,13 +410,13 @@ function atar(){var q=document.getElementById('fq');if(q)q.oninput=function(){S.
 document.addEventListener('click',function(ev){var r=ev.target.closest('tr[data-emp]');if(r)return abrir(r.dataset.emp);
   var x=ev.target.closest('[data-x]');if(x)return exportar(x.dataset.x);
   var b=ev.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
-  if(a==='volver'){if(!deja())return;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');cargar();}
+  if(a==='volver'){if(!deja())return;S.cierre=false;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');cargar();}
   else if(a==='guardar')guardar(b.dataset.t);
   else if(a==='firmar'){leer();firmar(b.dataset.t,b.dataset.r);}
   else if(a==='ver'){verDoc(b.dataset.t);}
   else if(a==='paquete')paquete();
   else if(a==='cdesde'){leer();cDesde();}
-  else if(a==='cmas'){leer();S.borr.continuidad.filas=(S.borr.continuidad.filas||[]).concat([{solucion:'otro',activacion:S.borr.activacion.fecha||hoy()}]);S.sucio=S.sucio||{};S.sucio.continuidad=1;S.abierto='continuidad';pintar();}
+  else if(a==='cmas'){leer();S.borr.continuidad.filas=(S.borr.continuidad.filas||[]).concat([{solucion:'otro',activacion:S.borr.activacion.fecha||diaS4()||hoy(),responsable:S.E.empresa.contacto||'El empresario'}]);S.sucio=S.sucio||{};S.sucio.continuidad=1;S.abierto='continuidad';pintar();}
   else if(a==='cquita'){leer();S.borr.continuidad.filas.splice(+b.dataset.i,1);S.sucio=S.sucio||{};S.sucio.continuidad=1;S.abierto='continuidad';pintar();}
   else if(a==='copiar')copiar(b.dataset.t,'Enlace copiado.');
   else if(a==='impfichas')impFichas();
@@ -411,7 +427,9 @@ document.addEventListener('click',function(ev){var r=ev.target.closest('tr[data-
   else if(a==='screar'){rpc('pil_exp_supervision',{p_llave:S.llave,p_accion:'crear',p_nombre:document.getElementById('sN').value,p_correo:document.getElementById('sC').value,p_entidad:document.getElementById('sE').value}).then(function(L){S.D.supervision=L;pintar();toast('Acceso creado. Copia su enlace.');},function(e){toast(e.message);});}
   else if(a==='sapagar'||a==='sprender'){rpc('pil_exp_supervision',{p_llave:S.llave,p_accion:a==='sapagar'?'apagar':'prender',p_token:b.dataset.tk}).then(function(L){S.D.supervision=L;pintar();},function(e){toast(e.message);});}
 });
-window.addEventListener('hashchange',function(){var p=hashP();if(p.c||p.e||p.t||p.s||p.v)arrancar();});
+window.addEventListener('hashchange',function(){var p=hashP();if(!(p.c||p.e||p.t||p.s||p.v))return;
+  if(!deja()){history.replaceState(null,'',base()+(S.eid?'#emp='+S.eid+(S.cierre?'&f=entrega':''):'#'));return;}
+  S.E=null;arrancar();});
 arrancar();
 </script>
 </body>
