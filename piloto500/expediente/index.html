@@ -274,14 +274,16 @@ function sumar24(f){if(!f)return '';var d=new Date(f+'T12:00:00');d.setMonth(d.g
 /* 23 dic: Somos América se llena solo con lo confirmado; costo y vigencia los escribe el consultor */
 var SOMOS=[{nombre:'Somos América',solucion:'marketplace',proveedor:'Somos América Digital',soporte:'https://marketplace.somosamericadigital.com/soporte'}];
 /* 23 dic: cada medio de pago lleva su propio proveedor y soporte; la ficha conjunta (Wompi, Bold o Nequi) no se ofrece en la matriz */
-[['Wompi','https://soporte.wompi.co'],['Bold','https://bold.co'],['Nequi','https://ayuda.nequi.com.co'],['Mercado Pago','https://www.mercadopago.com.co/ayuda']].forEach(function(p){SOMOS.push({nombre:p[0],solucion:'pago',proveedor:p[0],costo:'Sin mensualidad. Comisión por transacción según el proveedor.',soporte:p[1],continuidad:'Sin vencimiento mientras la cuenta esté activa.'});});
+[['Wompi','https://soporte.wompi.co'],['Bold','https://ayuda.bold.co/lang/es'],['Nequi','https://ayuda.nequi.com.co'],['Mercado Pago','https://www.mercadopago.com.co/ayuda']].forEach(function(p){SOMOS.push({nombre:p[0],solucion:'pago',proveedor:p[0],costo:'Sin mensualidad. Comisión por transacción según el proveedor.',soporte:p[1],continuidad:'Sin vencimiento mientras la cuenta esté activa.'});});
 function opcM(){return S.D.herramientas.filter(function(x){return x.id!=='enlace-de-pago';}).concat(SOMOS);}
 function ficha(nom){var n=String(nom||'').trim().toLowerCase();return n?opcM().find(function(x){return x.nombre.toLowerCase()===n;}):undefined;}
 /* el acta la lee la empresa: las notas internas de la ficha no pasan al documento */
 function costoM(x){return String(x.costo||'').replace(/\s*El programa no usa[\s\S]*$/,'').replace(/,\s*se verifica en la cuenta/g,'').replace(/\s*\([^)]*(se anota|respuesta de)[^)]*\)/g,'').trim();}
 /* 22 dic: la matriz arranca con las tres soluciones que exige el acta; nada se da por hecho: la herramienta la elige el consultor */
 function diaS4(){var z=S.E.sesiones.filter(function(x){return x.n===4&&x.estado!=='pendiente';})[0],d=z&&(z.cita||z.registrada_en);return d?new Date(new Date(d).getTime()-5*36e5).toISOString().slice(0,10):'';}
-function llenar(r,forzar){var x=ficha(r.herramienta);if(!x)return false;if(r.solucion==='otro'||!r.solucion)r.solucion=x.solucion||'otro';var co=costoM(x),v={proveedor:x.proveedor||'',plan:/grat(is|uit)/i.test(co)&&!/comisi/i.test(co)?'Gratuito':'',costo:co,soporte:x.soporte||''};
+/* 23 dic: donde la ficha trae la portada del proveedor, en la matriz va el canal real de soporte (sale de «soporte_texto») */
+var SOPM={'Zapia':'En el mismo chat de Zapia · https://zapia.com','Rappi Aliados':'Portal y aplicación de aliados · https://www.rappi.com.co'};
+function llenar(r,forzar){var x=ficha(r.herramienta);if(!x)return false;if(r.solucion==='otro'||!r.solucion)r.solucion=x.solucion||'otro';var co=costoM(x),v={proveedor:x.proveedor||'',plan:/grat(is|uit)/i.test(co)&&!/comisi/i.test(co)?'Gratuito':'',costo:co,soporte:SOPM[x.nombre]||x.soporte||''};
   Object.keys(v).forEach(function(k){if(v[k]&&(forzar||!r[k]))r[k]=v[k];});if(!r.vence&&/sin vencimiento/i.test(x.continuidad||''))r.sin_vence='si';return true;}
 /* al cambiar de herramienta se borra lo que llenó la anterior, esté o no en la lista */
 function vaciar(r,ant){var x=ficha(ant)||{},p={};if(x.nombre){p={solucion:r.solucion,herramienta:ant};llenar(p,true);}['proveedor','plan','costo','soporte','sin_vence'].forEach(function(k){if(r[k]&&r[k]===p[k])r[k]='';});
