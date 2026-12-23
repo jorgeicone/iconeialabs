@@ -165,11 +165,15 @@ function tabsDe(){var r=rol(),T=[];
   if(r!=='supervision')T.push(['induccion','Inducción']);else T.push(['induccion','Inducción de consultores']);
   if(r==='coordinacion')T.push(['acceso','Acceso MinTIC']);
   return T;}
+/* 23 dic: lo que no se ha guardado de una empresa no pasa a la siguiente ni se pierde sin preguntar */
+function sinG(){return !!(S.E&&S.E.puede_editar&&S.sucio&&Object.keys(S.sucio).some(function(k){return S.sucio[k];}));}
+function deja(){if(sinG()&&!confirm('Tienes cambios sin guardar en esta empresa. ¿Salir sin guardarlos?'))return false;S.sucio={};S.errG=null;S.abierto=null;return true;}
+window.addEventListener('beforeunload',function(e){if(sinG()){e.preventDefault();e.returnValue='';}});
 function pintar(){var T=tabsDe();document.getElementById('tabs').innerHTML=T.map(function(t){return '<button class="tab'+(S.tab===t[0]&&!S.E?' on':'')+'" data-tab="'+t[0]+'">'+h(t[1])+'</button>';}).join('');
   var m=document.getElementById('main'),o=S.msg?'<div class="nota mal" role="alert">'+h(S.msg)+'</div>':'';S.msg='';
   if(S.E)o+=vEmpresa();else o+=({resumen:vResumen,empresas:vLista,matriz:vMatriz,fichas:vFichas,programa:vPrograma,induccion:vInduccion,acceso:vAcceso}[S.tab]||vLista)();
   m.innerHTML=o;atar();}
-document.addEventListener('click',function(ev){var t=ev.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');pintar();window.scrollTo(0,0);}});
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-tab]');if(t){if(!deja())return;S.tab=t.dataset.tab;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');pintar();window.scrollTo(0,0);}});
 
 /* ── Resumen (tablero para coordinación, territorio y supervisión) ── */
 function cuenta(E){var r={n:E.length,h:0,m:{}};for(var i=1;i<=9;i++)r.m[i]=0;r.todas=0;r.aloj=0;E.forEach(function(e){r.h+=e.m.horas;var all=true;for(var i=1;i<=9;i++){if(e.m['m'+i])r.m[i]++;else all=false;}if(all)r.todas++;if(e.rnt)r.aloj++;});return r;}
@@ -218,7 +222,8 @@ function vEmpresa(){var E=S.E,e=E.empresa,m=E.m,F=E.formatos,ed=E.puede_editar,o
   return o;}
 function bloque(n,t,desc,cuerpo){var f=S.E.formatos[t],fir=f.firmado,falt=f.faltan||[],ed=S.E.puede_editar,o='<details class="fmt" '+(S.abierto===t?'open':'')+' data-det="'+t+'"><summary><span class="num">'+n+'</span><span style="flex:1"><h3>'+NOMF[t]+'</h3><span class="mut">'+h(desc)+'</span></span>'+
   (t==='continuidad'?(falt.length?'<span class="chip warn">Incompleta</span>':'<span class="chip ok">Completa</span>'):fir?'<span class="chip ok">Firmada</span>':falt.length?'<span class="chip warn">Faltan '+falt.length+'</span>':'<span class="chip">Lista para firmar</span>')+'</summary><div class="cuerpo">'+cuerpo;
-  if(ed&&S.sucio&&S.sucio[t])o+='<div class="nota amar"><div><b>Tienes cambios sin guardar.</b> Toca «Guardar» y aquí ves si falta algo.</div></div>';
+  if(ed&&S.errG&&S.errG.t===t)o+='<div class="nota mal" role="alert"><div><b>No se guardó.</b> '+h(S.errG.m)+' Lo que escribiste sigue aquí: toca «Guardar» otra vez.</div></div>';
+  else if(ed&&S.sucio&&S.sucio[t])o+='<div class="nota amar"><div><b>Tienes cambios sin guardar.</b> Toca «Guardar» y aquí ves si falta algo.</div></div>';
   else if(falt.length)o+='<div class="nota amar" style="display:block"><b>Para '+(t==='continuidad'?'completarla':'firmar')+' falta:</b><ul class="faltan">'+falt.map(function(k){return '<li>'+h(faltaTxt(k))+'</li>';}).join('')+'</ul></div>';
   o+='<div class="btns">'+(ed?'<button class="btn cta" data-a="guardar" data-t="'+t+'">Guardar</button>':'')+(t!=='continuidad'?'<button class="btn" data-a="ver" data-t="'+t+'">Ver e imprimir el documento</button>':'')+'</div>';
   if(t!=='continuidad')o+=vFirmas(t);
@@ -252,7 +257,7 @@ function vActivacion(ed,e){var t='activacion',d=S.borr[t],x=!ed,canal=fichasDe([
 var ETQ={herramienta:'Herramienta',proveedor:'Proveedor',plan:'Servicio o plan',costo:'Costo para la empresa',activacion:'Activación',responsable:'Responsable',soporte:'Canal de soporte'};
 function vContinuidad(ed){var d=S.borr.continuidad,F=d.filas||(d.filas=[]),x=!ed,vence=sumar24(S.borr.activacion.fecha);
   var o='<p class="mut peq" style="margin-top:12px">Se entrega a la empresa y se consolida para la CCCE y el MinTIC. Soporte: canales oficiales de cada proveedor y, además, el canal de la CCCE durante 24 meses. '+(vence?'Continuidad mínima hasta el <b>'+fecha(vence)+'</b>.':'')+'</p>';
-  if(ed)o+='<p class="peq" style="margin:8px 0"><b>Cómo se llena:</b> toca «Empezar la matriz» y elige en cada fila la herramienta que usa la empresa. El proveedor, el costo, la vigencia y el soporte se llenan solos cuando está en la lista: revísalos. La fecha de activación sale de la sesión 4 y el responsable es el contacto de la empresa: corrígelos si no es así. Si usa otra herramienta, escríbela.</p><datalist id="lh">'+S.D.herramientas.concat(SOMOS).map(function(f){return '<option value="'+h(f.nombre)+'">';}).join('')+'</datalist><div class="btns" style="margin-top:0"><button class="btn" data-a="cdesde">Empezar la matriz</button><button class="btn" data-a="cmas">Agregar fila</button></div>';
+  if(ed)o+='<p class="peq" style="margin:8px 0"><b>Cómo se llena:</b> toca «Empezar la matriz» y elige en cada fila la herramienta que usa la empresa. El proveedor, el costo, la vigencia y el soporte se llenan solos cuando está en la lista: revísalos. La fecha de activación sale de la sesión 4 y el responsable es el contacto de la empresa: corrígelos si no es así. En Somos América, el costo y la vigencia los escribes tú: confírmalos con el proveedor. Si cobra con un medio de pago (Wompi, Bold, Nequi u otro), agrega una fila para él. Si usa otra herramienta, escríbela.</p><datalist id="lh">'+S.D.herramientas.concat(SOMOS).map(function(f){return '<option value="'+h(f.nombre)+'">';}).join('')+'</datalist><div class="btns" style="margin-top:0"><button class="btn" data-a="cdesde">Empezar la matriz</button><button class="btn" data-a="cmas">Agregar fila</button></div>';
   o+='<div class="tabla cont" style="margin-top:10px"><table><thead><tr><th>Solución</th><th>Herramienta</th><th>Proveedor</th><th>Servicio o plan</th><th>Costo para la empresa</th><th>Activación</th><th>Vence</th><th>Responsable</th><th>Canal de soporte</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+
   (F.map(function(r,i){function c(k,tp){return '<td data-l="'+ETQ[k]+'"><input'+(k==='herramienta'?' list="lh" placeholder="Elige o escribe"':'')+' aria-label="'+ETQ[k]+'" data-c="'+i+'" data-k="'+k+'" type="'+(tp||'text')+'" value="'+h(r[k]||'')+'"'+(x?' disabled':'')+'></td>';}
     return '<tr><td data-l="Solución"><select aria-label="Solución" data-c="'+i+'" data-k="solucion"'+(x?' disabled':'')+'>'+Object.keys(SOL).map(function(s){return '<option value="'+s+'"'+(r.solucion===s?' selected':'')+'>'+SOL[s]+'</option>';}).join('')+'</select></td>'+c('herramienta')+c('proveedor')+c('plan')+c('costo')+c('activacion','date')+'<td data-l="Vence"><input aria-label="Vence" data-c="'+i+'" data-k="vence" type="date" value="'+h(r.vence||'')+'"'+(x||r.sin_vence==='si'?' disabled':'')+'><label class="peq" style="display:flex;gap:4px;margin-top:4px;white-space:nowrap"><input type="checkbox" data-c="'+i+'" data-k="sin_vence"'+(r.sin_vence==='si'?' checked':'')+(x?' disabled':'')+'> Sin vencimiento</label></td>'+c('responsable')+c('soporte')+(ed?'<td><button class="lk" data-a="cquita" data-i="'+i+'">Quitar</button></td>':'')+'</tr>';}).join('')||'<tr><td colspan="10" class="mut">Sin filas todavía.'+(ed?' Toca «Empezar la matriz».':'')+'</td></tr>')+'</tbody></table></div>';
@@ -278,11 +283,12 @@ function repinta(){var z=document.activeElement;if(z&&z.type==='date'&&z.dataset
 function cDesde(){leer();var a=S.borr.activacion,F=S.borr.continuidad.filas||(S.borr.continuidad.filas=[]),f=a.fecha||diaS4();
   [['canal',a.canal_herramienta],['marketplace',a.mk_plataforma],['financiera',a.fin_herramienta]].forEach(function(p){if(F.some(function(r){return r.solucion===p[0];}))return;
     var r={solucion:p[0],herramienta:p[1]||'',proveedor:'',plan:'',costo:'',activacion:f,sin_vence:'',vence:'',responsable:S.E.empresa.contacto||'El empresario',soporte:''};llenar(r);F.push(r);});
-  S.sucio=S.sucio||{};S.sucio.continuidad=1;S.abierto='continuidad';pintar();}
+  S.sucio=S.sucio||{};S.sucio.continuidad=1;S.abierto='continuidad';pintar();
+  var i=F.findIndex(function(x){return !x.herramienta;}),n=document.querySelector('[data-c="'+Math.max(i,0)+'"][data-k=herramienta]');if(n){n.scrollIntoView({block:'center'});n.focus({preventScroll:true});}}
 function leer(){document.querySelectorAll('[data-f]').forEach(function(el){var t=el.dataset.f,k=el.dataset.k;if(el.type==='checkbox'){if(el.dataset.na){if(el.checked)S.borr[t][k]='na';else if(S.borr[t][k]==='na')S.borr[t][k]=false;}else{if(el.checked)S.borr[t][k]=true;else if(S.borr[t][k]!=='na')S.borr[t][k]=false;}}else S.borr[t][k]=el.value.trim();});
   document.querySelectorAll('[data-c]').forEach(function(el){var r=S.borr.continuidad.filas[+el.dataset.c];if(!r)return;if(el.type==='checkbox')r[el.dataset.k]=el.checked?'si':'';else r[el.dataset.k]=el.value.trim();});}
-function guardar(t){leer();S.abierto=t;var otros=Object.keys(S.sucio||{}).filter(function(k){return S.sucio[k]&&k!==t;}),env=function(k){return rpc('pil_exp_guardar',{p_llave:S.llave,p_empresa:S.eid,p_tipo:k,p_datos:S.borr[k]}).then(function(r){if(S.sucio)S.sucio[k]=0;return r;});};
-  return otros.reduce(function(p,k){return p.then(function(){return env(k);});},Promise.resolve()).then(function(){return env(t);}).then(function(r){toast(r.faltan.length?'Guardado. Faltan '+r.faltan.length+' puntos.':t==='continuidad'?'Guardado. La matriz quedó completa.':'Guardado. Listo para firmar.');if(S.cierre&&t==='continuidad'&&!r.faltan.length)S.abierto='entrega';return abrir(S.eid);},function(e){S.msg=e.message;pintar();});}
+function guardar(t){leer();S.errG=null;S.abierto=t;var otros=Object.keys(S.sucio||{}).filter(function(k){return S.sucio[k]&&k!==t;}),env=function(k){return rpc('pil_exp_guardar',{p_llave:S.llave,p_empresa:S.eid,p_tipo:k,p_datos:S.borr[k]}).then(function(r){if(S.sucio)S.sucio[k]=0;return r;});};
+  return otros.reduce(function(p,k){return p.then(function(){return env(k);});},Promise.resolve()).then(function(){return env(t);}).then(function(r){toast(r.faltan.length?'Guardado. Faltan '+r.faltan.length+' puntos.':t==='continuidad'?'Guardado. La matriz quedó completa.':'Guardado. Listo para firmar.');if(S.cierre&&t==='continuidad'&&!r.faltan.length)S.abierto='entrega';return abrir(S.eid);},function(e){S.errG={t:t,m:e.message};pintar();toast('No se guardó. '+e.message);});}
 
 /* ── Firma ─────────────────────────────────────────────────── */
 /* 22 dic: la empresa firma desde su propio equipo; la misma comprobación del panel (piloto500: eqOk) */
@@ -388,7 +394,7 @@ function atar(){var q=document.getElementById('fq');if(q)q.oninput=function(){S.
 document.addEventListener('click',function(ev){var r=ev.target.closest('tr[data-emp]');if(r)return abrir(r.dataset.emp);
   var x=ev.target.closest('[data-x]');if(x)return exportar(x.dataset.x);
   var b=ev.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
-  if(a==='volver'){S.E=null;S.eid=null;S.sucio={};history.replaceState(null,'',base()+'#');cargar();}
+  if(a==='volver'){if(!deja())return;S.E=null;S.eid=null;history.replaceState(null,'',base()+'#');cargar();}
   else if(a==='guardar')guardar(b.dataset.t);
   else if(a==='firmar'){leer();firmar(b.dataset.t,b.dataset.r);}
   else if(a==='ver'){verDoc(b.dataset.t);}
