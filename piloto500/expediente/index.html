@@ -58,7 +58,7 @@ tr.clic{cursor:pointer}tr.clic:hover td{background:#f7f9fc}
 .chk input{margin-top:3px;width:18px;height:18px;flex:none}.chk.si{border-color:#a8dcc6;background:#f4fbf8}.chk .na{margin-left:auto;font-size:12px;white-space:nowrap}
 .fmt{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff}
 .fmt>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px}.fmt>summary::-webkit-details-marker{display:none}
-.fmt>summary h3{font-size:17px}.fmt>summary .mut{font-size:13px}.fmt .cuerpo{padding:0 16px 16px;border-top:1px solid var(--line)}
+@media (max-width:720px){.fmt>summary{flex-wrap:wrap}.fmt>summary>span:nth-child(2){flex:1 1 calc(100% - 60px)!important}.fmt>summary>.chip{margin-left:42px}}.fmt>summary h3{font-size:17px}.fmt>summary .mut{font-size:13px}.fmt .cuerpo{padding:0 16px 16px;border-top:1px solid var(--line)}
 .num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px var(--display);flex:none}
 .firmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
 .firma{border:1px dashed var(--line2);border-radius:12px;padding:12px;min-height:92px}.firma.ok{border-style:solid;border-color:#a8dcc6;background:#f4fbf8}
@@ -227,7 +227,7 @@ function vEmpresa(){var E=S.E,e=E.empresa,m=E.m,F=E.formatos,ed=E.puede_editar,o
 /* qué firma ya está puesta: a nadie se le pide de nuevo lo que ya hizo */
 function yaFirmo(t,r){return !!(S.E&&(S.E.formatos[t].firmas||[]).some(function(g){return g.vigente&&g.rol===r;}));}
 function bloque(n,t,desc,cuerpo){var f=S.E.formatos[t],fir=f.firmado,falt=f.faltan||[],ed=S.E.puede_editar,o='<details class="fmt" '+(S.abierto===t?'open':'')+' data-det="'+t+'"><summary><span class="num">'+n+'</span><span style="flex:1"><h3>'+NOMF[t]+'</h3><span class="mut">'+h(desc)+'</span></span>'+
-  (t==='continuidad'?(falt.length?'<span class="chip warn">Incompleta</span>':'<span class="chip ok">Completa</span>'):fir?'<span class="chip ok">Firmada</span>':falt.length?'<span class="chip warn">Faltan '+falt.length+'</span>':'<span class="chip">'+(yaFirmo(t,'consultor')?'Falta la firma de la empresa':yaFirmo(t,'empresa')?'Falta la firma del consultor':'Lista para firmar')+'</span>')+'</summary><div class="cuerpo">'+cuerpo;
+  (t==='continuidad'?(falt.length?'<span class="chip warn">Incompleta</span>':'<span class="chip ok">Completa</span>'):fir?'<span class="chip ok">Firmada</span>':falt.length?'<span class="chip warn">Faltan '+falt.length+'</span>':'<span class="chip">'+(yaFirmo(t,'consultor')?(rol()==='empresa'?'Falta tu firma':'Falta la firma de la empresa'):yaFirmo(t,'empresa')?(rol()==='consultor'?'Falta tu firma':'Falta la firma del consultor'):'Lista para firmar')+'</span>')+'</summary><div class="cuerpo">'+cuerpo;
   if(ed&&S.errG&&S.errG.t===t)o+='<div class="nota mal" role="alert"><div><b>'+(S.errG.lento?'No se confirmó que quedara guardado.':'No se guardó.')+'</b> '+h(S.errG.m)+' Lo que escribiste sigue aquí: toca «Guardar» otra vez.</div></div>';
   else if(ed&&S.sucio&&S.sucio[t])o+='<div class="nota amar"><div><b>Tienes cambios sin guardar.</b> Toca «Guardar» y aquí ves si falta algo.</div></div>';
   else if(falt.length)o+='<div class="nota amar" style="display:block"><b>Para '+(t==='continuidad'?'completarla':'firmar')+' falta:</b><ul class="faltan">'+falt.map(function(k){return '<li>'+h(faltaTxt(k))+'</li>';}).join('')+'</ul></div>';
