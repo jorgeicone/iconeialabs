@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t54 -->
+<!-- vx:piloto500-22t55 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -4696,7 +4696,7 @@ function html(){var r=rol(),L=X.l,v=S.v||{};if(!r)return '';
   if(r==='jefe'&&v.tab==='resumen'&&L&&homPend())return '<p class="homN">🔵 <b>'+(homPend()===1?'1 homologación espera':homPend()+' homologaciones esperan')+' tu respuesta.</b> <button type="button" class="cta corta" data-ho="ir">Ver y responder</button></p>';
   if(!on)return '';
   if(!L)return X.mal&&(r!=='consultor'||v.c==='empresa')?'<p class="homM">La sección de homologaciones no cargó. <button type="button" class="sec corta" data-ho="lee">Volver a intentar</button></p>':'';
-  if(r==='consultor'){if(v.c==='lista'){var D=L.filter(function(x){return x.estado==='devuelta';});return D.length?caja('l','Aprobación de homologación',D.length+' por completar','Tu coordinador te pidió un dato de estas empresas. Ábrela para completarla.','<ul class="homL">'+D.map(function(x){return '<li><span><b>'+h(x.empresa)+'</b><small>'+h(x.respuesta||'')+'</small></span><button type="button" class="sec corta" data-a="emp" data-id="'+h(x.eid)+'">Abrir</button></li>';}).join('')+'</ul>',true):'';}
+  if(r==='consultor'){if(v.c==='lista'){var D=L.filter(function(x){return x.estado==='devuelta';});var EE=(S.D.empresas||[]).slice().sort(function(a,b){return a.nombre.localeCompare(b.nombre,'es');}),cr=L.filter(function(x){return x.estado==='coord'||x.estado==='jefe';}).length;if(!EE.length)return '';return caja('l','Aprobación de homologación',D.length?D.length+' por completar':cr?cr+' en revisión':'','¿Pasa algo con una empresa que se sale de lo normal? Elígela, cuéntalo y le llega a tu coordinador.','<div class="homF"><label>Empresa<select data-hd="lse"><option value="">Elige una empresa</option>'+EE.map(function(x){return '<option value="'+h(x.id)+'"'+(DR.lse===x.id?' selected':'')+'>'+h(x.nombre)+'</option>';}).join('')+'</select></label><button type="button" class="cta corta" data-ho="elige">Pedir aprobación de homologación</button></div>'+(D.length?'<p class="homM">Tu coordinador te pidió un dato de estas empresas. Ábrela para completarla.</p><ul class="homL">'+D.map(function(x){return '<li><span><b>'+h(x.empresa)+'</b><small>'+h(x.respuesta||'')+'</small></span><button type="button" class="sec corta" data-a="emp" data-id="'+h(x.eid)+'">Abrir</button></li>';}).join('')+'</ul>':''),true);}
     var e=emp();if(!e)return '';var M=L.filter(function(x){return x.eid===e.id;}),p=M.filter(abre).length,cu=M.filter(function(x){return x.estado==='coord'||x.estado==='jefe';}).length,nu=AB.nueva;
     return caja('e','Aprobación de homologación',p?p+' por completar':cu?cu+' en revisión':'','¿Pasa algo con esta empresa que se sale de lo normal? Escríbelo y le llega a tu coordinador. Si toca algo que se entrega a la Cámara, tu coordinador lo revisa y lo escala a Jhonnathan. La respuesta te llega aquí.','<p class="homM">Enviarla no cambia nada por sí sola: no firma actas, no marca sesiones hechas ni reemplaza evidencias.</p>'+(nu?forma(e):'<button type="button" class="cta corta" data-ho="nueva">'+'Pedir aprobación de homologación</button>')+lista(M),true);}
   var n=homPend();
@@ -4717,6 +4717,8 @@ function guarda(ev){var t=ev.target;if(t&&t.dataset&&t.dataset.hd)DR[t.dataset.h
 document.addEventListener('input',guarda);document.addEventListener('change',guarda);
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ho]');if(!b||b.disabled)return;var a=b.dataset.ho,id=b.dataset.id,p,ok,c,tx,N=document.activeElement;
   if(a==='lee'){b.disabled=true;X.mal=false;lee(true);return;}if(a==='ir'){S.v.tab='homologa';pintar(true);return;}
+  if(a==='elige'){var L1=w.querySelector('[data-hd="lse"]'),v1=L1&&L1.value,q1,n1=0;if(!v1){toast('Elige la empresa.');if(L1)L1.focus();return;}delete DR.lse;q1=document.createElement('button');q1.hidden=true;q1.dataset.a='emp';q1.dataset.id=v1;app.appendChild(q1);q1.click();q1.remove();
+    (function ya(){if(S.v.c==='empresa'&&S.v.eid===v1&&X.l&&w&&w.isConnected){AB.nueva=true;AB.e=true;pinta();w.scrollIntoView({block:'start'});scrollBy(0,-70);var s1=w.querySelector('.homF select');if(s1)s1.focus({preventScroll:true});}else if(++n1<20)setTimeout(ya,150);})();return;}
   if(a==='nueva'){AB.nueva=true;AB.e=true;pinta();var s=w.querySelector('.homF select');if(s)s.focus();return;}
   if(S.vista){toast('En «Entrar como» no se registran acciones.');return;}
   var foco=function(k){var z=w.querySelector('[data-hd="'+k+'"]');if(z)z.focus();};
