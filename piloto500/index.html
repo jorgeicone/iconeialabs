@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t55 -->
+<!-- vx:piloto500-22t56 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1880,6 +1880,7 @@ function cargar(){return (S.modo==='consultor'?borrEnvia().catch(function(){}):P
 function realDe(id,i){var R=S.D&&S.D.real;return R&&R[id]&&R[id][i]||{};}
 function relojMeta(r,ri){return (+r.n===2||+r.n===3)&&Date.parse(ri)>=H53?60:Math.round((+r.horas||1)*60);}
 function relojTxt(ri,meta){var m=Math.floor((Date.now()-new Date(ri))/6e4);if(m<0||m>300)return null;return {m:m,ok:m>=meta,t:durTxt(m),d:m>=meta?'Ya completaste '+durTxt(meta)+' de sesión.':'Faltan '+(meta-m)+' min para completar '+durTxt(meta)+'.'};}
+function relojPon(x){var o=document.getElementById('reloj'),q=app.querySelector('section.real'),t=q&&S.modo==='consultor'?relojHtml(x,ruta()[S.v.n]):'';if(o)o.remove();if(t)q.insertAdjacentHTML('beforeend',t);}
 function relojHtml(x,r){if(!x.ri||x.rf)return '';var M=relojMeta(r,x.ri),z=relojTxt(x.ri,M);if(!z)return '';return '<div class="reloj'+(z.ok?' ok':'')+'" id="reloj" data-ri="'+h(x.ri)+'" data-m="'+M+'"><b>'+z.t+'</b><span>'+z.d+'<br><small class="mut">Cuenta desde la hora de inicio que marcaste.</small></span></div>';}
 setInterval(function(){var e=document.getElementById('reloj');if(!e||document.hidden)return;var z=relojTxt(e.dataset.ri,+e.dataset.m);if(!z){e.remove();return;}e.className='reloj'+(z.ok?' ok':'');e.querySelector('b').textContent=z.t;var s=e.querySelector('span').firstChild;if(s)s.textContent=z.d;},5000);
 function durMin(x){return x.ri&&x.rf?Math.round((new Date(x.rf)-new Date(x.ri))/6e4):null;}
@@ -2238,7 +2239,7 @@ function realGuarda(c){var v=S.v,e=emp(),s=e.sesiones[v.n],R=S.D.real||(S.D.real
   if(x.ri&&x.rf&&new Date(x.rf)<=new Date(x.ri)){x.rf=null;var f=document.getElementById('rFin');if(f)f.value='';di('La hora de fin debe ser posterior a la de inicio.');listo();return;}
   if(x.ri&&x.rf&&(new Date(x.rf)-new Date(x.ri))>8*36e5){x.rf=null;var f2=document.getElementById('rFin');if(f2)f2.value='';di('La sesión no puede durar más de 8 horas. Revisa a. m. y p. m.: las 12 del mediodía son 12:00 p. m.');listo();return;}
   Array.prototype.forEach.call(app.querySelectorAll('[data-a=rMod]'),function(b){b.classList.toggle('on',b.dataset.v===x.mo);});
-  var m=durMin(x);di(m===null?'':'Duración: '+durTxt(m));listo();
+  var m=durMin(x);di(m===null?'':'Duración: '+durTxt(m));listo();relojPon(x);
   x.err=false;return rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:v.n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){x.err=false;listo();},function(er){x.err=true;di('No se guardó la hora: '+er.message);listo();});}
 /* antes de cerrar: vuelve a guardar modalidad y horas tal como se ven en pantalla y espera la respuesta */
 function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e=emp(),R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[v.n]||(L[v.n]={}),c={};
