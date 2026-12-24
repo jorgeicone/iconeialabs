@@ -521,7 +521,13 @@ async function refrescarSesion(){
     cerrarEnVivo(); return;
   }
   if(cambio) sondearGrupo();
-  if(cambio && !viendoMias) pintar();
+  /* si se vuelve a pintar el mismo bloque mientras la persona escribe, conserva el campo, el cursor y la altura de la página */
+  if(cambio && !viendoMias){
+    const a=document.activeElement, k=a&&a.dataset&&a.dataset.k, bl=BLOQUE, i=k?a.selectionStart:0, f=k?a.selectionEnd:0, y=scrollY;
+    pintar();
+    if(k&&BLOQUE===bl){ const t=document.querySelector('#app textarea[data-k="'+k+'"]');
+      if(t){ t.focus({preventScroll:true}); try{ t.setSelectionRange(i,f); }catch(_){} scrollTo(0,y); } }
+  }
 }
 function cerrarEnVivo(){
   document.body.classList.add('cerrada'); viendoMias=true; viendoGrupo=false;
@@ -729,7 +735,10 @@ function pintarVista(){
       if(!sa.checked && cn.checked){ cn.checked=false; guardar(id,'_nombre','0',null,150); } } };
   if(cn) cn.onchange=()=>guardar(id,'_nombre',cn.checked?'1':'0',null,150);
   /* CRECE v1 · revisión interna (23 nov): los campos no crecían y el tercer renglón salía cortado */
-  const crece=t=>{t.style.height='auto';t.style.height=Math.max(t.clientHeight,t.scrollHeight)+'px';};
+  /* CRECE v2 (23 dic 2026, soporte): en Windows salía la barra de desplazamiento dentro del campo, el texto se angostaba y el campo
+     crecía de golpe; y al medirlo la página se encogía un instante y saltaba. Ahora el hueco se conserva mientras se mide. */
+  const crece=t=>{const p=t.parentNode,h=p.offsetHeight,b=t.offsetHeight-t.clientHeight;t.style.overflowY='hidden';p.style.minHeight=h+'px';
+    t.style.height='auto';t.style.height=Math.max(t.offsetHeight,t.scrollHeight+b)+'px';p.style.minHeight='';};
   app.querySelectorAll('textarea[data-k]').forEach(t=>{
     const badge=app.querySelector('[data-badge="'+t.dataset.k+'"]');
     t.addEventListener('input',()=>{crece(t);guardar(id,t.dataset.k,t.value,badge)});
@@ -1082,7 +1091,7 @@ function descargarPDF(){
       var nom=document.getElementById('kaNom').value.trim(),doc=document.getElementById('kaDoc').value.trim(),er=document.getElementById('kaErr');
       if(nom.length<5){er.textContent='Escribe tu nombre completo.';return;}if(doc.replace(/\D/g,'').length<5){er.textContent='Escribe tu cédula o el NIT de la empresa.';return;}
       b.disabled=true;er.textContent='';
-      try{var r=await sb.rpc('pil_kit_autorizar',{p_codigo:c,p_grab:b.dataset.g==='1',p_nombre:nom,p_doc:doc});if(r.error)throw r.error;
+      try{var r=await sb.rpc('pil_kit_autorizar',{p_codigo:c,p_grab:b.dataset.g==='1',p_nombre:nom,p_doc:doc});if(r.error)throw r.error;if(r.data&&r.data.ok===false)throw {message:r.data.error};
         try{sessionStorage.setItem('kaut_'+c,'1');}catch(e){}
         d.querySelector('.kc').innerHTML='<h2>¡Listo, gracias!</h2><p>'+(b.dataset.g==='1'?'Quedó registrada tu autorización de datos y de grabación.':'Quedó registrada tu autorización de datos. Tus sesiones no se graban.')+' Puedes cambiarla cuando quieras en el panel de tu empresa.</p><div class="row"><button class="btn" data-g="x">Seguir con la sesión</button></div>';
       }catch(e){b.disabled=false;er.textContent=(e&&e.message)||'No se pudo guardar. Intenta de nuevo.';}});
