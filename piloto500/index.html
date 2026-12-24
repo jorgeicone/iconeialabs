@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t64 -->
+<!-- vx:piloto500-22t65 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2210,7 +2210,7 @@ function vSesion(){
   var o='<button class="volver" data-a="emp" data-id="'+e.id+'">'+ic('arrow_left')+h(e.nombre)+'</button>';
   if(s.cita_inicio)o+='<div class="citaok"><span class="cu">'+ic('clock')+h(cuando(s.cita_inicio))+'</span>'+meet(s)+'</div>';
   /*15 dic (Jorge): si la empresa no llegó, se registra la novedad sin cerrar la sesión*/
-  if(!ro&&s.cita_inicio&&new Date(s.cita_inicio)<new Date()){var yaNA=/no asisti/i.test((e.novedades||{})[k+1]||'');o+='<div class="noasis">'+(yaNA?'<span>'+ic('circle_check')+'<b>Novedad registrada: la empresa no asistió.</b> La sesión sigue abierta. Para volver a agendar necesitas el aval de tu coordinador: pídelo en esta empresa, en «Aprobación de homologación», así queda registrado.</span>':'<span class="mut">Si la empresa no se conectó, regístralo aquí:</span><button class="sec corta" data-a="noAsis">'+ic('alert_triangle')+'Marcar que la empresa no llegó</button><small class="mut">Toca el botón solo si la empresa no llegó. Guarda la novedad sin cerrar la sesión y queda a la vista de tu coordinador.</small>')+'</div>';}
+  if(!ro&&s.cita_inicio&&new Date(s.cita_inicio)<new Date()){var yaNA=/no asisti/i.test((e.novedades||{})[k+1]||'');o+='<div class="noasis">'+(yaNA?'<span>'+ic('circle_check')+'<b>Novedad registrada: la empresa no asistió.</b> La sesión sigue abierta. Para volver a agendar hace falta el aval de tu coordinador. Si ya lo tienes, toca «Cambiar la fecha» en la ficha de la empresa. Si no, pídelo ahí mismo, en «Aprobación de homologación».</span>':'<span class="mut">Si la empresa no se conectó, regístralo aquí:</span><button class="sec corta" data-a="noAsis">'+ic('alert_triangle')+'Marcar que la empresa no llegó</button><small class="mut">Toca el botón solo si la empresa no llegó. Guarda la novedad sin cerrar la sesión y queda a la vista de tu coordinador.</small>')+'</div>';}
   if(k===sigIdx(e.sesiones)&&!ro){var otras=e.sesiones.map(function(z,j){return {z:z,j:j};}).filter(function(q){return q.j>k&&q.z.estado==='pendiente'&&q.z.cita_inicio&&new Date(q.z.cita_inicio)<new Date();});
     if(otras.length)o+='<div class="noasis"><span class="mut">Otras citas de esta empresa que ya pasaron:</span>'+otras.map(function(q){var f='sesión '+(q.j+1)+' · '+h(cuando(q.z.cita_inicio)).replace(/ (?=[ap]\. m\.)/g,'\u00a0').replace('. m.','.\u00a0m.');return /no asisti/i.test((e.novedades||{})[q.j+1]||'')?'<span>'+ic('circle_check')+f+': la empresa no asistió.</span>':'<button class="sec corta" data-a="noAsis" data-n="'+q.j+'">'+ic('alert_triangle')+'No llegó a la '+f+'</button>';}).join('')+'<small class="mut">Márcalas solo si la empresa no llegó. Cada sesión sigue abierta.</small></div>';}
   var rl=realDe(e.id,k),rd=durMin(rl),cerca=!!s.cita_inicio&&Math.abs(Date.now()-new Date(s.cita_inicio))<5*36e5;
@@ -4761,7 +4761,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   if(S.vista){toast('En «Entrar como» no se registran acciones.');return;}
   var foco=function(k){var z=w.querySelector('[data-hd="'+k+'"]');if(z)z.focus();};
   if(a==='pedir'){c=b.dataset.c;var F=b.closest('.homF'),V=function(k){return (F.querySelector('[data-hd="'+k+'"]').value||'').trim();},t=V(c+'t'),n=V(c+'n');tx=V(c);
-    if(!t){toast(ERR.hom_tema);foco(c+'t');return;}if(tx.length<20){toast(ERR.hom_corto);foco(c);return;}
+    if(!t){toast(ERR.hom_tema);foco(c+'t');return;}if(!n&&/^(fecha|modalidad)$/.test(t)){toast('Elige en qué sesión.');foco(c+'n');return;}if(tx.length<20){toast(ERR.hom_corto);foco(c);return;}
     p=rpc('pil_homologa_pedir',{p_token:S.token,p_empresa:b.dataset.e,p_n:n?+n:null,p_tema:t,p_texto:tx,p_id:id||null});ok='Enviada a tu coordinador.';}
   else{c='r'+id+(a.slice(0,2)==='j-'?'':a.slice(0,1));var z=w.querySelector('[data-hd="'+c+'"]');tx=(z&&z.value||'').trim();
     if(!/aprobar$/.test(a)&&tx.length<(a==='escalar'?20:10)){toast(ERR.hom_corto);foco(c);return;}
