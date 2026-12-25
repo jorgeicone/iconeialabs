@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t66 -->
+<!-- vx:piloto500-22t67 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2236,8 +2236,12 @@ function vSesion(){
 }
 /* modalidad y horas reales: se guardan al tocar; la fecha es la de la cita (o la de hoy si no hay cita) */
 function realGuarda(c){var v=S.v,e=emp(),s=e.sesiones[v.n],R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[v.n]||(L[v.n]={});
-  var base=s.cita_inicio?local(s.cita_inicio).f:local(new Date().toISOString()).f;function iso(hh){return hh?new Date(base+'T'+hh+':00').toISOString():null;}
-  if(c.mo)x.mo=c.mo;if('ri' in c)x.ri=iso(c.ri);if('rf' in c)x.rf=iso(c.rf);
+  var base=s.cita_inicio?local(s.cita_inicio).f:local(new Date().toISOString()).f;var rf0=x.rf;
+  /* 24 dic: una sesión puede pasar de medianoche. El inicio de madrugada con cita de noche es del día siguiente; el fin parte del día del inicio */
+  function mas(f,hh,k){var d=new Date(f+'T'+hh+':00');d.setDate(d.getDate()+(k||0));return d;}
+  function isoI(hh){if(!hh)return null;if(!s.cita_inicio&&x.ri&&local(x.ri).h===hh)return x.ri;var k=s.cita_inicio&&+local(s.cita_inicio).h.slice(0,2)>=18&&+hh.slice(0,2)<6&&mas(base,hh,1)-Date.now()<9e5?1:0;return mas(base,hh,k).toISOString();}
+  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=8*36e5)d=d2;}return d.toISOString();}
+  if(c.mo)x.mo=c.mo;if('ri' in c)x.ri=isoI(c.ri);if('rf' in c)x.rf=isoF(c.rf);else if('ri' in c&&rf0)x.rf=isoF(local(rf0).h);
   var dd=document.getElementById('rDur');function di(m){if(dd)dd.textContent=m;}
   if(x.ri&&x.rf&&new Date(x.rf)<=new Date(x.ri)){x.rf=null;var f=document.getElementById('rFin');if(f)f.value='';di('La hora de fin debe ser posterior a la de inicio.');listo();return;}
   if(x.ri&&x.rf&&(new Date(x.rf)-new Date(x.ri))>8*36e5){x.rf=null;var f2=document.getElementById('rFin');if(f2)f2.value='';di('La sesión no puede durar más de 8 horas. Revisa a. m. y p. m.: las 12 del mediodía son 12:00 p. m.');listo();return;}
@@ -3113,7 +3117,7 @@ function actV(){if(S.ocupado)return;var k0=actArgs(true);S.actK=k0.p_empresa+'/'
     document.getElementById('acI').textContent='Acta '+(r.codigo||'')+' · '+(r.firmas===2?'firmada por el consultor y la empresa':r.firmas===1?'con 1 de 2 firmas':'sin firmas vigentes')+'. Cambia solo lo que esté mal.';},
   function(e){var f=document.getElementById('acF');if(f)f.hidden=true;toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
 function actG(){if(S.ocupado)return;var a=actArgs(false);if(S.actK!==a.p_empresa+'/'+a.p_n){toast('Cambiaste la empresa o la sesión: toca «Ver lo que dice el acta» otra vez.');return;}if(a.p_motivo.length<5){toast('Escribe el motivo en una frase corta.');document.getElementById('acM').focus();return;}
-  if(a.p_inicio&&+a.p_inicio.slice(0,2)<6||a.p_fin&&+a.p_fin.slice(0,2)<6){toast('La hora quedó de madrugada. Revisa si es a. m. o p. m.');return;}
+  if(a.p_inicio&&+a.p_inicio.slice(0,2)<6||a.p_fin&&+a.p_fin.slice(0,2)<6){if(!confirm('La hora quedó de madrugada. ¿La sesión fue de verdad a esa hora? Si era de la tarde, cancela y cámbiala a p. m.'))return;}
   var eE=document.getElementById('acE'),nom=eE.options[eE.selectedIndex].text;if(!confirm('¿Corregir el acta de la sesión '+a.p_n+' de '+nom+'? Las firmas se conservan y queda registrado que la corregiste.'))return;
   S.ocupado=true;rpc('pil_territorio_acta_corregir',a).then(function(r){tuLog('acta_corregir',r.empresa+' · sesión '+a.p_n);toast('Listo: el acta '+r.codigo+' de '+r.empresa+' quedó corregida'+(r.firmas===2?' y sigue firmada por los dos.':'.'));
     var f=document.getElementById('acF');if(f)f.hidden=true;var m=document.getElementById('acM');if(m)m.value='';},function(e){toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
