@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t73 -->
+<!-- vx:piloto500-22t74 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2255,9 +2255,9 @@ function realGuarda(c){var v=S.v,e=emp(),s=e.sesiones[v.n],R=S.D.real||(S.D.real
   var eb=x.err;x.err=false;horasPon(x,s);listo();relojPon(x);
   return horaEnvia(e.id,v.n,x,s,eb);}
 /* un solo envío a la vez por sesión: si la hora cambia mientras viaja, al terminar se manda la última */
-function horaEnvia(id,n,x,s,eb,re){if(x.vuelo){x.otra=true;return x.vuelo;}
-  x.vuelo=rpc('pil_sesion_real',{p_token:S.token,p_empresa:id,p_n:n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){if(x.mal)return;x.err=false;horaPend(id,n,null);if(horaAqui(id,n)){if(eb){horasPon(x,s);relojPon(x);}horaFalta(x);listo();}},
-    function(er){if(x.mal)return;x.err=true;x.em=er.message;x.red=!navigator.onLine||/^Sin conexión/.test(er.message||'');if(x.red||!re)horaPend(id,n,x.red?x:null);if(horaAqui(id,n)){horasPon(x,s);listo();}})
+function horaEnvia(id,n,x,s,eb,re){horaPend(id,n,x);if(x.vuelo){x.otra=true;return x.vuelo;}
+  x.vuelo=rpc('pil_sesion_real',{p_token:S.token,p_empresa:id,p_n:n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){if(x.mal)return;x.err=false;if(!x.otra)horaPend(id,n,null);if(horaAqui(id,n)){if(eb){horasPon(x,s);relojPon(x);}horaFalta(x);listo();}},
+    function(er){if(x.mal)return;x.err=true;x.em=er.message;x.red=!navigator.onLine||/^Sin conexión/.test(er.message||'');if(!x.red&&!re&&!x.otra)horaPend(id,n,null);if(horaAqui(id,n)){horasPon(x,s);listo();}})
     .then(function(){x.vuelo=null;if(x.otra){x.otra=false;if(!x.mal)return horaEnvia(id,n,x,s,true);}});return x.vuelo;}
 function horaAqui(id,n){return !!S.v&&S.v.c==='sesion'&&S.v.eid===id&&S.v.n===n;}
 /* cuando la hora ya quedó guardada, sale de la lista «Para cerrar la sesión falta» */
@@ -2274,9 +2274,10 @@ function horasPon(x,s){horaPinta(x,s);var d=document.getElementById('rDur');if(!
   if(av){var b=app.querySelector('.cierre'),t=b?b.getBoundingClientRect().top:innerHeight,q=d.getBoundingClientRect(),i=document.getElementById('rIni').getBoundingClientRect();if(q.bottom>t&&i.top<innerHeight&&b&&getComputedStyle(b).position!=='static')window.scrollBy(0,q.bottom-t+14);}}
 /* horas que no se pudieron guardar sin conexión: quedan en este equipo y se envían solas al volver la red */
 function horaPend(id,n,x){try{var P=JSON.parse(localStorage.getItem('pil_horas')||'{}'),k=borrTk(S.token)+'|'+id+'|'+n;if(x)P[k]={mo:x.mo||null,ri:x.ri||null,rf:x.rf||null,ts:Date.now()};else if(!P[k])return;else delete P[k];localStorage.setItem('pil_horas',JSON.stringify(P));}catch(e){}}
-function horaTrae(d){var P={},hay=false;try{P=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e){}
+function horaTrae(d){var P={},hay=false,V=S.D&&S.D.real||{};if(!d.real)d.real={};
+  Object.keys(V).forEach(function(id){(V[id]||[]).forEach(function(x,n){if(x&&(x.vuelo||x.err)){if(!d.real[id])d.real[id]=[];d.real[id][n]=x;}});});try{P=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e){}
   Object.keys(P).forEach(function(k){var q=k.split('|'),y=P[k],n=+q[2],e=q[0]===borrTk(S.token)&&(d.empresas||[]).filter(function(z){return z.id===q[1];})[0],se=e&&e.sesiones[n];if(!se||se.estado!=='pendiente'||Date.now()-y.ts>1728e5)return;
-    if(!d.real)d.real={};if(!d.real[e.id])d.real[e.id]=[];d.real[e.id][n]={mo:y.mo,ri:y.ri,rf:y.rf,err:true,red:true};hay=true;});if(hay)setTimeout(horaReenvia,1200);}
+    if(!d.real[e.id])d.real[e.id]=[];var z=d.real[e.id][n];if(z&&(z.vuelo||z.err))return;d.real[e.id][n]={mo:y.mo,ri:y.ri,rf:y.rf,err:true,red:true};hay=true;});if(hay)setTimeout(horaReenvia,1200);}
 function horaReenvia(){if(S.modo!=='consultor'||!S.D||!S.D.empresas||!S.token||S.reH)return;var P={};try{P=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e){}
   Object.keys(P).forEach(function(k){var q=k.split('|'),y=P[k],n=+q[2];if(q[0]!==borrTk(S.token))return;var e=S.D.empresas.filter(function(z){return z.id===q[1];})[0],se=e&&e.sesiones[n];
     if(!se||se.estado!=='pendiente'||Date.now()-y.ts>1728e5){horaPend(q[1],n,null);return;}
@@ -2288,7 +2289,7 @@ function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e
   var i1=document.getElementById('rIni'),i2=document.getElementById('rFin');if(i1)c.ri=i1.value;if(i2)c.rf=i2.value;if(x.mo)c.mo=x.mo;
   /*15 dic: la hora de fin se toma al cerrar, si la sesión acaba de terminar (entre 10 min y 4 h desde el inicio)*/
   if(!c.rf&&!x.rf&&x.ri){var dm=(Date.now()-new Date(x.ri))/6e4;if(dm>=10&&dm<=240)c.rf=local(new Date().toISOString()).h;}
-  var q=realGuarda(c);return x.mal?Promise.reject(new Error(x.mal)):q||Promise.resolve();}
+  var q=realGuarda(c);if(x.mal)return Promise.reject(new Error(x.mal));return (q||Promise.resolve()).then(function(){if(x.err)throw new Error(x.red?'La hora de la sesión todavía no se guardó por la conexión. Cuando vuelva la red, toca otra vez para firmar.':'La hora de la sesión no se guardó: '+String(x.em||'revisa la conexión'));});}
 /* la hora se toma al salir del campo o tras una pausa: con teclado, el campo avisa a medio escribir */
 /* mientras el dedo o el mouse está abajo no se mueve nada: si no, el clic en otro campo se pierde */
 var hTec={},hPul=false;function horaYa(id){clearTimeout(hTec[id]);if(!hTec[id])return;if(hPul){hTec[id]=setTimeout(function(){horaYa(id);},300);return;}hTec[id]=0;var i=document.getElementById(id);if(!i||S.modo!=='consultor'||!S.v||S.v.c!=='sesion')return;
@@ -2297,7 +2298,7 @@ function horasYa(){horaYa('rIni');horaYa('rFin');}
 document.addEventListener('change',function(ev){var i=ev.target;if(!i||(i.id!=='rIni'&&i.id!=='rFin'))return;clearTimeout(hTec[i.id]);hTec[i.id]=setTimeout(function(){horaYa(i.id);},1500);setTimeout(function(){if(document.activeElement!==i&&i.isConnected)horaYa(i.id);},60);});
 document.addEventListener('focusout',function(ev){if(ev.target&&(ev.target.id==='rIni'||ev.target.id==='rFin'))horaYa(ev.target.id);});
 document.addEventListener('pointerdown',function(){hPul=true;},true);['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){setTimeout(function(){hPul=false;},60);},true);});
-document.addEventListener('click',function(ev){hPul=false;if(!ev.target||(ev.target.id!=='rIni'&&ev.target.id!=='rFin'))horasYa();},true);window.addEventListener('pagehide',horasYa);
+document.addEventListener('click',function(ev){hPul=false;if(!ev.target||(ev.target.id!=='rIni'&&ev.target.id!=='rFin'))horasYa();},true);window.addEventListener('pagehide',function(){hPul=false;horasYa();});
 function listo(){var L=document.getElementById('listo');if(!L)return;var ps=app.querySelectorAll('[data-c=paso]'),n=0;Array.prototype.forEach.call(ps,function(x){if(x.checked)n++;});
   var rq=S.v&&S.v.eid?realDe(S.v.eid,S.v.n):{};
   var ok={real:!!(rq.mo&&rq.ri&&rq.rf&&!rq.err),guia:(ps.length>0&&n===ps.length)||novExime(),grab:rq.mo==='presencial'||/^https:\/\/\S+/.test(((app.querySelector('[data-c=grab]')||{}).value||'').trim()),extra:Array.prototype.every.call(app.querySelectorAll('[data-c=extra]'),function(x){return x.value.trim();}),evid:!!app.querySelector('#evid .ev')};var cx=cierreOk();Object.keys(cx).forEach(function(q){ok[q]=cx[q];});
