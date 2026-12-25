@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t67 -->
+<!-- vx:piloto500-22t68 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -522,9 +522,9 @@ tbody tr:hover td{background:#f6f8fc}
 .onb .salta{background:none;border:0;color:var(--muted);cursor:pointer;font-weight:600;padding:8px 4px}
 
 /* aviso flotante */
-#toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translate(-50%,20px);background:var(--navy);color:#fff;border-radius:99px;padding:10px 18px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px);box-shadow:0 14px 30px -12px rgba(7,22,52,.6)}
+#toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translate(-50%,20px);background:var(--navy);color:#fff;border-radius:22px;width:max-content;padding:10px 18px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px);box-shadow:0 14px 30px -12px rgba(7,22,52,.6)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#toast svg{color:#8ff0c8}
+#toast svg{color:#8ff0c8;flex:none}#toast.mal svg{color:#ffc46b}
 
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 @keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -1613,7 +1613,7 @@ body.acab{overflow:hidden}
 .faqc .accl{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .faqc .faqvacio{font-size:14px;color:var(--muted);padding:6px 2px}
 
-.noasis{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:10px 14px;border:1px dashed #f0b45a;border-radius:12px;background:#fffaf0}.noasis small{flex-basis:100%}.noasis svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}.rhh .rYa{align-self:flex-end}
+.noasis{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:10px 14px;border:1px dashed #f0b45a;border-radius:12px;background:#fffaf0}.noasis small{flex-basis:100%}.noasis svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}.rhh .rYa{align-self:flex-end;min-height:44px}
 /*marcas-ccce-yeo 14 dic*/
 .marcas{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:14px 0 0}
 .marcas .mk{flex:1 1 260px;background:#fff;border:1px solid var(--line);border-radius:var(--rc);padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:78px}
@@ -1853,7 +1853,7 @@ function hoja(iso){var d=new Date(iso);return '<span class="hoja" aria-hidden="t
 function horaDe(iso){var d=new Date(iso),H=d.getHours();return DIAS[d.getDay()]+' · '+(H%12===0?12:H%12)+':'+('0'+d.getMinutes()).slice(-2)+' '+(H<12?'a. m.':'p. m.');}
 function paso(iso,hr){return Date.now()>+new Date(iso)+(hr||1)*36e5;}
 function faltan(iso){var a=new Date(iso),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);var n=Math.round((a-b)/864e5);return n===0?'Es hoy':n===1?'Es mañana':n>1?'Faltan '+n+' días':'';}
-function toast(t){var el=document.getElementById('toast');if(!el)return;el.innerHTML=ic('circle_check')+'<span>'+h(t)+'</span>';el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},2600);}
+function toast(t,mal){var el=document.getElementById('toast');if(!el)return;el.innerHTML=ic(mal?'alert_triangle':'circle_check')+'<span>'+h(t)+'</span>';el.classList.toggle('mal',!!mal);el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on');},Math.min(8000,Math.max(2600,String(t).length*70)));}
 /* estado */
 var S={modo:null,token:null,D:null,v:{c:'lista',eid:null,n:0,cid:null,diag:null,intento:false,falta:null},ag:{f:'',h:'09:00',m:''},borr:null,q:'',msg:'',ocupado:false,miniaturas:{}};
 /* red */
@@ -1887,6 +1887,8 @@ function relojPon(x){var o=document.getElementById('reloj'),q=app.querySelector(
 function relojHtml(x,r){if(!x.ri||x.rf)return '';var M=relojMeta(r,x.ri),ci=GMIN[r.n]&&+r.n===5?GMIN[r.n][3]:0,z=relojTxt(x.ri,M,ci);if(!z)return '';return '<div class="reloj'+(z.ok?' ok':'')+'" id="reloj" data-ri="'+h(x.ri)+'" data-m="'+M+'" data-ci="'+ci+'"><b>'+z.t+'</b><span>'+z.d+'<br><small class="mut">Cuenta desde la hora de inicio que marcaste.'+(z.n?' '+h(z.n):'')+'</small></span></div>';}
 setInterval(function(){var e=document.getElementById('reloj');if(!e||document.hidden)return;var z=relojTxt(e.dataset.ri,+e.dataset.m,+e.dataset.ci);if(!z){e.remove();return;}e.className='reloj'+(z.ok?' ok':'');e.querySelector('b').textContent=z.t;var s=e.querySelector('span').firstChild;if(s)s.textContent=z.d;},5000);
 function durMin(x){return x.ri&&x.rf?Math.round((new Date(x.rf)-new Date(x.ri))/6e4):null;}
+/* horas de la sesión en palabras: dice el día cuando la sesión pasa de medianoche o no es el día de la cita */
+function horasTxt(x,s){if(x.err)return 'No se guardó la hora: '+String(x.em||'revisa la conexión').replace(/\.?$/,'.')+' Se envía otra vez al volver la conexión o al cerrar la sesión.';var m=durMin(x),t='';if(x.ri){var a=local(x.ri).f;if((s&&s.cita_inicio&&local(s.cita_inicio).f!==a)||(x.rf&&local(x.rf).f!==a))t='Empezó el '+cuando(x.ri)+(x.rf?' y terminó el '+cuando(x.rf):'')+' ';}return t+(m===null?'':'Duración: '+durTxt(m));}
 function durTxt(m){return m===null?'':(m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min');}
 /* #g=: panel único de quien dirige a los coordinadores (22 dic, Jorge). Su llave propia trae la de supervisión y suma la pestaña «Coordinadores»; con #s= esa pestaña no existe. */
 function jefeLee(){if(!S.jefe||S.jd&&Date.now()-S.jdT<60000)return Promise.resolve();var k=S.jefe;return rpc('pil_jefe',{p_token:k}).then(function(d){if(k!==S.jefe)return;if(!d||!d.ok||!d.supervision)throw new Error(ERR.clave_invalida);S.jd=d;S.jdT=Date.now();S.token=d.supervision;},function(e){if(!S.jd)throw e;});}
@@ -2215,7 +2217,7 @@ function vSesion(){
     if(otras.length)o+='<div class="noasis"><span class="mut">Otras citas de esta empresa que ya pasaron:</span>'+otras.map(function(q){var f='sesión '+(q.j+1)+' · '+h(cuando(q.z.cita_inicio)).replace(/ (?=[ap]\. m\.)/g,'\u00a0').replace('. m.','.\u00a0m.');return /no asisti/i.test((e.novedades||{})[q.j+1]||'')?'<span>'+ic('circle_check')+f+': la empresa no asistió.</span>':'<button class="sec corta" data-a="noAsis" data-n="'+q.j+'">'+ic('alert_triangle')+'No llegó a la '+f+'</button>';}).join('')+'<small class="mut">Márcalas solo si la empresa no llegó. Cada sesión sigue abierta.</small></div>';}
   var rl=realDe(e.id,k),rd=durMin(rl),cerca=!!s.cita_inicio&&Math.abs(Date.now()-new Date(s.cita_inicio))<5*36e5;
   if(S.modo==='consultor'&&!ro&&S.D.fichas&&!fichaHecha(S.D.fichas,r)&&!(rl.ri||np>0||(s.evidencias||[]).length))return o+fichaHtml(r);
-  o+='<section class="tarj real"><h2>Cómo fue la sesión</h2><p class="mut">Lo pide el programa en cada sesión: si fue presencial o virtual y a qué hora empezó y terminó de verdad.</p><div class="sino"><button data-a="rMod" data-v="virtual" class="'+(rl.mo==='virtual'?'on':'')+'"'+dis+'>Virtual</button><button data-a="rMod" data-v="presencial" class="'+(rl.mo==='presencial'?'on':'')+'"'+dis+'>Presencial</button></div><div class="rhh">'+(!ro&&!rl.ri&&cerca?'<button class="pri corta rYa" data-a="rYa">'+ic('clock')+'Empezó la sesión: marcar inicio ahora</button>':'')+'<label for="rIni">Hora de inicio<input type="time" id="rIni" value="'+(rl.ri?local(rl.ri).h:'')+'"'+dis+'></label>'+(ro||rl.ri||rl.rf||!cerca?'<label for="rFin">Hora de fin<input type="time" id="rFin" value="'+(rl.rf?local(rl.rf).h:'')+'"'+dis+'></label>':'<span class="mut">La hora de fin se pide al cerrar la sesión.</span>')+(!ro&&rl.ri&&!rl.rf&&cerca?'<button class="sec corta rYa" data-a="rFinYa">'+ic('check')+'Terminó: marcar fin ahora</button>':'')+'<span class="mut" id="rDur">'+(rd===null?'':'Duración: '+durTxt(rd))+'</span></div>'+(!ro&&S.modo==='consultor'?relojHtml(rl,r):'')+'</section>';
+  o+='<section class="tarj real"><h2>Cómo fue la sesión</h2><p class="mut">Lo pide el programa en cada sesión: si fue presencial o virtual y a qué hora empezó y terminó de verdad.</p><div class="sino"><button data-a="rMod" data-v="virtual" class="'+(rl.mo==='virtual'?'on':'')+'"'+dis+'>Virtual</button><button data-a="rMod" data-v="presencial" class="'+(rl.mo==='presencial'?'on':'')+'"'+dis+'>Presencial</button></div><div class="rhh">'+(!ro&&!rl.ri&&cerca?'<button class="cta corta rYa" data-a="rYa">'+ic('clock')+'Empezó la sesión: marcar inicio ahora</button>':'')+'<label for="rIni">Hora de inicio<input type="time" id="rIni" value="'+(rl.ri?local(rl.ri).h:'')+'"'+dis+'></label>'+(ro||rl.ri||rl.rf||!cerca?'<label for="rFin">Hora de fin<input type="time" id="rFin" value="'+(rl.rf?local(rl.rf).h:'')+'"'+dis+'></label>':'<span class="mut">La hora de fin se pide al cerrar la sesión.</span>')+(!ro&&rl.ri&&!rl.rf&&cerca?'<button class="sec corta rYa" data-a="rFinYa">'+ic('check')+'Terminó: marcar fin ahora</button>':'')+'<span class="mut" id="rDur">'+h(horasTxt(rl,s))+'</span></div>'+(!ro&&S.modo==='consultor'?relojHtml(rl,r):'')+'</section>';
   if(ro)o+='<div class="nota ok">'+ic('circle_check')+'<div><b>Sesión registrada.</b> '+(s.estado==='confirmada'?'La empresa ya respondió.':'Falta que la empresa la confirme.')+'</div></div>';
   if(ro)o+=actaCons(e,k,s);
   if(prac(e)&&!ro&&k!==sigIdx(e.sesiones))o+='<div class="nota">'+ic('help_circle')+'<div><b>Empresa de práctica.</b> Puedes abrir y recorrer esta sesión aunque las anteriores no estén cerradas. Para cerrarla, primero se cierran las anteriores.</div></div>';
@@ -2239,15 +2241,19 @@ function realGuarda(c){var v=S.v,e=emp(),s=e.sesiones[v.n],R=S.D.real||(S.D.real
   var base=s.cita_inicio?local(s.cita_inicio).f:local(new Date().toISOString()).f;var rf0=x.rf;
   /* 24 dic: una sesión puede pasar de medianoche. El inicio de madrugada con cita de noche es del día siguiente; el fin parte del día del inicio */
   function mas(f,hh,k){var d=new Date(f+'T'+hh+':00');d.setDate(d.getDate()+(k||0));return d;}
-  function isoI(hh){if(!hh)return null;if(!s.cita_inicio&&x.ri&&local(x.ri).h===hh)return x.ri;var k=s.cita_inicio&&+local(s.cita_inicio).h.slice(0,2)>=18&&+hh.slice(0,2)<6&&mas(base,hh,1)-Date.now()<9e5?1:0;return mas(base,hh,k).toISOString();}
-  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=8*36e5)d=d2;}return d.toISOString();}
+  function fut(d,m){return d-Date.now()>(m||15)*6e4;}
+  /* el inicio toma el día más cercano a la cita; sin cita, el más cercano a ahora */
+  function isoI(hh){if(!hh)return null;if(x.ri&&local(x.ri).h===hh&&(!s.cita_inicio||Math.abs(new Date(x.ri)-new Date(s.cita_inicio))<432e5))return x.ri;
+    var k=0,H=+hh.slice(0,2);if(s.cita_inicio){var C=+local(s.cita_inicio).h.slice(0,2);k=C>=18&&H<6?(fut(mas(base,hh,1))?0:1):C<6&&H>=18?-1:0;}else if(fut(mas(base,hh),720))k=-1;return mas(base,hh,k).toISOString();}
+  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=288e5&&!fut(d2))d=d2;}return d.toISOString();}
   if(c.mo)x.mo=c.mo;if('ri' in c)x.ri=isoI(c.ri);if('rf' in c)x.rf=isoF(c.rf);else if('ri' in c&&rf0)x.rf=isoF(local(rf0).h);
-  var dd=document.getElementById('rDur');function di(m){if(dd)dd.textContent=m;}
-  if(x.ri&&x.rf&&new Date(x.rf)<=new Date(x.ri)){x.rf=null;var f=document.getElementById('rFin');if(f)f.value='';di('La hora de fin debe ser posterior a la de inicio.');listo();return;}
-  if(x.ri&&x.rf&&(new Date(x.rf)-new Date(x.ri))>8*36e5){x.rf=null;var f2=document.getElementById('rFin');if(f2)f2.value='';di('La sesión no puede durar más de 8 horas. Revisa a. m. y p. m.: las 12 del mediodía son 12:00 p. m.');listo();return;}
+  var dd=document.getElementById('rDur'),rej=false,eb=x.err;function di(m){if(dd)dd.textContent=m;}
+  if(x.ri&&x.rf&&(new Date(x.rf)<=new Date(x.ri)||new Date(x.rf)-new Date(x.ri)>288e5)){x.rf=null;rej=true;var f=document.getElementById('rFin');if(f)f.value='';}
   Array.prototype.forEach.call(app.querySelectorAll('[data-a=rMod]'),function(b){b.classList.toggle('on',b.dataset.v===x.mo);});
-  var m=durMin(x);di(m===null?'':'Duración: '+durTxt(m));listo();relojPon(x);
-  x.err=false;return rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:v.n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){x.err=false;listo();},function(er){x.err=true;di('No se guardó la hora: '+er.message);listo();});}
+  di(rej?'Revisa las horas: el fin debe ser posterior al inicio y la sesión no puede pasar de 8 horas. El mediodía es 12:00 p. m. y la medianoche, 12:00 a. m.':horasTxt(x,s));listo();relojPon(x);
+  x.err=false;return rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:v.n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){x.err=false;if(eb&&!rej)di(horasTxt(x,s));listo();},function(er){x.err=true;x.em=er.message;di(horasTxt(x,s));listo();});}
+/* lo que no se pudo guardar sin conexión se vuelve a enviar al recuperarla */
+window.addEventListener('online',function(){setTimeout(function(){var v=S.v;if(S.modo==='consultor'&&v&&v.c==='sesion'&&realDe(v.eid,v.n).err)realGuarda({});},800);});
 /* antes de cerrar: vuelve a guardar modalidad y horas tal como se ven en pantalla y espera la respuesta */
 function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e=emp(),R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[v.n]||(L[v.n]={}),c={};
   var i1=document.getElementById('rIni'),i2=document.getElementById('rFin');if(i1)c.ri=i1.value;if(i2)c.rf=i2.value;if(x.mo)c.mo=x.mo;
@@ -3104,7 +3110,7 @@ function actaTerr(c,es){if(S.tu&&S.tu.rol==='asistente')return '';if(!es.length)
   '<label for="acE" class="mut">Empresa</label><select id="acE">'+es.map(function(e){return '<option value="'+e.id+'">'+h(e.nombre)+'</option>';}).join('')+'</select>'+
   '<label for="acN" class="mut">Sesión</label><select id="acN">'+[1,2,3,4,5,6].map(function(n){return '<option value="'+n+'">Sesión '+n+'</option>';}).join('')+'</select>'+
   '<button class="sec corta" data-a="actV">'+ic('file_text')+'Ver lo que dice el acta</button><div id="acF" hidden>'+
-  '<p class="mut" id="acI"></p><div class="dos"><div><label for="acD" class="mut">Fecha</label><input id="acD" type="date"></div><div><label for="acA" class="mut">Inicio</label><input id="acA" type="time"></div></div>'+
+  '<p class="mut" id="acI"></p><div class="dos"><div><label for="acD" class="mut">Fecha de inicio</label><input id="acD" type="date"></div><div><label for="acA" class="mut">Inicio</label><input id="acA" type="time"></div></div>'+
   '<label for="acB" class="mut">Cierre</label><input id="acB" type="time">'+
   '<label for="acQ" class="mut">Qué quedó funcionando</label><textarea id="acQ" rows="3" maxlength="4000"></textarea>'+
   '<label for="acM" class="mut">Motivo <b>(obligatorio)</b></label><textarea id="acM" rows="2" maxlength="500" placeholder="Por ejemplo: el consultor avisó que la sesión terminó a las 4:55 p. m."></textarea>'+
@@ -3117,10 +3123,11 @@ function actV(){if(S.ocupado)return;var k0=actArgs(true);S.actK=k0.p_empresa+'/'
     document.getElementById('acI').textContent='Acta '+(r.codigo||'')+' · '+(r.firmas===2?'firmada por el consultor y la empresa':r.firmas===1?'con 1 de 2 firmas':'sin firmas vigentes')+'. Cambia solo lo que esté mal.';},
   function(e){var f=document.getElementById('acF');if(f)f.hidden=true;toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
 function actG(){if(S.ocupado)return;var a=actArgs(false);if(S.actK!==a.p_empresa+'/'+a.p_n){toast('Cambiaste la empresa o la sesión: toca «Ver lo que dice el acta» otra vez.');return;}if(a.p_motivo.length<5){toast('Escribe el motivo en una frase corta.');document.getElementById('acM').focus();return;}
-  if(a.p_inicio&&+a.p_inicio.slice(0,2)<6||a.p_fin&&+a.p_fin.slice(0,2)<6){if(!confirm('La hora quedó de madrugada. ¿La sesión fue de verdad a esa hora? Si era de la tarde, cancela y cámbiala a p. m.'))return;}
-  var eE=document.getElementById('acE'),nom=eE.options[eE.selectedIndex].text;if(!confirm('¿Corregir el acta de la sesión '+a.p_n+' de '+nom+'? Las firmas se conservan y queda registrado que la corregiste.'))return;
+  var eE=document.getElementById('acE'),nom=eE.options[eE.selectedIndex].text;var hz='';if(a.p_fecha&&a.p_inicio&&a.p_fin){var A=new Date(a.p_fecha+'T'+a.p_inicio),B=new Date(a.p_fecha+'T'+a.p_fin);if(B<=A)B.setDate(B.getDate()+1);
+    if(B-A>216e5){toast(ERR.act_horas,true);return;}hz='\n\nEmpezó: '+cuando(A)+'\nTerminó: '+cuando(B)+(A.getHours()<6||B.getHours()<6?'\n\nHay una hora de madrugada. Si la sesión fue de tarde, cancela y cámbiala a p. m.':'');}
+  if(!confirm('¿Corregir el acta de la sesión '+a.p_n+' de '+nom+'?'+hz+'\n\nLas firmas se conservan y queda registrado que la corregiste.'))return;
   S.ocupado=true;rpc('pil_territorio_acta_corregir',a).then(function(r){tuLog('acta_corregir',r.empresa+' · sesión '+a.p_n);toast('Listo: el acta '+r.codigo+' de '+r.empresa+' quedó corregida'+(r.firmas===2?' y sigue firmada por los dos.':'.'));
-    var f=document.getElementById('acF');if(f)f.hidden=true;var m=document.getElementById('acM');if(m)m.value='';},function(e){toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
+    var f=document.getElementById('acF');if(f)f.hidden=true;var m=document.getElementById('acM');if(m)m.value='';},function(e){toast(e.message,true);}).catch(function(){}).then(function(){S.ocupado=false;});}
 function reasigT(){if(S.ocupado)return;var eE=document.getElementById('rtE'),eC=document.getElementById('rtC');if(!eE||!eC||!eC.value)return;var t=null;try{t=S.vista?sessionStorage.getItem('pil_vista_t'):null;}catch(x){}
   S.ocupado=true;rpc('pil_territorio_reasignar',{p_token:S.token,p_codigo:tuCod(),p_empresa:eE.value,p_consultor:eC.value,p_eco:t}).then(function(r){S.asig=null;S.asigN=-1;tuLog('reasignar',r.de+' → '+r.a);
     toast('Listo: la empresa pasó de '+r.de+' a '+r.a+'.'+(r.tenia_cita?' La cita de la sesión 1 se mantiene; avísale al nuevo consultor.':''));
