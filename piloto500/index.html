@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t68 -->
+<!-- vx:piloto500-22t69 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1613,7 +1613,7 @@ body.acab{overflow:hidden}
 .faqc .accl{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .faqc .faqvacio{font-size:14px;color:var(--muted);padding:6px 2px}
 
-.noasis{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:10px 14px;border:1px dashed #f0b45a;border-radius:12px;background:#fffaf0}.noasis small{flex-basis:100%}.noasis svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}.rhh .rYa{align-self:flex-end;min-height:44px}
+.noasis{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:10px 14px;border:1px dashed #f0b45a;border-radius:12px;background:#fffaf0}.noasis small{flex-basis:100%}.noasis svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}.rhh .rYa{align-self:flex-end;min-height:44px}#rDur.rmal{flex-basis:100%;color:#9a3412;font-weight:600}#rDur svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}@media(max-width:700px){#rDur{flex-basis:100%;padding-right:52px}}
 /*marcas-ccce-yeo 14 dic*/
 .marcas{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:14px 0 0}
 .marcas .mk{flex:1 1 260px;background:#fff;border:1px solid var(--line);border-radius:var(--rc);padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:78px}
@@ -1888,7 +1888,7 @@ function relojHtml(x,r){if(!x.ri||x.rf)return '';var M=relojMeta(r,x.ri),ci=GMIN
 setInterval(function(){var e=document.getElementById('reloj');if(!e||document.hidden)return;var z=relojTxt(e.dataset.ri,+e.dataset.m,+e.dataset.ci);if(!z){e.remove();return;}e.className='reloj'+(z.ok?' ok':'');e.querySelector('b').textContent=z.t;var s=e.querySelector('span').firstChild;if(s)s.textContent=z.d;},5000);
 function durMin(x){return x.ri&&x.rf?Math.round((new Date(x.rf)-new Date(x.ri))/6e4):null;}
 /* horas de la sesión en palabras: dice el día cuando la sesión pasa de medianoche o no es el día de la cita */
-function horasTxt(x,s){if(x.err)return 'No se guardó la hora: '+String(x.em||'revisa la conexión').replace(/\.?$/,'.')+' Se envía otra vez al volver la conexión o al cerrar la sesión.';var m=durMin(x),t='';if(x.ri){var a=local(x.ri).f;if((s&&s.cita_inicio&&local(s.cita_inicio).f!==a)||(x.rf&&local(x.rf).f!==a))t='Empezó el '+cuando(x.ri)+(x.rf?' y terminó el '+cuando(x.rf):'')+' ';}return t+(m===null?'':'Duración: '+durTxt(m));}
+function horasTxt(x,s){if(x.mal)return x.mal;if(x.err)return 'No se guardó la hora: '+String(x.em||'revisa la conexión').replace(/\.?$/,'.')+(x.red?' Quedó en este equipo y se envía sola al volver la conexión.':' Tus horas siguen aquí.');var m=durMin(x),t='';if(x.ri){var a=local(x.ri).f;if((s&&s.cita_inicio&&local(s.cita_inicio).f!==a)||(x.rf&&local(x.rf).f!==a))t='Empezó el '+cuando(x.ri)+(x.rf?' y terminó el '+cuando(x.rf):'')+' ';}return t+(m===null?'':'Duración: '+durTxt(m));}
 function durTxt(m){return m===null?'':(m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min');}
 /* #g=: panel único de quien dirige a los coordinadores (22 dic, Jorge). Su llave propia trae la de supervisión y suma la pestaña «Coordinadores»; con #s= esa pestaña no existe. */
 function jefeLee(){if(!S.jefe||S.jd&&Date.now()-S.jdT<60000)return Promise.resolve();var k=S.jefe;return rpc('pil_jefe',{p_token:k}).then(function(d){if(k!==S.jefe)return;if(!d||!d.ok||!d.supervision)throw new Error(ERR.clave_invalida);S.jd=d;S.jdT=Date.now();S.token=d.supervision;},function(e){if(!S.jd)throw e;});}
@@ -2217,7 +2217,7 @@ function vSesion(){
     if(otras.length)o+='<div class="noasis"><span class="mut">Otras citas de esta empresa que ya pasaron:</span>'+otras.map(function(q){var f='sesión '+(q.j+1)+' · '+h(cuando(q.z.cita_inicio)).replace(/ (?=[ap]\. m\.)/g,'\u00a0').replace('. m.','.\u00a0m.');return /no asisti/i.test((e.novedades||{})[q.j+1]||'')?'<span>'+ic('circle_check')+f+': la empresa no asistió.</span>':'<button class="sec corta" data-a="noAsis" data-n="'+q.j+'">'+ic('alert_triangle')+'No llegó a la '+f+'</button>';}).join('')+'<small class="mut">Márcalas solo si la empresa no llegó. Cada sesión sigue abierta.</small></div>';}
   var rl=realDe(e.id,k),rd=durMin(rl),cerca=!!s.cita_inicio&&Math.abs(Date.now()-new Date(s.cita_inicio))<5*36e5;
   if(S.modo==='consultor'&&!ro&&S.D.fichas&&!fichaHecha(S.D.fichas,r)&&!(rl.ri||np>0||(s.evidencias||[]).length))return o+fichaHtml(r);
-  o+='<section class="tarj real"><h2>Cómo fue la sesión</h2><p class="mut">Lo pide el programa en cada sesión: si fue presencial o virtual y a qué hora empezó y terminó de verdad.</p><div class="sino"><button data-a="rMod" data-v="virtual" class="'+(rl.mo==='virtual'?'on':'')+'"'+dis+'>Virtual</button><button data-a="rMod" data-v="presencial" class="'+(rl.mo==='presencial'?'on':'')+'"'+dis+'>Presencial</button></div><div class="rhh">'+(!ro&&!rl.ri&&cerca?'<button class="cta corta rYa" data-a="rYa">'+ic('clock')+'Empezó la sesión: marcar inicio ahora</button>':'')+'<label for="rIni">Hora de inicio<input type="time" id="rIni" value="'+(rl.ri?local(rl.ri).h:'')+'"'+dis+'></label>'+(ro||rl.ri||rl.rf||!cerca?'<label for="rFin">Hora de fin<input type="time" id="rFin" value="'+(rl.rf?local(rl.rf).h:'')+'"'+dis+'></label>':'<span class="mut">La hora de fin se pide al cerrar la sesión.</span>')+(!ro&&rl.ri&&!rl.rf&&cerca?'<button class="sec corta rYa" data-a="rFinYa">'+ic('check')+'Terminó: marcar fin ahora</button>':'')+'<span class="mut" id="rDur">'+h(horasTxt(rl,s))+'</span></div>'+(!ro&&S.modo==='consultor'?relojHtml(rl,r):'')+'</section>';
+  o+='<section class="tarj real"><h2>Cómo fue la sesión</h2><p class="mut">Lo pide el programa en cada sesión: si fue presencial o virtual y a qué hora empezó y terminó de verdad.</p><div class="sino"><button data-a="rMod" data-v="virtual" class="'+(rl.mo==='virtual'?'on':'')+'"'+dis+'>Virtual</button><button data-a="rMod" data-v="presencial" class="'+(rl.mo==='presencial'?'on':'')+'"'+dis+'>Presencial</button></div><div class="rhh">'+(!ro&&!rl.ri&&cerca?'<button class="cta corta rYa" data-a="rYa">'+ic('clock')+'Empezó la sesión: marcar inicio ahora</button>':'')+'<label for="rIni">Hora de inicio<input type="time" id="rIni" value="'+(rl.ri?local(rl.ri).h:'')+'"'+dis+'></label>'+(ro||rl.ri||rl.rf||!cerca?'<label for="rFin">Hora de fin<input type="time" id="rFin" value="'+(rl.rf?local(rl.rf).h:'')+'"'+dis+'></label>':'<span class="mut">La hora de fin se pide al cerrar la sesión.</span>')+(!ro&&rl.ri&&!rl.rf&&cerca?'<button class="sec corta rYa" data-a="rFinYa">'+ic('check')+'Terminó: marcar fin ahora</button>':'')+'<span class="mut'+(rl.err?' rmal':'')+'" id="rDur" role="status">'+(rl.err?ic('alert_triangle'):'')+h(horasTxt(rl,s))+'</span></div>'+(!ro&&S.modo==='consultor'?relojHtml(rl,r):'')+'</section>';
   if(ro)o+='<div class="nota ok">'+ic('circle_check')+'<div><b>Sesión registrada.</b> '+(s.estado==='confirmada'?'La empresa ya respondió.':'Falta que la empresa la confirme.')+'</div></div>';
   if(ro)o+=actaCons(e,k,s);
   if(prac(e)&&!ro&&k!==sigIdx(e.sesiones))o+='<div class="nota">'+ic('help_circle')+'<div><b>Empresa de práctica.</b> Puedes abrir y recorrer esta sesión aunque las anteriores no estén cerradas. Para cerrarla, primero se cierran las anteriores.</div></div>';
@@ -2238,29 +2238,44 @@ function vSesion(){
 }
 /* modalidad y horas reales: se guardan al tocar; la fecha es la de la cita (o la de hoy si no hay cita) */
 function realGuarda(c){var v=S.v,e=emp(),s=e.sesiones[v.n],R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[v.n]||(L[v.n]={});
-  var base=s.cita_inicio?local(s.cita_inicio).f:local(new Date().toISOString()).f;var rf0=x.rf;
+  var base=s.cita_inicio?local(s.cita_inicio).f:local(new Date().toISOString()).f;var rf0=x.rf,tarde=false;
   /* 24 dic: una sesión puede pasar de medianoche. El inicio de madrugada con cita de noche es del día siguiente; el fin parte del día del inicio */
   function mas(f,hh,k){var d=new Date(f+'T'+hh+':00');d.setDate(d.getDate()+(k||0));return d;}
   function fut(d,m){return d-Date.now()>(m||15)*6e4;}
   /* el inicio toma el día más cercano a la cita; sin cita, el más cercano a ahora */
   function isoI(hh){if(!hh)return null;if(x.ri&&local(x.ri).h===hh&&(!s.cita_inicio||Math.abs(new Date(x.ri)-new Date(s.cita_inicio))<432e5))return x.ri;
-    var k=0,H=+hh.slice(0,2);if(s.cita_inicio){var C=+local(s.cita_inicio).h.slice(0,2);k=C>=18&&H<6?(fut(mas(base,hh,1))?0:1):C<6&&H>=18?-1:0;}else if(fut(mas(base,hh),720))k=-1;return mas(base,hh,k).toISOString();}
-  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=288e5&&!fut(d2))d=d2;}return d.toISOString();}
+    var k=0,H=+hh.slice(0,2);if(s.cita_inicio){var C=+local(s.cita_inicio).h.slice(0,2);k=C>=18&&H<6?(fut(mas(base,hh,1))?0:1):C<6&&H>=18&&fut(mas(base,hh))?-1:0;}else if(fut(mas(base,hh),720))k=-1;return mas(base,hh,k).toISOString();}
+  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=288e5){if(fut(d2))tarde=true;else d=d2;}}return d.toISOString();}
   if(c.mo)x.mo=c.mo;if('ri' in c)x.ri=isoI(c.ri);if('rf' in c)x.rf=isoF(c.rf);else if('ri' in c&&rf0)x.rf=isoF(local(rf0).h);
-  var dd=document.getElementById('rDur'),rej=false,eb=x.err;function di(m){if(dd)dd.textContent=m;}
-  if(x.ri&&x.rf&&(new Date(x.rf)<=new Date(x.ri)||new Date(x.rf)-new Date(x.ri)>288e5)){x.rf=null;rej=true;var f=document.getElementById('rFin');if(f)f.value='';}
+  /* si las horas no cuadran no se envía ni se borra nada: se avisa y queda a la vista lo que se escribió */
+  var malas=x.ri&&x.rf&&(new Date(x.rf)<=new Date(x.ri)||new Date(x.rf)-new Date(x.ri)>288e5);x.mal='';
   Array.prototype.forEach.call(app.querySelectorAll('[data-a=rMod]'),function(b){b.classList.toggle('on',b.dataset.v===x.mo);});
-  di(rej?'Revisa las horas: el fin debe ser posterior al inicio y la sesión no puede pasar de 8 horas. El mediodía es 12:00 p. m. y la medianoche, 12:00 a. m.':horasTxt(x,s));listo();relojPon(x);
-  x.err=false;return rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:v.n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){x.err=false;if(eb&&!rej)di(horasTxt(x,s));listo();},function(er){x.err=true;x.em=er.message;di(horasTxt(x,s));listo();});}
-/* lo que no se pudo guardar sin conexión se vuelve a enviar al recuperarla */
-window.addEventListener('online',function(){setTimeout(function(){var v=S.v;if(S.modo==='consultor'&&v&&v.c==='sesion'&&realDe(v.eid,v.n).err)realGuarda({});},800);});
+  if(malas){x.err=true;x.mal=tarde?'La hora de fin todavía no ha llegado. Revisa a. m. y p. m.':'Revisa las horas: el fin debe ser posterior al inicio y la sesión no puede pasar de 8 horas. El mediodía es 12:00 p. m. y la medianoche, 12:00 a. m.';horasPon(x,s);listo();return;}
+  var eb=x.err;x.err=false;horasPon(x,s);listo();relojPon(x);
+  return rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:v.n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){x.err=false;horaPend(e.id,v.n,null);if(eb)horasPon(x,s);listo();},function(er){x.err=true;x.em=er.message;x.red=!navigator.onLine||/^Sin conexión/.test(er.message||'');horaPend(e.id,v.n,x.red?x:null);horasPon(x,s);listo();});}
+function horasPon(x,s){var d=document.getElementById('rDur');if(!d)return;d.classList.toggle('rmal',!!x.err);d.innerHTML=(x.err?ic('alert_triangle'):'')+h(horasTxt(x,s));}
+/* horas que no se pudieron guardar sin conexión: quedan en este equipo y se envían solas al volver la red */
+function horaPend(id,n,x){try{var P=JSON.parse(localStorage.getItem('pil_horas')||'{}'),k=borrTk(S.token)+'|'+id+'|'+n;if(x)P[k]={mo:x.mo||null,ri:x.ri||null,rf:x.rf||null,ts:Date.now()};else if(!P[k])return;else delete P[k];localStorage.setItem('pil_horas',JSON.stringify(P));}catch(e){}}
+function horaReenvia(){if(S.modo!=='consultor'||!S.D||!S.D.empresas||!S.token||S.reH)return;var P={};try{P=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e){}
+  Object.keys(P).forEach(function(k){var q=k.split('|'),y=P[k],n=+q[2];if(q[0]!==borrTk(S.token))return;var e=S.D.empresas.filter(function(z){return z.id===q[1];})[0],se=e&&e.sesiones[n];
+    if(!se||se.estado!=='pendiente'||Date.now()-y.ts>1728e5){horaPend(q[1],n,null);return;}
+    rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:n+1,p_modalidad:y.mo,p_inicio:y.ri,p_fin:y.rf}).then(function(){var P2={};try{P2=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e2){}if(!P2[k]||P2[k].ts!==y.ts)return;horaPend(e.id,n,null);
+      var R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[n]||(L[n]={});if(x.mal)return;x.mo=y.mo;x.ri=y.ri;x.rf=y.rf;x.err=false;
+      if(S.v&&S.v.c==='sesion'&&S.v.eid===e.id&&S.v.n===n){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){horasPon(x,se);listo();}else pintar(false);}},function(){});});}
+window.addEventListener('online',function(){setTimeout(horaReenvia,800);});setInterval(function(){if(!document.hidden)horaReenvia();},30000);setTimeout(horaReenvia,5000);
 /* antes de cerrar: vuelve a guardar modalidad y horas tal como se ven en pantalla y espera la respuesta */
 function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e=emp(),R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[v.n]||(L[v.n]={}),c={};
   var i1=document.getElementById('rIni'),i2=document.getElementById('rFin');if(i1)c.ri=i1.value;if(i2)c.rf=i2.value;if(x.mo)c.mo=x.mo;
   /*15 dic: la hora de fin se toma al cerrar, si la sesión acaba de terminar (entre 10 min y 4 h desde el inicio)*/
   if(!c.rf&&!x.rf&&x.ri){var dm=(Date.now()-new Date(x.ri))/6e4;if(dm>=10&&dm<=240)c.rf=local(new Date().toISOString()).h;}
-  return realGuarda(c)||Promise.resolve();}
-document.addEventListener('change',function(ev){var i=ev.target;if(!i||S.modo!=='consultor'||!S.v||S.v.c!=='sesion')return;if(i.id==='rIni'){var pr=realGuarda({ri:i.value});if(!document.getElementById('rFin')&&i.value)(pr||Promise.resolve()).then(function(){pintar(false);});}else if(i.id==='rFin')realGuarda({rf:i.value});});
+  var q=realGuarda(c);return x.mal?Promise.reject(new Error(x.mal)):q||Promise.resolve();}
+/* la hora se toma al salir del campo o tras una pausa: con teclado, el campo avisa a medio escribir */
+var hTec={};function horaYa(id){clearTimeout(hTec[id]);if(!hTec[id])return;hTec[id]=0;var i=document.getElementById(id);if(!i||S.modo!=='consultor'||!S.v||S.v.c!=='sesion')return;
+  if(id==='rIni'){var pr=realGuarda({ri:i.value});if(!document.getElementById('rFin')&&i.value)(pr||Promise.resolve()).then(function(){pintar(false);});}else realGuarda({rf:i.value});}
+function horasYa(){horaYa('rIni');horaYa('rFin');}
+document.addEventListener('change',function(ev){var i=ev.target;if(!i||(i.id!=='rIni'&&i.id!=='rFin'))return;clearTimeout(hTec[i.id]);hTec[i.id]=setTimeout(function(){horaYa(i.id);},1500);if(document.activeElement!==i)horaYa(i.id);});
+document.addEventListener('focusout',function(ev){if(ev.target&&(ev.target.id==='rIni'||ev.target.id==='rFin'))horaYa(ev.target.id);});
+document.addEventListener('click',function(ev){if(!ev.target||(ev.target.id!=='rIni'&&ev.target.id!=='rFin'))horasYa();},true);window.addEventListener('pagehide',horasYa);
 function listo(){var L=document.getElementById('listo');if(!L)return;var ps=app.querySelectorAll('[data-c=paso]'),n=0;Array.prototype.forEach.call(ps,function(x){if(x.checked)n++;});
   var rq=S.v&&S.v.eid?realDe(S.v.eid,S.v.n):{};
   var ok={real:!!(rq.mo&&rq.ri&&rq.rf&&!rq.err),guia:(ps.length>0&&n===ps.length)||novExime(),grab:rq.mo==='presencial'||/^https:\/\/\S+/.test(((app.querySelector('[data-c=grab]')||{}).value||'').trim()),extra:Array.prototype.every.call(app.querySelectorAll('[data-c=extra]'),function(x){return x.value.trim();}),evid:!!app.querySelector('#evid .ev')};var cx=cierreOk();Object.keys(cx).forEach(function(q){ok[q]=cx[q];});
@@ -3115,6 +3130,7 @@ function actaTerr(c,es){if(S.tu&&S.tu.rol==='asistente')return '';if(!es.length)
   '<label for="acQ" class="mut">Qué quedó funcionando</label><textarea id="acQ" rows="3" maxlength="4000"></textarea>'+
   '<label for="acM" class="mut">Motivo <b>(obligatorio)</b></label><textarea id="acM" rows="2" maxlength="500" placeholder="Por ejemplo: el consultor avisó que la sesión terminó a las 4:55 p. m."></textarea>'+
   '<button class="cta corta" data-a="actG">Guardar la corrección</button></div></section>';}
+function actAb(){var f=document.getElementById('acF');return !!f&&!f.hidden;}
 function actEco(){var t=null;try{t=S.vista?sessionStorage.getItem('pil_vista_t'):null;}catch(x){}return t;}
 function actArgs(ver){var g=function(id){var x=document.getElementById(id);return x?x.value:'';};
   return {p_token:S.token,p_codigo:tuCod(),p_empresa:g('acE'),p_n:+g('acN')||1,p_fecha:ver?null:(g('acD')||null),p_inicio:ver?null:(g('acA')||null),p_fin:ver?null:(g('acB')||null),p_nota:ver?null:g('acQ'),p_motivo:ver?null:g('acM').trim(),p_eco:actEco(),p_solo_ver:!!ver};}
@@ -3123,9 +3139,10 @@ function actV(){if(S.ocupado)return;var k0=actArgs(true);S.actK=k0.p_empresa+'/'
     document.getElementById('acI').textContent='Acta '+(r.codigo||'')+' · '+(r.firmas===2?'firmada por el consultor y la empresa':r.firmas===1?'con 1 de 2 firmas':'sin firmas vigentes')+'. Cambia solo lo que esté mal.';},
   function(e){var f=document.getElementById('acF');if(f)f.hidden=true;toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
 function actG(){if(S.ocupado)return;var a=actArgs(false);if(S.actK!==a.p_empresa+'/'+a.p_n){toast('Cambiaste la empresa o la sesión: toca «Ver lo que dice el acta» otra vez.');return;}if(a.p_motivo.length<5){toast('Escribe el motivo en una frase corta.');document.getElementById('acM').focus();return;}
-  var eE=document.getElementById('acE'),nom=eE.options[eE.selectedIndex].text;var hz='';if(a.p_fecha&&a.p_inicio&&a.p_fin){var A=new Date(a.p_fecha+'T'+a.p_inicio),B=new Date(a.p_fecha+'T'+a.p_fin);if(B<=A)B.setDate(B.getDate()+1);
+  var eE=document.getElementById('acE'),nom=eE.options[eE.selectedIndex].text;  if(!a.p_fecha||!a.p_inicio||!a.p_fin){toast('Completa la fecha, el inicio y el cierre.',true);document.getElementById(!a.p_fecha?'acD':!a.p_inicio?'acA':'acB').focus();return;}
+  var hz='';{var A=new Date(a.p_fecha+'T'+a.p_inicio),B=new Date(a.p_fecha+'T'+a.p_fin);if(B<=A)B.setDate(B.getDate()+1);
     if(B-A>216e5){toast(ERR.act_horas,true);return;}hz='\n\nEmpezó: '+cuando(A)+'\nTerminó: '+cuando(B)+(A.getHours()<6||B.getHours()<6?'\n\nHay una hora de madrugada. Si la sesión fue de tarde, cancela y cámbiala a p. m.':'');}
-  if(!confirm('¿Corregir el acta de la sesión '+a.p_n+' de '+nom+'?'+hz+'\n\nLas firmas se conservan y queda registrado que la corregiste.'))return;
+  if(!confirm('¿Corregir el acta de la sesión '+a.p_n+' de '+nom+'?'+hz+'\n\nLas firmas se conservan y queda registrado que la corregiste.')){document.getElementById('acA').focus();return;}
   S.ocupado=true;rpc('pil_territorio_acta_corregir',a).then(function(r){tuLog('acta_corregir',r.empresa+' · sesión '+a.p_n);toast('Listo: el acta '+r.codigo+' de '+r.empresa+' quedó corregida'+(r.firmas===2?' y sigue firmada por los dos.':'.'));
     var f=document.getElementById('acF');if(f)f.hidden=true;var m=document.getElementById('acM');if(m)m.value='';},function(e){toast(e.message,true);}).catch(function(){}).then(function(){S.ocupado=false;});}
 function reasigT(){if(S.ocupado)return;var eE=document.getElementById('rtE'),eC=document.getElementById('rtC');if(!eE||!eC||!eC.value)return;var t=null;try{t=S.vista?sessionStorage.getItem('pil_vista_t'):null;}catch(x){}
@@ -3840,7 +3857,7 @@ document.addEventListener('click',function(ev){
   else if(a==='noAsis'){var eN=emp(),iN=t.dataset.n===undefined?S.v.n:+t.dataset.n,nN=iN+1,sN=eN.sesiones[iN],prev=(eN.novedades||{})[nN]||'',txN=('La empresa no asistió a la cita del '+cuando(sN.cita_inicio)).replace(/\.?$/,'.')+(prev?' '+prev:'');t.disabled=true;
     rpc('pil_sesion_novedad_hay',{p_token:S.token,p_empresa:eN.id,p_n:nN,p_hay:true}).then(function(){return rpc('pil_sesion_novedad',{p_token:S.token,p_empresa:eN.id,p_n:nN,p_texto:txN});}).then(function(){eN.novedades=eN.novedades||{};eN.novedades[nN]=txN;eN.novhay=eN.novhay||{};eN.novhay[nN]=true;toast('Novedad guardada. La sesión sigue abierta; para reagendar pide el aval en «Aprobación de homologación».');pintar(false);},function(er){t.disabled=false;toast('No se guardó: '+er.message);});}
   else if(a==='rYa'||a==='rFinYa'){var hh=local(new Date().toISOString()).h,pr=realGuarda(a==='rYa'?{ri:hh}:{rf:hh});(pr||Promise.resolve()).then(function(){pintar(false);});}
-  else if(a==='cerrar'){if(S.ocupado)return;var fl=cierreFalta();if(fl.length){v.falta=fl;pintar(false);var fy=document.getElementById('falta');if(fy)fy.scrollIntoView({block:'center'});return;}var ve=v.eid,vn=v.n;actaFirma({eid:ve,n:vn+1,rol:'consultor',cerrar:function(){return guardarYa().then(realYa).then(function(){return rpc('pil_sesion_cerrar',{p_token:S.token,p_empresa:ve,p_n:vn+1});}).then(function(r){
+  else if(a==='cerrar'){if(S.ocupado||S.reH)return;var xr=realDe(v.eid,v.n);if(xr.err&&!xr.mal&&!v.reI){var vq=v,sig=function(){S.reH=0;if(S.v!==vq)return;vq.reI=1;var bc=app.querySelector('[data-a=cerrar]');if(bc)bc.click();vq.reI=0;};S.reH=1;realYa().then(sig,sig);return;}var fl=cierreFalta();if(fl.length){v.falta=fl;pintar(false);var fy=document.getElementById('falta');if(fy)fy.scrollIntoView({block:'center'});return;}var ve=v.eid,vn=v.n;actaFirma({eid:ve,n:vn+1,rol:'consultor',cerrar:function(){return guardarYa().then(realYa).then(function(){return rpc('pil_sesion_cerrar',{p_token:S.token,p_empresa:ve,p_n:vn+1});}).then(function(r){
       if(r&&r.ok===false){v.falta=r.falta;pintar(false);var fx=document.getElementById('falta');if(fx)fx.scrollIntoView({block:'center'});return false;}v.falta=null;return true;});}});}
   else if(a==='diag'){var go=function(){v.c='diag';v.diag=t.dataset.m;v.edit=false;S.msg='';pintar(true);};if(v.c==='sesion'&&(tGuard||tReco||tNove))guardarYa().then(go,go);else go();}
   else if(a==='inicio'){v.c='lista';S.msg='';pintar(true);}
@@ -3971,8 +3988,8 @@ function arrancar(){var hsh=location.hash.replace(/^#/,''),m=/^(c|e|t|j|s|v|g)=(
 var FIN12='Tu sesión de 12 horas terminó. Escribe otra vez la clave y tu código.';
 /* en vivo: el tablero de coordinación se vuelve a leer cada 20 segundos, una lectura a la vez; si falla, espera el doble (hasta 160 s) */
 var vivoEsp=20000;
-function vivoLee(){setTimeout(vivoLee,vivoEsp);if(S.leyendo||S.modo!=='coord'||!S.D||!S.token||document.hidden||S.ocupado)return;var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if((S.v.tab==='material'||S.v.tab==='sesiones'||S.v.tab==='sugerencias'||S.v.tab==='adherencia'||S.v.tab==='bitacora'||S.v.tab==='tecnico'||S.v.tab==='anexo'||S.v.tab==='kit'||S.v.tab==='costeo'||S.v.tab==='novedades'||S.v.tab==='avisos')&&!S.v.cid)return;
-  S.leyendo=true;(S.sup?Promise.reject():rpc('pil_coordinacion_marca',{p_clave:S.token})).then(function(m){if(m&&m===S.marca)return S.D;return cargar().then(function(d){S.marca=m;return d;});},function(){return cargar();}).then(function(d){S.leyendo=false;vivoEsp=20000;S.D=d;S.vivoMal=false;S.vivoT=Date.now();var y=window.scrollY;app.classList.add('sinanim');pintar(false);window.scrollTo(0,y);},function(e){S.leyendo=false;if(e&&e.message===ERR.clave_invalida&&S.modo==='coord'&&!S.porEnlace||e&&e.message===ERR.clave_invalida&&S.tlink){try{sessionStorage.removeItem(S.tlink?'pil_tpase':'pil_coord');sessionStorage.removeItem('pil_mae_tu');}catch(x){}arrancar();S.msg=FIN12;pintar(true);return;}vivoEsp=Math.min(vivoEsp*2,160000);S.vivoMal=true;var p=document.getElementById('vivoP');if(p){p.classList.add('mal');p.lastChild.textContent='Sin conexión · muestra el último corte';}});}
+function vivoLee(){setTimeout(vivoLee,vivoEsp);if(S.leyendo||S.modo!=='coord'||!S.D||!S.token||document.hidden||S.ocupado||actAb())return;var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;if((S.v.tab==='material'||S.v.tab==='sesiones'||S.v.tab==='sugerencias'||S.v.tab==='adherencia'||S.v.tab==='bitacora'||S.v.tab==='tecnico'||S.v.tab==='anexo'||S.v.tab==='kit'||S.v.tab==='costeo'||S.v.tab==='novedades'||S.v.tab==='avisos')&&!S.v.cid)return;
+  S.leyendo=true;(S.sup?Promise.reject():rpc('pil_coordinacion_marca',{p_clave:S.token})).then(function(m){if(m&&m===S.marca)return S.D;return cargar().then(function(d){S.marca=m;return d;});},function(){return cargar();}).then(function(d){S.leyendo=false;vivoEsp=20000;S.D=d;S.vivoMal=false;S.vivoT=Date.now();if(actAb())return;var y=window.scrollY;app.classList.add('sinanim');pintar(false);window.scrollTo(0,y);},function(e){S.leyendo=false;if(e&&e.message===ERR.clave_invalida&&S.modo==='coord'&&!S.porEnlace||e&&e.message===ERR.clave_invalida&&S.tlink){try{sessionStorage.removeItem(S.tlink?'pil_tpase':'pil_coord');sessionStorage.removeItem('pil_mae_tu');}catch(x){}arrancar();S.msg=FIN12;pintar(true);return;}vivoEsp=Math.min(vivoEsp*2,160000);S.vivoMal=true;var p=document.getElementById('vivoP');if(p){p.classList.add('mal');p.lastChild.textContent='Sin conexión · muestra el último corte';}});}
 setTimeout(vivoLee,vivoEsp);
 /* «Abrir en vivo»: el panel deja un vale de un solo uso (60 s) y la presentación lo consume. La llave no va en el enlace. */
 /* «Entrar como» (12 dic): desde el panel del ecosistema, Jorge abre el panel de cualquiera tal cual lo ve su dueño.
@@ -4088,7 +4105,7 @@ function cierreOk(){var e=emp(),k=S.v.n,s=e&&e.sesiones[k];if(!s)return {};var m
 /*nov-pasos 16 dic (Jorge): con novedad Sí escrita (15+ letras), la guía no exige todos los pasos*/
 function novExime(){var e=emp(),nv=((document.getElementById('nove')||{}).value||'').trim();return !!e&&novHay(e,S.v.n)===true&&nv.length>=15;}
 function cierreFalta(){var v=S.v,rq=realDe(v.eid,v.n),ps=app.querySelectorAll('[data-c=paso]'),n=0,f=[],c=cierreOk(),nh=novHay(emp(),v.n);Array.prototype.forEach.call(ps,function(x){if(x.checked)n++;});
-  if(!rq.mo)f.push('Marca si la sesión fue virtual o presencial');if(!(rq.ri&&rq.rf))f.push('La hora real de inicio y de fin');else if(rq.err)f.push('La hora real no se guardó: revisa a. m. y p. m. (las 12 del mediodía son 12:00 p. m.) y vuelve a ponerla');if(!(ps.length&&n===ps.length)&&!novExime())f.push('Marca todos los pasos de la guía o, si no se pudieron hacer, marca «Sí» en novedades y explica qué faltó (al menos 15 letras)');
+  if(!rq.mo)f.push('Marca si la sesión fue virtual o presencial');if(!(rq.ri&&rq.rf))f.push('La hora real de inicio y de fin');else if(rq.mal)f.push(rq.mal);else if(rq.err)f.push('La hora real no se guardó: '+(rq.em||'revisa la conexión')+' Tus horas siguen aquí: toca de nuevo «Firmar el acta y cerrar la sesión» para enviarlas');if(!(ps.length&&n===ps.length)&&!novExime())f.push('Marca todos los pasos de la guía o, si no se pudieron hacer, marca «Sí» en novedades y explica qué faltó (al menos 15 letras)');
   if(!c.mat)f.push('Marca el uso de la presentación y del kit');if(!Array.prototype.every.call(app.querySelectorAll('[data-c=extra]'),function(x){return x.value.trim();}))f.push('Completa los datos de activación');
   if(!c.img)f.push('Sube al menos una imagen de soporte de la sesión');if(!c.nota)f.push('Escribe qué quedó funcionando o en proceso');
   if(nh===null)f.push('Di si hubo novedades (Sí o No)');else if(nh&&!c.nove)f.push('Escribe las novedades');if(!c.reco)f.push('Escribe las recomendaciones para la empresa');return f;}
