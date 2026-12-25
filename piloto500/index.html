@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t71 -->
+<!-- vx:piloto500-22t72 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -2244,19 +2244,19 @@ function realGuarda(c){var v=S.v,e=emp(),s=e.sesiones[v.n],R=S.D.real||(S.D.real
   function fut(d,m){return d-Date.now()>(m||15)*6e4;}
   /* el inicio toma el día más cercano a la cita; sin cita, el más cercano a ahora */
   function isoI(hh){if(!hh)return null;if(x.ri&&local(x.ri).h===hh&&(!s.cita_inicio||Math.abs(new Date(x.ri)-new Date(s.cita_inicio))<432e5))return x.ri;
-    var k=0,H=+hh.slice(0,2);if(s.cita_inicio){var C=+local(s.cita_inicio).h.slice(0,2);k=C>=18&&H<6?1:C<6&&H>=18&&fut(mas(base,hh))?-1:0;}else if(fut(mas(base,hh),720))k=-1;return mas(base,hh,k).toISOString();}
-  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=288e5){if(fut(d2))tarde=true;else d=d2;}}return d.toISOString();}
+    var k=0,H=+hh.slice(0,2);if(s.cita_inicio){var C=+local(s.cita_inicio).h.slice(0,2);k=C>=18&&H<6||C>=12&&H<6&&!fut(mas(base,hh,1))&&mas(base,hh,1)-new Date(s.cita_inicio)<new Date(s.cita_inicio)-mas(base,hh)?1:C<6&&H>=18&&fut(mas(base,hh))?-1:0;}else if(fut(mas(base,hh),720))k=-1;return mas(base,hh,k).toISOString();}
+  function isoF(hh){if(!hh)return null;var f=x.ri?local(x.ri).f:local(isoI(hh)).f,d=mas(f,hh);if(x.ri&&d<=new Date(x.ri)){var d2=mas(f,hh,1);if(d2-new Date(x.ri)<=288e5){if(fut(d2))tarde=true;else d=d2;}}if(fut(d,120))tarde=true;return d.toISOString();}
   if(c.mo)x.mo=c.mo;if('ri' in c)x.ri=isoI(c.ri);if('rf' in c)x.rf=isoF(c.rf);else if(rf0&&('ri' in c||x.mal))x.rf=isoF(local(rf0).h);
   /* si las horas no cuadran no se envía ni se borra nada: se avisa y queda a la vista lo que se escribió */
-  var nace=x.ri&&s.cita_inicio&&local(s.cita_inicio).f!==local(x.ri).f&&new Date(x.ri)>new Date(s.cita_inicio)&&fut(new Date(x.ri)),malas=nace||x.ri&&x.rf&&(new Date(x.rf)<=new Date(x.ri)||new Date(x.rf)-new Date(x.ri)>288e5);x.mal='';
+  var nace=x.ri&&s.cita_inicio&&local(s.cita_inicio).f!==local(x.ri).f&&new Date(x.ri)>new Date(s.cita_inicio)&&fut(new Date(x.ri)),malas=nace||tarde&&x.rf||x.ri&&x.rf&&(new Date(x.rf)<=new Date(x.ri)||new Date(x.rf)-new Date(x.ri)>288e5);x.mal='';
   Array.prototype.forEach.call(app.querySelectorAll('[data-a=rMod]'),function(b){b.classList.toggle('on',b.dataset.v===x.mo);});
   if(malas){x.err=true;x.mal=nace?'La hora de inicio todavía no ha llegado. Revisa a. m. y p. m.':tarde?'La hora de fin todavía no ha llegado. Revisa a. m. y p. m.':'Revisa las horas: el fin debe ser posterior al inicio y la sesión no puede pasar de 8 horas. El mediodía es 12:00 p. m. y la medianoche, 12:00 a. m.';horasPon(x,s);listo();return;}
   var eb=x.err;x.err=false;horasPon(x,s);listo();relojPon(x);
   return horaEnvia(e.id,v.n,x,s,eb);}
 /* un solo envío a la vez por sesión: si la hora cambia mientras viaja, al terminar se manda la última */
-function horaEnvia(id,n,x,s,eb){if(x.vuelo){x.otra=true;return x.vuelo;}
-  x.vuelo=rpc('pil_sesion_real',{p_token:S.token,p_empresa:id,p_n:n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){if(x.mal)return;x.err=false;horaPend(id,n,null);if(horaAqui(id,n)){if(eb)horasPon(x,s);horaFalta(x);listo();}},
-    function(er){if(x.mal)return;x.err=true;x.em=er.message;x.red=!navigator.onLine||/^Sin conexión/.test(er.message||'');horaPend(id,n,x.red?x:null);if(horaAqui(id,n)){horasPon(x,s);listo();}})
+function horaEnvia(id,n,x,s,eb,re){if(x.vuelo){x.otra=true;return x.vuelo;}
+  x.vuelo=rpc('pil_sesion_real',{p_token:S.token,p_empresa:id,p_n:n+1,p_modalidad:x.mo||null,p_inicio:x.ri||null,p_fin:x.rf||null}).then(function(){if(x.mal)return;x.err=false;horaPend(id,n,null);if(horaAqui(id,n)){if(eb){horasPon(x,s);relojPon(x);}horaFalta(x);listo();}},
+    function(er){if(x.mal)return;x.err=true;x.em=er.message;x.red=!navigator.onLine||/^Sin conexión/.test(er.message||'');if(x.red||!re)horaPend(id,n,x.red?x:null);if(horaAqui(id,n)){horasPon(x,s);listo();}})
     .then(function(){x.vuelo=null;if(x.otra){x.otra=false;if(!x.mal)return horaEnvia(id,n,x,s,true);}});return x.vuelo;}
 function horaAqui(id,n){return !!S.v&&S.v.c==='sesion'&&S.v.eid===id&&S.v.n===n;}
 /* cuando la hora ya quedó guardada, sale de la lista «Para cerrar la sesión falta» */
@@ -2276,9 +2276,8 @@ function horaPend(id,n,x){try{var P=JSON.parse(localStorage.getItem('pil_horas')
 function horaReenvia(){if(S.modo!=='consultor'||!S.D||!S.D.empresas||!S.token||S.reH)return;var P={};try{P=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e){}
   Object.keys(P).forEach(function(k){var q=k.split('|'),y=P[k],n=+q[2];if(q[0]!==borrTk(S.token))return;var e=S.D.empresas.filter(function(z){return z.id===q[1];})[0],se=e&&e.sesiones[n];
     if(!se||se.estado!=='pendiente'||Date.now()-y.ts>1728e5){horaPend(q[1],n,null);return;}
-    rpc('pil_sesion_real',{p_token:S.token,p_empresa:e.id,p_n:n+1,p_modalidad:y.mo,p_inicio:y.ri,p_fin:y.rf}).then(function(){var P2={};try{P2=JSON.parse(localStorage.getItem('pil_horas')||'{}');}catch(e2){}if(!P2[k]||P2[k].ts!==y.ts)return;horaPend(e.id,n,null);
-      var R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[n]||(L[n]={});if(x.mal)return;x.mo=y.mo;x.ri=y.ri;x.rf=y.rf;x.err=false;
-      if(S.v&&S.v.c==='sesion'&&S.v.eid===e.id&&S.v.n===n){horasPon(x,se);relojPon(x);horaFalta(x);listo();}},function(){});});}
+    var R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[n]||(L[n]={});if(x.mal||x.vuelo)return;
+    x.mo=y.mo;x.ri=y.ri;x.rf=y.rf;horaEnvia(e.id,n,x,se,true,true);});}
 window.addEventListener('online',function(){setTimeout(horaReenvia,800);});setInterval(function(){if(!document.hidden)horaReenvia();},30000);setTimeout(horaReenvia,5000);
 /* antes de cerrar: vuelve a guardar modalidad y horas tal como se ven en pantalla y espera la respuesta */
 function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e=emp(),R=S.D.real||(S.D.real={}),L=R[e.id]||(R[e.id]=[]),x=L[v.n]||(L[v.n]={}),c={};
@@ -2291,7 +2290,7 @@ function realYa(){var v=S.v;if(!v||v.c!=='sesion')return Promise.resolve();var e
 var hTec={},hPul=false;function horaYa(id){clearTimeout(hTec[id]);if(!hTec[id])return;if(hPul){hTec[id]=setTimeout(function(){horaYa(id);},300);return;}hTec[id]=0;var i=document.getElementById(id);if(!i||S.modo!=='consultor'||!S.v||S.v.c!=='sesion')return;
   realGuarda(id==='rIni'?{ri:i.value}:{rf:i.value});}
 function horasYa(){horaYa('rIni');horaYa('rFin');}
-document.addEventListener('change',function(ev){var i=ev.target;if(!i||(i.id!=='rIni'&&i.id!=='rFin'))return;clearTimeout(hTec[i.id]);hTec[i.id]=setTimeout(function(){horaYa(i.id);},1500);if(document.activeElement!==i)horaYa(i.id);});
+document.addEventListener('change',function(ev){var i=ev.target;if(!i||(i.id!=='rIni'&&i.id!=='rFin'))return;clearTimeout(hTec[i.id]);hTec[i.id]=setTimeout(function(){horaYa(i.id);},1500);setTimeout(function(){if(document.activeElement!==i&&i.isConnected)horaYa(i.id);},60);});
 document.addEventListener('focusout',function(ev){if(ev.target&&(ev.target.id==='rIni'||ev.target.id==='rFin'))horaYa(ev.target.id);});
 document.addEventListener('pointerdown',function(){hPul=true;},true);['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){setTimeout(function(){hPul=false;},60);},true);});
 document.addEventListener('click',function(ev){hPul=false;if(!ev.target||(ev.target.id!=='rIni'&&ev.target.id!=='rFin'))horasYa();},true);window.addEventListener('pagehide',horasYa);
@@ -3106,13 +3105,13 @@ function cDupA(){if(sup())return '';if(!S.dupA){dupACarga();return '<span id="du
 function dupAccion(a,i,j){var g=S.dupA&&S.dupA[i];if(!g&&a!=='dupNo')return;
   if(a==='dupDeja'){(S.dupR||(S.dupR={}))[i]=j;}else if(a==='dupNo'){S.dupR={};}
   else{if(S.ocupado)return;S.ocupado=true;var E=g.empresas,pr=a==='dupOk'?rpc('pil_duplicado_resolver',{p_clave:S.token,p_deja:E[j].id,p_retira:E[1-j].id}):rpc('pil_duplicado_distintas',{p_clave:S.token,p_a:E[0].id,p_b:E[1].id});
-    pr.then(function(r){S.dupA=null;S.dupR={};S.asig=null;S.asigN=-1;toast(a==='dupOk'?'Listo: se quedó la de '+E[j].consultor+' y se retiró la de '+E[1-j].consultor+'. Avísale a '+(E[1-j].consultor||'ese consultor').split(' ')[0]+(r&&r.tenia_cita?' y cancela su cita.':'.'):'Listo: quedaron como empresas distintas.');return refrescar(false);},function(e){toast(e.message);}).then(function(){S.ocupado=false;});return;}
+    pr.then(function(r){S.dupA=null;S.dupR={};S.asig=null;S.asigN=-1;toast(a==='dupOk'?'Listo: se quedó la de '+E[j].consultor+' y se retiró la de '+E[1-j].consultor+'. Avísale a '+(E[1-j].consultor||'ese consultor').split(' ')[0]+(r&&r.tenia_cita?' y cancela su cita.':'.'):'Listo: quedaron como empresas distintas.');return refrescar(false);},function(e){toast(e.message,true);}).then(function(){S.ocupado=false;});return;}
   var x=document.getElementById('dupA');if(x)x.outerHTML=cDupA();}
 function asigPinta(){var x=document.getElementById('asig');if(x)x.outerHTML=cAsig(S.D?cm():null);}
 function asigRet(id,si){if(si===undefined){(S.asigR||(S.asigR={}))[id]=true;asigPinta();return;}
   if(si==='0'){delete (S.asigR||{})[id];asigPinta();return;}
   if(S.ocupado)return;S.ocupado=true;
-  rpc('pil_asignacion_retirar_dup',{p_clave:S.token,p_empresa:id}).then(function(){S.asig=null;S.asigN=-1;delete (S.asigR||{})[id];toast('Listo: la empresa duplicada se retiró. Sigue guardada en la base.');return refrescar(false);},function(e){toast(e.message);}).then(function(){S.ocupado=false;});}
+  rpc('pil_asignacion_retirar_dup',{p_clave:S.token,p_empresa:id}).then(function(){S.asig=null;S.asigN=-1;delete (S.asigR||{})[id];toast('Listo: la empresa duplicada se retiró. Sigue guardada en la base.');return refrescar(false);},function(e){toast(e.message,true);}).then(function(){S.ocupado=false;});}
 function cAsig(M){if(sup())return '';var A=S.asig;if(!A||(M&&M.sinCons!==S.asigN&&!S.asigVa)){asigCarga();if(!A)return M&&M.sinCons?'<section class="tarj asg" id="asig"><h2>Empresas por asignar</h2><div class="esq" style="height:90px"></div></section>':'<span id="asig" hidden></span>';}
   var P=A.pendientes;if(!P.length)return '<span id="asig" hidden></span>';
   var listos=P.filter(function(p){return asigListo(p);}).length;
@@ -3133,11 +3132,11 @@ function salTerr(c,es){var E=es.filter(function(e){return !prac(e);});if(!E.leng
   '<label for="slM" class="mut">Motivo <b>(obligatorio)</b></label><textarea id="slM" rows="2" maxlength="500" placeholder="Por ejemplo: el empresario no responde desde el lunes"></textarea>'+
   '<button class="sec corta" data-a="salT" id="slB">Liberar la empresa</button><p class="mut">Las citas futuras se cancelan solas en el calendario del programa, sin aviso a la empresa. Te sugerimos avisarle al empresario y al consultor, por si guardó una copia en su propio calendario. Para retirar una empresa, acuérdalo antes con la CCCE.</p></section>';}
 function salT(){if(S.ocupado)return;var eE=document.getElementById('slE'),eA=document.getElementById('slA'),eM=document.getElementById('slM');if(!eE||!eA||!eM)return;
-  var nom=eE.options[eE.selectedIndex].text,ac=eA.value;if(eM.value.trim().length<5){toast('Escribe el motivo en una frase corta.');eM.focus();return;}
+  var nom=eE.options[eE.selectedIndex].text,ac=eA.value;if(eM.value.trim().length<5){toast('Escribe el motivo en una frase corta.',true);eM.focus();return;}
   if(!confirm(ac==='retirar'?'¿Retirar a '+nom+' del programa? Hazlo solo si ya lo acordaste con la CCCE. Lo hecho queda guardado y la empresa no tendrá más sesiones.':'¿Liberar a '+nom+'? Volverá a «Empresas nuevas por asignar» y su consultor actual dejará de verla.'))return;var t=null;try{t=S.vista?sessionStorage.getItem('pil_vista_t'):null;}catch(x){}
   S.ocupado=true;rpc('pil_territorio_empresa_salida',{p_token:S.token,p_codigo:tuCod(),p_empresa:eE.value,p_accion:ac,p_motivo:eM.value.trim(),p_eco:t}).then(function(r){S.asig=null;S.asigN=-1;tuLog(ac,r.empresa);
     toast((ac==='retirar'?'Listo: '+r.empresa+' quedó retirada del programa.':'Listo: '+r.empresa+' quedó en «Empresas nuevas por asignar».')+(r.citas?(r.citas===1?' Se quitó 1 cita futura.':' Se quitaron '+r.citas+' citas futuras.'):''));
-    return refrescar(false);},function(e){toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
+    return refrescar(false);},function(e){toast(e.message,true);}).catch(function(){}).then(function(){S.ocupado=false;});}
 /* 21 dic: el coordinador corrige fecha, horas o «Qué quedó funcionando» de un acta ya firmada; las firmas se conservan y queda en la bitácora. */
 function actaTerr(c,es){if(S.tu&&S.tu.rol==='asistente')return '';if(!es.length)return '';
   return '<section class="tarj" id="actT"><h2>Corregir un acta firmada</h2><p class="mut">Si el consultor te avisa que un acta de '+h(c.nombre.split(' ')[0])+' quedó con la fecha, la hora o «Qué quedó funcionando» mal, corrígela aquí. Las firmas del consultor y de la empresa se conservan, el código del acta no cambia y queda registrado quién lo corrigió y por qué.</p>'+
@@ -3156,8 +3155,8 @@ function actArgs(ver){var g=function(id){var x=document.getElementById(id);retur
 function actV(){if(S.ocupado)return;var k0=actArgs(true);S.actK=k0.p_empresa+'/'+k0.p_n;S.ocupado=true;rpc('pil_territorio_acta_corregir',k0).then(function(r){var f=document.getElementById('acF');if(!f)return;f.hidden=false;
     document.getElementById('acD').value=r.fecha||'';document.getElementById('acA').value=r.inicio||'';document.getElementById('acB').value=r.fin||'';document.getElementById('acQ').value=r.nota||'';
     document.getElementById('acI').textContent='Acta '+(r.codigo||'')+' · '+(r.firmas===2?'firmada por el consultor y la empresa':r.firmas===1?'con 1 de 2 firmas':'sin firmas vigentes')+'. Cambia solo lo que esté mal.';},
-  function(e){var f=document.getElementById('acF');if(f)f.hidden=true;toast(e.message);}).catch(function(){}).then(function(){S.ocupado=false;});}
-function actG(){if(S.ocupado)return;var a=actArgs(false);if(S.actK!==a.p_empresa+'/'+a.p_n){toast('Cambiaste la empresa o la sesión: toca «Ver lo que dice el acta» otra vez.');return;}if(a.p_motivo.length<5){toast('Escribe el motivo en una frase corta.');document.getElementById('acM').focus();return;}
+  function(e){var f=document.getElementById('acF');if(f)f.hidden=true;toast(e.message,true);}).catch(function(){}).then(function(){S.ocupado=false;});}
+function actG(){if(S.ocupado)return;var a=actArgs(false);if(S.actK!==a.p_empresa+'/'+a.p_n){toast('Cambiaste la empresa o la sesión: toca «Ver lo que dice el acta» otra vez.',true);return;}if(a.p_motivo.length<5){toast('Escribe el motivo en una frase corta.',true);document.getElementById('acM').focus();return;}
   var eE=document.getElementById('acE'),nom=eE.options[eE.selectedIndex].text;  if(!a.p_fecha||!a.p_inicio||!a.p_fin){toast('Completa la fecha, el inicio y el cierre.',true);document.getElementById(!a.p_fecha?'acD':!a.p_inicio?'acA':'acB').focus();return;}
   var hz='';{var A=new Date(a.p_fecha+'T'+a.p_inicio),B=new Date(a.p_fecha+'T'+a.p_fin);if(B<=A)B.setDate(B.getDate()+1);
     if(B-A>216e5){toast(ERR.act_horas,true);return;}hz='\n\nEmpezó: '+cuando(A)+'\nTerminó: '+cuando(B)+(A.getHours()<6||B.getHours()<6?'\n\nHay una hora de madrugada. Si la sesión fue de tarde, cancela y cámbiala a p. m.':'');}
@@ -3168,11 +3167,11 @@ function reasigT(){if(S.ocupado)return;var eE=document.getElementById('rtE'),eC=
   S.ocupado=true;rpc('pil_territorio_reasignar',{p_token:S.token,p_codigo:tuCod(),p_empresa:eE.value,p_consultor:eC.value,p_eco:t}).then(function(r){S.asig=null;S.asigN=-1;tuLog('reasignar',r.de+' → '+r.a);
     toast('Listo: la empresa pasó de '+r.de+' a '+r.a+'.'+(r.tenia_cita?' La cita de la sesión 1 se mantiene; avísale al nuevo consultor.':''));
     fetch(C.url+'/functions/v1/pil-avisar',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:'{}'}).catch(function(){});
-    return refrescar(false);},function(e){toast(e.message);}).then(function(){S.ocupado=false;});}
+    return refrescar(false);},function(e){toast(e.message,true);}).then(function(){S.ocupado=false;});}
 function asigAprobar(id){var A=S.asig;if(!A||S.ocupado)return;var L=A.pendientes.filter(function(p){return (!id||p.id===id)&&asigListo(p);}).map(function(p){return asigDup(p)?{e:p.id,c:asigSel(p),dup:true}:{e:p.id,c:asigSel(p)};});if(!L.length)return;S.ocupado=true;
   rpc('pil_asignacion_aprobar',{p_clave:S.token,p_asig:L}).then(function(r){var n=r&&r.aprobadas||0;S.asig=null;S.asigS={};S.asigD={};S.asigN=-1;toast(n===1?'Asignación aprobada. El consultor ya ve la empresa.':n+' asignaciones aprobadas. Los consultores ya ven sus empresas.');
     fetch(C.url+'/functions/v1/pil-avisar',{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:'{}'}).catch(function(){});
-    return refrescar(false);},function(e){toast(e.message);}).then(function(){S.ocupado=false;});}
+    return refrescar(false);},function(e){toast(e.message,true);}).then(function(){S.ocupado=false;});}
 /* Mural de entrenamientos y retroalimentación del consultor (11 dic). */
 function murVisto(){try{return localStorage.getItem('pil_mural_visto')||'';}catch(_){return '';}}
 function murNuevos(){var M=S.D&&S.D.extra&&S.D.extra.mural||[],v=murVisto();return M.filter(function(m){return !v||m.en>v;});}
@@ -3838,8 +3837,8 @@ document.addEventListener('click',function(ev){
   if(a==='sgCierra'){sgEl().classList.remove('on');return;}
   if(a==='sgEnvia'){var sx=document.getElementById('sgX').value;if(sx.trim().length<8){sgPinta('Escribe la sugerencia con un poco más de detalle.');return;}if(S.sgVa)return;S.sgVa=true;rpc('pil_sugerencia_enviar',{p_llave:S.token,p_codigo:terr()?tuCod():'',p_texto:sx}).then(function(){S.sgs=null;return sgCarga();}).then(function(){S.sgVa=false;sgPinta('',true);},function(e){S.sgVa=false;sgPinta(e.message);});return;}
   if(a==='adRe'){S.adhErr=null;adCarga(true);toast('Actualizando la adherencia…');return;}
-  if(a==='adMarca'){var an=document.getElementById('adn-'+t.dataset.id);rpc('pil_adherencia_marcar',{p_clave:S.token,p_id:t.dataset.id,p_estado:t.dataset.e,p_nota:an?an.value:''}).then(function(){S.adh.marcas=S.adh.marcas||{};if(t.dataset.e==='auto')delete S.adh.marcas[t.dataset.id];else S.adh.marcas[t.dataset.id]={e:t.dataset.e,n:an?an.value:'',en:new Date().toISOString()};adCalc();pintar(false);toast('Guardado.');},function(e){toast(e.message);});return;}
-  if(a==='sgResp'){var sr=document.getElementById('sr'+t.dataset.id).value;if(!sr.trim()){toast('Escribe la respuesta antes de marcarla.');return;}rpc('pil_sugerencia_responder',{p_clave:S.token,p_sug:+t.dataset.id,p_estado:t.dataset.e,p_respuesta:sr}).then(function(){S.sgs=null;pintar(false);toast('Respuesta guardada.');},function(e){toast(e.message);});return;}
+  if(a==='adMarca'){var an=document.getElementById('adn-'+t.dataset.id);rpc('pil_adherencia_marcar',{p_clave:S.token,p_id:t.dataset.id,p_estado:t.dataset.e,p_nota:an?an.value:''}).then(function(){S.adh.marcas=S.adh.marcas||{};if(t.dataset.e==='auto')delete S.adh.marcas[t.dataset.id];else S.adh.marcas[t.dataset.id]={e:t.dataset.e,n:an?an.value:'',en:new Date().toISOString()};adCalc();pintar(false);toast('Guardado.');},function(e){toast(e.message,true);});return;}
+  if(a==='sgResp'){var sr=document.getElementById('sr'+t.dataset.id).value;if(!sr.trim()){toast('Escribe la respuesta antes de marcarla.');return;}rpc('pil_sugerencia_responder',{p_clave:S.token,p_sug:+t.dataset.id,p_estado:t.dataset.e,p_respuesta:sr}).then(function(){S.sgs=null;pintar(false);toast('Respuesta guardada.');},function(e){toast(e.message,true);});return;}
   if(a==='tuEntra'){var tc0=document.getElementById('tuC').value;if(!tc0.trim()){tuPinta('Escribe tu código de usuario.');return;}tuEntra(tc0,false);return;}
   if(a==='tuMenu'){if(S.vista){toast('Entraste desde tu panel del ecosistema: tienes acceso total y no se te pide código.');return;}tuPinta('');return;}
   if(a==='tuCierra'){if(S.tu)tuCierra();return;}
@@ -3942,7 +3941,7 @@ document.addEventListener('click',function(ev){
   else if(a==='ccceV'){ccce(false,false);}
   else if(a==='ccceC'){ccce(true,false);}
   else if(a==='ccceD'){ccce(true,true);}
-  else if(a==='ecoG'){S.ocupado=true;rpc('pil_ecosistema_guardar',{p_clave:S.token,p_correo:document.getElementById('ecoC').value,p_celular:document.getElementById('ecoT').value}).then(function(){toast('Tus datos de alertas quedaron guardados.');return cargar();}).then(function(d){if(d)S.D=d;},function(e){toast(e.message);}).then(function(){S.ocupado=false;pintar(false);});}
+  else if(a==='ecoG'){S.ocupado=true;rpc('pil_ecosistema_guardar',{p_clave:S.token,p_correo:document.getElementById('ecoC').value,p_celular:document.getElementById('ecoT').value}).then(function(){toast('Tus datos de alertas quedaron guardados.');return cargar();}).then(function(d){if(d)S.D=d;},function(e){toast(e.message,true);}).then(function(){S.ocupado=false;pintar(false);});}
   else if(a==='evf'){S.evf.t=t.dataset.c;S.evf.max=36;evRepinta();}
   else if(a==='evn'){S.evf.n=t.dataset.c;S.evf.max=36;evRepinta();}
   else if(a==='evciu'){S.evf.ciu=t.dataset.c;S.evf.max=36;evRepinta();}
@@ -3963,7 +3962,7 @@ document.addEventListener('click',function(ev){
   else if(a==='segf'){S.fs=t.dataset.c;S.sx=null;pintar(false);}
   else if(a==='segx'){if(ev.target.closest('a'))return;S.sx=S.sx===t.dataset.id?null:t.dataset.id;segRep();}
   else if(a==='csvS'){libro('seguimiento');}
-  else if(a==='terrG'){var tc=t.dataset.c;S.ocupado=true;rpc('pil_coordinacion_territorio_guardar',{p_clave:S.token,p_ciudad:tc,p_nombre:document.getElementById('tn'+tc).value,p_correo:document.getElementById('tm'+tc).value,p_celular:document.getElementById('tc'+tc).value}).then(function(){S.terrs=null;toast('Coordinador de '+tc+' guardado.');},function(e){toast(e.message);}).then(function(){S.ocupado=false;terrs();});}
+  else if(a==='terrG'){var tc=t.dataset.c;S.ocupado=true;rpc('pil_coordinacion_territorio_guardar',{p_clave:S.token,p_ciudad:tc,p_nombre:document.getElementById('tn'+tc).value,p_correo:document.getElementById('tm'+tc).value,p_celular:document.getElementById('tc'+tc).value}).then(function(){S.terrs=null;toast('Coordinador de '+tc+' guardado.');},function(e){toast(e.message,true);}).then(function(){S.ocupado=false;terrs();});}
   else if(a==='voz'){S.vozAb=!S.vozAb;pintar(false);}
   else if(a==='csvC'){libro('consultores');}
   else if(a==='csvE'){libro('seguimiento');}
@@ -3991,7 +3990,7 @@ app.addEventListener('input',function(ev){var t=ev.target;
   else if(t.id==='buscaV'){S.evf.q=t.value;S.evf.max=36;evRepinta();}
   else if(t.id==='buscaS'){S.qs=t.value;segRep();}});
 document.addEventListener('paste',function(ev){if(S.modo!=='consultor'||S.v.c!=='sesion'||!S.D)return;var fs=(ev.clipboardData||{}).files;if(!fs||!fs.length)return;var e=emp();if(e.sesiones[S.v.n].estado!=='pendiente')return;ev.preventDefault();var n=S.v.n+1,copia=Array.prototype.slice.call(fs);accion(guardarYa().then(function(){return subir(copia,'consultor',e,n);}),false);});
-document.getElementById('fotoIn').addEventListener('change',function(ev){var t=ev.target;if(!t.files.length)return;var ff=t.files[0];t.value='';fotoPerfil(ff).then(function(d){return accion(rpc('pil_consultor_foto',{p_token:S.token,p_foto:d}),false);}).then(function(){if(!S.msg)toast('Foto guardada.');},function(e){toast(e.message);});});
+document.getElementById('fotoIn').addEventListener('change',function(ev){var t=ev.target;if(!t.files.length)return;var ff=t.files[0];t.value='';fotoPerfil(ff).then(function(d){return accion(rpc('pil_consultor_foto',{p_token:S.token,p_foto:d}),false);}).then(function(){if(!S.msg)toast('Foto guardada.');},function(e){toast(e.message,true);});});
 window.addEventListener('beforeunload',function(){if(tGuard||tReco||tNove)guardarYa().catch(function(){});});
 /* arranque */
 function arrancar(){var hsh=location.hash.replace(/^#/,''),m=/^(c|e|t|j|s|v|g)=([0-9a-zA-Z_-]{8,80})$/.exec(hsh);vistaToma(hsh);S.jefe=m&&m[1]==='g'?m[2]:null;S.jd=null;S.jdT=0;S.solo=!!(m&&m[1]==='v');document.body.classList.toggle('solo',S.solo);S.D=null;S.tu=null;S.clave0=null;S.msg='';S.v={c:'lista',eid:null,n:0,cid:null,diag:null,falta:null};
