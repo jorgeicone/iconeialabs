@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v9/0EFmaAg1bCJTsr4I1WLlM4PIkiGtKqN93EgZiiTk='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co https://api.open-meteo.com wss://api.elevenlabs.io; img-src 'self' data: blob: https://thumb.wikimedia.org https://upload.wikimedia.org; font-src data:; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uAqbBKP2ZwXdl0s5MzAp/uM9LjdUCQPdGcZMh9NqBTw='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co https://api.open-meteo.com wss://api.elevenlabs.io; img-src 'self' data: blob: https://thumb.wikimedia.org https://upload.wikimedia.org; font-src data:; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Tablero del viaje | ICONEialabs</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050d1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050d1f'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%2300d4ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viaje"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -290,15 +290,19 @@ body:has(.tri) .guia{display:none}.tfase{position:sticky;top:66px;z-index:4;disp
 .aro{display:grid;place-items:center;width:min(66px,17vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#ffffff26 0);margin-bottom:3px}.aro .cara{width:calc(100% - 10px);height:calc(100% - 10px);font-size:24px;border:2px solid var(--s1);box-sizing:border-box}
 .sec.mia{border:2px solid var(--or);scroll-margin-top:70px;margin-bottom:16px}.sec.mia[hidden]{display:none}.mia .cab{grid-template-columns:48px 1fr auto 20px}.mia .cab .cara{width:48px;height:48px;font-size:20px}.rapq{width:100%;margin:4px 0 6px;justify-content:center;text-align:center}
 .mia .seg{display:none}
+/* quién entró */
+.holac{margin:0 0 14px;text-align:center}.holac[hidden]{display:none}.hol{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border-radius:22px;background:linear-gradient(100deg,#10306b,#3a1d7a);text-align:left;box-shadow:0 10px 26px #0006;font-family:inherit}.hol .aro{width:62px;margin:0;flex:none}.hol .aro .cara{border-color:#1c2c69}.htx{flex:1;min-width:0;display:grid;gap:2px}.htx b{font:800 24px/1.1 Bricolage,system-ui;letter-spacing:-.02em}.htx small{font-size:15px;color:#d3ddf5}.holac .lk{font-size:14px;min-height:40px}
+.quienes .cadag{width:min(560px,100%)}.quienes .cadag b{font-size:16px}@media(max-width:480px){.quienes .cadag{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}.quienes .aro{width:88px}}
 </style></head><body>
 <main id="puerta" class="puerta" hidden>
   <div class="cielo" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wm">ICONE<span>ialabs</span></div>
   <div><h1 id="ptit" class="tit">Tablero del viaje</h1><p id="ptxt"></p></div>
   <form id="entrar" hidden>
-    <label class="c">Clave<input class="campo" id="clave" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required maxlength="72"></label>
+    <label class="c">Tu nombre<input class="campo" id="nombre" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="80"></label>
+    <label class="c">Clave de la familia<input class="campo" id="clave" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required maxlength="72"></label>
     <button type="button" class="mirar">Ver la clave</button>
-    <button class="cta" type="submit">Abrir el tablero</button>
+    <button class="cta" type="submit">Entrar</button>
   </form>
   <form id="crear" hidden>
     <label class="c">Clave nueva, de 8 caracteres o más<input class="campo" id="nueva" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required maxlength="72"></label>
@@ -363,12 +367,12 @@ let codigo = (location.hash.match(/^#activar=([A-Za-z0-9]{20,})$/) || [])[1] || 
 if (codigo) history.replaceState(null, '', location.pathname + location.search);
 let token = ls.get('token');
 const MSJ = { clave: 'Esa clave no es. Revísala y vuelve a intentar.', espera: 'Hubo demasiados intentos. Espera 15 minutos y vuelve a probar.', sin_clave: 'Este tablero todavía no tiene clave. Abre el enlace de activación para crearla.',
-  enlace: 'Este enlace ya se usó o se venció. Pídele a Claude uno nuevo.', debil: 'Usa al menos 8 caracteres y que no sean solo números.', distintas: 'Las dos claves no coinciden.', red: 'No hay conexión. Revisa la señal y vuelve a intentar.' };
+  enlace: 'Este enlace ya se usó o se venció. Pídele a Claude uno nuevo.', debil: 'Usa al menos 8 caracteres y que no sean solo números.', distintas: 'Las dos claves no coinciden.', nombre: 'La clave está bien, pero no reconozco ese nombre. Escribe tu primer nombre.', red: 'No hay conexión. Revisa la señal y vuelve a intentar.' };
 function verPuerta(msj) {
   tablero.hidden = true; puerta.hidden = false;
   $('#entrar').hidden = !!codigo; $('#crear').hidden = !codigo;
   $('#ptit').textContent = codigo ? 'Crea tu clave' : 'Tablero del viaje';
-  $('#ptxt').textContent = codigo ? 'Con esta clave van a abrir el tablero en todos los celulares y computadores. Guárdala bien: nadie más la ve.' : 'Escribe la clave para abrirlo.';
+  $('#ptxt').textContent = codigo ? 'Con esta clave van a abrir el tablero en todos los celulares y computadores. Guárdala bien: nadie más la ve.' : 'Entra con tu nombre y la clave de la familia.';
   $('#perr').textContent = msj || '';
   // Avisa de una vez si no hay conexión, antes de que escriban la clave.
   if (!msj) rpc('leer', { p_token: '' }).catch(() => { if (!puerta.hidden && !$('#perr').textContent) $('#perr').textContent = MSJ.red; });
@@ -377,15 +381,15 @@ async function enviarPuerta(ev, fn, args, f) {
   const b = $('.cta', f); b.disabled = true; $('#perr').textContent = '';
   try { const r = await rpc(fn, args);
     if (!r.ok) { $('#perr').textContent = MSJ[r.error] || MSJ.red; return; }
-    codigo = null; token = r.token; ls.set('token', token); f.reset(); await abrir();
+    codigo = null; token = r.token; ls.set('token', token); if (r.quien) soy(r.quien, true); f.reset(); await abrir();
   } catch (e) { $('#perr').textContent = MSJ.red; } finally { b.disabled = false; }
 }
-$('#entrar').addEventListener('submit', e => { e.preventDefault(); enviarPuerta(e, 'entrar', { p_tablero: TAB, p_clave: $('#clave').value }, e.target); });
+$('#entrar').addEventListener('submit', e => { e.preventDefault(); enviarPuerta(e, 'entrar_nombre', { p_tablero: TAB, p_nombre: $('#nombre').value, p_clave: $('#clave').value }, e.target); });
 $('#crear').addEventListener('submit', e => { e.preventDefault(); const a = $('#nueva').value;
   if (a !== $('#otra').value) { $('#perr').textContent = MSJ.distintas; return; }
   if (a.length < 8 || /^\d+$/.test(a)) { $('#perr').textContent = MSJ.debil; return; }
   enviarPuerta(e, 'activar', { p_tablero: TAB, p_codigo: codigo, p_clave: a }, e.target); });
-document.querySelectorAll('.mirar').forEach(b => b.addEventListener('click', () => { const c = b.closest('form').querySelectorAll('.campo'); const v = c[0].type === 'password';
+document.querySelectorAll('.mirar').forEach(b => b.addEventListener('click', () => { const c = [...b.closest('form').querySelectorAll('.campo')].filter(i => i.id !== 'nombre'); const v = c[0].type === 'password';
   c.forEach(i => i.type = v ? 'text' : 'password'); b.textContent = v ? 'Ocultar la clave' : 'Ver la clave'; }));
 
 /* ---------- estado y cola sin señal ---------- */
@@ -627,14 +631,14 @@ function climaPinta() { const viejo = clima && Date.now() - clima.cuando > 432e5
 
 /* ========== inicio ========== */
 let tic, pase, iPort = 0; const VELO = 'linear-gradient(#050d1f00 25%,#050d1fd9 88%)', VELOI = 'linear-gradient(90deg,#050d1fe6 12%,#050d1f59 78%)';
-function inicio() { const d = D.datos, c = $('#vinicio'); clearInterval(pase); const P = (d.portada || []).filter(foto);
+function inicio() { const d = D.datos, c = $('#vinicio'); delete firmas.hola; clearInterval(pase); const P = (d.portada || []).filter(foto);
   const cap = P.map((id, i) => { const n = fondo(el('div', { class: 'capa' + (i ? '' : ' on') }), id); return n; }); iPort = 0;
   const cre = el('button', { type: 'button', class: 'cred', onclick: () => abreVisor(P, iPort) }); const pon = () => { cre.textContent = P.length ? foto(P[iPort]).t : ''; }; pon();
   if (P.length > 1) pase = setInterval(() => { if (document.hidden || vista !== 'inicio' || quieto()) return; cap[iPort].classList.remove('on'); iPort = (iPort + 1) % P.length; cap[iPort].classList.add('on'); pon(); }, 6000);
   const can = perrito('perro'), glo = el('p', { class: 'globo', role: 'status', texto: d.mascota ? d.mascota.frases[0] : '' }); let uf = 0;
   const bper = el('button', { type: 'button', class: 'bperro', 'aria-label': d.mascota ? `Tocar a ${d.mascota.nombre}` : 'Tocar', onclick: () => { suena.ladra(); vibra([20, 60, 20]); can.classList.remove('brinca'); void can.offsetWidth; can.classList.add('brinca'); uf = (uf + 1 + Math.random() * (d.mascota.frases.length - 1) | 0) % d.mascota.frases.length; glo.textContent = d.mascota.frases[uf]; const q = deTripula(d.mascota.nombre); if (q) glo.textContent = VZ.por[VZ.n]?.t || glo.textContent; } }, can);
   c.replaceChildren(el('div', { class: 'portada' }, ...cap, el('div', { class: 'velo' }), el('div', { class: 'env pt' }, el('p', { class: 'antes', id: 'antes' }), el('h1', { class: 'gran', texto: D.titulo }), el('div', { id: 'cuenta', class: 'cuenta', role: 'timer' }), P.length ? cre : '')),
-    el('div', { class: 'env ini' }, el('div', { id: 'ahora', class: 'ahora', hidden: true }), d.mascota ? el('div', { class: 'mas' }, bper, glo) : '',
+    el('div', { class: 'env ini' }, el('div', { id: 'hola', class: 'holac', hidden: true }), el('div', { id: 'ahora', class: 'ahora', hidden: true }), d.mascota ? el('div', { class: 'mas' }, bper, glo) : '',
       el('div', { class: 'fichas' }, el('button', { type: 'button', class: 'ficha f1', onclick: () => ver('listas') }, el('div', { id: 'anillo', class: 'anillo' }), el('span', {}, el('b', { id: 'mlis' }), el('small', { id: 'mlis2' }))), fondoAr(el('div', { class: 'ficha f2', id: 'mclima', hidden: true }), 'p_frio', VELOI), fondoAr(el('button', { type: 'button', class: 'ficha f3', onclick: () => ver('gastos') }, el('b', { id: 'mgas' }), el('small', { id: 'mgas2' })), 'g_alcancia', 'linear-gradient(90deg,#0d3a2c 44%,#0d3a2c00 80%)')),
       el('div', { id: 'acine' }), el('h2', { class: 'sub', texto: 'El viaje, día por día' }), el('div', { class: 'tira' }, ...(d.agenda || []).map((x, i) => { const b = el('button', { type: 'button', class: 'polar', style: `--c:${x.color || '#00d4ff'};--g:${[-2.2, 1.6, -1, 2.3, -1.7, 1.2][i % 6]}deg`, onclick: () => { ver('dias'); irDia(i, false); } }, el('span', { class: 'pf' }, x.fotos && img(x.fotos[0], { loading: 'lazy' })), el('b', { texto: mayus(fmt(x.fecha, { weekday: 'short', day: 'numeric' })) }), el('span', { class: 'pt2', texto: x.titulo })); return b; })),
       el('h2', { class: 'sub', texto: 'Empiecen por aquí' }), el('div', { class: 'acc' }, fondoAr(el('button', { type: 'button', class: 'aruta', onclick: () => ver('ruta') }, el('b', { texto: 'Manejar la ruta' }), el('small', { texto: 'Peajes, paradas y horas' })), 'j_ruta', VELO), fondoAr(el('button', { type: 'button', class: 'ajueg', onclick: () => ver('jugar') }, el('b', { texto: 'Jugar' }), el('small', { texto: 'Bingo, trivia y carrera' })), 'j_carrera', VELO)), tripulacion(), el('div', { id: 'inst', class: 'inst' }))); pintaInst(); pintaCine();
@@ -651,7 +655,7 @@ function late() { const c = $('#cuenta'); if (!c || !D || vista !== 'inicio' || 
 const enCuanto = m => m < 1 ? 'ya' : m < 60 ? `en ${Math.ceil(m)} min` : `en ${m / 60 | 0} h ${Math.round(m % 60)} min`;
 const mapas = h => h.m ? el('span', { class: 'mapas' }, el('a', { class: 'bt', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.m), target: '_blank', rel: 'noopener noreferrer', texto: 'Mapa' }), el('a', { class: 'bt', href: 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent(h.m), target: '_blank', rel: 'noopener noreferrer', texto: 'Waze' })) : '';
 const anillo = (p, n = 58, w = 7, c = 'var(--cyan)') => `<svg viewBox="0 0 ${n} ${n}" width="${n}" height="${n}"><circle cx="${n / 2}" cy="${n / 2}" r="${(n - w) / 2}" fill="none" stroke="#ffffff22" stroke-width="${w}"/><circle cx="${n / 2}" cy="${n / 2}" r="${(n - w) / 2}" fill="none" stroke="${p > 0 ? c : 'none'}" stroke-width="${w}" stroke-linecap="round" pathLength="100" stroke-dasharray="${p > 0 ? Math.max(p, 1) : 0} 100" transform="rotate(-90 ${n / 2} ${n / 2})"/></svg>`;
-function mini() { if (!$('#mlis') || !D) return; const V = visibles(), h = V.filter(p => p.estado === 'hecho').length, p = V.length ? h / V.length * 100 : 0; $('#anillo').innerHTML = anillo(p); $('#mlis').textContent = Math.round(p) + ' % listo'; $('#mlis2').textContent = `Faltan ${V.length - h} pendientes`; const b = D.datos.presupuesto, g = misGastos().reduce((s, x) => s + x.v, 0); const s = b && abierto(); $('#mgas').textContent = s ? pesos(b.total - g) : 'Gastos'; $('#mgas2').textContent = s ? (g ? 'quedan del presupuesto' : 'de presupuesto') : abierto() ? '' : D.gastos === 'crear' ? 'Falta crear la clave' : 'Con clave'; }
+function mini() { if (!$('#mlis') || !D) return; hola(); const V = visibles(), h = V.filter(p => p.estado === 'hecho').length, p = V.length ? h / V.length * 100 : 0; $('#anillo').innerHTML = anillo(p); $('#mlis').textContent = Math.round(p) + ' % listo'; $('#mlis2').textContent = `Faltan ${V.length - h} pendientes`; const b = D.datos.presupuesto, g = misGastos().reduce((s, x) => s + x.v, 0); const s = b && abierto(); $('#mgas').textContent = s ? pesos(b.total - g) : 'Gastos'; $('#mgas2').textContent = s ? (g ? 'quedan del presupuesto' : 'de presupuesto') : abierto() ? '' : D.gastos === 'crear' ? 'Falta crear la clave' : 'Con clave'; }
 
 /* ========== ruta ========== */
 let R = null, rAnda = false, rPlay = false, rUlt = 0, rVel = 0;
@@ -768,6 +772,13 @@ function recuerdo(id) { const p = punto(id), n = selN.get(id); clearTimeout(n?.t
 function sellos() { for (const [id, n] of selN) { const p = punto(id); n.v.hidden = !p; if (!p) { n.ta.hidden = true; continue; } const s = p.estado === 'hecho'; n.li.classList.toggle('vivido', s); n.v.setAttribute('aria-pressed', s); n.v.textContent = s ? '¡Vivido!' : 'Ya lo vivimos'; n.ta.hidden = !s && !p.observacion; if (document.activeElement !== n.ta && n.ta.value !== p.observacion) n.ta.value = p.observacion; } if (vista === 'dias') altoDia(); }
 function callar() { if (habla) { window.speechSynthesis?.cancel(); calla(); habla.classList.remove('on'); habla.lastChild.textContent = 'Escuchar'; habla = null; } }
 function leerDia(x, b) { if (habla === b) { callar(); return; } callar(); const gr = 'd' + (D.datos.agenda.indexOf(x) + 1); if (VZ.b[gr]) { habla = b; b.classList.add('on'); b.lastChild.textContent = 'Parar'; dice(gr, { fin: () => { if (habla === b) callar(); } }); return; } const u = new SpeechSynthesisUtterance(`${fmt(x.fecha, { weekday: 'long', day: 'numeric', month: 'long' })}. ${x.titulo}. ` + x.horas.map(h => (h.hora ? h.hora.replace('AM', 'de la mañana').replace('12:', '12 y ').replace('PM', 'de la tarde') + ', ' : '') + h.texto).join('. ')); u.lang = 'es-CO'; u.rate = 1.02; const vs = speechSynthesis.getVoices(), v = vs.find(v => /es[-_]CO/i.test(v.lang)) || vs.find(v => /es[-_](US|MX|419)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)); if (v) u.voice = v; habla = b; b.classList.add('on'); b.lastChild.textContent = 'Parar'; u.onend = u.onerror = () => { if (habla === b) callar(); }; speechSynthesis.speak(u); }
+
+/* ========== quién entró ========== */
+let yo = ls.get('yo'), recien = false; function soy(n, nuevo) { yo = n; ls.set('yo', n); dueno = n; ls.set('dueno', n); quien = n; ls.set('quien', n); recien = !!nuevo; }
+function bienvenida() { const F = D.datos.familia || []; if (!F.length || tablero.hidden) return; if (!F.includes(yo)) { if (!visor.open) preguntaQuien(); return; } if (recien) { recien = false; aviso(`¡Hola, ${yo}! Tu lista ya está abierta en Listas.`, 'Verla', () => ver('listas')); confeti(60); } }
+function preguntaQuien() { visor.onkeydown = null; visor.replaceChildren(el('div', { class: 'rec quienes' }, el('h2', { texto: '¿Quién eres?' }), el('p', { texto: 'Toca tu foto. Se queda guardado en este celular.' }), el('div', { class: 'cadag' }, ...D.datos.familia.map(n => el('button', { type: 'button', 'data-de': n, onclick: () => { soy(n, true); visor.close(); pintar(); hola(); if (J) marcas(); bienvenida(); } }, el('span', { class: 'aro' }, redonda(n, 'cara')), el('b', { texto: n })))), yo ? el('button', { type: 'button', class: 'lk', texto: 'Cancelar', onclick: () => visor.close() }) : '')); visor.showModal(); }
+function hola() { const c = $('#hola'); if (!c) return; const F = D.datos.familia || []; c.hidden = !F.includes(yo); if (c.hidden) return; const s = D.secciones.find(x => x.titulo === yo && esDe(x.id)), P = s ? D.puntos.filter(p => p.seccion === s.id) : [], h = P.filter(p => p.estado === 'hecho').length, t = P.length;
+  siCambia('hola', [yo, h, t], () => c.replaceChildren(el('button', { type: 'button', class: 'hol', onclick: () => { ver('listas'); if (s) { dueno = null; elegir(yo); } } }, el('span', { class: 'aro', style: `--p:${t ? h / t * 100 : 0}` }, redonda(yo, 'cara')), el('span', { class: 'htx' }, el('b', { texto: `¡Hola, ${yo}!` }), el('small', { texto: !t ? 'Bienvenida la tripulación' : h === t ? 'Tu maleta está lista' : `Has empacado ${h} de ${t} cosas` })), svg('M6 3l5 5-5 5', 20)), el('button', { type: 'button', class: 'lk', texto: `No soy ${yo}`, onclick: preguntaQuien }))); }
 
 /* ========== lo que lleva cada quien ========== */
 let dueno = ls.get('dueno'); const nomDe = id => D.secciones.find(s => s.id === id)?.titulo, esDe = id => id.startsWith('de-') || !id.startsWith('x-') && (D.datos.familia || []).includes(nomDe(id));
@@ -1108,7 +1119,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && PI?
 
 $('#salir').addEventListener('click', async () => { document.activeElement?.blur?.(); await vaciar();
   if (cola.length) { aviso('Hay cambios sin enviar; espera a tener señal', 'Entendido', () => {}); return; }
-  const t = token; token = null; ['token', 'datos', 'cola', 'abiertas', 'filtro', 'vista', 'clima', 'marca', 'caras', 'dueno'].forEach(k => ls.set(k, null)); D = null; try { await rpc('salir', { p_token: t }); } catch {} location.reload(); });
+  const t = token; token = null; ['token', 'datos', 'cola', 'abiertas', 'filtro', 'vista', 'clima', 'marca', 'caras', 'dueno', 'yo', 'quien'].forEach(k => ls.set(k, null)); D = null; try { await rpc('salir', { p_token: t }); } catch {} location.reload(); });
 
 let reloj;
 async function abrir() {
@@ -1117,7 +1128,7 @@ async function abrir() {
   await leer();
   if (token && D) mostrar(); else if (token && !D) verPuerta(MSJ.red);
 }
-function mostrar() { if (tablero.hidden) { if (!ls.get('abiertas') && D.secciones[0]) abiertas.add(D.secciones[0].id); puerta.hidden = true; tablero.hidden = false; pintar(); ver(vista); } decirEstado(); clearInterval(reloj); reloj = setInterval(() => { if (!document.hidden) leer(); }, 20000); }
+function mostrar() { if (tablero.hidden) { if (!ls.get('abiertas') && D.secciones[0]) abiertas.add(D.secciones[0].id); puerta.hidden = true; tablero.hidden = false; pintar(); ver(vista); setTimeout(bienvenida, 500); } decirEstado(); clearInterval(reloj); reloj = setInterval(() => { if (!document.hidden) leer(); }, 20000); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && token) leer(); else editando.forEach(guardaObs); });
 addEventListener('online', () => token && leer()); addEventListener('pagehide', () => editando.forEach(guardaObs));
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => {});
