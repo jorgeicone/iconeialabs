@@ -1,7 +1,7 @@
 // Guarda la página y las fotos, para abrirlas sin señal. Los datos viven en el equipo de quien entró con la clave.
-const C = 'viaje-v3', F = 'viaje-fotos-v1';
+const C = 'viaje-v4', F = 'viaje-fotos-v1', A = 'viaje-arte-v1';
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.add('./')).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('viaje-') && k !== C && k !== F).map(k => caches.delete(k)))).then(() => clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('viaje-') && k !== C && k !== F && k !== A).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.destination === 'image' && u.hostname.endsWith('.wikimedia.org')) {
