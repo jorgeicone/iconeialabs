@@ -842,7 +842,7 @@ function pintarMias(app){
   const fuera=Object.keys(BLOQUES).some(id=>(BLOQUES[id].campos||[]).length && !enPDF(id,BLOQUES[id]));
   let h='<div class="solo-print">'+(CLIENTE?'<div class="cli">'+esc(CLIENTE)+'</div>':'')+
         '<div class="n">'+esc((PAR&&PAR.nombre)||'')+'</div>'+
-        '<div class="m">'+esc((document.title||'').trim()||(SES&&SES.titulo)||'')+' · '+hoy+'</div></div>'+
+        '<div class="m">'+esc((document.title||'').trim()||(SES&&SES.titulo)||'')+' · '+hoy+'</div>'+(window.CODUP?'<div class="m">'+esc(CODUP.e)+' · Código único '+esc(CODUP.c)+'</div>':'')+'</div>'+
         '<div class="kick">Tu cuaderno</div><h1>Lo que has escrito hoy</h1>'+
         '<p class="intro">'+(SES&&SES.estado!=='abierta'?'Esta clase ya terminó. Aquí queda lo que escribiste; con <b>Guardar PDF</b> te lo llevas al celular.':'Todo queda guardado con tu nombre. Vuelve a esta dirección cuando quieras y lo encuentras. Con <b>Guardar PDF</b> te lo llevas al celular.')+
         (fuera?' La evaluación y las pruebas no salen aquí ni en tu PDF.':'')+'</p>';
@@ -873,7 +873,7 @@ function pintarMias(app){
 
 function descargarPDF(){
   if(!viendoMias){ viendoMias=true; $('#mine').textContent='Volver'; pintar(); }
-  setTimeout(()=>window.print(),350);
+  const t0=Date.now();(function va(){if(window.codEspera&&codEspera()&&Date.now()-t0<2600)return setTimeout(va,150);setTimeout(()=>window.print(),350);})();
 }
 
 /* auto-entrada si ya estuvo aquí */
@@ -1070,6 +1070,16 @@ function descargarPDF(){
   function nombre(){try{return (typeof PAR!=='undefined'&&PAR&&PAR.nombre)||'';}catch(e){return '';}}
   function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function visto(c){try{return sessionStorage.getItem('kaut_'+c)==='1';}catch(e){return false;}}
+  /* código único de la empresa para el encabezado del PDF; también con la sesión ya cerrada. Si la red falla, vuelve a intentar cada vez más espaciado */
+  var fin=false,cv=false,fa=0,prox=0;
+  async function codUp(){
+    if(window.CODUP||fin||cv||Date.now()<prox||!document.body.classList.contains('dentro'))return;var c=codigo();if(!c)return;cv=true;
+    try{window.CODUP=JSON.parse(sessionStorage.getItem('kcu_'+c));}catch(e){}
+    if(!window.CODUP){var bien=false;try{var r=await sb.rpc('pil_kit_aut_estado',{p_codigo:c});if(!r.error){bien=fin=true;if(r.data&&r.data.cod_up){window.CODUP={e:r.data.empresa,c:r.data.cod_up};try{sessionStorage.setItem('kcu_'+c,JSON.stringify(CODUP));}catch(e){}}}}catch(e){}if(!bien)prox=Date.now()+Math.min(30000,1500*Math.pow(2,fa++));}
+    cv=false;if(window.CODUP&&viendoMias)pintar();
+  }
+  window.codEspera=function(){if(window.CODUP||fin||!codigo())return false;codUp();return true;};
+  addEventListener('online',function(){fa=0;prox=0;});
   async function revisar(){
     if(hecho||mostrando||!document.body.classList.contains('dentro')||document.body.classList.contains('cerrada'))return;
     var c=codigo();if(!c||visto(c))return;hecho=true;
@@ -1096,7 +1106,7 @@ function descargarPDF(){
         d.querySelector('.kc').innerHTML='<h2>¡Listo, gracias!</h2><p>'+(b.dataset.g==='1'?'Quedó registrada tu autorización de datos y de grabación.':'Quedó registrada tu autorización de datos. Tus sesiones no se graban.')+' Puedes cambiarla cuando quieras en el panel de tu empresa.</p><div class="row"><button class="btn" data-g="x">Seguir con la sesión</button></div>';
       }catch(e){b.disabled=false;er.textContent=(e&&e.message)||'No se pudo guardar. Intenta de nuevo.';}});
   }
-  setInterval(revisar,2500);
+  setInterval(revisar,2500);setInterval(codUp,700);
 })();
 </script>
 </body>
