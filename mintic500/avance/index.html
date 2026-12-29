@@ -14,8 +14,8 @@
 <meta property="og:description" content="Empresas, consultores y ritmo al cierre del 15 de enero de 2027. Ingenieros de Marketing S.A.S. en alianza con ICONEialabs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iconeialabs.com/mintic500/avance/">
-<meta property="og:image" content="https://iconeialabs.com/mintic500/avance/img/og.jpg?v=3">
-<meta property="og:image:secure_url" content="https://iconeialabs.com/mintic500/avance/img/og.jpg?v=3">
+<meta property="og:image" content="https://iconeialabs.com/mintic500/avance/img/og.jpg?v=4">
+<meta property="og:image:secure_url" content="https://iconeialabs.com/mintic500/avance/img/og.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -418,9 +418,8 @@ section[id]{scroll-margin-top:70px}
 /*cal-fin*/
 .sesn{display:grid;gap:10px}.sr .h{display:flex;gap:10px;align-items:baseline}.sr .h b{white-space:nowrap;flex:none;font-family:var(--disp);font-size:16px}.sr .h span{color:var(--mut);font-size:13.5px}.sr .bar{height:8px;border-radius:6px;background:#ffffff14;margin:6px 0 4px;overflow:hidden}.sr .bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#7be0a4);border-radius:6px}.sr .ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.sr .ft em{font-style:normal;font-weight:800;color:var(--tx)}.hit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.hit div{background:#0d1838;border:1px solid #1d2b57;border-radius:16px;padding:12px}.hit b{display:block;font:800 30px var(--disp)}.hit span{font-size:13px;color:var(--mut)}
 </style>
-</head>
+<style id="camara-primero">.brx{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);margin-bottom:16px}.brx .bmain,.brx .bgrp{display:flex;align-items:center;gap:14px}.brx .ccce{height:44px;width:auto;display:block}.brx .bsep{width:1px;height:34px;background:rgba(255,255,255,.22)}.brx .bx2 small{display:block;font-size:12px;color:#b9c6e2}.brx .mintic{font-weight:800;font-size:19px;color:#fff}.brx .mintic em{font-style:normal;color:#7fe3ff}.brx .bgrp{gap:7px}.brx .bgrp small{font-size:12px;font-weight:700;color:#b9c6e2}.brx .bgrp img{height:22px;width:auto;border-radius:5px;background:#fff;padding:1px}@media(max-width:560px){.brx .ccce{height:34px}.brx .bmain{gap:10px}}</style></head>
 <body>
-<div class="w mkb" style="display:flex;justify-content:center;padding-top:14px;padding-bottom:0"><span style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 14px"><small style="font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#5f6c84">Entidad ejecutora</small><img src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" style="height:30px;width:auto"></span></div>
 <div class="w" id="app"></div>
 <div class="tip" id="tip"></div>
 <script>
@@ -617,7 +616,7 @@ function vHoyAcc(){var D=S.D,s=D.sesiones||{};var o='<div class="hoyac">'+(D.ciu
   if(s.proxima)o+='<div class="prox">Próxima sesión del programa: <b>'+h(hora(s.proxima))+'</b> (hora de Colombia).</div>';
   return o+'<div class="prox" style="border-color:#7fe3ff55;background:linear-gradient(90deg,#1fa9cc1f,transparent)">Cierre del programa: <b>viernes 15 de enero de 2027</b> · '+(dq()===1?'queda solo hoy':dq()?'quedan '+dq()+' días, contando hoy':'cerrado')+'.</div>'+(dq()?'<p class="nota">Cada ciudad redondea hacia arriba, por eso la suma por ciudad puede pasar en uno el total del programa.</p>':'');}
 
-var HDR='<header class="top"><div class="duo"><div class="pl"><img src="img/imk.png" alt="Ingenieros de Marketing S.A.S."><div><b>Ingenieros de Marketing S.A.S.</b></div></div><span class="al">en<br>alianza<br>con</span><div class="pl ic"><img src="img/icone.png" alt="ICONEialabs"><div><b aria-label="ICONEialabs">ICONE<em>ialabs</em></b></div></div></div></header>';
+var HDR='<header class="brx"><div class="bmain"><img class="ccce" src="../supervision/img/ccce-blanco.png" alt="Cámara Colombiana de Comercio Electrónico"><span class="bsep"></span><span class="bx2"><small>Programa convocado por</small><span class="mintic">Min<em>TIC</em></span></span></div><div class="bgrp"><small>Implementan</small><img src="img/imk.png" alt="Ingenieros de Marketing S.A.S."><small>y</small><img src="img/icone.png" alt="ICONEialabs"></div></header>';
 var PIE='<footer class="pie"><span>Piloto de apropiación y adaptación tecnológica para la activación comercial digital · para la Cámara Colombiana de Comercio Electrónico</span><span class="sg">© 2026 Ingenieros de Marketing S.A.S. en alianza con ICONEialabs · Ing. Jorge Hugo Pérez Gaona. Todos los derechos reservados.</span><span class="sg">ICONEialabs · Método ICONE — Estrategia · Sistemas · Resultados · Ing. Jorge Hugo Pérez Gaona · www.iconeialabs.com</span></footer>';
 var INI='2026-12-10';
 var SNOM=["Diagnóstico y ruta", "Landing y botón de pago", "Marketplace, pagos y entrega", "Gestión financiera y activación", "Seguimiento y cierre", "Cierre de quienes hicieron la 5 antes del 21 dic o durante el cambio de esquema"];
