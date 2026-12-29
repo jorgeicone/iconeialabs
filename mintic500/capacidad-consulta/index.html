@@ -39,7 +39,7 @@ h1 span{background:linear-gradient(90deg,#7fe3ff,#b9a2ff 60%,#ffb46b);-webkit-ba
 .vivo{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:99px;background:#2fbf711a;color:#7fe0a8;font-weight:700;font-size:12px}
 .vivo i{width:8px;height:8px;border-radius:50%;background:#2fbf71;animation:pu 1.8s infinite}
 @keyframes pu{0%{box-shadow:0 0 0 0 #2fbf71aa}70%{box-shadow:0 0 0 9px #2fbf7100}100%{box-shadow:0 0 0 0 #2fbf7100}}
-.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.hero{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
 .k{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);border-radius:18px;padding:16px 18px}
 .k b{display:block;font:800 clamp(30px,4.4vw,46px)/1 var(--disp);letter-spacing:-.02em}
 .k:first-child b{color:#7fe3ff}.k span{display:block;margin-top:6px;color:var(--mut);font-size:13px}
@@ -88,7 +88,8 @@ h3{font:800 20px var(--disp);margin:30px 0 10px}h3 small{font:600 13px var(--txt
 <body><div class="w">
 <header class="brx"><div class="bmain"><img class="ccce" src="../supervision/img/ccce-blanco.png" alt="Cámara Colombiana de Comercio Electrónico"><span class="bsep"></span><span class="bx2"><small>Programa convocado por</small><span class="mintic">Min<em>TIC</em></span></span></div><div class="bgrp"><small>Implementan</small><img src="img/imk.png" alt="Ingenieros de Marketing S.A.S."><small>y</small><img src="img/icone.png" alt="ICONEialabs"></div></header>
 <h1>Compromiso por <span>ciudad</span></h1>
-<div class="sub"><span class="cons">VISTA DE CONSULTA</span><span>Piloto de apropiación y adaptación tecnológica para la activación comercial digital · cuántas empresas dijeron poder atender los consultores de cada ciudad hasta el sábado 19 de diciembre</span></div>
+<div class="sub"><span class="cons">REGISTRO HISTÓRICO · CORTE DEL 15 DE DICIEMBRE</span><span>Piloto de apropiación y adaptación tecnológica para la activación comercial digital · cuántas empresas dijeron poder atender los consultores de cada ciudad hasta el sábado 19 de diciembre</span></div>
+<div class="nota" style="margin:16px 0 18px"><b>No es el estado actual del programa.</b> Muestra lo que cada consultor dijo que podía atender al comenzar, con corte del 15 de diciembre de 2026. Desde entonces se asignaron consultores a casi todas las empresas.</div>
 <main id="m"></main>
 <div class="nota"><b>Cómo se lee.</b> Cada consultor registró su capacidad en el entrenamiento del sábado 12 de diciembre (y algunos después, desde el kit). Cuando alguien dio un rango, por ejemplo «2 a 3», se cuenta el número menor. «Sin respuesta» significa que no registró su capacidad. Corte: 15 de diciembre de 2026, 9:45 a. m.. Esta vista no muestra datos de contacto.</div>
 <footer class="pie"><span>Piloto de apropiación y adaptación tecnológica para la activación comercial digital · Cámara Colombiana de Comercio Electrónico · Vista de solo consulta</span><span>© 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados.</span></footer>
@@ -102,9 +103,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 function pinta(){
  var tot=0,res=0;Object.keys(ciu).forEach(function(c){tot+=ciu[c].s;res+=ciu[c].r});
- var h='<section class="hero"><div class="k"><b>'+tot+'</b><span>empresas de capacidad comprometida, de 500</span></div><div class="k"><b>'+Math.round(tot*100/500)+' %</b><span>de la meta cubierta con lo comprometido</span></div><div class="k"><b>'+res+' / '+TOTAL+'</b><span>consultores registraron su capacidad</span></div><div class="k"><b>'+Math.max(0,500-tot)+'</b><span>empresas sin consultor comprometido</span></div></section>';
+ var h='<section class="hero"><div class="k"><b>'+tot+'</b><span>empresas que dijeron poder atender, al 15 de diciembre</span></div><div class="k"><b>'+res+' / '+TOTAL+'</b><span>consultores registraron su capacidad</span></div></section>';
  h+='<section class="ciud">'+Object.keys(META).map(function(c){var z=ciu[c],p=Math.min(100,Math.round(z.s*100/META[c]));
-  return '<div class="cc" style="background-image:url('+FOTO[c]+')"><h2>'+c+'</h2><div class="big">'+z.s+' <small>de capacidad comprometida · meta '+META[c]+'</small></div><div class="bar"><i style="width:'+p+'%"></i></div><p>'+z.r+' de '+z.n+' consultores registraron · faltan '+Math.max(0,META[c]-z.s)+' para la meta</p><p>No son las empresas recibidas de la Cámara.</p></div>'}).join('')+'</section>';
+  return '<div class="cc" style="background-image:url('+FOTO[c]+')"><h2>'+c+'</h2><div class="big">'+z.s+' <small>de capacidad registrada</small></div><div class="bar"><i style="width:'+p+'%"></i></div><p>'+z.r+' de '+z.n+' consultores registraron su capacidad</p><p>No son las empresas recibidas de la Cámara.</p></div>'}).join('')+'</section>';
  document.getElementById('m').innerHTML=h;
 }
 pinta();
