@@ -69,7 +69,7 @@ function ents(d){return [["p1","v","Alistamiento (P1 a P5)","Plan operativo, equ
 ["p6","a","Base y vinculación (P6, P7)",d.base+" empresas de 500 · "+d.aut+" con autorización de datos; la selección la hace la Cámara"],
 ["p8","a","Diagnósticos y rutas (P8)",d.dxe+" de entrada · "+d.dxs+" de salida"],
 ["p9","a","Atención híbrida (P9)",d.horas.toLocaleString('es-CO')+" h con consultor de 2.500 · "+d.yeo+" h en YEO de 1.500"],
-["p10","a","Activaciones (P10)",d.s4+" activadas · "+d.s4f+" actas firmadas por las dos partes"],
+["p10","a","Activaciones (P10)",d.s4+" activadas · "+d.s4f+" actas aceptadas por las dos partes"],
 ["p11","a","Seguimiento y continuidad (P11)",d.s5+" cerraron sus sesiones · "+d.s6+" hicieron también la sesión 6, del esquema anterior"],
 ["p12","a","Transferencia (P12)","Paquete preliminar listo (Word y PDF); 2 sesiones de apropiación por fijar con la supervisión"],
 ["o10","a","Matriz de continuidad 24 meses (O10)","Matriz por empresa activada armada; se completa al cierre"],
@@ -81,7 +81,7 @@ function ents(d){return [["p1","v","Alistamiento (P1 a P5)","Plan operativo, equ
 function pinta(){const d=D,B=d.base;
 $('sub').textContent='Cifras en vivo de la plataforma · '+fh(d.ahora)+' · Cali '+d.cali+', Pereira '+d.pereira+', Manizales '+d.manizales+' · Fecha de los entregables finales por confirmar';
 $('base').textContent=B;$('basep').textContent='de 500 de la meta · '+pc(B,500)+' %';$('baseb').style.width=pc(B,500)+'%';
-$('kp').innerHTML=[[d.cer,'sesiones cerradas con registro'],[d.s4,'empresas activadas (sesión 4); '+d.s4f+' con acta firmada por las dos partes'],[d.s5,'empresas ya cerraron sus sesiones (sesión 5)'],[d.fut,'sesiones ya agendadas']].map(x=>'<div><b>'+x[0]+'</b><small>'+esc(x[1])+'</small></div>').join('');
+$('kp').innerHTML=[[d.cer,'sesiones cerradas con registro'],[d.s4,'empresas activadas (sesión 4); '+d.s4f+' con acta aceptada por las dos partes'],[d.s5,'empresas ya cerraron sus sesiones (sesión 5)'],[d.fut,'sesiones ya agendadas']].map(x=>'<div><b>'+x[0]+'</b><small>'+esc(x[1])+'</small></div>').join('');
 $('ruta').innerHTML=[["Con consultor asignado",d.cons],["Autorización de datos",d.aut],["Diagnóstico de entrada",d.dxe],["Sesión 1 agendada",d.s1],["Activadas (sesión 4)",d.s4],["Cerraron sus sesiones (5)",d.s5],["Con sesión 6 (esquema anterior)",d.s6],["Diagnóstico de salida",d.dxs]].map(([t,n])=>'<div class="row"><span class="t">'+t+'</span><span class="b"><i style="width:'+pc(n,B)+'%"></i></span><span class="n">'+n+' · '+pc(n,B)+' %</span></div>').join('');
 $('horas').innerHTML=[["Con consultor · meta 2.500 h",d.horas,2500],["En YEO · meta 1.500 h",d.yeo,1500]].map(([t,n,m])=>'<div class="row"><span class="t">'+t+'</span><span class="b"><i style="width:'+Math.max(1,pc(n,m))+'%"></i></span><span class="n">'+n.toLocaleString('es-CO')+' h · '+pc(n,m)+' %</span></div>').join('');
 const ob=d.obs||[];
