@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t118 -->
+<!-- vx:piloto500-22t119 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -5221,7 +5221,7 @@ function diaDatos(d){var R={ses:0,s5:0,act:0,ap:0,co:{},ci:{},P:{},J:[],nr:0};
   function ci(c){return R.ci[c]||(R.ci[c]={ab:0,aj:0,em:0,ses:0,s5:0,act:0,nr:0,nj:0});}
   (S.D.empresas||[]).forEach(function(e){if(ensD(e.nombre))return;var c=ci(e.ciudad);c.em++;(e.ses||[]).forEach(function(s,i){
     if(s.r&&diaB(s.r)===d){R.ses++;c.ses++;R.co[e.consultor_id||'']=(R.co[e.consultor_id||'']||0)+1;if(i===4){R.s5++;c.s5++;}}
-    if(s.cf&&diaB(s.cf)===d){R.act++;c.act++;}});});
+    if(s.cf&&s.ok!==false&&diaB(s.cf)===d){R.act++;c.act++;}});});
   (X.l||[]).forEach(function(x){if(ensD(x.empresa))return;var cx=ci(x.ciudad);if(x.estado==='coord')cx.ab++;if(x.estado==='jefe')cx.aj++;var V={};(x.pasos||[]).forEach(function(p){if(diaB(p.en)!==d||!/^(coordinador|apoyo|jefe)$/.test(p.r)||!/^(aprobar|devolver|escalar|no|aprobar_jefe|no_jefe|pedir_jefe)$/.test(p.a)||V[p.q+p.a])return;V[p.q+p.a]=1;if(/^aprobar/.test(p.a))R.ap++;var o={x:x,a:p.a,en:p.en};
     if(p.r==='jefe'){R.J.push(o);ci(x.ciudad).nj++;}else{(R.P[p.q]=R.P[p.q]||[]).push(o);R.nr++;ci(x.ciudad).nr++;}});});
   return R;}
