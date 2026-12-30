@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piloto de apropiación y adaptación tecnológica para la activación comercial digital · Presentación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c6152f'/%3E%3Ctext x='32' y='40' font-family='Arial' font-weight='800' font-size='22' fill='white' text-anchor='middle'%3E500%3C/text%3E%3C/svg%3E">
 <style>
 :root{--ink:#0b1533;--ink2:#33415f;--mut:#5b6886;--dim:#8a95ae;--line:#e3e8f2;--bg:#e9edf4;--w:#fff;
@@ -410,7 +410,7 @@ h3{font-size:30px;font-weight:700}
    <h1 class="rv" style="--d:1">500 unidades productivas <span class="hr">vendiendo y cobrando</span> en digital, con <span class="hl">inteligencia artificial</span></h1>
    <p class="lead rv" style="--d:1">Les mostramos la ruta de cada empresa, el trabajo de cada consultor y el tablero que ve el avance en vivo.</p>
    <div class="kpis rv" style="--d:1" data-fx="div"><div><b data-c="500">500</b><span>unidades productivas</span></div><div><b data-c="2500">2.500</b><span>sesiones con Meet</span></div><div><b data-c="4000">4.000</b><span>horas: 2.500 + 1.500 en YEO</span></div><div><b data-c="3">3</b><span>soluciones por empresa</span></div></div>
-   <div class="roles rv" style="--d:4"><div><span>Convoca</span><b>MinTIC</b></div><div><span>Opera</span><b>Cámara Colombiana de Comercio Electrónico</b></div><div><span>Ejecutan</span><b>Ingenieros de Marketing + ICONEialabs</b></div></div>
+   <div class="roles rv" style="--d:4"><div><span>Convoca</span><b>MinTIC</b></div><div><span>Opera</span><b>Cámara Colombiana de Comercio Electrónico</b></div><div><span>Implementan</span><b>Ingenieros de Marketing + ICONEialabs</b></div></div>
    <div class="alz alzc rv" style="--d:4" role="group" aria-label="Aliados del programa"><span class="alg"><small>Entidad ejecutora</small><img class="alc" src="/piloto500/marca/ccce.png" alt="Cámara Colombiana de Comercio Electrónico" width="640" height="119"></span><span class="alg"><small>Implementan</small><span class="ali"><img src="/piloto500/marca/imk.png" alt="" width="240" height="207"><b>Ingenieros de<br>Marketing S.A.S.</b></span><i>en alianza con</i><span class="ali"><img src="/piloto500/marca/icone.png" alt="" width="240" height="240"><b>ICONE<em>ialabs</em></b></span></span></div>
   </div>
   <div class="hero-art rv" style="--d:1">
@@ -657,20 +657,6 @@ h3{font-size:30px;font-weight:700}
  </div>
 </section>
 
-<!-- 13 -->
-<section class="slide s13" data-t="Herramientas requeridas" data-m="2" data-n="Con estas decisiones el sistema queda listo para cargar las empresas reales desde el jueves 10. Lo que ven hoy ya funciona con datos de ensayo.">
- <p class="kick rv">Herramientas requeridas · 2 meses</p>
- <h2 class="rv" style="--d:1">Herramientas requeridas: <span class="hl">$3.337.000 por 2 meses</span></h2>
- <div class="hz">
-  <div class="pie rv" style="--d:2"><svg viewBox="0 0 520 520" id="pie"></svg><div class="c"><div><b id="pb">3.337</b><span id="ps">miles de pesos · 2 meses</span></div></div></div>
-  <div>
-   <div class="tools" id="tools"></div>
-   <div class="tot rv" style="--d:5;margin-top:16px"><div><span>Total por los 2 meses</span><br><b>$3.337.000 COP</b></div><span style="text-align:right">Oferta ICO-CCCE-2026-001<br>bloque B</span></div>
-  </div>
- </div>
- <div class="need card rv" style="--d:6"><h3>Lo que necesitamos de la Cámara</h3><ul class="ck"><li>Aprobar las herramientas requeridas.</li><li>Confirmar el marketplace y las herramientas finales.</li><li>Lista de empresas y su asignación a consultores.</li><li>Modalidad, plazos e informe por empresa.</li><li>Texto de autorización de datos y permiso para grabar.</li><li>Logos oficiales para los paneles.</li></ul></div>
-</section>
-
 <!-- 14 -->
 <section class="slide s14" data-t="Todo a un clic" data-m="1" data-n="Les dejamos todos los enlaces para que lo recorran después de la reunión.">
  <p class="kick rv">Enlaces del programa</p>
@@ -870,15 +856,6 @@ const H=$('howx').innerHTML;mx.querySelectorAll('.ac').forEach(b=>b.onclick=()=>
 let t=0;setInterval(()=>{if(document.querySelector('.s12.on'))$('tg2').classList.toggle('on',++t%2===1)},2600)}
 
 /* 13 dona herramientas */
-{const T=[["Claude Max", "Construcción, ajustes y soporte de la plataforma", 1662, "#e01f3d", "robot"], ["Google Workspace · 3 cuentas", "Calendar, Meet con grabación y Drive", 419, "#2f5bff", "cal"], ["Supabase Pro", "Base de datos exclusiva, con copias diarias", 208, "#12b76a", "db"], ["Read.ai", "Actas y resúmenes de las reuniones", 248, "#7a5af8", "video"], ["Dominio", "Dirección propia del programa", 200, "#0ea5e9", "link"], ["Smallpdf", "Aceptaciones y documentos en PDF", 100, "#f59e0b", "clip"], ["Imprevistos", "Reserva para ajustes durante el programa", 500, "#64748b", "shield"]];
-const svg=$('pie'),R=250,r=165,c=260;let a0=-Math.PI/2,h='';
-const arc=(a,b)=>{const p=(ang,rr)=>[c+rr*Math.cos(ang),c+rr*Math.sin(ang)],L=b-a>Math.PI?1:0,[x1,y1]=p(a,R),[x2,y2]=p(b,R),[x3,y3]=p(b,r),[x4,y4]=p(a,r);return`M${x1} ${y1}A${R} ${R} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${L} 0 ${x4} ${y4}Z`};
-T.forEach((t,i)=>{const a1=a0+t[2]/3337*Math.PI*2;h+=`<path d="${arc(a0+.01,a1-.01)}" fill="${t[3]}" data-i="${i}"/>`;a0=a1});svg.innerHTML=h;
-$('tools').innerHTML=T.map((t,i)=>`<div class="tool card rv" style="--d:${i+2};--c:${t[3]}" data-i="${i}"><img class="i3" src="${I(t[4])}" alt=""><div><b>${t[0]}</b><span>${t[1]}</span></div><em>${t[2].toLocaleString('es-CO')}<small>mil COP</small></em></div>`).join('');
-const sel=i=>{svg.querySelectorAll('path').forEach(p=>{p.classList.toggle('on',+p.dataset.i===i);p.classList.toggle('dim',i>=0&&+p.dataset.i!==i)});document.querySelectorAll('.tool').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));$('pb').textContent=i<0?'3.337':T[i][2].toLocaleString('es-CO');$('ps').textContent=i<0?'miles de pesos · 2 meses':Math.round(T[i][2]/3337*100)+'% del total'};
-document.querySelectorAll('#pie path,.tool').forEach(el=>{el.addEventListener('mouseenter',()=>sel(+el.dataset.i));el.addEventListener('click',()=>sel(+el.dataset.i))});
-document.querySelector('.hz').addEventListener('mouseleave',()=>sel(-1))}
-
 /* 14 sesiones */
 $('ses6').innerHTML=SES.map(s=>`<div><b>Sesión ${s.n}</b><small>${s.t}</small><a href="https://iconeialabs.com/piloto500/sesion${s.n}/" target="_blank" rel="noopener">Presentación ↗</a><a href="https://iconeialabs.com/mintic500/kit${s.n}/" target="_blank" rel="noopener">Kit ↗</a></div>`).join('');
 
