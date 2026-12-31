@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t129 -->
+<!-- vx:piloto500-22t130 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -4119,13 +4119,17 @@ function arrancar(){var hsh=location.hash.replace(/^#/,''),m=/^(c|e|t|j|s|v|g)=(
     /* territorio: el enlace de la ciudad solo se canjea, con el código, por un pase de 12 horas (auditoría 15 dic) */
     if(m[1]==='t'&&!S.vj){S.tlink=m[2];var tp=null;try{tp=JSON.parse(sessionStorage.getItem('pil_tpase')||'null');}catch(e){}
       if(tp&&tp.t===m[2]&&tp.p){S.token=tp.p;if(tp.u)S.tu=tp.u;}else{S.token=null;S.tPide=true;var cv='';try{cv=S.vista?sessionStorage.getItem('pil_vista_t')||'':'';}catch(e){}if(cv)return terrEntra(cv,true);return pintar(true);}}}
-  else if(hsh==='coordinacion'){S.modo='coord';S.porEnlace=false;S.eco=false;S.sup=false;try{S.token=sessionStorage.getItem('pil_coord');var mt=JSON.parse(sessionStorage.getItem('pil_mae_tu')||'null');if(S.token&&mt)S.tu=mt;}catch(e){S.token=null;}if(!S.token)return pintar(true);}
+  else if(hsh==='coordinacion'){S.modo='coord';S.porEnlace=false;S.eco=false;S.sup=false;try{S.token=sessionStorage.getItem('pil_coord');var mt=JSON.parse(sessionStorage.getItem('pil_mae_tu')||'null');if(S.token&&mt)S.tu=mt;}catch(e){S.token=null;}if(!S.token)return eqEntra()||pintar(true);}
   else{S.modo=null;return pintar(true);}
   var A0=arrN=(arrN||0)+1;setTimeout(function(){var q=A0===arrN&&!S.D&&!S.caida&&document.querySelector('#app .cargando');if(q)q.insertAdjacentHTML('beforebegin','<p class="nota" role="status" id="lentoP">Está tardando más de lo normal. Seguimos abriendo tu panel: no cierres esta página.</p>');},7000);
-  pintar(true);cargar().then(function(d){if(A0!==arrN)return;S.D=d;try{pintar(true);}catch(x){S.D=null;caeVe({lado:'panel',cod:errDe(x)});try{console.error('pintar',x);}catch(y){}return;}onbPrimera();},function(e){if(A0!==arrN)return;var ven=e.message===ERR.clave_invalida;if(S.tlink&&(ven||/enlace/i.test(e.message))){try{sessionStorage.removeItem('pil_tpase');}catch(x){}S.token=null;S.tu=null;S.tPide=true;S.msg=ven?FIN12:'';var cv='';try{cv=S.vista?sessionStorage.getItem('pil_vista_t')||'':'';}catch(x){}if(cv)return terrEntra(cv,true);return pintar(true);}
+  pintar(true);cargar().then(function(d){if(A0!==arrN)return;S.D=d;try{pintar(true);}catch(x){S.D=null;caeVe({lado:'panel',cod:errDe(x)});try{console.error('pintar',x);}catch(y){}return;}onbPrimera();eqAlta();},function(e){if(A0!==arrN)return;var ven=e.message===ERR.clave_invalida;if(S.tlink&&(ven||/enlace/i.test(e.message))){try{sessionStorage.removeItem('pil_tpase');}catch(x){}S.token=null;S.tu=null;S.tPide=true;S.msg=ven?FIN12:'';var cv='';try{cv=S.vista?sessionStorage.getItem('pil_vista_t')||'':'';}catch(x){}if(cv)return terrEntra(cv,true);return pintar(true);}
     if((S.modo!=='coord'||S.porEnlace)&&/^(Sin conexión|No se pudo completar|La red está lenta)/.test(e.message)){caeVe(e);return;}
-    S.msg=e.message;if(S.modo==='coord'&&S.porEnlace){S.modo=null;S.token=null;}else if(S.modo==='coord'){if(ven)S.msg=FIN12;S.token=null;S.tu=null;try{sessionStorage.removeItem('pil_coord');sessionStorage.removeItem('pil_mae_tu');}catch(x){}}else S.modo=null;pintar(true);});}
+    S.msg=e.message;if(S.modo==='coord'&&S.porEnlace){S.modo=null;S.token=null;}else if(S.modo==='coord'){if(ven)S.msg=FIN12;S.token=null;S.tu=null;try{sessionStorage.removeItem('pil_coord');sessionStorage.removeItem('pil_mae_tu');}catch(x){}if(ven&&eqEntra())return;}else S.modo=null;pintar(true);});}
 window.addEventListener('online',function(){if(S.caida)arrancar();});setInterval(function(){if(S.caida&&!document.hidden)arrancar();},15000);document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#caeR'))arrancar();});
+/* 31 dic (Jorge): un solo computador autorizado (Browser 1) entra al panel maestro sin volver a pedir clave. Se da de alta una vez, desde el enlace propio de Jorge; la base guarda solo la huella y entrega un pase de 12 horas en cada entrada. */
+function eqLee(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+function eqAlta(){var a=eqLee('pil_alta');if(!a||!S.eco||S.vista||!S.token)return;rpc('pil_equipo_alta',{p_clave:S.token,p_alta:a}).then(function(r){if(!r)return;try{localStorage.removeItem('pil_alta');if(r.equipo)localStorage.setItem('pil_equipo',r.equipo);}catch(e){}if(r.equipo)toast('Listo: este computador ya no te vuelve a pedir la clave del panel maestro.');},function(){});}
+function eqEntra(){var q=eqLee('pil_equipo');if(!q||S.vista||Date.now()-(S.eqT||0)<6e4)return false;S.eqT=Date.now();var ap=document.getElementById('app');if(ap)ap.innerHTML='<p class="nota" role="status">Abriendo tu panel en este computador…</p>';var n=arrN=(arrN||0)+1;rpc('pil_equipo_entrar',{p_equipo:q}).then(function(r){if(n!==arrN)return;if(r&&r.pase){try{sessionStorage.setItem('pil_coord',r.pase);sessionStorage.setItem('pil_mae_tu',JSON.stringify({rol:'coordinador',nombre:'Browser 1'}));}catch(e){}S.msg='';return arrancar();}if(r&&r.error==='equipo'){try{localStorage.removeItem('pil_equipo');}catch(e){}}pintar(true);},function(){if(n===arrN)pintar(true);});return true;}
 var FIN12='Tu sesión de 12 horas terminó. Escribe otra vez la clave y tu código.';
 /* en vivo: el tablero de coordinación se vuelve a leer cada 20 segundos, una lectura a la vez; si falla, espera el doble (hasta 160 s) */
 var vivoEsp=20000;
