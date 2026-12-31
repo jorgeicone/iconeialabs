@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t135 -->
+<!-- vx:piloto500-22t136 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -1867,10 +1867,13 @@ function eLado(m,l,fn,c){var e=new Error(m);e.lado=l;e.fn=fn;e.cod=c||'';return 
 function rpc1(fn,args){if(!S.vj)return rpc2(fn,args);var a={};Object.keys(args||{}).forEach(function(k){if(!/^p_(token|clave|llave|rol)$/.test(k))a[k]=args[k];});a._d=vjDisp();var pk=S.token;return rpc2('pil_vista',{p_pase:pk,p_fn:fn,p_args:a},fn).catch(function(e){if(e&&e.message===ERR.solo_mirar)S.vjNo=Date.now();if(e&&e.message===ERR.clave_invalida&&S.vj&&S.token===pk&&(ABRE[fn]||fn==='pil_coordinacion_marca'))vjFin();throw e;});}
 function vjFin(){if(S.vjX)return;S.vjX=true;document.body.classList.add('vjx');setTimeout(function(){S.D=null;var b=document.getElementById('vistaB');if(b)b.remove();document.title='Este pase terminó';pintar(true);},0);}
 (function(){var f0=window.fetch;window.fetch=function(u,o){if(S.vj&&String(u&&u.url||u).indexOf(C.url)===0&&!/\/rpc\/pil_vista$/.test(String(u&&u.url||u)))return Promise.reject(new Error(/pil-evidencias$/.test(String(u&&u.url||u))?'Los archivos y las grabaciones no se abren desde «Solo mirar».':ERR.solo_mirar));return f0.apply(window,arguments);};})();
+/* deja constancia del intento de agendar en una fecha suspendida; si falla, no cambia nada de lo que ve la persona */
+function agIntento(fn,a,m){try{if(!/^pil_sesion_agendar(_presencial)?$/.test(fn)||!/^Por ahora no se pueden agendar citas/.test(m))return;
+  rpc2('pil_agenda_intento',{p_token:a.p_token,p_empresa:a.p_empresa,p_n:a.p_n,p_inicio:a.p_inicio,p_via:/presencial$/.test(fn)?'presencial':'virtual'}).catch(function(){});}catch(e){}}
 function rpc2(fn,args,fn0){var ac=window.AbortController?new AbortController():null,tm=ac&&setTimeout(function(){ac.abort();},ABRE[fn0||fn]?20000:15000);
   return fetch(C.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:C.llave,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ac?ac.signal:undefined})
   .then(function(r){return r.text().then(function(t){clearTimeout(tm);var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
-    if(!r.ok){var m=j&&j.message||'',y=ERR[m]||(j&&j.code==='P0001'&&/^[A-ZÁÉÍÓÚÑ].* .*\.$/.test(m)?m:'');if(y)throw new Error(y);throw eLado('No se pudo completar. Vuelve a intentar en un momento.','servidor',fn,j&&j.code||r.status);}if(t&&j===null&&t.trim()!=='null')ERRcorta(false,fn);return j;},function(){clearTimeout(tm);ERRcorta(ac&&ac.signal.aborted,fn);});},
+    if(!r.ok){var m=j&&j.message||'',y=ERR[m]||(j&&j.code==='P0001'&&/^[A-ZÁÉÍÓÚÑ].* .*\.$/.test(m)?m:'');if(y){agIntento(fn,args,m);throw new Error(y);}throw eLado('No se pudo completar. Vuelve a intentar en un momento.','servidor',fn,j&&j.code||r.status);}if(t&&j===null&&t.trim()!=='null')ERRcorta(false,fn);return j;},function(){clearTimeout(tm);ERRcorta(ac&&ac.signal.aborted,fn);});},
   function(){clearTimeout(tm);var ab=ac&&ac.signal.aborted;throw ab?eLado('No se pudo completar. Vuelve a intentar en un momento.','servidor',fn,'demora'):eLado('Sin conexión. Vuelve a intentar.','red',fn,'');});}
 /* la respuesta empezó a llegar y se cortó, o se quedó a mitad de camino */
 function ERRcorta(l,fn){throw eLado(l?'La red está lenta. Vuelve a intentar.':'Sin conexión. Vuelve a intentar.','red',fn,'corte');}
