@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'">
 <script>try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){top.location.replace(location.href)}</script>
 <meta name="robots" content="noindex, nofollow">
-<!-- vx:piloto500-22t128 -->
+<!-- vx:piloto500-22t129 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071634">
@@ -5625,7 +5625,13 @@ function btCss(){if(document.getElementById('btCss'))return;var s=document.creat
  'mark.btm{background:#ffe3b3;border-radius:3px;padding:0 1px}'+
  '@media(max-width:600px){.btbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.btq{flex:0 0 78%}.btf{flex:0 0 auto}.btit>summary{grid-template-columns:auto 1fr}.bthr{display:none}.btdet{padding-left:12px}.btch{display:none}}';
  document.head.appendChild(s);}
-function btCarga(f){if(S.btVa||(S.bt&&!f))return;S.btVa=true;rpc('pil_bitacora_tecnica',{p_clave:S.token}).then(function(d){S.bt=d||{items:[]};S.btErr=null;var L=S.bt.items.slice().sort(function(a,b){return a.en<b.en?-1:a.en>b.en?1:a.id-b.id;});L.forEach(function(x,i){x.n=i+1;});},function(e){S.btErr=e&&e.message||'No cargó';}).then(function(){S.btVa=false;if(S.modo==='coord'&&S.v.tab==='bitacora')pintar(false);});}
+/* 31 dic (Jorge): la bitácora pide su propia clave cada vez que se abre. La valida la base; aquí solo vive en memoria y se borra al salir de la pestaña o tras 10 minutos quieta. */
+var BK=null,BKt=0;
+function btCierra(){BK=null;S.bt=null;S.btErr=null;S.btQ='';S.btF='';S.btAb=null;}
+function btAqui(){return S.modo==='coord'&&eco()&&(S.v||{}).tab==='bitacora';}
+setInterval(function(){if((BK||S.bt)&&(!btAqui()||BK&&BK.t!==S.token||Date.now()-BKt>6e5)){var a=btAqui();btCierra();if(a)pintar(false);}},1000);
+['pointerdown','keydown','scroll'].forEach(function(e){document.addEventListener(e,function(){BKt=Date.now();},{capture:true,passive:true});});
+function btCarga(f){if(!BK||S.btVa||(S.bt&&!f))return;var K=BK;S.btVa=true;rpc('pil_bitacora_tecnica',{p_clave:S.token,p_llave:K.c}).then(function(d){if(BK!==K)return;if(d&&d.mal){btCierra();S.btErr=d.min?'Hubo varios intentos con otra clave. Vuelve a probar en '+d.min+(d.min===1?' minuto.':' minutos.'):'Esa no es la clave. '+(d.quedan===1?'Te queda 1 intento.':'Te quedan '+d.quedan+' intentos.');return;}S.bt=d||{items:[]};S.bt.items.forEach(function(x){if(!BT_T[x.ti])x.ti='operacion';});S.btErr=null;var L=S.bt.items.slice().sort(function(a,b){return a.en<b.en?-1:a.en>b.en?1:a.id-b.id;});L.forEach(function(x,i){x.n=i+1;});},function(e){if(BK===K)S.btErr=e&&e.message||'No cargó';}).then(function(){S.btVa=false;if(btAqui())pintar(false);});}
 function btDia(iso){return new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/Bogota'});}
 function btHora(iso){return new Date(iso).toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'numeric',minute:'2-digit'});}
 function btNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
@@ -5645,7 +5651,8 @@ function btLista(){var L=btFiltra(),q=(S.btQ||'').trim().length>=2||!!S.btF;if(!
   return '<details class="btday" data-bta="d'+d+'"'+(ab?' open':'')+'><summary><span class="btdn"><small>'+dt.toLocaleDateString('es-CO',{month:'short',timeZone:'America/Bogota'}).replace('.','')+'</small><b>'+dt.getUTCDate()+'</b></span><span class="btdt"><b>'+(dn>=1?'Día '+dn+' · ':'')+dt.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Bogota'})+'</b><small>'+it.length+' ajuste'+(it.length===1?'':'s')+' · del #'+Math.min.apply(null,ns)+' al #'+Math.max.apply(null,ns)+'</small></span><span class="btch">'+BT_O.filter(function(t){return G[t];}).map(function(t){return '<span>'+BT_T[t][0]+' '+G[t].length+'</span>';}).join('')+'</span></summary><div class="btin">'+
    BT_O.filter(function(t){return G[t];}).map(function(t){var T=BT_T[t],k='t'+d+t,o=q||(S.btAb||{})[k];
     return '<details class="bttp" data-bta="'+k+'" style="--c:'+T[2]+'"'+(o?' open':'')+'><summary><span>'+T[0]+' '+T[1]+'</span><em>'+G[t].length+'</em></summary>'+G[t].map(btItem).join('')+'</details>';}).join('')+'</div></details>';}).join('');}
-function vEcoBit(){btCss();if(!S.bt){btCarga();return '<section class="tarj"><h2>Bitácora técnica</h2>'+(S.btErr?'<p class="mut">'+h(S.btErr)+'</p><div class="btns"><button class="sec corta" data-bt="re">Reintentar</button></div>':'<div class="esq" style="height:220px"></div>')+'</section>';}
+function vEcoBit(){btCss();if(!BK)return '<section class="tarj"><h2>Bitácora técnica</h2><p class="mut">Esta pestaña tiene su propia clave. Se vuelve a cerrar cuando sales de ella.</p><form id="btLl" class="btreg" style="border:0;margin:8px 0 0"><input id="btKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required aria-label="Clave de la bitácora" placeholder="Clave de la bitácora" style="font:inherit;font-size:16px;border:1px solid var(--line2,#cfd7e4);border-radius:10px;padding:10px 12px;width:100%;max-width:340px;box-sizing:border-box">'+(S.btErr?'<p role="alert" style="margin:8px 0 0;color:#a3341f;font-weight:600">'+h(S.btErr)+'</p>':'')+'<div class="btns" style="margin-top:12px"><button class="cta corta" type="submit">Abrir la bitácora</button></div></form></section>';
+ if(!S.bt){if(!S.btErr)btCarga();return '<section class="tarj"><h2>Bitácora técnica</h2>'+(S.btErr?'<p class="mut">'+h(S.btErr)+'</p><div class="btns"><button class="sec corta" data-bt="re">Reintentar</button></div>':'<div class="esq" style="height:220px"></div>')+'</section>';}
  var L=S.bt.items||[],C={};L.forEach(function(x){C[x.ti]=(C[x.ti]||0)+1;});var dias={};L.forEach(function(x){dias[btDia(x.en)]=1;});
  return '<section class="tarj"><div class="bth"><h2>Bitácora técnica del ecosistema</h2><p>Todo lo que se le ha hecho a los paneles, las páginas y la base desde el día 1: qué cambió, por qué, quién lo pidió, dónde quedó y cómo se vuelve atrás. Se actualiza sola con cada commit y cada migración.</p>'+
   '<div class="btk"><div><b>'+L.length+'</b><small>ajustes registrados</small></div><div><b>'+Object.keys(dias).length+'</b><small>días con cambios</small></div>'+BT_O.filter(function(t){return C[t];}).map(function(t){return '<div><b>'+C[t]+'</b><small>'+BT_T[t][0]+' '+BT_T[t][1]+'</small></div>';}).join('')+'</div></div>'+
@@ -5659,6 +5666,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
  if(t.dataset.bt==='f'){S.btF=t.dataset.t||'';pintar(false);return;}});
 document.addEventListener('input',function(ev){if(!ev.target||ev.target.id!=='btq')return;S.btQ=ev.target.value;var el=document.getElementById('btLista');if(el)el.innerHTML=btLista();});
 document.addEventListener('toggle',function(ev){var d=ev.target;if(!d||!d.dataset||d.dataset.bta==null)return;S.btAb=S.btAb||{};S.btAb[d.dataset.bta]=d.open;},true);
+document.addEventListener('submit',function(ev){if(!ev.target||ev.target.id!=='btLl')return;ev.preventDefault();var c=(document.getElementById('btKey')||{}).value||'';if(!c.trim())return;BK={c:c,t:S.token};BKt=Date.now();S.btErr=null;S.bt=null;pintar(false);});
 document.addEventListener('submit',function(ev){if(!ev.target||ev.target.id!=='btForm')return;ev.preventDefault();var f=ev.target,v=function(n){return f.elements[n].value;};
  rpc('pil_bitacora_registrar',{p_clave:S.token,p_tipo:v('tipo'),p_titulo:v('titulo'),p_que:v('que'),p_porque:v('porque'),p_quien:v('quien'),p_volver:v('volver')}).then(function(){toast('Ajuste guardado en la bitácora.');btCarga(true);},function(e){toast(e.message||'No se pudo guardar.');});});
 })();
