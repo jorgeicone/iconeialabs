@@ -143,7 +143,7 @@ h1 em{font-style:normal;color:var(--naranja)}
       <button class="btn sec" id="bLeer">Leer sin sonido</button>
       <a class="btn sec" href="https://iconeialabs.com/piloto500/" target="_blank" rel="noopener">Ir al panel ↗</a>
     </div>
-    <p class="vig" style="background:#fff4d6;color:#4a3500;font:600 14px/1.4 Inter,Arial,sans-serif;padding:8px 14px;border-radius:10px;margin:0 0 12px;max-width:none">El audio se grabó a comienzos de diciembre. <b>Lo vigente hoy:</b> 5 sesiones con el consultor y 3 horas en YEO; el diagnóstico de salida va en la sesión 5. Las empresas terminan a más tardar el 31 de diciembre.</p><p class="dur">5 escenas · unos 3 minutos · se puede leer sin audio</p>
+    <p class="vig" style="background:#fff4d6;color:#4a3500;font:600 14px/1.4 Inter,Arial,sans-serif;padding:8px 14px;border-radius:10px;margin:0 0 12px;max-width:none">El audio se grabó a comienzos de diciembre. <b>Lo vigente hoy:</b> 5 sesiones con el consultor y 3 horas en YEO; el diagnóstico de salida va en la sesión 5. Las empresas actuales terminan a más tardar el 31 de diciembre; las nuevas y los casos homologados, el 15 de enero.</p><p class="dur">5 escenas · unos 3 minutos · se puede leer sin audio</p>
     <p class="firma">Piloto de apropiación y adaptación tecnológica para la activación comercial digital. Convoca MinTIC · Opera la Cámara Colombiana de Comercio Electrónico · Implementan Ingenieros de Marketing S.A.S. e ICONEialabs.<br>© 2026 Ing. Jorge Hugo Pérez Gaona · ICONEialabs. Todos los derechos reservados · ICONE Pista™, radicado DNDA 1-2026-181959 · dentro de la plataforma ICONE Viva, radicado DNDA 1-2026-175186. Uso licenciado, no transferible. La titularidad no se cede.</p>
   </div>
 </div>
@@ -163,7 +163,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 })();
 function fondo(k){var d=$('fondos').children[k];if(d&&!d.style.backgroundImage)d.style.backgroundImage="url('"+d.dataset.src+"')";}
 function pintar(){var e=ESCENAS[i],h='';
- h+='<div class="txt"><p class="vig" style="background:#fff4d6;color:#4a3500;font:600 14px/1.4 Inter,Arial,sans-serif;padding:8px 14px;border-radius:10px;margin:0 0 12px;max-width:none">El audio se grabó a comienzos de diciembre. <b>Lo vigente hoy:</b> 5 sesiones con el consultor y 3 horas en YEO; el diagnóstico de salida va en la sesión 5. Las empresas terminan a más tardar el 31 de diciembre.</p><div class="ojo">'+e.ojo+'</div><h1>'+e.t+'</h1><p class="s">'+e.s+'</p><div class="pts">';
+ h+='<div class="txt"><p class="vig" style="background:#fff4d6;color:#4a3500;font:600 14px/1.4 Inter,Arial,sans-serif;padding:8px 14px;border-radius:10px;margin:0 0 12px;max-width:none">El audio se grabó a comienzos de diciembre. <b>Lo vigente hoy:</b> 5 sesiones con el consultor y 3 horas en YEO; el diagnóstico de salida va en la sesión 5. Las empresas actuales terminan a más tardar el 31 de diciembre; las nuevas y los casos homologados, el 15 de enero.</p><div class="ojo">'+e.ojo+'</div><h1>'+e.t+'</h1><p class="s">'+e.s+'</p><div class="pts">';
  e.pts.forEach(function(p){h+='<div class="pt"><span class="k">'+p[0]+'</span><b>'+p[1]+'</b><p>'+p[2]+'</p></div>';});
  h+='</div>';
  if(e.cta)h+='<div class="puente"><a class="btn pri" href="https://iconeialabs.com/piloto500/" target="_blank" rel="noopener">Ir al panel ↗</a><button class="btn sec" onclick="ir(0,true)">Ver de nuevo</button></div>';
