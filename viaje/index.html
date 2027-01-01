@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DWOpMiMs0ZxJhTD/YSUDE+8qqXpPubA7/bNqQudI85w='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co https://api.open-meteo.com wss://api.elevenlabs.io; img-src 'self' data: blob: https://thumb.wikimedia.org https://upload.wikimedia.org; font-src data:; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y9aj9ennmggvD2DDqkFk/dQ2BXEW49YoYF6B59CdNqg='; style-src 'unsafe-inline'; connect-src 'self' https://nvgkhdrrxqdgxktfkioa.supabase.co https://api.open-meteo.com wss://api.elevenlabs.io; img-src 'self' data: blob: https://thumb.wikimedia.org https://upload.wikimedia.org; font-src data:; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Tablero del viaje | ICONEialabs</title>
 <meta name="description" content="Ábrelo y entra con tu nombre."><meta property="og:type" content="website"><meta property="og:site_name" content="ICONEialabs"><meta property="og:locale" content="es_CO"><meta property="og:title" content="Viaje en familia"><meta property="og:description" content="Ábrelo y entra con tu nombre."><meta property="og:url" content="https://iconeialabs.com/viaje/"><meta property="og:image" content="https://iconeialabs.com/viaje/miniatura.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Un perro asomado por la ventana de un carro en la carretera"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050d1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050d1f'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%2300d4ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -379,7 +379,15 @@ const puerta = $('#puerta'), tablero = $('#tablero');
 let codigo = (location.hash.match(/^#activar=([A-Za-z0-9]{20,})$/) || [])[1] || null;
 if (codigo) history.replaceState(null, '', location.pathname + location.search);
 let token = ls.get('token');
-const MSJ = { clave: 'Esa clave no es. Revísala y vuelve a intentar.', espera: 'Hubo demasiados intentos. Espera 15 minutos y vuelve a probar.', sin_clave: 'Este tablero todavía no tiene clave. Abre el enlace de activación para crearla.',
+// Enlace de la familia: entra sin escribir la clave. El código no está en esta página; el servidor solo guarda su huella.
+// Se queda en la dirección para que también sirva al compartirla o al instalarla en el iPhone.
+let fam = (location.hash.match(/^#familia=([A-Za-z0-9]{24,64})$/) || [])[1] || null;
+addEventListener('hashchange', () => { if (/^#familia=/.test(location.hash) && !token) location.reload(); });
+if (fam && /iP(hone|ad|od)/.test(navigator.userAgent)) document.querySelector('link[rel=manifest]')?.remove();
+async function entraFam() { puerta.hidden = false; tablero.hidden = true; $('#entrar').hidden = $('#crear').hidden = true; $('#ptit').textContent = 'Tablero del viaje'; $('#ptxt').textContent = 'Abriendo…'; $('#perr').textContent = '';
+  try { const r = await rpc('entrar_enlace', { p_tablero: TAB, p_codigo: fam }); if (!r.ok) { fam = null; history.replaceState(null, '', location.pathname + location.search); verPuerta(MSJ.familia); return; } token = r.token; ls.set('token', token); await abrir(); }
+  catch { verPuerta(MSJ.red); addEventListener('online', () => { if (fam && !token) entraFam(); }, { once: true }); } }
+const MSJ = { familia: 'Este enlace ya no sirve. Pide el nuevo, o entra con tu nombre y la clave.', clave: 'Esa clave no es. Revísala y vuelve a intentar.', espera: 'Hubo demasiados intentos. Espera 15 minutos y vuelve a probar.', sin_clave: 'Este tablero todavía no tiene clave. Abre el enlace de activación para crearla.',
   enlace: 'Este enlace ya se usó o se venció. Pídele a Claude uno nuevo.', debil: 'Usa al menos 8 caracteres y que no sean solo números.', distintas: 'Las dos claves no coinciden.', nombre: 'La clave está bien, pero no reconozco ese nombre. Escribe tu primer nombre.', red: 'No hay conexión. Revisa la señal y vuelve a intentar.' };
 function verPuerta(msj) {
   tablero.hidden = true; puerta.hidden = false;
@@ -455,7 +463,7 @@ async function leer() {
     traeCaras(); traeArte().then(traeVoz);
   } catch (e) { sinRed = true; } finally { leyendo = false; decirEstado(); }
 }
-function cerrada() { token = null; ls.set('token', null); verPuerta('Tu sesión se cerró. Entra otra vez con la clave; lo que marcaste no se pierde.'); }
+let reentro = false; function cerrada() { token = null; ls.set('token', null); if (fam && !reentro) { reentro = true; entraFam(); return; } verPuerta('Tu sesión se cerró. Entra otra vez con la clave; lo que marcaste no se pierde.'); }
 function decirEstado() { const e = $('#est'); const n = cola.length;
   e.classList.toggle('mal', sinRed);
   e.textContent = sinRed ? (n ? `Sin señal: ${n} ${n === 1 ? 'cambio' : 'cambios'} por enviar` : 'Sin señal') : n ? 'Guardando…' : 'Todo guardado';
@@ -789,7 +797,7 @@ function leerDia(x, b) { if (habla === b) { callar(); return; } callar(); const 
 /* ========== quién entró ========== */
 let yo = ls.get('yo'), recien = false; function soy(n, nuevo) { yo = n; ls.set('yo', n); dueno = n; ls.set('dueno', n); quien = n; ls.set('quien', n); recien = !!nuevo; }
 function bienvenida() { const F = D.datos.familia || []; if (!F.length || tablero.hidden) return; if (!F.includes(yo)) { if (!visor.open) preguntaQuien(); return; } if (recien) { recien = false; aviso(`¡Hola, ${yo}! Tu lista ya está abierta en Listas.`, 'Verla', () => ver('listas')); confeti(60); } }
-function preguntaQuien() { visor.onkeydown = null; visor.replaceChildren(el('div', { class: 'rec quienes' }, el('h2', { texto: '¿Quién eres?' }), el('p', { texto: 'Toca tu foto. Se queda guardado en este celular.' }), el('div', { class: 'cadag' }, ...D.datos.familia.map(n => el('button', { type: 'button', 'data-de': n, onclick: () => { soy(n, true); visor.close(); pintar(); hola(); if (J) marcas(); bienvenida(); } }, el('span', { class: 'aro' }, redonda(n, 'cara')), el('b', { texto: n })))), yo ? el('button', { type: 'button', class: 'lk', texto: 'Cancelar', onclick: () => visor.close() }) : '')); visor.showModal(); }
+function preguntaQuien() { visor.onkeydown = null; visor.replaceChildren(el('div', { class: 'rec quienes' }, el('h2', { texto: '¿Quién eres?' }), el('p', { texto: 'Toca tu foto. Se queda guardado en este celular.' }), el('div', { class: 'cadag' }, ...D.datos.familia.map(n => el('button', { type: 'button', 'data-de': n, onclick: () => { soy(n, true); visor.close(); pintar(); hola(); if (J) marcas(); bienvenida(); } }, el('span', { class: 'aro' }, redonda(n, 'cara')), el('b', { texto: n })))), yo ? el('button', { type: 'button', class: 'lk', texto: 'Cancelar', onclick: () => visor.close() }) : el('button', { type: 'button', class: 'lk', texto: 'Solo voy a mirar', onclick: () => visor.close() }))); visor.showModal(); }
 function hola() { const c = $('#hola'); if (!c) return; const F = D.datos.familia || []; c.hidden = !F.includes(yo); if (c.hidden) return; const s = D.secciones.find(x => x.titulo === yo && esDe(x.id)), P = s ? D.puntos.filter(p => p.seccion === s.id) : [], h = P.filter(p => p.estado === 'hecho').length, t = P.length;
   siCambia('hola', [yo, h, t], () => c.replaceChildren(el('button', { type: 'button', class: 'hol', onclick: () => { ver('listas'); if (s) { dueno = null; elegir(yo); } } }, el('span', { class: 'aro', style: `--p:${t ? h / t * 100 : 0}` }, redonda(yo, 'cara')), el('span', { class: 'htx' }, el('b', { texto: `¡Hola, ${yo}!` }), el('small', { texto: !t ? 'Bienvenida la tripulación' : h === t ? 'Tu maleta está lista' : `Has empacado ${h} de ${t} cosas` })), svg('M6 3l5 5-5 5', 20)), el('button', { type: 'button', class: 'lk', texto: `No soy ${yo}`, onclick: preguntaQuien }))); }
 
@@ -1274,7 +1282,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && PI?
 
 $('#salir').addEventListener('click', async () => { document.activeElement?.blur?.(); await vaciar();
   if (cola.length) { aviso('Hay cambios sin enviar; espera a tener señal', 'Entendido', () => {}); return; }
-  const t = token; token = null; ['token', 'datos', 'cola', 'abiertas', 'filtro', 'vista', 'clima', 'marca', 'caras', 'dueno', 'yo', 'quien'].forEach(k => ls.set(k, null)); D = null; try { await rpc('salir', { p_token: t }); } catch {} location.reload(); });
+  const t = token; token = null; ['token', 'datos', 'cola', 'abiertas', 'filtro', 'vista', 'clima', 'marca', 'caras', 'dueno', 'yo', 'quien'].forEach(k => ls.set(k, null)); D = null; try { await rpc('salir', { p_token: t }); } catch {} history.replaceState(null, '', location.pathname + location.search); location.reload(); });
 
 let reloj;
 async function abrir() {
@@ -1288,6 +1296,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && to
 addEventListener('online', () => token && leer()); addEventListener('pagehide', () => editando.forEach(guardaObs));
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => {});
 let instalador = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalador = e; pintaInst(); }); addEventListener('appinstalled', () => { instalador = null; pintaInst(); });
-if (codigo || !token) verPuerta(); else abrir();
+if (codigo) verPuerta(); else if (token) abrir(); else if (fam) entraFam(); else verPuerta();
 })();
 </script></body></html>
